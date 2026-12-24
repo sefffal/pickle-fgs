@@ -1,0 +1,35 @@
+{
+ "note": "Empirical priors for the lock-state mixture (picklefgs.lockstate), measured on the validation fields reduced against Gaia DR4: per-axis lognormal slab on the size of a wrong-lock offset, the repeat width of one offset, and the observed rates.",
+ "slab_x": {
+  "n": 7,
+  "median_mas": 215.6,
+  "min_mas": 16.2,
+  "max_mas": 336.7,
+  "lognormal_mu": 4.582,
+  "lognormal_sigma": 1.371
+ },
+ "slab_y": {
+  "n": 27,
+  "median_mas": 35.5,
+  "min_mas": 8.1,
+  "max_mas": 205.5,
+  "lognormal_mu": 3.712,
+  "lognormal_sigma": 0.901
+ },
+ "state_width_mas": {
+  "median": 1.55,
+  "p95": 2.71,
+  "n_repeat_modes": 11
+ },
+ "axis_mix": {
+  "x": 7,
+  "y": 27,
+  "oblique": 4
+ },
+ "ref_flip_rate_overall": 0.0224,
+ "target_orbit_flip": {
+  "n_orbits": 191,
+  "n_flipped": 6,
+  "rate": 0.0314
+ }
+}

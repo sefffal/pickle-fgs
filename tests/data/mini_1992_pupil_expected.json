@@ -1,0 +1,14 @@
+{
+  "source": "data/proxima_cen/raw/mastDownload/HST/f0v40101m/f0v40101m_a3f.fits",
+  "n_channels": 17,
+  "n_samples": 1200,
+  "crval1": 223113254.47300002,
+  "cd1_1": 0.025000000372529,
+  "fgs_no": 3,
+  "finelock_word": 813694976,
+  "n_finelock": 1080,
+  "first_finelock_index": 120,
+  "median_ssenca_finelock": 327192.0,
+  "median_ssencb_finelock": 702488.0,
+  "mean_fes_x_finelock": 0.0805774318020555
+}

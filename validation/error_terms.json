@@ -1,0 +1,2160 @@
+{
+ "tau_probe_mas": 30.0,
+ "d_fam_trigger": 0.8,
+ "pm_pin_sig_mas_yr": 0.05,
+ "fields": [
+  {
+   "name": "CR Boo",
+   "wedge": "none",
+   "gaia_ruwe": 0.9594827890396118,
+   "gaia_g": 15.544717788696289,
+   "gaia_plx": 2.846626797802201,
+   "gaia_sig": 0.021540477871894836,
+   "n_normal_points": 9,
+   "base": {
+    "pi_mas": 3.2411160659329963,
+    "sigma_mas": 0.8729969271384509,
+    "chi2red": 1.7360091941207363,
+    "z_gaia": 0.451741839190188
+   },
+   "committed_pi_mas": 3.2411160659329963,
+   "sigma_probe_mas": 1.3884052484835298e+17,
+   "d_fam": 1.0,
+   "n_families": 3,
+   "triggered": false,
+   "pm_pinned_chi2red": 1.855146509782527,
+   "family_tau_res": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "family_medians_mas": [
+     [
+      -0.42,
+      3.42
+     ],
+     [
+      0.53,
+      0.31
+     ],
+     [
+      0.44,
+      -0.09
+     ]
+    ],
+    "family_white_mas": [
+     [
+      10971.65,
+      44239.03
+     ],
+     [
+      1.33,
+      3.82
+     ],
+     [
+      1.18,
+      3.41
+     ]
+    ],
+    "n_per_family": [
+     3,
+     2,
+     4
+    ],
+    "n_families": 3
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "skipped": "n_families=3"
+   },
+   "tau_mas": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "GP Com",
+   "wedge": "none",
+   "gaia_ruwe": 0.9588512182235718,
+   "gaia_g": 15.949151992797852,
+   "gaia_plx": 13.72472231919014,
+   "gaia_sig": 0.02980232611298561,
+   "n_normal_points": 8,
+   "base": {
+    "pi_mas": 11.316758352611584,
+    "sigma_mas": 3.319404380858501,
+    "chi2red": 1.3897098828587622,
+    "z_gaia": -0.7253912585452323
+   },
+   "committed_pi_mas": 11.316758352611584,
+   "sigma_probe_mas": 1.0512649639364584e+18,
+   "d_fam": 1.0,
+   "n_families": 3,
+   "triggered": false,
+   "pm_pinned_chi2red": 1.4221023611976518,
+   "family_tau_res": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "family_medians_mas": [
+     [
+      -0.32,
+      0.16
+     ],
+     [
+      0.2,
+      -0.84
+     ],
+     [
+      0.25,
+      0.2
+     ]
+    ],
+    "family_white_mas": [
+     [
+      1.27,
+      1.24
+     ],
+     [
+      1.43,
+      1.39
+     ],
+     [
+      1.42,
+      1.39
+     ]
+    ],
+    "n_per_family": [
+     4,
+     2,
+     2
+    ],
+    "n_families": 3
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "skipped": "n_families=3"
+   },
+   "tau_mas": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "HP Lib",
+   "wedge": "none",
+   "gaia_ruwe": 0.972654402256012,
+   "gaia_g": 13.619874000549316,
+   "gaia_plx": 3.4987109567909855,
+   "gaia_sig": 0.011847096495330334,
+   "n_normal_points": 8,
+   "base": {
+    "pi_mas": 4.966720463377594,
+    "sigma_mas": 0.6450401663782396,
+    "chi2red": 2.2211004492279396,
+    "z_gaia": 2.27545825288526
+   },
+   "committed_pi_mas": 4.966720463377594,
+   "sigma_probe_mas": 4.497161999332495e+17,
+   "d_fam": 1.0,
+   "n_families": 3,
+   "triggered": false,
+   "pm_pinned_chi2red": 5.890924945002186,
+   "family_tau_res": {
+    "tau_mas": [
+     1.02,
+     3.59
+    ],
+    "family_medians_mas": [
+     [
+      1.81,
+      -5.18
+     ],
+     [
+      -1.42,
+      2.65
+     ],
+     [
+      -0.66,
+      -1.28
+     ]
+    ],
+    "family_white_mas": [
+     [
+      1.34,
+      1.15
+     ],
+     [
+      1.33,
+      1.14
+     ],
+     [
+      1.17,
+      1.01
+     ]
+    ],
+    "n_per_family": [
+     2,
+     2,
+     4
+    ],
+    "n_families": 3
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "skipped": "n_families=3"
+   },
+   "tau_mas": [
+    1.02,
+    3.59
+   ],
+   "family_priced": {
+    "pi_mas": 4.618179042334871,
+    "sigma_mas": 0.9286371642949564,
+    "chi2red": 0.9790094306474993,
+    "z_gaia": 1.2053975877061385
+   }
+  },
+  {
+   "name": "RU Peg",
+   "wedge": "none",
+   "gaia_ruwe": 1.3687611818313599,
+   "gaia_g": 12.486184120178223,
+   "gaia_plx": 3.666431656337524,
+   "gaia_sig": 0.009535655379295349,
+   "n_normal_points": 6,
+   "base": {
+    "pi_mas": 3.441115886473602,
+    "sigma_mas": 0.3665864782805975,
+    "chi2red": 2.257239948723916,
+    "z_gaia": -0.6144241391830045
+   },
+   "committed_pi_mas": 3.441115886473602,
+   "sigma_probe_mas": 2.8456604599913332e+16,
+   "d_fam": 1.0,
+   "n_families": 2,
+   "triggered": true,
+   "pm_pinned_chi2red": 8.012333782781258,
+   "family_tau_res": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "family_medians_mas": [
+     [
+      -0.34,
+      -0.4
+     ],
+     [
+      0.04,
+      -0.74
+     ]
+    ],
+    "family_white_mas": [
+     [
+      0.98,
+      1.06
+     ],
+     [
+      1.11,
+      1.2
+     ]
+    ],
+    "n_per_family": [
+     4,
+     2
+    ],
+    "n_families": 2
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "isotropized": false,
+    "directions": [
+     {
+      "direction_xy": [
+       0.865,
+       0.502
+      ],
+      "delta_mas": 187.27,
+      "sigma_mas": 139.36,
+      "measurable": false
+     },
+     {
+      "direction_xy": [
+       -0.502,
+       0.865
+      ],
+      "delta_mas": -5663.75,
+      "sigma_mas": 997.14,
+      "measurable": false
+     }
+    ],
+    "dpm_mas_yr": [
+     -4.34,
+     -3.12
+    ],
+    "dpm_sig_mas_yr": [
+     0.87,
+     1.03
+    ],
+    "K_response": [
+     [
+      -0.0041,
+      -0.0017
+     ],
+     [
+      0.0042,
+      0.0033
+     ]
+    ],
+    "cond_K": 7.3
+   },
+   "tau_mas": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "T Vul",
+   "wedge": "model",
+   "gaia_ruwe": 1.1807130575180054,
+   "gaia_g": 5.608603000640869,
+   "gaia_plx": 1.5978070576371353,
+   "gaia_sig": 0.018597686663269997,
+   "n_normal_points": 11,
+   "base": {
+    "pi_mas": 0.1923049810726248,
+    "sigma_mas": 0.7580153719719284,
+    "chi2red": 2.516135853394179,
+    "z_gaia": -1.8536289593095536
+   },
+   "committed_pi_mas": 0.1923049810726248,
+   "sigma_probe_mas": 4.729754320767807e+17,
+   "d_fam": 1.0,
+   "n_families": 5,
+   "triggered": false,
+   "pm_pinned_chi2red": 3.2764373383664886,
+   "family_tau_res": {
+    "tau_mas": [
+     0.0,
+     1.25
+    ],
+    "family_medians_mas": [
+     [
+      -2.44,
+      -0.68
+     ],
+     [
+      0.31,
+      -0.84
+     ],
+     [
+      0.03,
+      1.52
+     ],
+     [
+      0.27,
+      -0.21
+     ],
+     [
+      -0.75,
+      -3.33
+     ]
+    ],
+    "family_white_mas": [
+     [
+      1.62,
+      1.69
+     ],
+     [
+      0.84,
+      0.87
+     ],
+     [
+      0.95,
+      0.98
+     ],
+     [
+      0.96,
+      1.0
+     ],
+     [
+      1.24,
+      1.3
+     ]
+    ],
+    "n_per_family": [
+     1,
+     4,
+     2,
+     2,
+     2
+    ],
+    "n_families": 5
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "skipped": "n_families=5"
+   },
+   "tau_mas": [
+    0.0,
+    1.25
+   ],
+   "family_priced": {
+    "pi_mas": 0.20194623918035046,
+    "sigma_mas": 0.7604401746365791,
+    "chi2red": 1.68523810814782,
+    "z_gaia": -1.835047130053303
+   },
+   "family_priced_wpriced": {
+    "pi_mas": 0.13885320640433038,
+    "sigma_mas": 1.1709254587877824,
+    "chi2red": 1.5680668254730827,
+    "z_gaia": -1.245826412432618
+   },
+   "wedge_priced": {
+    "pi_mas": 0.11793607442794474,
+    "sigma_mas": 1.1653098310797287,
+    "chi2red": 2.361081201339593,
+    "z_gaia": -1.2697760848899928
+   }
+  },
+  {
+   "name": "ell Car",
+   "wedge": "model",
+   "gaia_ruwe": 1.0669012069702148,
+   "gaia_g": 3.6057822704315186,
+   "gaia_plx": 1.9764192138460082,
+   "gaia_sig": 0.0351681225001812,
+   "n_normal_points": 11,
+   "base": {
+    "pi_mas": 2.394616868142568,
+    "sigma_mas": 0.8286630773902579,
+    "chi2red": 0.8213295272062463,
+    "z_gaia": 0.504211617267742
+   },
+   "committed_pi_mas": 2.394616868142568,
+   "sigma_probe_mas": 2.1878415965241972e+16,
+   "d_fam": 1.0,
+   "n_families": 5,
+   "triggered": false,
+   "pm_pinned_chi2red": 0.9264809410138752,
+   "family_tau_res": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "family_medians_mas": [
+     [
+      -1.09,
+      -1.03
+     ],
+     [
+      0.12,
+      0.18
+     ],
+     [
+      0.29,
+      -0.35
+     ],
+     [
+      0.34,
+      0.33
+     ],
+     [
+      0.11,
+      0.44
+     ]
+    ],
+    "family_white_mas": [
+     [
+      1.42,
+      1.26
+     ],
+     [
+      0.87,
+      0.78
+     ],
+     [
+      1.0,
+      0.89
+     ],
+     [
+      1.08,
+      0.95
+     ],
+     [
+      1.08,
+      0.95
+     ]
+    ],
+    "n_per_family": [
+     1,
+     4,
+     2,
+     2,
+     2
+    ],
+    "n_families": 5
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "skipped": "n_families=5"
+   },
+   "tau_mas": [
+    0.0,
+    0.0
+   ],
+   "wedge_priced": {
+    "pi_mas": 2.663864944133736,
+    "sigma_mas": 1.0714588481598346,
+    "chi2red": 0.7790856708366004,
+    "z_gaia": 0.6412525582497849
+   }
+  },
+  {
+   "name": "AM CVn",
+   "wedge": "none",
+   "gaia_ruwe": 1.054144024848938,
+   "gaia_g": 14.070992469787598,
+   "gaia_plx": 3.2939934940885323,
+   "gaia_sig": 0.013128102757036686,
+   "n_normal_points": 10,
+   "base": {
+    "pi_mas": 5.988137338181069,
+    "sigma_mas": 1.101914820722943,
+    "chi2red": 2.863382771246159,
+    "z_gaia": 2.4447921100930636
+   },
+   "committed_pi_mas": 5.988137338181069,
+   "sigma_probe_mas": 8.231881694150288e+20,
+   "d_fam": 1.0,
+   "n_families": 4,
+   "triggered": false,
+   "pm_pinned_chi2red": 3.7722172617535636,
+   "family_tau_res": {
+    "tau_mas": [
+     3.45,
+     9.39
+    ],
+    "family_medians_mas": [
+     [
+      13759.8,
+      -132439.76
+     ],
+     [
+      -0.4,
+      -3.23
+     ],
+     [
+      0.44,
+      -5.75
+     ],
+     [
+      80720.13,
+      -125774.32
+     ]
+    ],
+    "family_white_mas": [
+     [
+      32205.06,
+      54663.43
+     ],
+     [
+      3.35,
+      3.52
+     ],
+     [
+      3.79,
+      3.99
+     ],
+     [
+      41861.03,
+      71053.05
+     ]
+    ],
+    "n_per_family": [
+     2,
+     4,
+     2,
+     2
+    ],
+    "n_families": 4
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "skipped": "n_families=4"
+   },
+   "tau_mas": [
+    3.45,
+    9.39
+   ],
+   "family_priced": {
+    "pi_mas": 5.374691472763987,
+    "sigma_mas": 3.0401653603423924,
+    "chi2red": 2.5377446726058426,
+    "z_gaia": 0.684396515622491
+   }
+  },
+  {
+   "name": "HD 84937",
+   "wedge": "none",
+   "gaia_ruwe": 1.0534110069274902,
+   "gaia_g": 8.220024108886719,
+   "gaia_plx": 13.457108607281084,
+   "gaia_sig": 0.013737296685576439,
+   "n_normal_points": 10,
+   "base": {
+    "pi_mas": 11.560201415631735,
+    "sigma_mas": 0.3624764754013784,
+    "chi2red": 1.2540782276081741,
+    "z_gaia": -5.229432885062389
+   },
+   "committed_pi_mas": 11.560201415631735,
+   "sigma_probe_mas": 19.22269720263783,
+   "d_fam": 0.9996,
+   "n_families": 2,
+   "triggered": true,
+   "pm_pinned_chi2red": 1.4501736429415937,
+   "family_tau_res": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "family_medians_mas": [
+     [
+      0.02,
+      -0.71
+     ],
+     [
+      0.0,
+      0.41
+     ]
+    ],
+    "family_white_mas": [
+     [
+      1.14,
+      1.2
+     ],
+     [
+      0.94,
+      0.99
+     ]
+    ],
+    "n_per_family": [
+     4,
+     6
+    ],
+    "n_families": 2
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "isotropized": false,
+    "directions": [
+     {
+      "direction_xy": [
+       -0.134,
+       0.991
+      ],
+      "delta_mas": 28.61,
+      "sigma_mas": 101.04,
+      "measurable": false
+     },
+     {
+      "direction_xy": [
+       0.991,
+       0.134
+      ],
+      "delta_mas": 2948.72,
+      "sigma_mas": 1644.22,
+      "measurable": false
+     }
+    ],
+    "dpm_mas_yr": [
+     0.57,
+     0.78
+    ],
+    "dpm_sig_mas_yr": [
+     0.51,
+     0.55
+    ],
+    "K_response": [
+     [
+      0.0007,
+      -0.0034
+     ],
+     [
+      -0.0003,
+      0.004
+     ]
+    ],
+    "cond_K": 16.4
+   },
+   "tau_mas": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "HD 132475",
+   "wedge": "none",
+   "gaia_ruwe": 1.0589163303375244,
+   "gaia_g": 8.405814170837402,
+   "gaia_plx": 10.630696892457564,
+   "gaia_sig": 0.0109153026714921,
+   "n_normal_points": 10,
+   "base": {
+    "pi_mas": 9.10097287107423,
+    "sigma_mas": 0.5043619727510898,
+    "chi2red": 1.0817279284212922,
+    "z_gaia": -3.0322783896754633
+   },
+   "committed_pi_mas": 9.10097287107423,
+   "sigma_probe_mas": 17.471764798931385,
+   "d_fam": 0.9992,
+   "n_families": 3,
+   "triggered": false,
+   "pm_pinned_chi2red": 1.35106784762379,
+   "family_tau_res": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "family_medians_mas": [
+     [
+      0.47,
+      0.46
+     ],
+     [
+      -1.0,
+      -1.3
+     ],
+     [
+      0.35,
+      0.47
+     ]
+    ],
+    "family_white_mas": [
+     [
+      1.17,
+      1.29
+     ],
+     [
+      1.33,
+      1.47
+     ],
+     [
+      1.17,
+      1.29
+     ]
+    ],
+    "n_per_family": [
+     4,
+     2,
+     4
+    ],
+    "n_families": 3
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "skipped": "n_families=3"
+   },
+   "tau_mas": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "P3030",
+   "wedge": "none",
+   "gaia_ruwe": 0.976075291633606,
+   "gaia_g": 13.476539611816406,
+   "gaia_plx": 7.361137646917145,
+   "gaia_sig": 0.011061311699450016,
+   "n_normal_points": 6,
+   "base": {
+    "pi_mas": 5.709867358347475,
+    "sigma_mas": 0.7459318136658449,
+    "chi2red": 0.9801769540945635,
+    "z_gaia": -2.213458033783987
+   },
+   "committed_pi_mas": 5.709867358347475,
+   "sigma_probe_mas": 18.64977693047188,
+   "d_fam": 0.9984,
+   "n_families": 3,
+   "triggered": false,
+   "pm_pinned_chi2red": 1.114108307488451,
+   "family_tau_res": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "family_medians_mas": [
+     [
+      0.26,
+      0.78
+     ],
+     [
+      -0.87,
+      -0.06
+     ],
+     [
+      -0.54,
+      1.08
+     ]
+    ],
+    "family_white_mas": [
+     [
+      1.28,
+      1.17
+     ],
+     [
+      2.07,
+      1.88
+     ],
+     [
+      1.35,
+      1.24
+     ]
+    ],
+    "n_per_family": [
+     2,
+     1,
+     3
+    ],
+    "n_families": 3
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "skipped": "n_families=3"
+   },
+   "tau_mas": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "V1223 Sgr",
+   "wedge": "none",
+   "gaia_ruwe": 1.0177159309387207,
+   "gaia_g": 13.838811874389648,
+   "gaia_plx": 1.7129879191028252,
+   "gaia_sig": 0.011733010411262512,
+   "n_normal_points": 8,
+   "base": {
+    "pi_mas": 5.284560266107731,
+    "sigma_mas": 0.8066223125884342,
+    "chi2red": 2.1078983457395166,
+    "z_gaia": 4.427344137699076
+   },
+   "committed_pi_mas": 5.284560266107731,
+   "sigma_probe_mas": 19.33938465261122,
+   "d_fam": 0.9983,
+   "n_families": 2,
+   "triggered": true,
+   "pm_pinned_chi2red": 6.314842693247115,
+   "family_tau_res": {
+    "tau_mas": [
+     0.0,
+     0.52
+    ],
+    "family_medians_mas": [
+     [
+      -0.13,
+      -0.91
+     ],
+     [
+      -0.54,
+      -2.46
+     ]
+    ],
+    "family_white_mas": [
+     [
+      1.02,
+      0.84
+     ],
+     [
+      1.31,
+      1.08
+     ]
+    ],
+    "n_per_family": [
+     5,
+     3
+    ],
+    "n_families": 2
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     2.85,
+     2.85
+    ],
+    "isotropized": true,
+    "directions": [
+     {
+      "direction_xy": [
+       0.001,
+       1.0
+      ],
+      "delta_mas": -4.09,
+      "sigma_mas": 0.68,
+      "measurable": true
+     },
+     {
+      "direction_xy": [
+       1.0,
+       -0.001
+      ],
+      "delta_mas": 211.2,
+      "sigma_mas": 193.58,
+      "measurable": false
+     }
+    ],
+    "dpm_mas_yr": [
+     1.61,
+     -2.42
+    ],
+    "dpm_sig_mas_yr": [
+     1.15,
+     0.41
+    ],
+    "K_response": [
+     [
+      0.0059,
+      -0.0858
+     ],
+     [
+      0.0004,
+      0.5987
+     ]
+    ],
+    "cond_K": 102.4
+   },
+   "tau_mas": [
+    2.85,
+    2.9
+   ],
+   "family_priced": {
+    "pi_mas": 5.237353963263801,
+    "sigma_mas": 2.1854733478199275,
+    "chi2red": 2.0919875506093257,
+    "z_gaia": 1.6126095789246835
+   }
+  },
+  {
+   "name": "V803 Cen",
+   "wedge": "none",
+   "gaia_ruwe": 1.2275922298431396,
+   "gaia_g": 15.021041870117188,
+   "gaia_plx": 3.483470959037015,
+   "gaia_sig": 0.017891667783260345,
+   "n_normal_points": 10,
+   "base": {
+    "pi_mas": 3.300742824693047,
+    "sigma_mas": 0.6257257254059966,
+    "chi2red": 1.1216065922547551,
+    "z_gaia": -0.2919066208832545
+   },
+   "committed_pi_mas": 3.300742824693047,
+   "sigma_probe_mas": 15.27783883301679,
+   "d_fam": 0.9983,
+   "n_families": 3,
+   "triggered": false,
+   "pm_pinned_chi2red": 1.7393341435916738,
+   "family_tau_res": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "family_medians_mas": [
+     [
+      3.2,
+      -1.01
+     ],
+     [
+      -0.41,
+      -1.5
+     ],
+     [
+      -0.39,
+      -1.41
+     ]
+    ],
+    "family_white_mas": [
+     [
+      3.06,
+      3.7
+     ],
+     [
+      1.34,
+      1.48
+     ],
+     [
+      1.18,
+      1.3
+     ]
+    ],
+    "n_per_family": [
+     4,
+     2,
+     4
+    ],
+    "n_families": 3
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "skipped": "n_families=3"
+   },
+   "tau_mas": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "P3063",
+   "wedge": "none",
+   "gaia_ruwe": NaN,
+   "gaia_g": 13.033487319946289,
+   "gaia_plx": 7.432732515359881,
+   "gaia_sig": 0.012434391304850578,
+   "n_normal_points": 5,
+   "base": {
+    "pi_mas": 9.934923155004826,
+    "sigma_mas": 0.801356878891404,
+    "chi2red": 1.5010799247788376,
+    "z_gaia": 3.1220665066358837
+   },
+   "committed_pi_mas": 9.934923155004826,
+   "sigma_probe_mas": 18.89742805586519,
+   "d_fam": 0.9982,
+   "n_families": 3,
+   "triggered": false,
+   "pm_pinned_chi2red": 3.512939858131182,
+   "family_tau_res": {
+    "tau_mas": [
+     2.28,
+     0.0
+    ],
+    "family_medians_mas": [
+     [
+      -2.18,
+      -1.49
+     ],
+     [
+      3.63,
+      -1.16
+     ],
+     [
+      -0.08,
+      -1.56
+     ]
+    ],
+    "family_white_mas": [
+     [
+      1.29,
+      1.18
+     ],
+     [
+      1.75,
+      1.6
+     ],
+     [
+      1.28,
+      1.17
+     ]
+    ],
+    "n_per_family": [
+     2,
+     1,
+     2
+    ],
+    "n_families": 3
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "skipped": "n_families=3"
+   },
+   "tau_mas": [
+    2.28,
+    0.0
+   ],
+   "family_priced": {
+    "pi_mas": 9.574547138679298,
+    "sigma_mas": 1.7712016591235782,
+    "chi2red": 1.4890327649266335,
+    "z_gaia": 1.2092140015679143
+   }
+  },
+  {
+   "name": "YZ Cnc",
+   "wedge": "none",
+   "gaia_ruwe": 1.7845114469528198,
+   "gaia_g": 13.990906715393066,
+   "gaia_plx": 4.245281337362619,
+   "gaia_sig": 0.01887323521077633,
+   "n_normal_points": 6,
+   "base": {
+    "pi_mas": 5.952202544688493,
+    "sigma_mas": 0.8850671415075266,
+    "chi2red": 1.9211248765196927,
+    "z_gaia": 1.928139886085479
+   },
+   "committed_pi_mas": 5.952202544688493,
+   "sigma_probe_mas": 20.07858836042921,
+   "d_fam": 0.9981,
+   "n_families": 2,
+   "triggered": true,
+   "pm_pinned_chi2red": 1.9499642611406096,
+   "family_tau_res": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "family_medians_mas": [
+     [
+      0.01,
+      4.8
+     ],
+     [
+      0.25,
+      2.01
+     ]
+    ],
+    "family_white_mas": [
+     [
+      2.98,
+      3.44
+     ],
+     [
+      2.63,
+      3.01
+     ]
+    ],
+    "n_per_family": [
+     2,
+     4
+    ],
+    "n_families": 2
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "isotropized": false,
+    "directions": [
+     {
+      "direction_xy": [
+       0.098,
+       -0.995
+      ],
+      "delta_mas": 34.59,
+      "sigma_mas": 169.83,
+      "measurable": false
+     },
+     {
+      "direction_xy": [
+       0.995,
+       0.098
+      ],
+      "delta_mas": -2224.94,
+      "sigma_mas": 5301.78,
+      "measurable": false
+     }
+    ],
+    "dpm_mas_yr": [
+     -0.7,
+     0.91
+    ],
+    "dpm_sig_mas_yr": [
+     1.95,
+     3.03
+    ],
+    "K_response": [
+     [
+      0.0006,
+      -0.0028
+     ],
+     [
+      0.0016,
+      -0.0172
+     ]
+    ],
+    "cond_K": 46.8
+   },
+   "tau_mas": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "EX Hya",
+   "wedge": "none",
+   "gaia_ruwe": 1.1510413885116577,
+   "gaia_g": 13.24759292602539,
+   "gaia_plx": 17.544929784841496,
+   "gaia_sig": 0.009901990182697773,
+   "n_normal_points": 8,
+   "base": {
+    "pi_mas": 17.340152541814657,
+    "sigma_mas": 0.7237246555370631,
+    "chi2red": 3.8454010774356906,
+    "z_gaia": -0.2829226244210621
+   },
+   "committed_pi_mas": 17.340152541814657,
+   "sigma_probe_mas": 14.882755134769106,
+   "d_fam": 0.9976,
+   "n_families": 4,
+   "triggered": false,
+   "pm_pinned_chi2red": 5.80289183949855,
+   "family_tau_res": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "family_medians_mas": [
+     [
+      -4.05,
+      -3.28
+     ],
+     [
+      0.64,
+      -3.73
+     ],
+     [
+      -0.57,
+      -4.41
+     ],
+     [
+      5052.69,
+      -54443.41
+     ]
+    ],
+    "family_white_mas": [
+     [
+      2.66,
+      2.65
+     ],
+     [
+      3.93,
+      3.92
+     ],
+     [
+      1.59,
+      1.51
+     ],
+     [
+      167154.27,
+      146263.32
+     ]
+    ],
+    "n_per_family": [
+     1,
+     3,
+     2,
+     2
+    ],
+    "n_families": 4
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "skipped": "n_families=4"
+   },
+   "tau_mas": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "P3179",
+   "wedge": "none",
+   "gaia_ruwe": NaN,
+   "gaia_g": 9.938210487365723,
+   "gaia_plx": NaN,
+   "gaia_sig": NaN,
+   "n_normal_points": 6,
+   "base": {
+    "pi_mas": 6.580151219341383,
+    "sigma_mas": 1.1745407434681054,
+    "chi2red": 1.3839327393333196,
+    "z_gaia": NaN
+   },
+   "committed_pi_mas": 6.580151219341383,
+   "sigma_probe_mas": 18.906397750387704,
+   "d_fam": 0.9961,
+   "n_families": 3,
+   "triggered": false,
+   "family_tau_res": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "error": "no Gaia PM"
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "error": "no Gaia PM"
+   },
+   "tau_mas": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "beta Dor",
+   "wedge": "model",
+   "gaia_ruwe": 0.8737423419952393,
+   "gaia_g": 3.6525890827178955,
+   "gaia_plx": 2.962363769599872,
+   "gaia_sig": 0.037952959537506104,
+   "n_normal_points": 11,
+   "base": {
+    "pi_mas": 2.5462983387285916,
+    "sigma_mas": 0.830038230994439,
+    "chi2red": 1.9343380561401715,
+    "z_gaia": -0.5007373862752925
+   },
+   "committed_pi_mas": 2.5462983387285916,
+   "sigma_probe_mas": 12.89526674909714,
+   "d_fam": 0.9959,
+   "n_families": 4,
+   "triggered": false,
+   "pm_pinned_chi2red": 2.3544018531988153,
+   "family_tau_res": {
+    "tau_mas": [
+     0.65,
+     2.7
+    ],
+    "family_medians_mas": [
+     [
+      -2.59,
+      -5.2
+     ],
+     [
+      1.23,
+      0.79
+     ],
+     [
+      0.56,
+      4.08
+     ],
+     [
+      -0.2,
+      -0.42
+     ]
+    ],
+    "family_white_mas": [
+     [
+      1.78,
+      2.08
+     ],
+     [
+      0.96,
+      1.11
+     ],
+     [
+      1.3,
+      1.54
+     ],
+     [
+      1.13,
+      1.33
+     ]
+    ],
+    "n_per_family": [
+     1,
+     4,
+     2,
+     4
+    ],
+    "n_families": 4
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "skipped": "n_families=4"
+   },
+   "tau_mas": [
+    0.65,
+    2.7
+   ],
+   "family_priced": {
+    "pi_mas": 2.412620628746245,
+    "sigma_mas": 0.905067940375487,
+    "chi2red": 1.2326347364874441,
+    "z_gaia": -0.6068720437159579
+   },
+   "family_priced_wpriced": {
+    "pi_mas": 2.4992968277800243,
+    "sigma_mas": 1.293418291997977,
+    "chi2red": 1.2313111540611708,
+    "z_gaia": -0.35786390091421233
+   },
+   "wedge_priced": {
+    "pi_mas": 2.8305550609361525,
+    "sigma_mas": 1.2293425889141023,
+    "chi2red": 1.920817255526294,
+    "z_gaia": -0.10716779868354796
+   }
+  },
+  {
+   "name": "WZ Sge",
+   "wedge": "none",
+   "gaia_ruwe": 0.9774782061576843,
+   "gaia_g": 15.221063613891602,
+   "gaia_plx": 22.109450103054083,
+   "gaia_sig": 0.019734369590878487,
+   "n_normal_points": 6,
+   "base": {
+    "pi_mas": 22.14215690565289,
+    "sigma_mas": 1.0681838390662601,
+    "chi2red": 2.796876676823676,
+    "z_gaia": 0.030613852392462833
+   },
+   "committed_pi_mas": 22.14215690565289,
+   "sigma_probe_mas": 16.363646561416296,
+   "d_fam": 0.9957,
+   "n_families": 3,
+   "triggered": false,
+   "pm_pinned_chi2red": 2.986854025994358,
+   "family_tau_res": {
+    "tau_mas": [
+     0.0,
+     4.57
+    ],
+    "family_medians_mas": [
+     [
+      1.21,
+      -0.72
+     ],
+     [
+      -0.66,
+      -1.29
+     ],
+     [
+      -1.85,
+      8.8
+     ]
+    ],
+    "family_white_mas": [
+     [
+      1.94,
+      2.29
+     ],
+     [
+      1.94,
+      2.29
+     ],
+     [
+      2.4,
+      2.87
+     ]
+    ],
+    "n_per_family": [
+     2,
+     2,
+     2
+    ],
+    "n_families": 3
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "skipped": "n_families=3"
+   },
+   "tau_mas": [
+    0.0,
+    4.57
+   ],
+   "family_priced": {
+    "pi_mas": 22.342028658092318,
+    "sigma_mas": 1.1229835787218327,
+    "chi2red": 1.423023045494999,
+    "z_gaia": 0.20707573625992146
+   }
+  },
+  {
+   "name": "HD 140283",
+   "wedge": "model",
+   "gaia_ruwe": 1.0237470865249634,
+   "gaia_g": 7.05171537399292,
+   "gaia_plx": 16.2221708188914,
+   "gaia_sig": 0.010963364504277706,
+   "n_normal_points": 10,
+   "base": {
+    "pi_mas": 15.5881335001884,
+    "sigma_mas": 0.8237474637487768,
+    "chi2red": 1.3086747600380009,
+    "z_gaia": -0.7696304991391731
+   },
+   "committed_pi_mas": 15.5881335001884,
+   "sigma_probe_mas": 9.731822595573757,
+   "d_fam": 0.9928,
+   "n_families": 2,
+   "triggered": true,
+   "pm_pinned_chi2red": 1.519412972543048,
+   "family_tau_res": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "family_medians_mas": [
+     [
+      0.04,
+      0.99
+     ],
+     [
+      -0.23,
+      0.54
+     ]
+    ],
+    "family_white_mas": [
+     [
+      1.04,
+      1.1
+     ],
+     [
+      0.85,
+      0.9
+     ]
+    ],
+    "n_per_family": [
+     4,
+     6
+    ],
+    "n_families": 2
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     3.1,
+     3.1
+    ],
+    "isotropized": true,
+    "directions": [
+     {
+      "direction_xy": [
+       -0.001,
+       -1.0
+      ],
+      "delta_mas": -4.91,
+      "sigma_mas": 2.21,
+      "measurable": true
+     },
+     {
+      "direction_xy": [
+       1.0,
+       -0.001
+      ],
+      "delta_mas": -34.77,
+      "sigma_mas": 59.33,
+      "measurable": false
+     }
+    ],
+    "dpm_mas_yr": [
+     -0.46,
+     -1.05
+    ],
+    "dpm_sig_mas_yr": [
+     0.51,
+     0.5
+    ],
+    "K_response": [
+     [
+      0.0085,
+      -0.0332
+     ],
+     [
+      -0.0014,
+      -0.2225
+     ]
+    ],
+    "cond_K": 26.1
+   },
+   "tau_mas": [
+    3.1,
+    3.1
+   ],
+   "family_priced": {
+    "pi_mas": 15.744904751438,
+    "sigma_mas": 2.3687904493276886,
+    "chi2red": 1.0004466172234903,
+    "z_gaia": -0.20147875721779804
+   },
+   "family_priced_wpriced": {
+    "pi_mas": 15.768718432499483,
+    "sigma_mas": 2.534581559391337,
+    "chi2red": 0.9834553170354567,
+    "z_gaia": -0.17890453858576957
+   },
+   "wedge_priced": {
+    "pi_mas": 15.654157616410423,
+    "sigma_mas": 1.261945321349,
+    "chi2red": 0.9772151705909553,
+    "z_gaia": -0.45009221755794
+   }
+  },
+  {
+   "name": "RT Aur",
+   "wedge": "model",
+   "gaia_ruwe": 0.980880856513977,
+   "gaia_g": 5.4138360023498535,
+   "gaia_plx": 2.044218144432203,
+   "gaia_sig": 0.024481650441884995,
+   "n_normal_points": 11,
+   "base": {
+    "pi_mas": 0.6021995522587175,
+    "sigma_mas": 0.7629622577235029,
+    "chi2red": 1.8900784805334279,
+    "z_gaia": -1.8890538655851281
+   },
+   "committed_pi_mas": 0.6021995522587175,
+   "sigma_probe_mas": 8.785115122281775,
+   "d_fam": 0.9925,
+   "n_families": 4,
+   "triggered": false,
+   "pm_pinned_chi2red": 2.074093136036015,
+   "family_tau_res": {
+    "tau_mas": [
+     0.0,
+     1.89
+    ],
+    "family_medians_mas": [
+     [
+      1.33,
+      0.84
+     ],
+     [
+      -0.63,
+      -0.01
+     ],
+     [
+      -0.22,
+      1.62
+     ],
+     [
+      -0.46,
+      -6.17
+     ]
+    ],
+    "family_white_mas": [
+     [
+      2.57,
+      3.01
+     ],
+     [
+      1.35,
+      1.54
+     ],
+     [
+      1.65,
+      2.0
+     ],
+     [
+      2.51,
+      2.91
+     ]
+    ],
+    "n_per_family": [
+     1,
+     5,
+     4,
+     1
+    ],
+    "n_families": 4
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "skipped": "n_families=4"
+   },
+   "tau_mas": [
+    0.0,
+    1.89
+   ],
+   "family_priced": {
+    "pi_mas": 0.502122390453249,
+    "sigma_mas": 0.7804200143944292,
+    "chi2red": 1.4318138193802292,
+    "z_gaia": -1.975010279676286
+   },
+   "family_priced_wpriced": {
+    "pi_mas": 0.9371897089740635,
+    "sigma_mas": 1.0363209869850916,
+    "chi2red": 1.3881606001728182,
+    "z_gaia": -1.0679313417166407
+   },
+   "wedge_priced": {
+    "pi_mas": 1.0159139444386076,
+    "sigma_mas": 0.9801310976789319,
+    "chi2red": 1.847462361551512,
+    "z_gaia": -1.0488225242373739
+   }
+  },
+  {
+   "name": "FF Aql",
+   "wedge": "model",
+   "gaia_ruwe": 1.835020661354065,
+   "gaia_g": 5.165223121643066,
+   "gaia_plx": 1.8660087444292222,
+   "gaia_sig": 0.04608342796564102,
+   "n_normal_points": 11,
+   "base": {
+    "pi_mas": 2.570437619416298,
+    "sigma_mas": 1.6757593515031186,
+    "chi2red": 0.7956020595110659,
+    "z_gaia": 0.4202051223168814
+   },
+   "committed_pi_mas": 2.570437619416298,
+   "sigma_probe_mas": 16.001101488989715,
+   "d_fam": 0.989,
+   "n_families": 5,
+   "triggered": false,
+   "pm_pinned_chi2red": 0.8116727666981348,
+   "family_tau_res": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "family_medians_mas": [
+     [
+      3.11,
+      1.05
+     ],
+     [
+      1.08,
+      1.52
+     ],
+     [
+      -0.16,
+      0.4
+     ],
+     [
+      0.68,
+      0.6
+     ],
+     [
+      0.83,
+      0.86
+     ]
+    ],
+    "family_white_mas": [
+     [
+      4.6,
+      1.62
+     ],
+     [
+      3.2,
+      1.1
+     ],
+     [
+      4.71,
+      1.67
+     ],
+     [
+      4.71,
+      1.66
+     ],
+     [
+      2.92,
+      1.02
+     ]
+    ],
+    "n_per_family": [
+     1,
+     4,
+     1,
+     1,
+     4
+    ],
+    "n_families": 5
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "skipped": "n_families=5"
+   },
+   "tau_mas": [
+    0.0,
+    0.0
+   ],
+   "wedge_priced": {
+    "pi_mas": 2.3031052460465307,
+    "sigma_mas": 1.9155788360565493,
+    "chi2red": 0.4366314257981469,
+    "z_gaia": 0.2281138546257921
+   }
+  },
+  {
+   "name": "X Sgr",
+   "wedge": "model",
+   "gaia_ruwe": 0.9111614227294922,
+   "gaia_g": 4.311870574951172,
+   "gaia_plx": 2.774008135759574,
+   "gaia_sig": 0.038075946271419525,
+   "n_normal_points": 11,
+   "base": {
+    "pi_mas": 1.7582936495290067,
+    "sigma_mas": 0.6592340340247113,
+    "chi2red": 0.8295398927193387,
+    "z_gaia": -1.5381859314437718
+   },
+   "committed_pi_mas": 1.7582936495290067,
+   "sigma_probe_mas": 4.921498347362551,
+   "d_fam": 0.9821,
+   "n_families": 3,
+   "triggered": false,
+   "pm_pinned_chi2red": 1.2062044806039185,
+   "family_tau_res": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "family_medians_mas": [
+     [
+      -0.14,
+      0.19
+     ],
+     [
+      -0.99,
+      -0.22
+     ],
+     [
+      0.09,
+      0.2
+     ]
+    ],
+    "family_white_mas": [
+     [
+      0.8,
+      0.81
+     ],
+     [
+      1.54,
+      1.55
+     ],
+     [
+      0.96,
+      0.97
+     ]
+    ],
+    "n_per_family": [
+     6,
+     1,
+     4
+    ],
+    "n_families": 3
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "skipped": "n_families=3"
+   },
+   "tau_mas": [
+    0.0,
+    0.0
+   ],
+   "wedge_priced": {
+    "pi_mas": 1.7174011400957165,
+    "sigma_mas": 0.6828367925772394,
+    "chi2red": 0.8117360449261363,
+    "z_gaia": -1.5449784708966623
+   }
+  },
+  {
+   "name": "Y Sgr",
+   "wedge": "model",
+   "gaia_ruwe": 1.0860352516174316,
+   "gaia_g": 5.494683265686035,
+   "gaia_plx": 1.9201514922281897,
+   "gaia_sig": 0.021589793264865875,
+   "n_normal_points": 11,
+   "base": {
+    "pi_mas": 0.3808290994113555,
+    "sigma_mas": 0.7211013570831886,
+    "chi2red": 2.6783355768283865,
+    "z_gaia": -2.133726296505045
+   },
+   "committed_pi_mas": 0.3808290994113555,
+   "sigma_probe_mas": 1.8441356533339222,
+   "d_fam": 0.8471,
+   "n_families": 3,
+   "triggered": false,
+   "pm_pinned_chi2red": 2.963224874076899,
+   "family_tau_res": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "family_medians_mas": [
+     [
+      0.04,
+      -0.04
+     ],
+     [
+      0.08,
+      -2.0
+     ],
+     [
+      -0.09,
+      -0.72
+     ]
+    ],
+    "family_white_mas": [
+     [
+      1.16,
+      1.16
+     ],
+     [
+      1.11,
+      1.11
+     ],
+     [
+      0.76,
+      0.76
+     ]
+    ],
+    "n_per_family": [
+     2,
+     2,
+     7
+    ],
+    "n_families": 3
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "skipped": "n_families=3"
+   },
+   "tau_mas": [
+    0.0,
+    0.0
+   ],
+   "wedge_priced": {
+    "pi_mas": 0.8006843489969893,
+    "sigma_mas": 1.0313485855837994,
+    "chi2red": 1.9997195774292371,
+    "z_gaia": -1.0852023811412055
+   }
+  },
+  {
+   "name": "W Sgr",
+   "wedge": "model",
+   "gaia_ruwe": 1.3310532569885254,
+   "gaia_g": 4.4533562660217285,
+   "gaia_plx": 2.6286371223480556,
+   "gaia_sig": 0.0649808719754219,
+   "n_normal_points": 8,
+   "base": {
+    "pi_mas": 3.8241840189891034,
+    "sigma_mas": 10.647266955295008,
+    "chi2red": 1.5302335729787147,
+    "z_gaia": 0.1122846488997071
+   },
+   "committed_pi_mas": 3.8241840189891034,
+   "sigma_probe_mas": 23.79731252867996,
+   "d_fam": 0.7998,
+   "n_families": 3,
+   "triggered": false,
+   "pm_pinned_chi2red": 1.64804570319325,
+   "family_tau_res": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "family_medians_mas": [
+     [
+      3.24,
+      0.4
+     ],
+     [
+      2.22,
+      0.01
+     ],
+     [
+      -0.49,
+      0.19
+     ]
+    ],
+    "family_white_mas": [
+     [
+      20.54,
+      0.93
+     ],
+     [
+      24.73,
+      1.2
+     ],
+     [
+      15.54,
+      0.75
+     ]
+    ],
+    "n_per_family": [
+     3,
+     1,
+     4
+    ],
+    "n_families": 3
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "skipped": "n_families=3"
+   },
+   "tau_mas": [
+    0.0,
+    0.0
+   ],
+   "wedge_priced": {
+    "pi_mas": 4.175559851041836,
+    "sigma_mas": 10.692758861544545,
+    "chi2red": 1.4241823922053576,
+    "z_gaia": 0.14466745063489062
+   }
+  },
+  {
+   "name": "zeta Gem",
+   "wedge": "model",
+   "gaia_ruwe": 1.0419896841049194,
+   "gaia_g": 3.706714391708374,
+   "gaia_plx": 2.6604810712860623,
+   "gaia_sig": 0.051690321415662766,
+   "n_normal_points": 8,
+   "base": {
+    "pi_mas": 0.7142942513515298,
+    "sigma_mas": 63.54063580124857,
+    "chi2red": 0.0017621375525814374,
+    "z_gaia": -0.03062900066102753
+   },
+   "committed_pi_mas": 0.7142942513515298,
+   "sigma_probe_mas": 69.72644831787537,
+   "d_fam": 0.1696,
+   "n_families": 4,
+   "triggered": false,
+   "pm_pinned_chi2red": 0.004436498399520931,
+   "family_tau_res": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "family_medians_mas": [
+     [
+      -0.61,
+      0.62
+     ],
+     [
+      -0.77,
+      2.01
+     ],
+     [
+      1.43,
+      -1.88
+     ],
+     [
+      0.25,
+      1.92
+     ]
+    ],
+    "family_white_mas": [
+     [
+      67.38,
+      12.56
+     ],
+     [
+      107.52,
+      20.04
+     ],
+     [
+      107.51,
+      20.04
+     ],
+     [
+      89.33,
+      16.64
+     ]
+    ],
+    "n_per_family": [
+     4,
+     1,
+     1,
+     2
+    ],
+    "n_families": 4
+   },
+   "family_tau_pm": {
+    "tau_mas": [
+     0.0,
+     0.0
+    ],
+    "skipped": "n_families=4"
+   },
+   "tau_mas": [
+    0.0,
+    0.0
+   ],
+   "wedge_priced": {
+    "pi_mas": 0.7139562852511817,
+    "sigma_mas": 63.54643018155509,
+    "chi2red": 0.0017543235472668554,
+    "z_gaia": -0.030631526216393517
+   }
+  }
+ ]
+}

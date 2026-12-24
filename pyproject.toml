@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pickle-fgs"
+version = "0.0.1"
+description = "Open-source reduction pipeline for HST Fine Guidance Sensor astrometry"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "William Thompson" }]
+keywords = ["astrometry", "HST", "FGS", "Gaia", "parallax"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Astronomy",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "astropy>=6.0",
+    "pyerfa>=2.0",
+]
+
+[project.optional-dependencies]
+gaia = ["astroquery>=0.4.7"]
+dev = ["pytest>=8", "pytest-cov", "matplotlib", "ruff"]
+
+[project.urls]
+Homepage = "https://github.com/sefffal/pickle-fgs"
+Repository = "https://github.com/sefffal/pickle-fgs"
+Issues = "https://github.com/sefffal/pickle-fgs/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/picklefgs"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

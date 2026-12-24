@@ -1,0 +1,171 @@
+{
+ "name": "HP Lib",
+ "field": "hp_lib",
+ "targnames": [
+  "HPLIB"
+ ],
+ "n_exposures": 214,
+ "n_ref_used": 124,
+ "n_normal_points": 8,
+ "plate_rms_mas": [
+  2.254476277749677,
+  1.7540422865665586
+ ],
+ "n_clip": 0,
+ "gates": "on",
+ "loose_reduction": false,
+ "gate1_flagged": 6,
+ "gate1_weak_visits": [],
+ "gate2_dropped": [
+  [
+   "f6cs03",
+   5.5
+  ],
+  [
+   "f6cs04",
+   6.7
+  ]
+ ],
+ "wedge": "none",
+ "rv_kms": 0.0,
+ "drift": 1,
+ "clip_nsigma": 5.0,
+ "tmin_jyear": 2000.85,
+ "epoch_jyear": 2002.3988114298663,
+ "pi_mas": 4.966720463377594,
+ "sigma_mas": 0.6450401663782396,
+ "chi2red": 2.2211004492279396,
+ "pmra_ref_epoch": -27.463698299320985,
+ "pmdec_ref_epoch": -8.364918366958987,
+ "sigma_pmra": 1.032164323950683,
+ "sigma_pmdec": 0.7587181771652504,
+ "gaia_plx": 3.4987109567909855,
+ "gaia_sig": 0.011847096495330334,
+ "gaia_ruwe": 0.972654402256012,
+ "gaia_g": 13.619874000549316,
+ "pi_pub": 5.07,
+ "sig_pub": 0.33,
+ "bibcode": "2007ApJ...666.1174R",
+ "pubs": [
+  {
+   "pi": 5.07,
+   "sig": 0.33,
+   "bib": "2007ApJ...666.1174R",
+   "instr": "?"
+  }
+ ],
+ "note": "",
+ "z_gaia": 2.27545825288526,
+ "z_pub": -0.14254244975520447,
+ "latcol": {
+  "applied": "none",
+  "target_bp_rp": -0.143,
+  "pivot_mag": 0.856
+ },
+ "family_spread_mas": 2.9793130601092344,
+ "ref_stars": [
+  {
+   "source_id": 6265476301172644864,
+   "g": 11.999765396118164,
+   "ruwe": 0.9913560152053833,
+   "plx": 14.832876413408986,
+   "offset_mas": [
+    0.6048368343485322,
+    1.296121472194045
+   ],
+   "offset_sig": [
+    1.584397848121102,
+    1.5736825382357984
+   ]
+  },
+  {
+   "source_id": 6265476305474324480,
+   "g": 11.37613582611084,
+   "ruwe": 0.9810228943824768,
+   "plx": 14.834790843989808,
+   "offset_mas": [
+    -0.7327791143176832,
+    -1.6090196457376749
+   ],
+   "offset_sig": [
+    1.3318281361853397,
+    1.3126979519376296
+   ]
+  },
+  {
+   "source_id": 6265476683431463680,
+   "g": 12.743203163146973,
+   "ruwe": 1.034369707107544,
+   "plx": 1.9487185473960948,
+   "offset_mas": [
+    0.07724326208347065,
+    0.1925193603824482
+   ],
+   "offset_sig": [
+    1.993218526461869,
+    1.993062115714058
+   ]
+  },
+  {
+   "source_id": 6265476855230116864,
+   "g": 14.6539945602417,
+   "ruwe": 1.0520356893539429,
+   "plx": 0.14076391251937403,
+   "offset_mas": [
+    0.05069894851317258,
+    0.12037876618364862
+   ],
+   "offset_sig": [
+    1.9971348635950468,
+    1.997069458120706
+   ]
+  }
+ ],
+ "n_ref_stars": 4,
+ "mixture": {
+  "recipe": "lockfold",
+  "pi_mas": 4.89828372284683,
+  "sigma_mas": 0.6212383290330834,
+  "chi2red": 5.504802786425275,
+  "n_normal_points": 10,
+  "n_ref_used_fold": 130,
+  "n_ref_lock_rows": 1,
+  "n_flipped_orbits": 0,
+  "anchored": true,
+  "lock_orbits": [],
+  "clusters": [],
+  "n_ref_group_flips": 1,
+  "ref_groups": [
+   {
+    "source_id": 6265476855230116864,
+    "family": 72.0,
+    "n_rows": 1,
+    "delta_mas": [
+     -2.17,
+     -67.13
+    ],
+    "sigma_mas": [
+     3.58,
+     2.87
+    ]
+   }
+  ],
+  "plate_rms_fold_mas": [
+   2.2161650656256406,
+   4.77836552067296
+  ],
+  "plate_rms_mixture_mas": [
+   2.2137892989794286,
+   1.7762326115062266
+  ],
+  "z_gaia": 2.25246620950902,
+  "z_pub": -0.24410706817801453,
+  "converged": true
+ },
+ "accelerating_references": [],
+ "fgs1r_model": {
+  "file": "fgs1r_model.npz",
+  "sse_mode": "gp",
+  "sse_propagate": true
+ }
+}

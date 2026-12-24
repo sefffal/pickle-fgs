@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Coverage
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Binary data is ignored unless listed here
+*.npz
+*.fits
+!tests/data/*.fits
+!tests/data/*.npz
+!products/fgs1r_*.npz
+!products/fgs3_model.npz
+!products/gaia_dr4_*.fits
+!products/*_epoch_astrometry.fits
+products/cache/
+
+# Raw telemetry
+data/*
+!data/README.md
+
+# OS
+.DS_Store
+
+# Validation variants (non-default star-selector modes)
+validation/results_*/

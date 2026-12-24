@@ -1,0 +1,536 @@
+{
+ "provenance": "Compiled from ADS. pi/sigma cross-checked against Benedict et al. 2017 PASP 129,012001 Table 1 where available (review_pi_mas/review_sigma_mas; review_mismatch flags |dpi|>0.05 mas). Only the stars in fields.json are listed.",
+ "entries": [
+  {
+   "target": "AM CVn",
+   "alt_names": [
+    "AM Canum Venaticorum",
+    "HZ 29"
+   ],
+   "instrument": "?",
+   "pi_abs_mas": 1.65,
+   "sigma_mas": 0.3,
+   "correction_mas": null,
+   "bibcode": "2007ApJ...666.1174R",
+   "year": 2007,
+   "proposal_ids": [
+    "9168",
+    "9348"
+   ],
+   "notes": "Roelofs 2007 Table 1 (ar5iv). d=606(+135,-93) pc. Prototype AM CVn.",
+   "review_pi_mas": 1.65,
+   "review_sigma_mas": 0.3,
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "CR Boo",
+   "alt_names": [
+    "CR Boo"
+   ],
+   "instrument": "?",
+   "pi_abs_mas": 2.97,
+   "sigma_mas": 0.34,
+   "correction_mas": null,
+   "bibcode": "2007ApJ...666.1174R",
+   "year": 2007,
+   "proposal_ids": [
+    "9168",
+    "9348"
+   ],
+   "notes": "Roelofs 2007 Table 1. d=337(+44,-35) pc.",
+   "review_pi_mas": 2.97,
+   "review_sigma_mas": 0.34,
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "EX Hya",
+   "alt_names": [
+    "EX Hya"
+   ],
+   "instrument": "?",
+   "pi_abs_mas": 15.5,
+   "sigma_mas": 0.29,
+   "correction_mas": null,
+   "bibcode": "2003A&A...412..821B",
+   "year": 2003,
+   "proposal_ids": [
+    "9230"
+   ],
+   "notes": "Beuermann 2003 abstract: pi=15.50+/-0.29. Intermediate polar / magnetic CV.",
+   "review_pi_mas": 15.5,
+   "review_sigma_mas": 0.29,
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "FF Aql",
+   "alt_names": [
+    "HD 176155"
+   ],
+   "instrument": "FGS1r",
+   "pi_abs_mas": 2.81,
+   "sigma_mas": 0.18,
+   "correction_mas": null,
+   "bibcode": "2007AJ....133.1810B",
+   "year": 2007,
+   "proposal_ids": [
+    9879
+   ],
+   "notes": "Benedict 2007 abstract. Required binary astrometric perturbation.",
+   "review_pi_mas": 2.81,
+   "review_sigma_mas": 0.18,
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "GP Com",
+   "alt_names": [
+    "GP Com"
+   ],
+   "instrument": "?",
+   "pi_abs_mas": 13.34,
+   "sigma_mas": 0.33,
+   "correction_mas": null,
+   "bibcode": "2007ApJ...666.1174R",
+   "year": 2007,
+   "proposal_ids": [
+    "9168",
+    "9348"
+   ],
+   "notes": "Roelofs 2007 Table 1. d=75 pc, nearest AM CVn.",
+   "review_pi_mas": 13.34,
+   "review_sigma_mas": 0.33,
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "HD 132475",
+   "alt_names": [],
+   "instrument": "FGS1r",
+   "pi_abs_mas": 10.18,
+   "sigma_mas": 0.21,
+   "correction_mas": null,
+   "bibcode": "2014ApJ...792..110V",
+   "year": 2014,
+   "proposal_ids": [
+    9883,
+    10110,
+    10480
+   ],
+   "notes": "VandenBerg 2014 CONFIRMED from paper summary line 'trigonometric parallaxes pi = 12.24+/-0.20, 10.18+/-0.21, and 17.18+/-0.26 mas' and Table (HIP col: 13.74/10.23/17.16). Agent follow-up values 12.62/8.08 were misreads - corrected by lead from fetched PDF.",
+   "review_pi_mas": 10.18,
+   "review_sigma_mas": 0.21,
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "HD 140283",
+   "alt_names": [
+    "Groombridge 1830 field halo subgiant"
+   ],
+   "instrument": "FGS1r",
+   "pi_abs_mas": 17.18,
+   "sigma_mas": 0.26,
+   "correction_mas": null,
+   "bibcode": "2014ApJ...792..110V",
+   "year": 2014,
+   "proposal_ids": [
+    9883,
+    10110,
+    10480
+   ],
+   "notes": "VandenBerg 2014 Table 2 (arXiv:1407.7591), verified vs Hipparcos column by agent follow-up.",
+   "review_pi_mas": 17.18,
+   "review_sigma_mas": 0.26,
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "HD 140283",
+   "alt_names": [],
+   "instrument": "FGS1r",
+   "pi_abs_mas": 17.15,
+   "sigma_mas": 0.14,
+   "correction_mas": null,
+   "bibcode": "2013ApJ...765L..12B",
+   "year": 2013,
+   "proposal_ids": [
+    9883,
+    10110,
+    10480
+   ],
+   "notes": "Bond 2013 original reduction; VandenBerg 2014 re-reduction = 17.18+/-0.26 (separate entry). Tighter of the two.",
+   "review_pi_mas": 17.15,
+   "review_sigma_mas": 0.14,
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "HD 84937",
+   "alt_names": [],
+   "instrument": "FGS1r",
+   "pi_abs_mas": 12.24,
+   "sigma_mas": 0.2,
+   "correction_mas": null,
+   "bibcode": "2014ApJ...792..110V",
+   "year": 2014,
+   "proposal_ids": [
+    9883,
+    10110,
+    10480
+   ],
+   "notes": "VandenBerg 2014 CONFIRMED from paper summary line 'trigonometric parallaxes pi = 12.24+/-0.20, 10.18+/-0.21, and 17.18+/-0.26 mas' and Table (HIP col: 13.74/10.23/17.16). Agent follow-up values 12.62/8.08 were misreads - corrected by lead from fetched PDF.",
+   "review_pi_mas": 12.24,
+   "review_sigma_mas": 0.2,
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "HP Lib",
+   "alt_names": [
+    "HP Lib"
+   ],
+   "instrument": "?",
+   "pi_abs_mas": 5.07,
+   "sigma_mas": 0.33,
+   "correction_mas": null,
+   "bibcode": "2007ApJ...666.1174R",
+   "year": 2007,
+   "proposal_ids": [
+    "9168",
+    "9348"
+   ],
+   "notes": "Roelofs 2007 Table 1. d=197(+14,-12) pc.",
+   "review_pi_mas": 5.07,
+   "review_sigma_mas": 0.33,
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "P3030",
+   "alt_names": [
+    "Cl* Melotte 22 HII 3030"
+   ],
+   "instrument": "FGS1r (review-inferred)",
+   "pi_abs_mas": 7.41,
+   "sigma_mas": 0.18,
+   "correction_mas": null,
+   "bibcode": "2005AJ....129.1616S",
+   "year": 2017,
+   "proposal_ids": [],
+   "notes": "Review Table 1 only (Soderblom et al. 2005): Pleiades member",
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "P3063",
+   "alt_names": [
+    "Cl* Melotte 22 HII 3063"
+   ],
+   "instrument": "FGS1r (review-inferred)",
+   "pi_abs_mas": 7.43,
+   "sigma_mas": 0.16,
+   "correction_mas": null,
+   "bibcode": "2005AJ....129.1616S",
+   "year": 2017,
+   "proposal_ids": [],
+   "notes": "Review Table 1 only (Soderblom et al. 2005): Pleiades member",
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "P3179",
+   "alt_names": [
+    "Cl* Melotte 22 HII 3179"
+   ],
+   "instrument": "FGS1r (review-inferred)",
+   "pi_abs_mas": 7.45,
+   "sigma_mas": 0.16,
+   "correction_mas": null,
+   "bibcode": "2005AJ....129.1616S",
+   "year": 2017,
+   "proposal_ids": [],
+   "notes": "Review Table 1 only (Soderblom et al. 2005): Pleiades member",
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "Pleiades (3 members, mean)",
+   "alt_names": [],
+   "instrument": "FGS1r",
+   "pi_abs_mas": 7.43,
+   "sigma_mas": 0.17,
+   "correction_mas": null,
+   "bibcode": "2005AJ....129.1616S",
+   "year": 2005,
+   "proposal_ids": [
+    "8777"
+   ],
+   "notes": "Abstract mean of 3 members pi_abs=7.43+/-0.17+/-0.20 (2nd err=cluster-depth systematic). d=134.6+/-3.1 pc. Individual member parallaxes not in abstract.",
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "RT Aur",
+   "alt_names": [
+    "HD 45412"
+   ],
+   "instrument": "FGS1r",
+   "pi_abs_mas": 2.4,
+   "sigma_mas": 0.19,
+   "correction_mas": null,
+   "bibcode": "2007AJ....133.1810B",
+   "year": 2007,
+   "proposal_ids": [
+    9879
+   ],
+   "notes": "Benedict 2007 abstract.",
+   "review_pi_mas": 2.4,
+   "review_sigma_mas": 0.19,
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "RU Peg",
+   "alt_names": [
+    "RU Peg"
+   ],
+   "instrument": "?",
+   "pi_abs_mas": 3.55,
+   "sigma_mas": 0.26,
+   "correction_mas": null,
+   "bibcode": "2004AJ....127..460H",
+   "year": 2004,
+   "proposal_ids": [
+    "9089"
+   ],
+   "notes": "Harrison 2004 Table 3 (d~282 pc). dM_LK=-0.04. NB a web snippet said 3.35; journal table is 3.55.",
+   "review_pi_mas": 3.55,
+   "review_sigma_mas": 0.26,
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "T Vul",
+   "alt_names": [
+    "HD 198726"
+   ],
+   "instrument": "FGS1r",
+   "pi_abs_mas": 1.9,
+   "sigma_mas": 0.23,
+   "correction_mas": null,
+   "bibcode": "2007AJ....133.1810B",
+   "year": 2007,
+   "proposal_ids": [
+    9879
+   ],
+   "notes": "Benedict 2007 abstract.",
+   "review_pi_mas": 1.9,
+   "review_sigma_mas": 0.23,
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "V1223 Sgr",
+   "alt_names": [
+    "V1223 Sgr"
+   ],
+   "instrument": "?",
+   "pi_abs_mas": 1.96,
+   "sigma_mas": 0.18,
+   "correction_mas": null,
+   "bibcode": "2004A&A...419..291B",
+   "year": 2004,
+   "proposal_ids": [
+    "9230"
+   ],
+   "notes": "Beuermann 2004 abstract: pi_abs=1.96+/-0.18, most distant CV w/ good trig parallax. Intermediate polar.",
+   "review_pi_mas": 1.96,
+   "review_sigma_mas": 0.18,
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "V803 Cen",
+   "alt_names": [
+    "V803 Cen"
+   ],
+   "instrument": "?",
+   "pi_abs_mas": 2.88,
+   "sigma_mas": 0.24,
+   "correction_mas": null,
+   "bibcode": "2007ApJ...666.1174R",
+   "year": 2007,
+   "proposal_ids": [
+    "9168",
+    "9348"
+   ],
+   "notes": "Roelofs 2007 Table 1. d=347(+32,-27) pc.",
+   "review_pi_mas": 2.88,
+   "review_sigma_mas": 0.24,
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "W Sgr",
+   "alt_names": [
+    "HD 164975"
+   ],
+   "instrument": "FGS1r",
+   "pi_abs_mas": 2.28,
+   "sigma_mas": 0.2,
+   "correction_mas": null,
+   "bibcode": "2007AJ....133.1810B",
+   "year": 2007,
+   "proposal_ids": [
+    9879
+   ],
+   "notes": "Benedict 2007 abstract. Required binary astrometric perturbation.",
+   "review_pi_mas": 2.28,
+   "review_sigma_mas": 0.2,
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "WZ Sge",
+   "alt_names": [
+    "WZ Sge"
+   ],
+   "instrument": "?",
+   "pi_abs_mas": 22.97,
+   "sigma_mas": 0.15,
+   "correction_mas": null,
+   "bibcode": "2004AJ....127..460H",
+   "year": 2004,
+   "proposal_ids": [
+    "9089"
+   ],
+   "notes": "Harrison 2004 Table 3. Nearest CV (d~43.5 pc). dM_LK=0.00.",
+   "review_pi_mas": 22.97,
+   "review_sigma_mas": 0.15,
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "X Sgr",
+   "alt_names": [
+    "HD 161592"
+   ],
+   "instrument": "FGS1r",
+   "pi_abs_mas": 3.0,
+   "sigma_mas": 0.18,
+   "correction_mas": null,
+   "bibcode": "2007AJ....133.1810B",
+   "year": 2007,
+   "proposal_ids": [
+    9879
+   ],
+   "notes": "Benedict 2007 abstract.",
+   "review_pi_mas": 3.0,
+   "review_sigma_mas": 0.18,
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "Y Sgr",
+   "alt_names": [
+    "HD 168608"
+   ],
+   "instrument": "FGS1r",
+   "pi_abs_mas": 2.13,
+   "sigma_mas": 0.29,
+   "correction_mas": null,
+   "bibcode": "2007AJ....133.1810B",
+   "year": 2007,
+   "proposal_ids": [
+    9879
+   ],
+   "notes": "Benedict 2007 abstract.",
+   "review_pi_mas": 2.13,
+   "review_sigma_mas": 0.29,
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "YZ Cnc",
+   "alt_names": [
+    "YZ Cnc"
+   ],
+   "instrument": "?",
+   "pi_abs_mas": 3.34,
+   "sigma_mas": 0.45,
+   "correction_mas": null,
+   "bibcode": "2004AJ....127..460H",
+   "year": 2004,
+   "proposal_ids": [
+    "9089"
+   ],
+   "notes": "Harrison 2004 Table 3. Largest error (sparse/asymmetric ref frame). dM_LK=-0.16.",
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "beta Dor",
+   "alt_names": [
+    "HD 37350"
+   ],
+   "instrument": "FGS1r",
+   "pi_abs_mas": 3.14,
+   "sigma_mas": 0.16,
+   "correction_mas": null,
+   "bibcode": "2007AJ....133.1810B",
+   "year": 2007,
+   "proposal_ids": [
+    9879
+   ],
+   "notes": "Benedict 2007 abstract.",
+   "review_pi_mas": 3.14,
+   "review_sigma_mas": 0.16,
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "ell Car",
+   "alt_names": [
+    "l Car",
+    "HD 84810"
+   ],
+   "instrument": "FGS1r",
+   "pi_abs_mas": 2.01,
+   "sigma_mas": 0.2,
+   "correction_mas": null,
+   "bibcode": "2007AJ....133.1810B",
+   "year": 2007,
+   "proposal_ids": [
+    9879
+   ],
+   "notes": "Benedict 2007 abstract explicit list. Field ref-frame correction ~1 mas per YPC95; <pi_abs,ref>=0.85 mas for ell Car field (Sec 3.4 full text).",
+   "review_pi_mas": 2.01,
+   "review_sigma_mas": 0.2,
+   "superseded": false,
+   "alternate": false
+  },
+  {
+   "target": "zeta Gem",
+   "alt_names": [
+    "HD 52973"
+   ],
+   "instrument": "FGS1r",
+   "pi_abs_mas": 2.78,
+   "sigma_mas": 0.18,
+   "correction_mas": null,
+   "bibcode": "2007AJ....133.1810B",
+   "year": 2007,
+   "proposal_ids": [
+    9879
+   ],
+   "notes": "Benedict 2007 abstract.",
+   "review_pi_mas": 2.78,
+   "review_sigma_mas": 0.18,
+   "superseded": false,
+   "alternate": false
+  }
+ ]
+}

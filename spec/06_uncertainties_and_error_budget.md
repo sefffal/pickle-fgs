@@ -1,0 +1,288 @@
+# 06 — Uncertainties and the Error Budget
+
+**Purpose.** Document (a) why the uncertainties reported by the original `calfgs` pipeline are
+suspect, with exact code citations, and (b) the uncertainty model pickle-fgs must implement
+instead. This is not a side issue: honest uncertainty propagation is one of the primary
+scientific contributions of this pipeline.
+
+---
+
+## 1. The smoking gun: what calfgsA actually reports as "uncertainty"
+
+The community has long suspected that published FGS astrometric uncertainties are "oddly
+good" and the derived orbital uncertainties implausibly small. With the calfgsA source in
+hand (`calfgsa-original/`), the mechanism is now traced end to end.
+
+### 1.1 The reported σ is pure within-FineLock sample scatter
+
+The per-observation X,Y uncertainty is computed in
+`calfgsa-original/fsrc/xy_position_null.f`. After converting each 40 Hz star-selector
+encoder sample to (X, Y) via `SS_to_XY_for`, the code accumulates residuals about the mean
+and reports the **sample standard deviation of the 25 ms samples within a single
+FineLock/DataValid interval** — nothing else:
+
+```fortran
+c xy_position_null.f:382-384
+      X_diff2 = X_diff2 + (X - X_ave(ifgs))**2
+      Y_diff2 = Y_diff2 + (Y - Y_ave(ifgs))**2
+      XY_diff = XY_diff + (X - X_ave(ifgs)) * (Y - Y_ave(ifgs))
+
+c xy_position_null.f:390-391   <-- the reported uncertainties
+      X_X_ave(ifgs) = dsqrt (X_diff2 / (npts-1))
+      Y_Y_ave(ifgs) = dsqrt (Y_diff2 / (npts-1))
+
+c xy_position_null.f:401-402   <-- covariance/correlation
+      X_Y_COV(ifgs)  = XY_diff / npts
+      X_Y_COR(ifgs)  = XY_diff / x_stdevp / y_stdevp / npts
+```
+
+The pipeline's own output legend confirms this is the intended meaning
+(`calfgsa-original/ref/header.tmp:14-15`):
+
+```
+X_X   standard deviation of X0 finelock/datavalid data
+Y_Y   standard deviation of Y0 finelock/datavalid data
+```
+
+Robust analogues (`X_MAD`, `Y_MAD`, from `get_median.f`) are also reported, but they are the
+same quantity: internal scatter of one exposure.
+
+Note also the internal inconsistency: the reported standard deviations use the *sample*
+normalization `/(npts-1)` (lines 390-391) while the covariance and correlation use the
+*population* normalization `/npts` (lines 401-402). Harmless at npts ≈ 10³–10⁴, but
+symptomatic of the error model receiving little attention.
+
+### 1.2 The "corrected" uncertainty columns are verbatim copies of the raw scatter
+
+After the differential-velocity-aberration call (`c_correct`), `output_table.f` writes the
+velab-corrected *positions* but simply copies the **uncorrected raw scatter** into the
+"corrected" uncertainty columns:
+
+```fortran
+c output_table.f:1015-1018  (columns defined at output_table.f:477-480 as
+c  X_CORRECTED / Y_CORRECTED / X_X_CORRECTED / Y_Y_CORRECTED)
+      r8_value(45)  = x_medc(1)      ! velab-corrected median X
+      r8_value(46)  = y_medc(1)      ! velab-corrected median Y
+      r8_value(47)  = x_x_ave(1)     ! "X_X_CORRECTED" == raw within-exposure scatter
+      r8_value(48)  = y_y_ave(1)     ! "Y_Y_CORRECTED" == raw within-exposure scatter
+```
+
+No term is ever added for:
+
+- OFAD residuals (≈1–1.5 mas center, 3–4 mas at pickle edges — DHB p.109);
+- star-selector calibration (ρ_A/κ_A) uncertainty and its secular drift;
+- breathing / intra-orbit thermal shifts (up to ~20 mas, typically ~5 mas);
+- drift/dejitter model residuals (~2 mas rms with correction — DHB p.113);
+- cross-filter (F5ND↔F583W) and lateral-color calibration uncertainty;
+- DVA correction uncertainty (±0.3 mas — DHB p.112);
+- encoder LSB table residuals (~0.1–0.3 mas — IHB p.89, DHB p.104).
+
+### 1.3 Downstream inheritance: gaussfit weights
+
+The program-level astrometric fits (parallax,
+proper motion, orbits) in gaussfit weight each corrected position by the
+**standard deviation of the individual measurement**. The FineLock
+scatter — photon noise plus high-frequency
+jitter over ~1 minute — thus became the measurement weight for multi-year orbital fits.
+
+**Consequence.** The within-exposure scatter is typically well below 1 mas (it measures the
+40 Hz repeatability, cf. IHB p.89: centroid repeatability 0.7 mas for V < 14.5), while the
+honest per-observation error floor is ~1–2 mas of systematics. Chi-squared-based parameter
+uncertainties inherit the underestimate, and correlated systematics (shared calibration,
+shared breathing model) are treated as independent white noise, shrinking orbital-parameter
+errors further. This is a sufficient mechanism for the community's observation that stated
+orbital uncertainties are implausibly small. (Published UT-Austin work partially mitigated
+this at the "program level" — e.g., noise floors and residual-based rescaling — but the
+treatment is not reproducible from public material.)
+
+---
+
+## 2. What honest errors look like: the documented budget
+
+### 2.1 IHB Table 5.1 (FGS1r Position mode, IHB pp.88-90)
+
+| Correction | Pre-calibration extent | Residual after calibration (mas) | Notes |
+|---|---|---|---|
+| **Exposure level** | | | |
+| Background/dark counts | – | – | handled via integration time (NEA) |
+| Star-selector encoder fine (7 LSB) bits | ~1 mas | 0.1 | applied in SSA,B → X,Y conversion |
+| Centroiding | magnitude-dependent | ~1 (V<15), ~2 (V>15) | median filter |
+| Relative PMT sensitivity | ~4 mas (V>15) | 0.1 | PMT mismatch adjustment |
+| Differential velocity aberration | ±30 mas | 0.1 | geometry + ephemeris |
+| OFAD (relative distortion) | ~500 mas | ~0.3 | STScI calibration in F583W |
+| Lateral color | ~1 mas per δ(B−V)=1 | 0.1 | yearly, FOV center only |
+| Cross filter (F583W↔F5ND) | ~7 mas | <0.2 (center) | FOV center only |
+| **Visit level** | | | |
+| HST jitter | 2–4 mas quiet; 10–150 extreme | <0.1 (quiescence) | from guide-star motion |
+| Drift | 5–20 mas (2 GS FineLock); 12–60 (1 GS + gyro) | <0.2 | check-star models |
+| **Epoch level** | | | |
+| OFAD + plate-scale temporal evolution | ~100 mas/yr | 0.2 | LTSTAB monitoring |
+
+### 2.2 DHB Chapter 5 cross-checks (Nelan & Makidon 2002, v4.0)
+
+- Encoder LSB truncation/calibration: ±0.3 mas (p.104).
+- Positional repeatability: ~1 mas for V < 14.5, ~2 mas at V = 16 (p.105).
+- OFAD: post-calibration residuals slightly over 1 mas per axis (≈1.5 mas per measurement)
+  in the pickle center; 3–4 mas toward edges/azimuthal extremes (p.109).
+- Lateral color: ~1 mas (p.110). Cross-filter: up to ~7 mas, formal calibration error ~1 mas,
+  measured at FOV center only (p.111).
+- DVA: corrections up to 30 mas, residual ±0.3 mas (p.112).
+- Jitter: corrections typically ~1 mas (occasionally 5 mas); residual ±0.3 mas in quiet
+  times (p.113). Drift: 2–7 mas per orbit (two-FGS guiding), up to 70 mas (one FGS);
+  corrected residuals ~2 mas rms vs up to 15 mas uncorrected (pp.113-114).
+
+### 2.3 Bottom line (IHB §7.3.3, p.140)
+
+> "FGS3 achieved ~1.2 mas (rms) precision per HST orbit, while FGS1r has demonstrated
+> ~0.8 mas rms precision per HST orbit … parallax measurements accurate to 0.3 mas in as
+> little as 12 HST orbits … Below ~0.2 mas irreducible systematic errors dominate."
+
+**Any pipeline output whose per-observation σ is far below ~0.8–1.2 mas per orbit without an
+explicit, validated accounting of the systematic terms above should be treated as
+underestimated.** This is precisely the calfgsA situation.
+
+---
+
+## 3. Requirements for the pickle-fgs uncertainty model
+
+R1. **Propagate from the photon level.** Start from PMT count statistics and 40 Hz sample
+    scatter, but treat that as *one term* of the budget, not the budget.
+
+R2. **Carry calibration-parameter uncertainty.** The Gaia-anchored instrument solution
+    (star-selector geometry ρ/κ, OFAD polynomial coefficients, per-epoch offsets) must
+    produce a parameter covariance, and every science measurement must propagate it —
+    inducing the correct *correlations between observations sharing a calibration epoch*.
+    Marginalize (not just point-estimate) wherever tractable.
+
+R3. **Model terms as stochastic components, not corrections-without-errors.** Drift/breathing
+    and dejitter models contribute their fit covariance to the target position. A correction
+    with no uncertainty attached is forbidden by construction in the API.
+
+R4. **Explicit error floor policy.** Where a systematic is not (yet) modeled (e.g., an
+    unmodeled lateral-color term), include a documented, validated floor term rather than
+    silence. A magnitude-dependent noise floor (1.5–5 mas) is a reasonable precedent
+    (see `07_prior_art.md`).
+
+R5. **Empirical validation is part of the definition of done.**
+    - χ² / coverage tests on held-out Gaia stars in the calibration fields (is z = residual/σ
+      unit-normal?);
+    - repeat-visit scatter vs reported σ for science targets;
+    - split-half tests within exposures and within visits;
+    - reported-vs-realized parallax error on validation targets against Gaia
+      and literature values.
+
+R6. **Export full covariance + nuisance metadata for Octofitter.jl.** Production orbit
+    modeling is **out of scope** for pickle-fgs; the deliverable is calibrated epoch
+    astrometry that Octofitter can ingest, including:
+    - per-measurement 2×2 covariance **and** the cross-measurement covariance induced by
+      shared calibration/nuisance parameters (or, equivalently, the design matrices /
+      basis-function values needed to marginalize them in the fit);
+    - nuisance/instrument metadata per measurement: FGS unit, filter/attenuator (F5ND vs
+      F583W), calibration epoch and coefficient-set provenance, guide-star configuration,
+      breathing/drift regressor values, roll angle, B−V (or Gaia color) used;
+    - explicit units, epochs, and frame (Gaia DR4).
+    Octofitter can marginalize over hundreds of nuisance variables; pickle-fgs's job is to
+    expose them honestly, not to hide them inside pre-corrected numbers.
+
+---
+
+## 4. Implementation status
+
+The error model is implemented in `picklefgs.fitdata` (calibration solve) and
+`picklefgs.science` (sparse science fields), with acceptance tests in
+`tests/test_fitdata.py`, `tests/test_multiproposal.py`, and `tests/test_science.py`.
+
+### 4.1 Calibration-field error model
+
+The per-exposure prediction error is **σ² = σ_sys² + σ_scatter² + σ_fit²·h**, where σ_sys is a
+dof-corrected white systematic floor (R4), σ_scatter is the within-FineLock scatter, and h is
+the design leverage that propagates the calibration-parameter covariance (R2). On the
+single-epoch calibration proposal 8469 the floor is **3.28/1.98 mas** (x/y) against a 0.09 mas
+scatter standard error — i.e. the calfgsA-style scatter-only error is ~30× optimistic — and
+leave-one-star-out reduced χ² is **1.05/1.07** (R5). Without the leverage term it is 1.44/1.45:
+propagating parameter covariance is a *necessary* term, not a refinement.
+
+On multi-epoch data a white per-proposal model **under-covers** (held-out χ²red up to ~1.8),
+driven by a star-level systematic (between-star CV rms 2.7–3.5 mas vs ~0.9 noise-predicted)
+that anticorrelates in x between roll-flipped and unflipped epochs. The joint four-proposal
+solve with a shared OFAD + per-epoch δρ_A/δκ_A (spec/03 §4.1) brings held-out χ²red to
+**1.13/1.24**; the ss_params joint path carries covariance via the joint Gram inverse
+(a documented per-axis dof-split approximation in `fitdata.InstrumentFit`). Per-dataset σ_sys
+floors (`fitdata.sigma_sys_grouped`, effective parameter count p_g = Σ leverage h_i over the
+group) then fix each dataset's calibration and unmask a uniform under-coverage on the
+multi-epoch proposals.
+
+That unmasked stratum is a **star-level correlated term**: σ_star from held-out star means is
+**1.1–2.0 mas per axis**, correlated *within a star across exposures* (star-mean χ² ≫
+per-exposure χ²). Gaia formal errors are excluded as the source (expected propagated per-axis σ
+is only 0.25–0.38 mas), and flip-corrected star means correlate strongly across proposals
+(x r = +0.6…+0.8, y r = +0.9), i.e. a persistent, star-anchored offset — consistent with
+catalog error beyond formal (unresolved-binary photocentre/PM bias passing RUWE < 1.4) and/or
+an FGS star-dependent centroid bias, geometrically degenerate with an odd-parity
+detector-fixed field residual (the two orientations differ by ~180°). The honest treatment is a
+**star-level covariance block in the export / a GLS variance component in the solve**, not a
+larger white floor; because it does not average down across epochs, it matters most in the
+few-reference-star science case.
+
+### 4.2 Sparse science-field propagation
+
+For a science field (~5 Gaia references, frozen M35 field model, per-orbit plates + drift from
+references only) the per-exposure target error follows the same form with the science fit's own
+white floor. Two structural additions matter: (i) *per-orbit normal points*
+(`science.target_normal_points`) — the plate-leverage term is common to all exposures of an
+orbit, so exposures are collapsed to one normal point per orbit (whitened normal-point
+residuals against synthetic truth have variance ≈ 1); (ii) *astrometric-fit parameterization at
+the mean data epoch* — parameterizing position at the Gaia epoch (2017.5) against a 2003–2005 arc
+makes position and PM 99.9% correlated and collapses the covariance numerically.
+
+Guards proven necessary on real fields: **catalog completeness** (a reference missing from the
+field catalog is silently anchored to a neighbor tens of arcsec away), **reference RUWE**
+(a RUWE-14 binary among five refs left ±3.5 mas star-level residuals), and a **FineLock-scatter
+gate** (a failed-acquisition median with 20 mas scatter SE drags a 10-row plate by ~1 arcsec).
+The reference stars' star-level correlated term (§4.1) propagates into the plates as a
+quasi-static per-star pull; with 4–5 references it contributes a ~0.6 mas correlated floor to
+every epoch position that a purely white model does not see.
+
+### 4.3 Per-star reference nuisance offsets and the export configuration
+
+Each fitted reference can carry a sky-frame correction Δ (true = Gaia + Δ) with a zero-mean
+Gaussian prior (width ≈ the measured σ_star), solved jointly with the plates
+(`science.StarOffsets`, `reduce_field(star_offset_prior_mas=…)`). The full plate+offset
+posterior covariance propagates into the target normal points as a dense covariance (orbits
+correlated through the shared reference frame) and the astrometric fit goes GLS via Cholesky
+whitening. Synthetic calibration recovers injected catalog offsets with whitened errors ≈ 1.
+
+Once the cross-filter wedge is pinned by its independent calibration (spec/05 (f)), the honest
+export configuration is **constant per-star sky offsets + frozen wedge**: the target parallax is
+prior-insensitive (constant sky offsets cannot mimic parallax) and the white floors drop honestly.
+A per-field χ²red check is mandatory before trusting the dense covariance on a new field.
+Per-(star, roll-family) offsets are a useful free-wedge *diagnostic* for localizing a static
+error but are refuted for production (they over-correct once the wedge is frozen).
+
+### 4.4 Detector-frame drift
+
+Some fields show a slow linear drift of the target relative to its references in the detector
+frame. A sky-frame constant plus linear term is position plus proper motion, but a detector-frame
+one is not absorbed by the astrometric fit: unmodelled, it costs about −0.42 mas of parallax per
+mas/yr. It is identifiable only with at least two roll families. `picklefgs.driftprobe` measures
+it, and the export can carry it as two free nuisances (`fit_drift=True`, spec/09). Its cause is
+unknown.
+
+### 4.5 Star-selector calibration uncertainty
+
+The star-selector offsets between calibration epochs come from a Gaussian process
+(`picklefgs.sse_gp`). Its posterior covariance is propagated through the plates into every target
+normal point (`science.sse_np_cov`).
+
+### 4.6 Reference stars that are not single
+
+Stars that Gaia DR4 solves as astrometric binaries stay in the frame with a wider offset prior
+(4 mas); accelerating and environment solutions are dropped. `docs/calibration.md` has the
+evidence and the one exception.
+
+## References
+
+- `calfgsa-original/fsrc/xy_position_null.f` (lines 382-402), `fsrc/output_table.f`
+  (lines 465-480, 1015-1028), `ref/header.tmp` (lines 12-15).
+- FGS Instrument Handbook v28.0 (2021): Table 5.1 (pp.88-90), §5.1.1 (p.89), §7.3.3 (p.140).
+- FGS Data Handbook v4.0 (2002): Ch.5, pp.103-114.

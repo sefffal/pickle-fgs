@@ -1,0 +1,14 @@
+{
+  "source": "data/ofad_calibration/raw/proposal_8469/mastDownload/HST/f6at0101m/f6at0101m_a1f.fits",
+  "n_channels": 7,
+  "n_samples": 1200,
+  "crval1": 503937064.9769309,
+  "cd1_1": 0.025,
+  "fgs_no": 1,
+  "finelock_word": 814219264,
+  "n_finelock": 1080,
+  "first_finelock_index": 120,
+  "median_ssenca_finelock": 286342.0,
+  "median_ssencb_finelock": 722721.0,
+  "mean_fes_x_finelock": 0.00635460389360284
+}
