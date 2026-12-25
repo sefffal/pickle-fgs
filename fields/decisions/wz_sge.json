@@ -1,0 +1,10 @@
+{
+ "slug": "wz_sge",
+ "grade": "A",
+ "summary": "Six visits in three seasons from 2001.9 to 2002.9 with four reference stars that all agree with Gaia. Nothing wrong was found.",
+ "caveats": [],
+ "settings": {},
+ "checks": "Target identified by position, proper motion and brightness; it fades from visit to visit after its outburst of July 2001. Each of the four references, solved as if it were the target, falls within 1.3 sigma of its Gaia place; no mis-locked exposure was found. WZSGE-REF-3 is not used because Gaia DR4 flags its surroundings as disturbed. No reference star changes the parallax by more than 0.5 mas when left out. In visit f6kr04 the image scale differs slightly from the other visits, below the threshold for rejection; leaving that visit out changes the parallax by 0.1 mas.",
+ "comparison": "Parallax 24.0 +- 1.2 mas; Gaia DR4 22.109 +- 0.020 (1.6 sigma lower), published FGS value 22.97 +- 0.15. The position agrees with Gaia's prediction for 2001-2003 to (-1.0 +- 2.0, -1.6 +- 1.8) mas.",
+ "after_comparison": ""
+}

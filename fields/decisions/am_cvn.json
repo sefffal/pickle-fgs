@@ -1,0 +1,21 @@
+{
+ "slug": "am_cvn",
+ "grade": "C",
+ "summary": "Ten visits from 2001.9 to 2003.4 against two or three reference stars, only one of which has a reliable position. Each position is uncertain by 8 mas in RA and 4 mas in Dec and the parallax by about 2.3 mas, so the series mainly adds a weak early position.",
+ "caveats": [
+  "The absolute position rests on one reference star, AMREF-4. AMREF-2 is an unresolved pair whose position is left free within 20 mas. AMREF-1 has an accelerating Gaia DR4 solution and is used only because there is no alternative; it is found about 10 mas from the place its Gaia motion predicts. Its position error is allowed for, an error of its proper motion is not.",
+  "The position errors of the ten visits are strongly correlated because they share the same few reference stars: use the full covariance.",
+  "Four more visits from November 2008 are in the HST archive but are not part of this file.",
+  "The two visits of April 2002 (f6cs09 and f6cs10) differ by 6 and 7 mas in RA and Dec, about 2 sigma each.",
+  "The absolute position has an error of 7 mas in RA and 3 mas in Dec that is common to all ten visits. That is too much to look for a long-term acceleration."
+ ],
+ "settings": {
+  "star_priors": {
+   "1519836098233772800": 20.0
+  },
+  "why": "Reference star AMREF-2 is an unresolved pair. Along the sensor's y axis its fringe is only 0.58 +- 0.06 as deep as that of other stars seen at the same place in the field, at both orientations and in nearly every one of its 28 exposures, while along x it is normal (1.03 +- 0.10). Faint background light would weaken both axes, and the background measured in this field is as low as assumed. The usual test averages the two axes and so gave a probability of 0.74 for a pair, just below the limit of 0.9. With its position left free the star moves 18 mas from its Gaia place along that same y axis and by less than 5 mas along x (3 sigma in all). FGS locks on the brighter star of a pair, Gaia measures the light of both. The star gets the position error of 20 mas used for all such pairs; it still measures how the field changes from visit to visit."
+ },
+ "checks": "Target identified by position and brightness (steady at the level expected for its Gaia magnitude). Reference star AMREF-3 (27 exposures) was planned with coordinates 7 arcsec off. In the first two visits four exposures did lock on a star, which position, motion and brightness identify as Gaia DR4 1519837197745400960 (G 15.1). In all other visits only sky background was recorded and the position wanders by arcseconds. Using those four exposures in a trial moved the parallax by 0.2 mas and left its error at 2.2 mas; they are not used in this file. With so few references they cannot be solved one by one as if they were the target. One target exposure (f6cs120bm) is a mis-lock of 67 mas along one axis, seen as a jump against the four other exposures of the visit. A second check found that AMREF-2 is a pair and freed its position; before that it was trusted like a single star.",
+ "comparison": "Parallax 3.1 +- 2.3 mas; Gaia DR4 3.294 +- 0.013, published FGS value from the same data 1.65 +- 0.30. The position in 2001-2003 agrees with the place that Gaia's position and motion predict, to (-4.0 +- 7.3, -0.4 +- 2.6) mas.",
+ "after_comparison": "The position of AMREF-2 was freed after the comparison with Gaia had been seen. Until then the target lay 13.0 +- 5.0 mas west of Gaia's prediction and the parallax was 2.6 +- 2.9 mas. The evidence for the change is the fringe of AMREF-2 and its displacement against the other reference stars along the same axis; neither uses the position of the target."
+}

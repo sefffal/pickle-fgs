@@ -1,0 +1,12 @@
+{
+ "slug": "rr_pic",
+ "grade": "A",
+ "summary": "Ten epochs from 2006.8 to 2009.2 against ten or eleven reference stars. Nothing wrong was found, and the errors can be used as they are.",
+ "caveats": [
+  "The last two epochs (2009.18 and 2009.19) were taken after the realignment of the instrument in January 2009, whose calibration is less well known. Their errors include this."
+ ],
+ "settings": {},
+ "checks": "All eleven reference stars have the brightness Gaia gives them, to 0.02 mag. Solved in turn as if it were the target, each lands within 2.3 mas of its Gaia place (at most 1.4 sigma per axis) and repeats from orbit to orbit within its errors. Leaving out any one of them changes the parallax by at most 0.2 mas, for a stated error of 1.1. Three reference exposures were locked on the wrong fringe (61 to 75 mas along one axis) and one lost lock; they are left out. A twelfth star with a RUWE of 8 is not used.",
+ "comparison": "The parallax is 2.93 +/- 1.13 mas. Gaia DR4 gives 2.01 +/- 0.01 (0.8 sigma apart) and the published FGS analysis (2013ApJ...767....7H) 1.92 +/- 0.18. The positions lie -0.1 +/- 1.3 mas (RA) and 1.0 +/- 1.3 mas (Dec) from the Gaia DR4 solution carried back to 2006-2009.",
+ "after_comparison": ""
+}

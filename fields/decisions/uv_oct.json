@@ -1,0 +1,12 @@
+{
+ "slug": "uv_oct",
+ "grade": "A",
+ "summary": "UV Oct on 15 orbits from 2007.5 to 2009.9, each at a different roll angle, against five reference stars. Nothing wrong was found.",
+ "caveats": [
+  "No season was observed twice at the same roll angle, so the scatter of the star from orbit to orbit could not be measured. A typical value of 0.6 mas is included."
+ ],
+ "settings": {},
+ "checks": "Five references in every orbit, no lost orbit. Three of them are binaries with a Gaia orbit and are used on their mean motion with a wider position error; all five, solved as if they were the target, fall on their Gaia places within 1.0 sigma per axis. No single star moves the target by more than 0.4 mas or the parallax by more than 0.4 mas. Two reference exposures were mis-locked by 76 mas along one axis, a normal size, and one was left out for a 12 mas jump.",
+ "comparison": "The parallax from this file, 0.7 +/- 0.5 mas, is 2.0 sigma below Gaia DR4 (1.80 +/- 0.01 mas) and 1.8 sigma below the FGS parallax published from the same orbits (2011AJ....142..187B), 1.71 +/- 0.10 mas. No cause was found: no reference star moves it by more than 0.4 mas. The mean position is (-1.1, -1.3) +/- (1.4, 1.4) mas from Gaia DR4 carried back to the FGS epochs.",
+ "after_comparison": ""
+}

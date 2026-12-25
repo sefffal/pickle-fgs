@@ -1,0 +1,37 @@
+{
+ "slug": "g107_70",
+ "grade": "B",
+ "summary": "Component A, the brighter star, of the double white dwarf G 107-70 on 12 orbits from 2000.8 to 2012.2 against five reference stars. The positions follow A alone, so a fit must include its 18.8-year orbit about the centre of mass.",
+ "caveats": [
+  "G 107-70 is a pair of white dwarfs 0.5-0.65 arcsec apart. FGS measured one star at a time, not the combined light, and chose the star separately on each detector axis. This file has only the exposures in which both axes were on component A, Gaia DR4 975968340910692608 (G 15.09).",
+  "A moves around the centre of mass by about 320 mas over the 18.8-year orbit. A fit of parallax and proper motion alone is meaningless (reduced chi-square of several thousand). The series covers 11.5 years, about 60 percent of the orbit.",
+  "Ten orbits were left out, among them all after 2012. On nine of them FGS never had both axes on A; on the other (2006.89) the stars were only 47 mas apart along one axis, too close for their signals to separate.",
+  "The orbits of 2004.30 and 2005.28 rest on a single exposure each.",
+  "After an orbit is fitted, the scatter is about 1.4 times the stated errors; add an error of about 2 mas per epoch in the fit or let the fit find it."
+ ],
+ "settings": {
+  "drop_exposures": [
+   "f67h05",
+   "f6iz05",
+   "f8ip05",
+   "f8rm0402m",
+   "f8rm0502m",
+   "f8rm0508m",
+   "f9290502m",
+   "f9290508m",
+   "f9d30408m",
+   "f9d305",
+   "fa2f5k",
+   "fa2f5m",
+   "fa2f5l",
+   "fc1k04",
+   "fcjx05",
+   "fdwh03"
+  ],
+  "target_jitter_mas": 0.6,
+  "why": "drop_exposures: on six orbits exposures minutes apart differ by 200-630 mas, on one axis or on both, which is the separation of the two white dwarfs and not a mis-lock. A Kepler orbit with a free choice of star for each axis and epoch was fitted to all 22 orbits together with these jumps. It gives one solution, with a period of 18.7 years and a semi-major axis of 663 mas, the published values (18.84 years, 663.6 mas) although they were not imposed, and the coordinates then agree typically to 3 mas (chi-square 23). It shows which star each exposure is on. Those with an axis on B, and the orbit of 2006.89 where the two overlap on one axis, were left out. target_jitter_mas: the orbital motion within a season would be taken for scatter, so the typical value was set by hand."
+ },
+ "checks": "All five references fall on their Gaia places within 1.4 sigma per axis. In one exposure, on an orbit that was left out, FGS lost the star. REF9 was observed 26 times but is not used, because Gaia DR4 finds it accelerating; G 107-69 was not used as a reference because it is a science target itself.",
+ "comparison": "A fit of parallax, proper motion and a Kepler orbit to this file, with the period held at the published 18.84 years, gives a parallax of 90.5 +/- 1.2 mas and an orbit of A with a semi-major axis of 319 mas, 0.48 of the published separation, as the published masses (0.63 and 0.60 solar masses) require. The remaining scatter is 1.4 times the stated errors (chi-square 25 for 13 degrees of freedom). The best comparison for the parallax is the wide companion G 107-69, for which Gaia DR4 gives 88.53 +/- 0.01 mas (1.6 sigma away). Gaia's value for A itself, 92.68 +/- 0.06 mas, cannot be right if the two belong together, and is probably disturbed by component B.",
+ "after_comparison": ""
+}

@@ -1,0 +1,16 @@
+{
+ "slug": "hd160691",
+ "grade": "A",
+ "summary": "mu Ara on 36 orbits from 2007.52 to 2010.37, at many telescope orientations, against six reference stars that all agree with Gaia. Nothing wrong was found.",
+ "caveats": [
+  "The star was observed through the neutral filter F5ND and the reference stars through F583W; the small offset between the two filters is a free parameter with a prior, supplied in the file, and must be fitted with it.",
+  "Eighteen orbits are from before the realignment of the instrument in January 2009 and eighteen from after it. The two sets are calibrated separately and tied together only by the reference stars. The calibration after 2009 is less well known; the errors in the file include this.",
+  "mu Ara has four known planets. The two outer giants (periods of about 640 days and 11 years) move the star by a few tenths of a mas; this has not been removed.",
+  "The star scatters by 1.1 mas from orbit to orbit more than the reference stars explain. This is included in the errors.",
+  "The errors of different epochs are correlated, because they share the reference stars. Use the full covariance matrix in the file, not only its diagonal."
+ ],
+ "settings": {},
+ "checks": "The star was confirmed by position, proper motion and brightness. Each of the six reference stars, solved as if it were the target, falls on its Gaia place within 1.3 sigma per axis, and leaving out any one changes the parallax by 0.3 mas or less. One of them, HD160-4-REF, is a binary in Gaia DR4 and has a wider position error. In three orbits (2008.22, 2008.23 and 2009.22) all nine exposures of HD160-3-REF are 1.0 to 1.15 arcsec off along one axis. At that orientation the star lies 47 arcsec from mu Ara exactly along this axis, so FGS was probably misled by the light of mu Ara; one more exposure failed in 2009.17, at an orientation 5 degrees away, and elsewhere HD160-3-REF is where it should be. These exposures were removed, and so were two other reference exposures and one of mu Ara, displaced by 9 to 14 mas. HD160-2-REF, observed 100 times, is not used: Gaia marks it as disturbed by its surroundings and lists another star 1.1 arcsec away.",
+ "comparison": "Position, proper motion and parallax were fitted to this file alone. The parallax is 63.33 +/- 0.91 mas; Gaia DR4 has 64.12 +/- 0.04 (0.9 sigma higher) and the published analysis of the same HST data 64.11 +/- 0.13. The planets are not in this fit. On average the positions agree with Gaia DR4 within 1.5 sigma, (+0.1, +1.6) +/- (1.1, 1.1) mas.",
+ "after_comparison": ""
+}

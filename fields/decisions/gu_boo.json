@@ -1,0 +1,19 @@
+{
+ "slug": "gu_boo",
+ "grade": "B",
+ "summary": "The eclipsing binary GU Boo on seven orbits from 2007.9 to 2009.0 against six reference stars. The planned position was wrong by 6.5 arcsec, but FGS measured GU Boo.",
+ "caveats": [
+  "The position error of a single orbit is a few mas and the parallax error is about 2 mas, a third of the parallax itself.",
+  "One reference star, REF25 (Gaia DR4 1278596031555984512), appears about 10 mas from its Gaia place on every orbit. It is used to follow the motion of the field but not to fix the absolute position."
+ ],
+ "settings": {
+  "max_offset_arcsec": 8.0,
+  "star_priors": {
+   "1278596031555984512": 15.0
+  },
+  "why": "max_offset_arcsec: the commanded position is 6.5 arcsec from GU Boo on all orbits, but the measured position is within 0.05 arcsec of GU Boo's predicted place on all seven, the brightness is that of a red G 13.05 star, and Gaia has no other star within 40 arcsec brighter than about G 17.5. During the orbit of 2008.03 the star fades by 19 percent in 24 minutes, as an eclipsing binary does. star_priors: REF25, solved as if it were the target, lies +9.6 +/- 2.1 mas in right ascension from its Gaia place, and by +7 to +14 mas on each of the seven orbits at six roll angles, so the offset belongs to the star. With its position left free (15 mas prior instead of 2) the likelihood of the reference-star data rises by a factor of 13, and the only other discrepant star, REF05, returns to within 1.3 sigma of its place."
+ },
+ "checks": "Six roll angles, no mis-locked exposure. In one of the two target exposures of 2008.93 FGS lost the star, so that orbit has a single exposure. REF01 is a close pair and is not used to fix the frame. REF08 is an astrometric binary in Gaia DR4 and gets a wider position error. REF57 was observed 20 times but is not used, because Gaia DR4 finds it accelerating. No single reference changes the parallax by more than half its error.",
+ "comparison": "The parallax from this file, 6.2 +/- 2.1 mas, agrees with Gaia DR4 (6.16 +/- 0.01 mas). The FGS parallax published from the same data (2020PASP..132e4201V) is 3.21 +/- 0.59 mas, half the Gaia value; this reduction does not repeat that difference, but its error is larger. The mean position agrees with Gaia DR4 carried back to the FGS epochs within its 2.2 mas error.",
+ "after_comparison": ""
+}

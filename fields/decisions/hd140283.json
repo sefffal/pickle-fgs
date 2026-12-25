@@ -1,0 +1,15 @@
+{
+ "slug": "hd140283",
+ "grade": "A",
+ "summary": "Ten HST orbits over 2.6 years, tied to four reference stars that all agree with Gaia. Nothing unusual was found in them; one later orbit is not included.",
+ "caveats": [
+  "One more orbit was taken in 2011.18 (proposal 12441, 13 exposures). It is not in this reduction because its data were not at hand. It would extend the series from 2.6 to 7.6 years.",
+  "The star is bright and was observed through the attenuating filter, while the reference stars were not. The shift between the two filters is corrected, and its uncertainty is part of the file.",
+  "Only four reference stars are used. Two others that were observed are left out because Gaia sees them accelerate.",
+  "Observations at the two seasons were made at opposite telescope orientations, so errors of the reference frame that are fixed to the instrument look like parallax. The covariance matrix in the file includes this; use it in full, not only its diagonal."
+ ],
+ "settings": {},
+ "checks": "The star is at the commanded place and has the expected brightness. All four reference stars have the right brightness, and each one, when left out and predicted from the others, falls within 1.5 sigma of its Gaia position. Leaving out any one of them moves the parallax by at most 0.3 mas. No exposure locked on a wrong fringe.",
+ "comparison": "Parallax 16.27 ± 1.21 mas; Gaia DR4 gives 16.222 ± 0.011. The published HST value is 17.18 ± 0.26. The mean position agrees with Gaia within 1 mas on each axis (0.7 sigma).",
+ "after_comparison": ""
+}

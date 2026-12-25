@@ -1,0 +1,19 @@
+{
+ "slug": "v1223_sgr",
+ "grade": "B",
+ "summary": "Eight visits in three seasons from 2001.2 to 2002.7 with five reference stars, one of which does not sit at its Gaia place and is given a free position. The parallax error is 1.8 mas.",
+ "caveats": [
+  "The visits fall in only three seasons (2001.2, 2001.7, 2002.7), barely enough to separate parallax and proper motion. The series is best used together with other astrometry.",
+  "Two more visits from September 2000 (f63j03, f63j04) are in the HST archive but are not part of this file.",
+  "The parallax is 2.0 sigma higher than Gaia's. It rests on three visits within ten days of March 2001 against five visits half a year away, all at the opposite roll angle, so an error fixed to the instrument would look almost the same as parallax."
+ ],
+ "settings": {
+  "star_priors": {
+   "6760253200778645760": 10.0
+  },
+  "why": "Reference star V1223SGR-REF-277, solved as if it were the target, is 7.5 +- 2.1 mas north of its Gaia place. It is this star and not the others: without it the remaining four agree with Gaia to within 1.5 mas, whereas with it the star V1223SGR-REF-222 appears 5.9 mas off in the opposite direction. Its position is therefore left free within 10 mas; it still measures how the field of view changes from visit to visit."
+ },
+ "checks": "Target identified by position; it is brighter than its mean Gaia magnitude in 2001 and fades by 40 % in 2002, as this star does. No mis-locked exposure was found. V1223SGR-REF-222 is a binary in Gaia DR4 and enters with its mean motion and a wider position error (4 mas). Freeing the position of V1223SGR-REF-277 changes the parallax by 0.01 mas and the target's position by (-0.5, +0.8) mas. When a reference star is left out, the parallax changes by at most 0.7 mas.",
+ "comparison": "Parallax 5.2 +- 1.8 mas; Gaia DR4 1.713 +- 0.012 (2.0 sigma lower), published FGS value 1.96 +- 0.18. The position agrees with Gaia's prediction for 2001-2002 to (1.2 +- 2.1, -0.6 +- 2.1) mas.",
+ "after_comparison": ""
+}

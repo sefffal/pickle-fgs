@@ -1,0 +1,14 @@
+{
+ "slug": "xz_cyg",
+ "grade": "B",
+ "summary": "XZ Cyg on 15 orbits from 2007.5 to 2010.4 at many roll angles, against only three reference stars. The three agree with Gaia, but every one of them is needed.",
+ "caveats": [
+  "Three reference stars are the minimum for a plate, and the orbit of 2009.337 has two. Without XZ-359 the parallax changes by 1.4 mas and its error grows from 0.8 to 1.9 mas.",
+  "Gaia DR4 finds XZ Cyg accelerating and gives no single-star solution. The positions in the file are written against the straight-line part of the Gaia acceleration solution, which is a numerical origin only. At the FGS epochs, nine years earlier, the star may be several mas from that line, so do not assume a constant proper motion between FGS and Gaia.",
+  "No season was observed twice at the same roll angle, so the scatter of the star from orbit to orbit could not be measured. A typical value of 0.6 mas is included."
+ ],
+ "settings": {},
+ "checks": "Three references, no mis-locked exposure, no lost orbit. Each reference, predicted from the other two, falls on its Gaia place within 0.3 sigma per axis, a weak test with so few stars. A stronger one: XZ-175, observed 88 times but not used because Gaia gives no mean motion for this binary, was solved as if it were the target and follows a straight line plus parallax to 2 mas rms over all 15 orbits, within the errors. XZ-REF3 (RUWE 4.5) is not used; it often locked 60-70 mas off.",
+ "comparison": "The parallax from this file, 1.9 +/- 0.8 mas, agrees with the Gaia DR4 acceleration solution (1.55 mas) and with the FGS parallax published from the same orbits (2011AJ....142..187B), 1.67 +/- 0.17 mas. The mean position is (+3.9, +2.1) +/- (1.5, 1.6) mas from the straight line of the Gaia solution. Gaia's acceleration, carried back nine years, predicts (+3.6, +4.4) mas, so the two are consistent.",
+ "after_comparison": ""
+}

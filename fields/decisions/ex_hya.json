@@ -1,0 +1,12 @@
+{
+ "slug": "ex_hya",
+ "grade": "A",
+ "summary": "Eight visits from 2000.5 to 2002.0 with four reference stars that all agree with Gaia. Nothing wrong was found.",
+ "caveats": [
+  "The first two visits (f63j01, f63j02; 2000.50 and 2000.52) are about two months older than the oldest calibration data of the instrument. Their slightly larger errors include this. Without them the parallax changes by 0.3 mas and its error grows from 1.2 to 1.4 mas."
+ ],
+ "settings": {},
+ "checks": "Target identified by position, proper motion and brightness. Each of the four references, solved as if it were the target, falls within 1.8 sigma of its Gaia place. EXHYA-REF-193 is mis-locked in all three exposures of visit f63j06 (79-81 mas along one axis), measured against three other stars and against the same pointing a week earlier; one exposure of EXHYA-REF-177 is mis-locked by 69 mas. EXHYA-REF-201 has an accelerating Gaia solution and is not used. When a reference star is left out, the parallax changes by about as much as its error grows, at most 1.2 mas.",
+ "comparison": "Parallax 17.8 +- 1.2 mas; Gaia DR4 17.545 +- 0.010. The published FGS value, 15.50 +- 0.29, is 7 sigma lower than Gaia's; this reduction does not reproduce it. The position agrees with Gaia's prediction for 2000-2002 to (1.8 +- 1.7, 1.4 +- 1.8) mas.",
+ "after_comparison": ""
+}

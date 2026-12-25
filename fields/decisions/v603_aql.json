@@ -1,0 +1,14 @@
+{
+ "slug": "v603_aql",
+ "grade": "B",
+ "summary": "Ten epochs from 2006.5 to 2009.8 against five or six reference stars each, seven in all. Usable, but the parallax is the least precise of the novae observed in this program (error 1.6 mas) and depends noticeably on one reference star.",
+ "caveats": [
+  "Leaving out the reference star Gaia DR4 4266548429418547968 lowers the parallax by 1.8 mas, slightly more than the stated error. No fault was found in that star.",
+  "Two of the seven reference stars are binaries in Gaia DR4. They are used with a larger position error (4 mas instead of 2).",
+  "The last two epochs (2009.80) were taken after the realignment of the instrument in January 2009, whose calibration is less well known. Their errors include this."
+ ],
+ "settings": {},
+ "checks": "All seven reference stars have the brightness Gaia gives them, to 0.03 mag. Solved in turn as if it were the target, each lands within 4.4 mas of its Gaia place; the largest disagreement is 2.6 sigma on one axis. Leaving out one star at a time changes the parallax by 0.1 to 1.8 mas. No exposure of the target or the references was mis-locked. Two more stars were observed often but cannot be used: one has a companion at 0.8 arcsec, and for the other Gaia DR4 gives no parallax or motion. The orbital motion of the 3.3 h binary is far below 0.1 mas.",
+ "comparison": "The parallax is 5.4 +/- 1.6 mas. Gaia DR4 gives 3.14 +/- 0.01 (1.4 sigma apart) and the published FGS analysis (2013ApJ...767....7H) 4.01 +/- 0.14. The positions lie -1.6 +/- 1.6 mas (RA) and -0.5 +/- 1.5 mas (Dec) from the Gaia DR4 solution carried back to 2006-2009.",
+ "after_comparison": ""
+}

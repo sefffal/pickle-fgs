@@ -1,0 +1,16 @@
+{
+ "slug": "gl469",
+ "grade": "B",
+ "summary": "Eight epochs (2001.37-2007.90) of the brighter star of GJ 469 AB, a binary with a 12-year orbit. Seven of the eight orbits have only three reference stars, so the frame has little redundancy.",
+ "caveats": [
+  "The star is a binary, so a fit of position, proper motion and parallax alone fails. Include the orbit in the fit.",
+  "The same three reference stars fix the frame in seven orbits, so an error in one of them could not be detected there. In 2003.37 two other stars take the place of one of the three, and agree with the rest.",
+  "The positions are those of the brighter component. The companion is 1.6 mag fainter and 100-300 mas away. In 2002.44 and 2007.90 it can pull the position by about 1 mas along one axis.",
+  "The offsets are written relative to a Gaia DR4 solution that treats the star as single. It is only a numerical origin; do not use its parallax or proper motion as a constraint.",
+  "Each epoch's error includes 0.6 mas of extra scatter per orbit, the typical value for this data set, because the series cannot measure its own."
+ ],
+ "settings": {},
+ "checks": "All five reference stars sit at their Gaia places when solved as if they were the target, though for the three main ones that test is weak (errors 2-9 mas). One reference exposure was left out for locking on the wrong fringe, 63 mas away along one axis, as is usual for this instrument. A ninth visit (2008.97) has one exposure of the target and no reference stars, and is not used. With the published relative orbit (2016AJ....152..141B, which partly uses the same HST visits) the residuals have chi2 5 for 10 degrees of freedom, and the amplitude of the brighter star is 0.359 +/- 0.005 of the relative orbit (published mass fraction 0.360 +/- 0.003). The same component was therefore measured in every orbit.",
+ "comparison": "With the published orbit included, the parallax is 73.1 +/- 2.1 mas. The earlier FGS analysis gave 76.4 +/- 0.5, 1.5 sigma higher. Gaia DR4 gives 65.0 +/- 2.6, 2.4 sigma lower, from a single-star solution with RUWE 66, which is not reliable for this binary.",
+ "after_comparison": ""
+}

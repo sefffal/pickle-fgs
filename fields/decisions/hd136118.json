@@ -1,0 +1,17 @@
+{
+ "slug": "hd136118",
+ "grade": "B",
+ "summary": "HD 136118 on 18 orbits from 2005.45 to 2007.27. The frame rests on three reference stars; a fourth is a close pair and helps only with the scale and orientation of each orbit.",
+ "caveats": [
+  "The star was observed through the neutral filter F5ND and the reference stars through F583W; the small offset between the two filters is a free parameter with a prior, supplied in the file, and must be fitted with it.",
+  "Only three reference stars fix the absolute position, to about 3 mas per epoch. Motion from epoch to epoch is known better, to about 2 mas.",
+  "One of the three, REF-HD13-1, is a binary in Gaia DR4 and was given a position error of 4 mas instead of 2.",
+  "HD 136118 has a massive companion with a period of about 1190 days. Its signal has not been removed, and a fit of parallax and proper motion alone will absorb part of it: the observations cover little more than half a period.",
+  "All orbits are at two times of year, June and March to early April.",
+  "The errors of different epochs are correlated, because they share the reference stars. Use the full covariance matrix in the file, not only its diagonal."
+ ],
+ "settings": {},
+ "checks": "The star was confirmed by position, proper motion and brightness. REF-HD13-80 is a pair separated by 0.17 arcsec (G 13.3 and 13.6). FGS found it within 3 mas of the Gaia place of the fainter star in every orbit, which is also the one the observing plan asked for. It was still not used to fix the frame, because in the 2005 orbits the two stars are only 12 mas apart along one instrument axis, where their fringes blend. Removing it altogether changes the parallax by 0.1 sigma. The other three stars, each solved as if it were the target, fall on their Gaia places within 1 sigma. REF-HD13-22 matters most: without it the position moves by 1.5 mas and the parallax by 0.2 sigma. Two exposures were removed: a wrong lock of REF-HD13-97 (61 mas along one axis) and one where FGS switched to the other star of the pair along one axis (160 mas).",
+ "comparison": "Position, proper motion and parallax were fitted to this file alone. The parallax is 17.14 +/- 2.09 mas; Gaia DR4 has 19.63 +/- 0.02 (1.2 sigma higher) and the published analysis of the same HST data 19.12 +/- 0.23. The companion is not in this fit. On average the positions agree with the mean motion of the Gaia DR4 binary solution within 1 sigma, (-2.1, +0.4) +/- (2.2, 2.9) mas.",
+ "after_comparison": ""
+}

@@ -1,0 +1,20 @@
+{
+ "slug": "hip87788",
+ "grade": "A",
+ "summary": "Nine visits in 2009-2011 at two spacecraft rolls, tied to ten reference stars; use the errors as they are.",
+ "caveats": [
+  "Two more visits (2009.54 and 2009.69, fb7k54 and fb7k55) are left out: the scale and shear of the field, measured from the reference stars alone, differ from those of the other visits by 3-5 mas per 100 arcsec, several times their usual scatter in this field. The position of the target played no part in the choice. In a third (2009.73, fb7k56) guiding failed and nothing was recorded.",
+  "All visits were made after the January 2009 adjustment of the instrument, when its calibration is less well known; the stated errors include this.",
+  "The visits agree with each other better than the stated errors imply (reduced chi-square 0.4), so the errors may be somewhat generous.",
+  "The visits of one season share one spacecraft roll, and the other season has the opposite roll, so a small instrumental offset that depends on roll would look like parallax. The stated errors allow for 1.1 mas of it."
+ ],
+ "settings": {
+  "drop_refs": [
+   "4144902036421060224"
+  ],
+  "why": "HIP-87788-REF8 (Gaia DR4 4144902036421060224) has a neighbour of G 14.5 at 2.2 arcsec, with 31 % of its light, inside the 5 arcsec aperture; its counts are 0.16 mag too high. Solved as if it were the target it lands 10.8 +/- 2.6 mas from its Gaia place (q 8.5; the next worst reference has 3.5), and it moves by 6 mas between visits at the same roll. In the last six visits the observers used another star in its place. Without it every other reference that was off by more than 3 mas, except one, moves closer to its own Gaia place."
+ },
+ "checks": "The target and the references have the brightness Gaia gives them (within 0.06 mag, apart from the star that was dropped). With that star gone, each reference solved as if it were the target falls on its Gaia place within 2.2 sigma. Another reference whose fringes suggest a close pair (REF8R) measures the plate but does not fix the position. No wrong locks; one exposure of reference 4 that is 14 mas off, probably a short guiding disturbance, is not used. Leaving out one reference at a time moves the position by at most 0.3 mas and the parallax by at most 0.4 mas.",
+ "comparison": "Parallax 11.68 +/- 1.13 mas, against 10.756 +/- 0.009 in Gaia DR4 (0.8 sigma). The positions agree with the Gaia DR4 solution to 0.4 +/- 1.3 mas in each coordinate. The published FGS parallax from the same data is 10.83 +/- 0.13 mas (Chaboyer et al. 2017). The reference star was dropped before this comparison was made; it changes the parallax by 0.2 mas.",
+ "after_comparison": ""
+}

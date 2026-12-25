@@ -1,0 +1,13 @@
+{
+ "slug": "cm_dra",
+ "grade": "B",
+ "summary": "The eclipsing binary CM Dra on seven orbits from 2007.7 to 2009.7 against six reference stars. The two components are not resolved, and their 1.27-day orbit is too small to show.",
+ "caveats": [
+  "The parallax leans on one reference star, REF94 (Gaia DR4 1431176600171304448), the only one observed on every orbit. Without it the parallax changes by 5.5 mas (2.4 sigma) and its error doubles. The star itself looks healthy: RUWE 1.04, and 2.8 mas or less from its Gaia place.",
+  "The last orbit (2009.72) has only two reference stars and was taken after the FGS1r mirror adjustment of January 2009. Its error in the file is only slightly larger than the others."
+ ],
+ "settings": {},
+ "checks": "Two target names, with planned positions 0.4 and 4 arcsec from the star, were both measured at CM Dra. No exposure was mis-locked and none lost. Every reference falls on its Gaia place within 1.6 sigma per axis when solved as if it were the target. REF46 has a neighbour within 1 arcsec and is not used to fix the frame. REF66, the brightest reference, was observed 37 times but is not used, because Gaia DR4 finds it accelerating.",
+ "comparison": "The parallax from this file, 67.1 +/- 1.2 mas, agrees with Gaia DR4 (67.33 +/- 0.01 mas; 0.2 sigma) and with the FGS parallax published from the same data (2020PASP..132e4201V), 68.28 +/- 0.44 mas. The mean position agrees with Gaia DR4 carried back to the FGS epochs within its 1.5 mas error.",
+ "after_comparison": ""
+}

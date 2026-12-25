@@ -1,0 +1,14 @@
+{
+ "slug": "xo1",
+ "grade": "C",
+ "summary": "XO-1 on six orbits at three dates (2007.05, 2007.45 and 2008.05) against five reference stars that all agree with Gaia. The data are sound, but three dates barely separate parallax from proper motion.",
+ "caveats": [
+  "Two orbits a few days apart at each of three dates: six independent coordinates for the five unknowns of position, proper motion and parallax. The parallax error is 2.7 mas, almost half the parallax. The file is most useful together with other astrometry.",
+  "The January orbits and the June orbits were made at almost opposite telescope orientations, so errors of the frame that are fixed to the instrument look like parallax. The errors in the file include this.",
+  "The errors of different epochs are correlated, because they share the reference stars. Use the full covariance matrix in the file, not only its diagonal."
+ ],
+ "settings": {},
+ "checks": "The star was confirmed by position and brightness. All five reference stars have the right brightness and, solved as if they were the target, fall on their Gaia places within 1 sigma. The parallax changes by 0.2 mas or less whichever is left out. One exposure of X0-REF6 locked on a wrong fringe, 77 mas along one axis, and was removed. X0-REF1, the brightest and most observed reference star, cannot be used: Gaia DR4 lists it as a binary without giving a parallax or proper motion.",
+ "comparison": "Position, proper motion and parallax were fitted to this file alone. The parallax is 6.0 +/- 2.7 mas; Gaia DR4 has 6.105 +/- 0.007 (0.1 sigma). On average the positions agree with Gaia DR4 within 1 sigma, (-1.1, +0.7) +/- (2.5, 2.6) mas.",
+ "after_comparison": ""
+}

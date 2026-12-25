@@ -1,0 +1,13 @@
+{
+ "slug": "gk_per",
+ "grade": "A",
+ "summary": "Ten epochs from 2006.6 to 2009.1 against eight reference stars. Nothing wrong was found, and the errors can be used as they are.",
+ "caveats": [
+  "The last two epochs (2009.12) were taken after the realignment of the instrument in January 2009, whose calibration is less well known. Their errors include this.",
+  "Gaia DR4's own solution for this star has a RUWE of 1.75, so its stated errors may be too small when the two are combined."
+ ],
+ "settings": {},
+ "checks": "All eight reference stars lie within 2.7 mas of their Gaia places when solved as if they were the target (at most 1.7 sigma per axis). Leaving out any one of them changes the parallax by at most 0.4 mas, for a stated error of 1.2. Seven have the expected brightness to 0.04 mag. The faintest, G 15.6, is 0.2 mag too bright but sits exactly at its Gaia place. One reference exposure was locked on the wrong fringe (62 mas along one axis), and one lost lock; both are left out. Two more observed stars are not used: one has a companion at 0.7 arcsec, the other a RUWE of 8. The orbit of the 2.0 d binary is about 0.1 mas and can be ignored.",
+ "comparison": "The parallax is 1.16 +/- 1.22 mas. Gaia DR4 gives 2.24 +/- 0.01 (0.9 sigma apart) and the published FGS analysis (2013ApJ...767....7H) 2.10 +/- 0.12. The positions lie -0.4 +/- 1.4 mas (RA) and -0.6 +/- 1.4 mas (Dec) from the Gaia DR4 solution carried back to 2006-2009.",
+ "after_comparison": ""
+}

@@ -1,0 +1,18 @@
+{
+ "slug": "zz_tau",
+ "grade": "C",
+ "summary": "Seven epochs (2000.69-2005.85) of the brighter star of the binary ZZ Tau AB, tied to three reference stars (only two in four of the epochs).",
+ "caveats": [
+  "The star is a binary, 58-63 mas apart in these years, with an orbital period of about 47 years. Include the orbit in the fit; a fit of position, proper motion and parallax alone is not valid.",
+  "The positions are those of the brighter star. The companion is about 1.2 mag fainter in V, and when the two are less than 35 mas apart along one axis of the detector its fringe pulls the measured point towards it. A simple model gives a shift in right ascension and declination of (+2, -6) mas in 2000.69, (+2, -5) in 2001.65, (+4, -6) in 2002.75, (+1, -1) in 2002.93, (+3, -3) in 2003.72, (+2, +1) in 2004.69 and (+2, +4) in 2005.85. This is not in the file or its errors.",
+  "Two of the reference stars carry the whole frame, and the third was usable in only three of the seven epochs. An error in one of the first two could not be noticed.",
+  "Six of the seven epochs were taken between August and November, so the parallax rests mostly on the one of 2002.93.",
+  "The epochs scatter more in right ascension than their errors allow, by about 2 mas, for a reason that was not found, and the parallax disagrees with Gaia DR4 (3.0 +/- 1.5 against 7.2 +/- 0.1 mas). Add an extra scatter term to the fit.",
+  "The offsets are written relative to a Gaia DR4 solution that treats the star as single. It is only a numerical origin; do not use its parallax or proper motion as a constraint.",
+  "Each epoch's error includes 0.6 mas of extra scatter per orbit, the typical value for this data set, because the series cannot measure its own."
+ ],
+ "settings": {},
+ "checks": "ZZ-TAU-REF0 in the archive is ZZ Tau itself. The exposures of each orbit agree to better than 1 mas, and no epoch jumps by the separation of the pair, so the brighter star was measured every time. The three reference stars have the brightness Gaia gives them (within 0.05 mag) and show no close pairs. The third (G 15.7) falls on its Gaia place within 1.6 sigma when solved as if it were the target; for the other two that test is not possible. Two exposures of the third star were removed as locks on the wrong part of the fringe (61 and 70 mas along y, the usual pattern), and one was not tracked along x. The planned star ZZ-TAU-USNO2 was never acquired.",
+ "comparison": "A fit without the orbit gives a parallax of 3.0 +/- 1.5 mas. With the published relative orbit and a companion mass fraction of 0.35-0.45 it is 2.9 +/- 1.5, and 1.9 +/- 1.5 if the overlap of the fringes is modelled as well. Gaia DR4 gives 7.21 +/- 0.10 (RUWE 9, a single-star solution of this binary), 2.8-3.5 sigma higher. The fits are poor: chi2 is 28-32 for 9 degrees of freedom. The overlap model removes the scatter in declination (from 2.1 to 0.6 mas) but not that in right ascension (2.5 mas where about 1.8 is stated). With 1.9 mas of extra scatter per epoch, which makes the fit acceptable, the parallax is 1.7 +/- 2.5 mas, 2.2 sigma below Gaia. No cause was found.",
+ "after_comparison": "No setting was changed. After the comparison the grade was lowered from B to C, and the caveat on the scatter in right ascension and the disagreement in parallax was added."
+}

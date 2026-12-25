@@ -1,0 +1,13 @@
+{
+ "slug": "polaris_b",
+ "grade": "A",
+ "summary": "Polaris B, the companion 18 arcsec from Polaris, on 10 orbits from 2003.8 to 2006.7 against seven reference stars. Nothing wrong was found.",
+ "caveats": [
+  "The star was observed through the neutral filter F5ND and the reference stars through F583W; the small offset between the two filters is a free parameter with a prior, supplied in the file, and must be fitted with it.",
+  "All orbits fall in two seasons half a year apart, always at the same two or three roll angles. An error that stays fixed to the detector then looks like parallax, which is why the parallax error (1.3 mas) is large although the epochs repeat well. The covariance in the file contains this; do not replace it by the scatter of the epochs."
+ ],
+ "settings": {},
+ "checks": "Seven references, three roll angles (6, 151 and 352 degrees), no mis-locked exposure, no lost orbit. Every reference, solved as if it were the target, falls on its Gaia place within 1.4 sigma per axis, and no single star moves the target by more than 0.5 mas or the parallax by more than 0.25 mas. POLARIS-REF7 and POLARIS-REF8 have shallow fringes and are probably close pairs, so their own positions are not used to fix the frame. POLARIS-REF10 (45 exposures) and POLARIS-REF12 are not used because Gaia finds them accelerating.",
+ "comparison": "The parallax from this file, 6.0 +/- 1.3 mas, is 1.0 sigma below Gaia DR4 (7.28 +/- 0.01 mas). It also agrees with the published FGS parallax, 6.26 +/- 0.24 mas (2018ApJ...853...55B), so it cannot decide between the two. The mean position agrees with Gaia DR4 carried back to the FGS epochs within 1.3 sigma.",
+ "after_comparison": ""
+}

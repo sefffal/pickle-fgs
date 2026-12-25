@@ -1,0 +1,38 @@
+{
+ "slug": "elias_12",
+ "grade": "C",
+ "summary": "Two epochs (2000.68 and 2001.17) of V807 Tau A (Elias 12), the single bright star of a triple system, tied to three reference stars. Seven other visits observed too few reference stars to be used.",
+ "caveats": [
+  "The positions are those of the brightest star, A. The close pair B (two stars 30-45 mas apart, 2.3-3 mag fainter in V) is 280 mas to the north-west, too far to disturb them. The orbital motion of A around the pair is slow but not negligible over the years to Gaia.",
+  "Three reference stars, each seen once or twice per epoch, are the minimum for a plate: an error in one of them could not be noticed.",
+  "In 2000.68 the sensor was still sliding along y during the first part of three of the four reference exposures (by 70 to 270 mas; REF1 twice, USNO2 once). The reduction uses the median over the whole exposure, which for one of them (f64a0304m) is 7 mas off the settled place. None can be left out without losing the epoch. With the settled parts alone the position moves by +1.1 mas in right ascension and -2.2 mas in declination, less than its error.",
+  "Two epochs half a year apart cannot separate parallax from proper motion.",
+  "The offsets are written relative to a Gaia DR4 solution with a very poor fit (RUWE 28), which blends the three stars. It is only a numerical origin; do not use its parallax or proper motion as a constraint.",
+  "Each epoch's error includes 0.6 mas of extra scatter per orbit, the typical value for this data set, because the series cannot measure its own."
+ ],
+ "settings": {
+  "drop_exposures": [
+   "f64z02",
+   "f64a030e",
+   "f64a030g",
+   "f64a030h",
+   "f64a030j",
+   "f64a030k",
+   "f64a030m",
+   "f64a030n",
+   "f64a030o",
+   "f64a040e",
+   "f64a040g",
+   "f64a040h",
+   "f64a040j",
+   "f64a040k",
+   "f64a040m",
+   "f64a040n",
+   "f64a040o"
+  ],
+  "why": "The visits of 2000.68 and 2001.17 each fill two HST orbits, with 74 minutes behind the Earth in between, but they are reduced with one smooth drift per visit. The field drifts by about 20 mas during each half, in the same way both times, which one drift cannot follow: the exposures then scatter by 9 mas along y. The first half of each visit is used, because it has three usable reference stars both times; the second half of the first visit has only two. With this the scatter along y falls to 2-3 mas. The visit f64z02 (2001.00) observed only two reference stars and gave a position with an error of several arcseconds."
+ },
+ "checks": "The approach scans show the fringes of the close pair about 125 mas (x, 2000.68) and 245 mas (y, 2001.17) from the lock point, where the published separations put it, and every exposure is locked on the much deeper fringe of A. One reference exposure 60-70 mas off along y was removed as a lock on the wrong part of the fringe, and four exposures of the faintest reference star (G 15.7) were never tracked along y. In the visit of 2001.00 the archive name ELIAS-12-USNO1 stands for a different star than in the other visits. The six visits of 2002-2005 used one or two usable references. ELIAS-12-REF2R is a 0.3 arcsec pair (RUWE 2.6), and its measured position jumps by 160-210 mas within two of the visits, so it could not be used to rescue them. In the fit the three reference stars lie within 2 mas of their Gaia places. A second reviewer confirmed the 20 mas drift in each half of the two visits and added the note on the sliding reference exposures of 2000.68: with their settled parts alone, these exposures fit the plate to 0.5 mas instead of 2.6 mas.",
+ "comparison": "The positions differ from the Gaia DR4 solution by 32 mas (2 mas error) in right ascension and 14 mas in declination. That solution is very poor (RUWE 28), so this says nothing about the FGS data. The changes between the two epochs, 8 and 3 mas, are within the uncertainty of the DR4 parallax and proper motion. No better comparison is available.",
+ "after_comparison": ""
+}

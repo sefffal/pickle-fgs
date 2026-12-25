@@ -1,0 +1,12 @@
+{
+ "slug": "dq_her",
+ "grade": "A",
+ "summary": "Ten epochs from 2006.5 to 2009.0 against nine reference stars. Nothing wrong was found, and the errors can be used as they are.",
+ "caveats": [
+  "The radial velocity in the file header (511.6 km/s) is the value listed by Gaia DR4. It is not a credible systemic velocity for this eclipsing old nova. It only enters the perspective acceleration, where it changes positions by about 0.001 mas."
+ ],
+ "settings": {},
+ "checks": "All nine reference stars have the brightness Gaia gives them, to 0.03 mag. Solved in turn as if it were the target, each lands within 2.2 mas of its Gaia place (at most 1.7 sigma per axis) and repeats from orbit to orbit within its errors. Leaving out any one of them changes the parallax by at most 0.7 mas, for a stated error of 1.1. One reference exposure out of 206 was locked on the wrong fringe (63 mas along one axis) and is left out. The orbital motion of the 4.6 h binary is far below 0.1 mas.",
+ "comparison": "The parallax is 2.97 +/- 1.14 mas. Gaia DR4 gives 1.96 +/- 0.01 (0.9 sigma apart) and the published FGS analysis (2013ApJ...767....7H) 2.59 +/- 0.21. The positions lie 0.5 +/- 1.3 mas (RA) and -1.2 +/- 1.4 mas (Dec) from the Gaia DR4 solution carried back to 2006-2009.",
+ "after_comparison": ""
+}

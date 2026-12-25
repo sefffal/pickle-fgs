@@ -1,0 +1,16 @@
+{
+ "slug": "gl234",
+ "grade": "A",
+ "summary": "Six epochs (2001.22-2005.71) of GJ 234 A, whose faint companion B has a 17-year orbit. The frame rests on five well-behaved reference stars.",
+ "caveats": [
+  "The star is a binary, so a fit of position, proper motion and parallax alone fails. Include the orbit in the fit.",
+  "The positions are those of component A. B is 3.1 mag fainter and 0.7-1.4 arcsec away at these epochs, too far to disturb them.",
+  "The series covers about a quarter of the orbit, and five of the six epochs fall in March or April. The last epoch (2005.71) carries most of the parallax information.",
+  "The offsets are written relative to a Gaia DR4 solution that treats the star as single. It is only a numerical origin; do not use its parallax or proper motion as a constraint.",
+  "Each epoch's error includes 0.6 mas of extra scatter per orbit, the typical value for this data set, because the series cannot measure its own."
+ ],
+ "settings": {},
+ "checks": "All five reference stars sit at their Gaia places when solved as if they were the target (within 2 sigma), leaving any one out moves the target by less than 0.7 mas, and no exposure was locked on the wrong fringe. With the published relative orbit (2016AJ....152..141B, which partly uses the same HST visits) the residuals have chi2 13 for 6 degrees of freedom, which happens by chance 4 % of the time, and the amplitude of A is 0.326 +/- 0.004 of the relative orbit (published mass fraction 0.324 +/- 0.001). A was measured in every orbit.",
+ "comparison": "With the published orbit included, the parallax is 238.7 +/- 1.2 mas. Gaia DR4 gives 243.9 +/- 2.0 (RUWE 90, so its error is too small), 2.2 sigma higher, and the earlier FGS analysis 241.0 +/- 0.4, 1.8 sigma higher.",
+ "after_comparison": ""
+}

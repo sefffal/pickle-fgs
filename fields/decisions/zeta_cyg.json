@@ -1,0 +1,15 @@
+{
+ "slug": "zeta_cyg",
+ "grade": "C",
+ "summary": "The giant zeta Cyg on four orbits from 2001.9 to 2003.9 against ten reference stars. It has a white-dwarf companion with a 17.8-year orbit, of which the series covers a ninth.",
+ "caveats": [
+  "Four epochs with two coordinates each barely exceed the five parameters of a parallax and proper-motion fit, so the series cannot test its own errors.",
+  "Orbital motion has not been removed. Over two years it is close to a constant velocity, so most of it goes into the proper motion; the curvature is expected to be of the same size as the errors, a few mas. The positions refer to the giant, which outshines the white dwarf by many magnitudes.",
+  "The scatter about a straight path is about twice what the errors allow (chi-square 12 for 3 degrees of freedom). The CHI2R5P value in the file header, near 10, overstates it, because the two filter-offset parameters are counted as free although they have priors.",
+  "The star was observed through the neutral filter F5ND and the reference stars through F583W; the small offset between the two filters is a free parameter with a prior, supplied in the file, and must be fitted with it."
+ ],
+ "settings": {},
+ "checks": "A fifth orbit (2002.85) is not in the file: its nine reference stars show a distortion of the field of 3 mas per 100 arcsec that the other orbits do not have, far beyond chance (Bayes factor above 10^7), so its positions cannot be trusted. Two roll angles, five target exposures per orbit, no mis-locked exposure. All ten references fall on their Gaia places within 2.3 sigma per axis, and none changes the parallax by more than 0.3 sigma.",
+ "comparison": "The parallax from a fit without an orbit, 21.1 +/- 1.1 mas, agrees with Gaia DR4 (22.20 +/- 0.09 mas; 1.0 sigma). The mean position is 91 mas in right ascension and 192 mas in declination from Gaia DR4 carried back to the FGS epochs. This is what the orbit around the white dwarf should do: the orbital velocity of the giant, of the order of 10 mas per year, is part of Gaia's proper motion but was different 15 years earlier.",
+ "after_comparison": ""
+}

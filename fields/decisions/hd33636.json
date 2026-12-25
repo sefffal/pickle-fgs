@@ -1,0 +1,14 @@
+{
+ "slug": "hd33636",
+ "grade": "B",
+ "summary": "HD 33636 on 24 orbits from 2005.6 to 2009.0 against five reference stars. The star has an M-dwarf companion that moves it by more than ten mas over 5.8 years, so the orbit has to be part of any fit.",
+ "caveats": [
+  "HD 33636 is a binary (period about 2120 days, M-dwarf companion). The positions are those of the bright star; the companion is far too faint to matter for the light. The orbital motion has not been removed, and a fit of parallax and proper motion alone is not meaningful.",
+  "The star was observed only between mid-August and mid-December, which covers less than half of the yearly parallax motion.",
+  "The star was observed through the neutral filter F5ND and the reference stars through F583W; the small offset between the two filters is a free parameter with a prior, supplied in the file, and must be fitted with it."
+ ],
+ "settings": {},
+ "checks": "All five references fall on their Gaia places within 0.5 sigma per axis when solved as if they were the target. REF-HD33-61 has a neighbour 1.1 arcsec away, 1.5 mag fainter, which adds light and makes its fringe shallow; its position is not used to fix the frame. REF-HD33-530, the brightest reference (G 9.5), is not used because Gaia DR4 finds it accelerating. Leaving out REF-HD33-19 changes the parallax by 0.8 sigma, more than any other star. One exposure on the wrong part of the fringe (74 mas along one axis) was removed. Orbits f9nc07 to f9nc09 were guided on a single guide star; their residuals are normal. Nothing beyond the expected errors is seen in the scatter within a season, so the orbital motion was not counted as noise.",
+ "comparison": "A fit without the binary orbit gives a parallax of 31.50 +/- 1.69 mas; Gaia DR4, which includes orbits, has 33.74 +/- 0.01 (1.3 sigma) and the published FGS value is 35.6 +/- 0.2. The difference has no meaning until the orbit is fitted. The mean position is offset from the Gaia DR4 prediction by -0.2 +/- 1.5 mas in RA and 2.3 +/- 1.4 mas in Dec, less than the size of the orbit.",
+ "after_comparison": ""
+}
