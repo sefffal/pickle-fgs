@@ -131,10 +131,10 @@ def held_out(a) -> dict:
 
 
 def left_out(a) -> dict:
-    entry, cfg, sid = a
+    entry, sid = a
     warnings.simplefilter("ignore")
     try:
-        red, _, _ = rf.reduce_entry(entry, cfg, extra_drop=[] if sid is None else [sid])
+        red, _ = rf.reduce_entry(entry, extra_drop=[] if sid is None else [sid])
         p = red.product
         return dict(source_id=sid, pi=p.meta["plx_check_mas"], sigma=p.meta["plx_check_sigma"], mislocks=int(red.joint.bad_rows.size),
                     orbits=[str(o) for o in p.orbit_id], dxy=p.dxy_mas.tolist())
@@ -144,11 +144,10 @@ def left_out(a) -> dict:
 
 def main() -> None:
     slug = sys.argv[1]
-    cfg = rf.load_config()
-    entry = next(e for e in cfg["entries"] if rf.slug(e) == slug)
-    settings = entry.get("settings", {})
+    entry = rf.load_targets()[slug]
+    settings, names = entry["settings"], entry["targnames"]
     warnings.simplefilter("ignore")
-    red, row, names = rf.reduce_entry(entry, cfg)
+    red, row = rf.reduce_entry(entry)
     f, j, prod, ds = red.field, red.joint, red.product, red.field.ds
     gaia = load_gaia_catalog(rf.gaia_path(entry["field"]))
     vet = {int(s["source_id"]): s for s in VETTING["stars"]}
@@ -165,7 +164,7 @@ def main() -> None:
 
     with ProcessPoolExecutor(4) as pool:
         ho = list(pool.map(held_out, [(f, int(s), gaia, settings) for s in used])) if used.size > 3 else []
-        lo = list(pool.map(left_out, [(entry, cfg, s) for s in [None, *map(int, used)]]))
+        lo = list(pool.map(left_out, [(entry, s) for s in [None, *map(int, used)]]))
     ho = {h["source_id"]: h for h in ho}
     base, lo = lo[0], {x["source_id"]: x for x in lo[1:]}
 
@@ -200,8 +199,8 @@ def main() -> None:
                    n_ref=int((ds.use & (f.role == "ref") & (ds.orbit_id == o)).sum()),
                    n_ref_stars=int(np.unique(ds.source_id[ds.use & (f.role == "ref") & (ds.orbit_id == o)]).size),
                    f5nd=bool(b)) for o, t, r, n, b in zip(prod.orbit_id, year, prod.roll_v3, prod.n_exp, prod.is_f5nd)]
-    summary = rf.summarize(entry, red, row, names)
-    out = dict(summary, slug=slug, orbits=orbits, references=refs, names_not_used=not_used, settings=settings)
+    summary = rf.summarize(entry, red, row)
+    out = dict(summary, orbits=orbits, references=refs, names_not_used=not_used, settings=settings)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{slug}.json").write_text(json.dumps(out, indent=1) + "\n")
 

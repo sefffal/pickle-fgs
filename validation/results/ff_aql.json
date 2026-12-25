@@ -1,4 +1,5 @@
 {
+ "slug": "ff_aql",
  "name": "FF Aql",
  "field": "ff_aql",
  "targnames": [
@@ -12,15 +13,16 @@
   2003.51,
   2005.276
  ],
- "pi_mas": 1.2262164788772132,
- "sigma_mas": 1.4045393398489987,
- "chi2red": 0.5987761188060717,
+ "pi_mas": 1.226227776803049,
+ "sigma_mas": 1.404525548727941,
+ "parallax_measured": true,
+ "chi2red": 0.5987637191669982,
  "gaia_plx": 1.8660087444292222,
  "gaia_sig": 0.04608342796564102,
  "gaia_ruwe": 1.835020661354065,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 5.165223121643066,
- "z_gaia": -0.4552725231033705,
+ "z_gaia": -0.4552689490260453,
  "pi_pub": 2.81,
  "sig_pub": 0.18,
  "bibcode": "2007AJ....133.1810B",

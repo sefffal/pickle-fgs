@@ -1,4 +1,5 @@
 {
+ "slug": "zeta_gem",
  "name": "zeta Gem",
  "field": "zeta_gem",
  "targnames": [
@@ -12,15 +13,16 @@
   2003.776,
   2005.256
  ],
- "pi_mas": 1.5727955595919607,
- "sigma_mas": 0.9913062485453156,
- "chi2red": 0.549116783858832,
+ "pi_mas": 1.5727899141627537,
+ "sigma_mas": 0.9912999374085164,
+ "parallax_measured": true,
+ "chi2red": 0.5491115752786196,
  "gaia_plx": 2.6604810712860623,
  "gaia_sig": 0.051690321415662766,
  "gaia_ruwe": 1.0419896841049194,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 3.706714391708374,
- "z_gaia": -1.0957358891640965,
+ "z_gaia": -1.095748533528102,
  "pi_pub": 2.78,
  "sig_pub": 0.18,
  "bibcode": "2007AJ....133.1810B",

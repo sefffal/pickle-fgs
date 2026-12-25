@@ -18,7 +18,6 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
     os.environ.setdefault(_v, "1")  # one process per star
 
 import argparse  # noqa: E402
-import collections  # noqa: E402
 import dataclasses  # noqa: E402
 import json  # noqa: E402
 import pickle  # noqa: E402
@@ -26,6 +25,7 @@ import sys  # noqa: E402
 import time  # noqa: E402
 import warnings  # noqa: E402
 from concurrent.futures import ProcessPoolExecutor  # noqa: E402
+from concurrent.futures.process import BrokenProcessPool  # noqa: E402
 from pathlib import Path  # noqa: E402
 
 import numpy as np  # noqa: E402
@@ -37,22 +37,23 @@ sys.path.insert(0, str(REPO / "src"))
 from picklefgs import export, fgs1r_select, jointplates, science, standard  # noqa: E402
 from picklefgs.crossmatch import load_gaia_catalog  # noqa: E402
 
-CONFIG = REPO / "validation/fields.json"
+REGISTRY = REPO / "fields/registry.json"  #: scripts/fields.py
+DECISIONS = REPO / "fields/decisions"
 CACHE = REPO / "products/cache"
 RESULTS = REPO / "validation/results"
 PRODUCTS = REPO / "products/epoch_astrometry"
-#: commanded-coordinate match radius for the target.  Tight enough to exclude real
-#: neighbouring references (RU Peg's REF-2 sits 12.2" away), loose enough for
-#: commanded-position offsets (EX Hya 2.4")
+#: a target exposure commanded further than this from the star's place is refused, unless
+#: the field's decision file says it was checked (``max_offset_arcsec``)
 TARGET_ID_ARCSEC = 6.0
 
 
-def load_config() -> dict:
-    return json.loads(CONFIG.read_text())
-
-
-def slug(entry: dict) -> str:
-    return entry["field"] if entry["field"] != "pleiades" else entry["name"].lower()
+def load_targets() -> dict:
+    """{slug: target}, with the decisions taken for it (fields/decisions/<slug>.json)."""
+    out = {t["slug"]: t for t in json.loads(REGISTRY.read_text())["targets"]}
+    for s, t in out.items():
+        f = DECISIONS / f"{s}.json"
+        t["settings"] = json.loads(f.read_text()).get("settings", {}) if f.is_file() else {}
+    return out
 
 
 def raw_dir(field: str) -> Path:
@@ -78,89 +79,84 @@ def census(field: str) -> list:
     return exps
 
 
-def _names_at(exps: list, ra_deg: float, dec_deg: float) -> list[str]:
-    """TARGNAMEs whose commanded coordinates match a position."""
-    sep = collections.defaultdict(list)
-    for e in exps:
-        m = e.median
-        if m.ra_targ_deg is not None:
-            sep[e.targname].append(3600.0 * np.hypot((m.ra_targ_deg - ra_deg) * np.cos(np.radians(dec_deg)),
-                                                     m.dec_targ_deg - dec_deg))
-    return sorted(n for n, d in sep.items() if np.median(d) < TARGET_ID_ARCSEC)
-
-
-def assign_roles(exps: list, entry: dict, peers=(), tmin=-np.inf, tmax=np.inf) -> tuple[list, list[str]]:
+def assign_roles(exps: list, target: dict, span=(-np.inf, np.inf), max_offset_arcsec=TARGET_ID_ARCSEC) -> list:
     """Mark the target's exposures and the references; drop what cannot be used.
 
-    Dropped: exposures outside [tmin, tmax], through filters without a calibration, and
-    those of ``peers``, the field's other science targets.  A target used as a reference
-    carries its own errors into the plate and passes them on with opposite sign."""
-    targets = _names_at(exps, entry["ra_deg"], entry["dec_deg"])
-    if not targets:
-        raise ValueError(f"{entry['name']}: no exposure within {TARGET_ID_ARCSEC}\" of its position")
-    other = {n for p in peers for n in _names_at(exps, p["ra_deg"], p["dec_deg"])} - set(targets)
-    out = []
+    Dropped: other FGS units, exposures outside ``span`` (the calibration), filters
+    without a calibration, and the field's other science targets.  A target used as a
+    reference carries its own errors into the plate and passes them on with opposite sign."""
+    names, other, out, far = set(target["targnames"]), set(target["other_targnames"]), [], []
     for e in exps:
-        if not tmin <= e.median.time.utc.jyear <= tmax or e.filter not in ("F583W", "F5ND") or e.targname in other:
+        m, t = e.median, e.median.time.utc.jyear
+        if m.fgs != 1 or not span[0] <= t <= span[1] or e.filter not in ("F583W", "F5ND") or e.targname in other:
             continue
-        if e.targname in targets:
-            out.append(dataclasses.replace(e, role="target", targname=targets[0]))
-        else:
+        if e.targname not in names:
             out.append(dataclasses.replace(e, role="wedge" if e.filter == "F5ND" else "ref"))
-    return out, targets
+            continue
+        dt, cd = t - target["epoch_jyear"], np.cos(np.radians(target["dec_deg"]))
+        dx = (m.ra_targ_deg - target["ra_deg"]) * cd * 3600.0 - target["pmra_mas_yr"] * dt / 1000.0
+        dy = (m.dec_targ_deg - target["dec_deg"]) * 3600.0 - target["pmdec_mas_yr"] * dt / 1000.0
+        if np.hypot(dx, dy) > max_offset_arcsec:
+            far.append((m.rootname, round(float(np.hypot(dx, dy)), 1)))
+            continue
+        out.append(dataclasses.replace(e, role="target", targname=target["targnames"][0]))
+    if not any(e.role == "target" for e in out):
+        raise ValueError(f"{target['name']}: no usable exposure of the target; too far from its place: {far[:3]}")
+    return out
 
 
-def reduce_entry(entry: dict, cfg: dict, extra_drop=()):
-    """(:class:`picklefgs.standard.Reduction`, Gaia row of the target, TARGNAMEs).
+def reduce_entry(target: dict, extra_drop=()):
+    """(:class:`picklefgs.standard.Reduction`, Gaia row of the target).
 
-    ``entry["settings"]`` holds the decisions taken for this star, each explained in
-    ``entry["settings"]["why"]``: ``drop_refs``, ``star_priors``, ``target_jitter_mas``,
-    ``max_bad`` (picklefgs.standard.reduce_target) and ``drop_exposures`` (rootname
-    prefixes)."""
-    kw = {k: v for k, v in entry.get("settings", {}).items() if k != "why"}
+    ``target["settings"]`` holds the decisions taken for this star, explained in the same
+    file (``why``): ``drop_refs``, ``star_priors``, ``target_jitter_mas``, ``max_bad``
+    (picklefgs.standard.reduce_target), ``drop_exposures`` (rootname prefixes) and
+    ``max_offset_arcsec`` (:func:`assign_roles`)."""
+    kw = dict(target.get("settings", {}))
+    kw.pop("why", None)
     skip = tuple(p.lower() for p in kw.pop("drop_exposures", ()))
+    far = kw.pop("max_offset_arcsec", TARGET_ID_ARCSEC)
     kw["drop_refs"] = [*kw.get("drop_refs", ()), *extra_drop]
-    gaia = load_gaia_catalog(gaia_path(entry["field"]))
-    f = next((f for f in cfg["fields"] if f["slug"] == entry["field"]), {})
-    peers = [e for e in cfg["entries"] if e["field"] == entry["field"] and e["name"] != entry["name"]]
-    exps, names = assign_roles(census(entry["field"]), entry, peers, f.get("tmin_jyear", cfg["tmin_jyear"]),
-                               f.get("tmax_jyear", cfg["tmax_jyear"]))
+    model, path = fgs1r_select.load(), gaia_path(target["field"])
+    gaia = load_gaia_catalog(path)
+    exps = assign_roles(census(target["field"]), target, model.sse_valid_jyear, far)
     if skip:
         exps = [e for e in exps if not e.median.rootname.lower().startswith(skip)]
-    i = np.flatnonzero(gaia["source_id"] == entry["gaia_source_id"])
+    i = np.flatnonzero(gaia["source_id"] == target["source_id"])
     if not i.size:
-        raise ValueError(f"{entry['name']}: Gaia source {entry['gaia_source_id']} is not in the field catalogue")
+        raise ValueError(f"{target['name']}: Gaia source {target['source_id']} is not in the field catalogue")
     row = {k: v[i[0]] for k, v in gaia.items()}
-    rv = entry.get("rv_kms") or float(row["radial_velocity"])
+    rv = target.get("rv_kms")
     # numerical origin of the exported offsets.  Gaia publishes no parallax or motion for
-    # some binaries: the registry then names another solution, at the catalogue's epoch
+    # some binaries: the registry then names another solution
     truth = {k: float(row[k]) for k in ("ra", "dec", "parallax", "pmra", "pmdec")}
     source = "Gaia DR4"
     if not np.isfinite(list(truth.values())).all():
-        if "reference_solution" not in entry:
-            raise ValueError(f"{entry['name']}: Gaia DR4 gives no parallax and motion; add a reference_solution")
-        truth.update({k: float(entry["reference_solution"][k]) for k in truth})
-        source = entry["reference_solution"]["source"]
+        if "reference_solution" not in target:
+            raise ValueError(f"{target['name']}: Gaia DR4 gives no parallax and motion; add a reference_solution")
+        ref = target["reference_solution"]
+        truth.update({k: float(ref[k]) for k in truth}, epoch_jyear=float(ref["epoch_jyear"]))
+        source = ref["source"]
     red = standard.reduce_target(
-        exps, gaia, dict(truth, source_id=int(row["source_id"])), rv_kms=rv if np.isfinite(rv) else 0.0,
-        bp_rp=float(row["bp_rp"]), config=dict(
-            gaia_file=gaia_path(entry["field"]).name, gaia_sha256=fgs1r_select.sha256(gaia_path(entry["field"])),
-            raw_dir=f"data/raw/{entry['field']}", reference_solution=source, created_utc=Time.now().utc.isot), **kw)
-    return red, row, names
+        exps, gaia, dict(truth, source_id=int(row["source_id"])), rv_kms=float(rv) if rv is not None else 0.0,
+        bp_rp=float(row["bp_rp"]), model=model, config=dict(
+            gaia_file=path.name, gaia_sha256=fgs1r_select.sha256(path), raw_dir=f"data/raw/{target['field']}",
+            reference_solution=source, created_utc=Time.now().utc.isot), **kw)
+    return red, row
 
 
-def summarize(entry: dict, red: standard.Reduction, row: dict, names: list[str]) -> dict:
+def summarize(target: dict, red: standard.Reduction, row: dict) -> dict:
     j, ds, m = red.joint, red.field.ds, red.product.meta
     pi, sig, gsig = m["plx_check_mas"], m["plx_check_sigma"], float(row["parallax_error"])
     return dict(
-        name=entry["name"], field=entry["field"], targnames=names, model=fgs1r_select.path().name,
+        slug=target["slug"], name=target["name"], field=target["field"], targnames=target["targnames"], model=fgs1r_select.path().name,
         n_epochs=len(red.product.orbit_id), n_ref_stars=int(j.offset_source_id.size),
         n_roll_families=int(np.unique(j.family[np.isin(ds.orbit, j.orbit_index)]).size),
         jyear=[round(2000.0 + (float(f(red.product.time_mjd_utc)) - 51544.5) / 365.25, 3) for f in (np.min, np.max)],
-        pi_mas=pi, sigma_mas=sig, chi2red=m["chi2red_5p"], gaia_plx=float(row["parallax"]), gaia_sig=gsig,
+        pi_mas=pi, sigma_mas=sig, parallax_measured=m["plx_measured"], chi2red=m["chi2red_5p"], gaia_plx=float(row["parallax"]), gaia_sig=gsig,
         gaia_ruwe=float(row["ruwe"]), gaia_solution=str(row["astrometry_origin"]).strip(),
         gaia_g=float(row["phot_g_mean_mag"]), z_gaia=float((pi - row["parallax"]) / np.hypot(sig, gsig)),
-        pi_pub=entry.get("pi_pub_mas"), sig_pub=entry.get("sigma_pub_mas"), bibcode=entry.get("bibcode"),
+        pi_pub=target.get("pi_pub_mas"), sig_pub=target.get("sigma_pub_mas"), bibcode=target.get("bibcode"),
         wedge=bool(np.any(red.field.filter[red.field.role == "target"] == science.ATTENUATOR_FILTER)),
         mislocks=[dict(exposure=str(ds.rootname[r]), star=str(ds.target_id[r]), displacement_mas=np.round(o, 1).tolist())
                   for r, o in zip(j.bad_rows, j.bad_offset_mas)],
@@ -170,44 +166,57 @@ def summarize(entry: dict, red: standard.Reduction, row: dict, names: list[str])
         implausible=jointplates.implausible_widths(j), info=red.info)
 
 
-def run(a) -> dict:
-    entry, cfg = a
+def run(target: dict) -> dict:
     warnings.simplefilter("ignore")
     t0 = time.time()
     try:
-        red, row, names = reduce_entry(entry, cfg)
-        res = summarize(entry, red, row, names)
+        red, row = reduce_entry(target)
+        res = summarize(target, red, row)
         PRODUCTS.mkdir(parents=True, exist_ok=True)
-        export.write_product(red.product, PRODUCTS / f"{slug(entry)}_fgs1r.fits")
+        export.write_product(red.product, PRODUCTS / f"{target['slug']}_fgs1r.fits")
     except Exception as exc:  # noqa: BLE001 -- a survey: record it and go on
-        res = dict(name=entry["name"], field=entry["field"], error=f"{type(exc).__name__}: {exc}")
+        res = dict(slug=target["slug"], name=target["name"], field=target["field"], error=f"{type(exc).__name__}: {exc}")
     RESULTS.mkdir(parents=True, exist_ok=True)
-    (RESULTS / f"{slug(entry)}.json").write_text(json.dumps(res, indent=1) + "\n")
+    (RESULTS / f"{target['slug']}.json").write_text(json.dumps(res, indent=1) + "\n")
     return dict(res, seconds=time.time() - t0)
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("star", nargs="*")
+    ap.add_argument("star", nargs="*", help="slugs, as in  python scripts/fields.py list")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--jobs", type=int, default=1)
     args = ap.parse_args()
-    cfg = load_config()
-    entries = [e for e in cfg["entries"] if args.all or slug(e) in args.star or e["field"] in args.star]
-    if not entries:
-        ap.error("stars: " + ", ".join(sorted(slug(e) for e in cfg["entries"])))
-    for e in entries:
-        if not raw_dir(e["field"]).is_dir():
-            ap.error(f"{slug(e)}: no raw data; run  python scripts/fetch_validation_fields.py {e['field']}")
-    with ProcessPoolExecutor(args.jobs) as pool:
-        for r in pool.map(run, [(e, cfg) for e in entries]):
-            if "error" in r:
-                print(f"{r['name']:<12s} FAILED {r['error'][:120]}")
-                continue
-            print(f"{r['name']:<12s} parallax {r['pi_mas']:8.3f} +/- {r['sigma_mas']:.3f}  Gaia DR4 {r['gaia_plx']:8.3f}  "
-                  f"z {r['z_gaia']:+.2f}  chi2red {r['chi2red']:.2f}  epochs {r['n_epochs']:3d}  refs {r['n_ref_stars']}  "
-                  f"mis-locks {len(r['mislocks'])}  loose {r['info']['loose_refs']}"
-                  + (f"  SUSPECT {r['implausible']}" if r["implausible"] else "") + f"  [{r['seconds']:.0f} s]")
+    targets = load_targets()
+    if unknown := set(args.star) - set(targets):
+        ap.error(f"unknown: {', '.join(sorted(unknown))}; see  python scripts/fields.py list")
+    todo = [t for s, t in targets.items() if args.all or s in args.star]
+    ready = [t for t in todo if raw_dir(t["field"]).is_dir() and gaia_path(t["field"]).is_file()]
+    if missing := sorted({t["field"] for t in todo} - {t["field"] for t in ready}):
+        print(f"no raw data or Gaia catalogue: {', '.join(missing)}\n  python scripts/fields.py fetch <field>")
+    done = set()
+    for _ in range(3):  # Apple's BLAS now and then kills a worker; no result is affected
+        left = [t for t in ready if t["slug"] not in done]
+        try:
+            with ProcessPoolExecutor(args.jobs) as pool:
+                for r in pool.map(run, left):
+                    done.add(r["slug"])
+                    show(r)
+            return
+        except BrokenProcessPool:
+            print("a worker process died; repeating what is left", flush=True)
+    raise SystemExit("workers keep dying; try --jobs 1")
+
+
+def show(r: dict) -> None:
+    if "error" in r:
+        print(f"{r['slug']:<11s} FAILED {r['error'][:150]}", flush=True)
+        return
+    plx = f"{r['pi_mas']:8.3f} +/- {r['sigma_mas']:.3f}" if r["parallax_measured"] else "    not measured   "
+    print(f"{r['slug']:<11s} parallax {plx}  Gaia DR4 {r['gaia_plx']:8.3f}  z {r['z_gaia']:+6.2f}  "
+          f"chi2red {r['chi2red']:7.2f}  epochs {r['n_epochs']:3d}  refs {r['n_ref_stars']:2d}  "
+          f"mis-locks {len(r['mislocks']):2d}  jitter {r['info']['target_jitter_mas']:.1f}"
+          + (f"  SUSPECT {r['implausible']}" if r["implausible"] else "") + f"  [{r['seconds']:.0f} s]", flush=True)
 
 
 if __name__ == "__main__":

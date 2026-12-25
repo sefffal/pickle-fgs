@@ -1,4 +1,5 @@
 {
+ "slug": "beta_dor",
  "name": "beta Dor",
  "field": "beta_dor",
  "targnames": [
@@ -12,15 +13,16 @@
   2003.705,
   2005.204
  ],
- "pi_mas": 2.9053560811051145,
- "sigma_mas": 1.3799656402696414,
- "chi2red": 0.5219464688653611,
+ "pi_mas": 2.905323374018259,
+ "sigma_mas": 1.379941216187724,
+ "parallax_measured": true,
+ "chi2red": 0.5218417005924262,
  "gaia_plx": 2.962363769599872,
  "gaia_sig": 0.037952959537506104,
  "gaia_ruwe": 0.8737423419952393,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 3.6525890827178955,
- "z_gaia": -0.041295332715088624,
+ "z_gaia": -0.04131975590164016,
  "pi_pub": 3.14,
  "sig_pub": 0.16,
  "bibcode": "2007AJ....133.1810B",
@@ -38,7 +40,7 @@
   "curve": 0.489,
   "static": 1.81,
   "visit_x": 1.382,
-  "visit_y": 1.281
+  "visit_y": 1.282
  },
  "reference_offsets": {
   "4757590665980217600": {

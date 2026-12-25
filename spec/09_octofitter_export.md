@@ -186,13 +186,20 @@ Every product embeds its own 5-param + wedge-prior GLS validation fit
 (`PLXCHK ± PLXCHKS`, `CHI2R5P`) and the boolean `CHI2OK` (0.5 < χ²red < 2.0).
 A product that fails the gate ships **flagged, not silently**.
 
-**Honest-σ inflation:** the shipped measurement
+`PLXOK` is false for a series too short to measure a parallax; `PLXCHK` then repeats the
+reference value with an error of 1000 mas. The epochs are still usable.
+
+**No inflation in the standard recipe** (`RECIPE = 'standard'`, `INFLCHI2 = 1`). The per-epoch errors
+include the target's scatter within a season (`TGTJIT`; `TGTJFROM = 'fixed'` when it was set by hand).
+A large `CHI2R5P` means the star does more than parallax and proper motion, such as follow an orbit,
+or that something is wrong; the errors are not enlarged for it either way.
+
+**Files from the earlier per-orbit plate solve** do inflate: the shipped measurement
 covariances (`COV_MARG`/`COV_COND`, `OFFSET_POST` covariance) carry the
 factor `max(1, CHI2R5P)` so downstream fits inherit
 σ → σ·√max(1, χ²red); the applied √-factor ships as header `INFLCHI2`
 (absent on products written before the contract = uninflated), `CHI2R5P`
-stays the pre-inflation diagnostic, and `PLXCHKS` is the rule-(ii) stated
-(inflated) σ. Calibration priors (wedge, `LOCKPRI`) are not scaled.
+stays the pre-inflation diagnostic, and `PLXCHKS` is the inflated σ. Calibration priors (wedge, `LOCKPRI`) are not scaled.
 
 Companion notes for joint fits:
 - The FGS epochs are **absolute in the Gaia DR4 frame** (anchored through the reference stars): no

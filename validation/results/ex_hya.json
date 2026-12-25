@@ -1,4 +1,5 @@
 {
+ "slug": "ex_hya",
  "name": "EX Hya",
  "field": "ex_hya",
  "targnames": [
@@ -12,15 +13,16 @@
   2000.499,
   2002.016
  ],
- "pi_mas": 17.772710378377734,
- "sigma_mas": 1.2535624793973164,
- "chi2red": 1.1335461707295025,
+ "pi_mas": 17.772894438683466,
+ "sigma_mas": 1.1774520616005133,
+ "parallax_measured": true,
+ "chi2red": 1.1335483652708407,
  "gaia_plx": 17.544929784841496,
  "gaia_sig": 0.009901990182697773,
  "gaia_ruwe": 1.1510413885116577,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 13.24759292602539,
- "z_gaia": 0.18170094540517095,
+ "z_gaia": 0.1936015915821328,
  "pi_pub": 15.5,
  "sig_pub": 0.29,
  "bibcode": "2003A&A...412..821B",

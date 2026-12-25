@@ -1,4 +1,5 @@
 {
+ "slug": "hd132475",
  "name": "HD 132475",
  "field": "hd132475",
  "targnames": [
@@ -12,15 +13,16 @@
   2003.581,
   2006.118
  ],
- "pi_mas": 9.718859121209151,
- "sigma_mas": 1.141201856841702,
- "chi2red": 1.208711788985449,
+ "pi_mas": 9.718610332251277,
+ "sigma_mas": 1.038020243505991,
+ "parallax_measured": true,
+ "chi2red": 1.2092343905480063,
  "gaia_plx": 10.630696892457564,
  "gaia_sig": 0.0109153026714921,
  "gaia_ruwe": 1.0589163303375244,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 8.405814170837402,
- "z_gaia": -0.7989787776965646,
+ "z_gaia": -0.8786303954697242,
  "pi_pub": 10.18,
  "sig_pub": 0.21,
  "bibcode": "2014ApJ...792..110V",
@@ -41,13 +43,13 @@
   "ref_y": 1.811,
   "tgt_x": 0.798,
   "tgt_y": 1.123,
-  "scale": 0.425,
+  "scale": 0.426,
   "plus": 0.562,
-  "cross": 0.246,
+  "cross": 0.247,
   "curve": 0.569,
   "static": 1.185,
   "visit_x": 1.051,
-  "visit_y": 0.294
+  "visit_y": 0.293
  },
  "reference_offsets": {
   "6231668040901602816": {

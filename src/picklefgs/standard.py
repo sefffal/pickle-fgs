@@ -27,6 +27,7 @@ LATCOL = PRODUCTS / "fgs1r_latcol.npz"
 ACCELERATION = PRODUCTS / "gaia_dr4_acceleration.fits"
 RUWE_MAX = 2.5
 OFFSET_PRIOR_MAS = 2.0
+SIGMA_GATE_ARCSEC = 1e-3  #: largest standard error of an exposure's median position
 MIN_REF_STARS = 3  #: reference stars that fix a linear plate
 
 
@@ -98,12 +99,19 @@ def reduce_target(exposures, gaia: dict, truth: dict, *, rv_kms: float = 0.0, bp
         warnings.simplefilter("ignore")
         field = science.reduce_field(exposures, gaia, model, drift=1, ruwe_max=RUWE_MAX, clip_nsigma=None,
                                      star_offset_prior_mas=OFFSET_PRIOR_MAS, keep_pairs=True,
+                                     sigma_gate_arcsec=SIGMA_GATE_ARCSEC,
                                      drop_thin_orbits=True)
     if len(drop_refs):
         gone = np.isin(field.ds.source_id, [int(s) for s in drop_refs]) & (field.role == "ref")
         if not gone.any():
             raise ValueError(f"drop_refs: none of {list(drop_refs)} is a reference of this field")
         field = dataclasses.replace(field, ds=dataclasses.replace(field.ds, use=field.ds.use & ~gone))
+    # guiding was lost: the target drifts during the exposure.  Healthy exposures scatter
+    # by 0.05-0.6 mas from G 3 to 16.  References pass the same gate in reduce_field.
+    ds = field.ds
+    lost = (field.role == "target") & (np.maximum(ds.sigma_x, ds.sigma_y) > SIGMA_GATE_ARCSEC)
+    if lost.any():
+        field = dataclasses.replace(field, role=np.where(lost, "target_rej", field.role.astype("<U16")))
     target = field.role == "target"
     if not target.any():
         raise ValueError("no target exposure survived the reduction")
@@ -117,6 +125,8 @@ def reduce_target(exposures, gaia: dict, truth: dict, *, rv_kms: float = 0.0, bp
         late_f5nd_sd_mas=late)
     if len(drop_refs):
         info["excluded_refs"] = ",".join(map(str, drop_refs))
+    if lost.any():
+        info["lost_lock"] = ",".join(str(r) for r in ds.rootname[lost])
     if field.thin_orbits:
         info["thin_orbits"] = ",".join(field.thin_orbits)
     if n_mixed:

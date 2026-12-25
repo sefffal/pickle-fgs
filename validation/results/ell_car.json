@@ -1,4 +1,5 @@
 {
+ "slug": "ell_car",
  "name": "ell Car",
  "field": "ell_car",
  "targnames": [
@@ -12,15 +13,16 @@
   2003.483,
   2005.429
  ],
- "pi_mas": 2.0243311026245445,
- "sigma_mas": 1.3396007019366358,
- "chi2red": 0.5177875327428336,
+ "pi_mas": 2.0243160936832147,
+ "sigma_mas": 1.339556544207723,
+ "parallax_measured": true,
+ "chi2red": 0.5179477218456678,
  "gaia_plx": 1.9764192138460082,
  "gaia_sig": 0.0351681225001812,
  "gaia_ruwe": 1.0669012069702148,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 3.6057822704315186,
- "z_gaia": 0.03575347990780891,
+ "z_gaia": 0.03574345713829587,
  "pi_pub": 2.01,
  "sig_pub": 0.2,
  "bibcode": "2007AJ....133.1810B",
@@ -33,12 +35,12 @@
   "tgt_x": 0.867,
   "tgt_y": 1.2,
   "scale": 0.32,
-  "plus": 0.35,
+  "plus": 0.351,
   "cross": 0.164,
   "curve": 0.404,
   "static": 1.515,
   "visit_x": 1.038,
-  "visit_y": 0.578
+  "visit_y": 0.577
  },
  "reference_offsets": {
   "5250032477779153280": {

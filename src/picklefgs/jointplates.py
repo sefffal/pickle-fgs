@@ -53,6 +53,8 @@ _FREE = 1e5  # conditioning width of the unconstrained parameters
 #: star-level widths above this [mas] mean that a star does not repeat: fields without
 #: such a star give 0.2-3.  Which width takes it depends on the pattern of the hops.
 PLAUSIBLE_MAS = 10.0
+#: per-orbit target jitter of a series that cannot measure its own: rms over the fields that can
+TYPICAL_JITTER_MAS = 0.6
 #: hyperparameters and their starting values
 HYPER = {"ref_x": 3.0, "ref_y": 3.0, "tgt_x": 1.7, "tgt_y": 1.7,  # exposure noise [mas]
          "scale": 3.0, "plus": 3.0, "cross": 2.0,  # orbit-to-orbit linear terms [mas/100"]
@@ -317,11 +319,12 @@ class _System:
     def factor(self, sig, loc, gsd, good):
         w = self._pad(good[:, None] / sig**2)
         wl = self.al * w[..., None]
-        li = np.linalg.inv(np.einsum("oij,oik->ojk", wl, self.al) + loc[:, :, None] * np.eye(self.nl))
-        lg = np.einsum("oij,oik->ojk", wl, self.ag)
+        wlt = wl.transpose(0, 2, 1)
+        li = np.linalg.inv(wlt @ self.al + loc[:, :, None] * np.eye(self.nl))
+        lg = wlt @ self.ag
         k = li @ lg
-        s = (np.einsum("oi,oij,oik->jk", w, self.ag, self.ag) + np.diag(1.0 / gsd**2)
-             - np.einsum("oji,ojk->ik", lg, k))
+        wag = (np.sqrt(w)[..., None] * self.ag).reshape(-1, self.ng)
+        s = wag.T @ wag + np.diag(1.0 / gsd**2) - lg.reshape(-1, self.ng).T @ k.reshape(-1, self.ng)
         return w, wl, li, k, 0.5 * (s + s.T)
 
     def loglike(self, h, star_prior, good, loc_override=None, g_override=None):
@@ -777,7 +780,9 @@ def with_target_jitter(field, res_mas: np.ndarray, gap_yr: float = 0.2):
     c0, eye = jp.cov / MAS**2, np.eye(2 * lab.size)
     chi2, dof = season_chi2(res_mas, c0, lab)
     lo, hi = 0.0, 20.0
-    if dof > 0 and chi2 > dof:
+    if dof <= 0:  # never twice in one season: nothing to measure it from
+        lo = TYPICAL_JITTER_MAS
+    elif chi2 > dof:
         for _ in range(40):
             mid = 0.5 * (lo + hi)
             lo, hi = (mid, hi) if season_chi2(res_mas, c0 + mid**2 * eye, lab)[0] > dof else (lo, mid)

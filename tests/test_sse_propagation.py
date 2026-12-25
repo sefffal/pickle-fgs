@@ -69,14 +69,13 @@ def _load_harness():
 @pytest.mark.skipif(not MODEL.is_file(), reason="model not built")
 def test_sse_design_matches_rereduction():
     vf = _load_harness()
-    cfg = vf.load_config()
-    entry = next(e for e in cfg["entries"] if e["field"] == "ru_peg")
+    entry = vf.load_targets()["ru_peg"]
     raw = vf.raw_dir(entry["field"])
     if not raw.is_dir():
         pytest.skip("RU Peg raw data not present")
     warnings.simplefilter("ignore")
     gaia = load_gaia_catalog(REPO / "products/gaia_dr4_ru_peg.fits")
-    exps, _ = vf.assign_roles(vf.census(entry["field"]), entry)
+    exps = vf.assign_roles(vf.census(entry["field"]), entry)
     model = sc.FrozenModel.load(MODEL)
     kw = dict(drift=1, ruwe_max=2.5, clip_nsigma=None, star_offset_prior_mas=2.0)
     f0 = sc.reduce_field(exps, gaia, model, **kw)

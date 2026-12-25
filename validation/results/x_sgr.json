@@ -1,4 +1,5 @@
 {
+ "slug": "x_sgr",
  "name": "X Sgr",
  "field": "x_sgr",
  "targnames": [
@@ -12,15 +13,16 @@
   2003.727,
   2005.216
  ],
- "pi_mas": 1.7454744013654313,
- "sigma_mas": 1.3878423357686493,
- "chi2red": 0.5285371825140148,
+ "pi_mas": 1.7454976190796825,
+ "sigma_mas": 1.3878948783328817,
+ "parallax_measured": true,
+ "chi2red": 0.5285067283688224,
  "gaia_plx": 2.774008135759574,
  "gaia_sig": 0.038075946271419525,
  "gaia_ruwe": 0.9111614227294922,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 4.311870574951172,
- "z_gaia": -0.7408239670264419,
+ "z_gaia": -0.7407792197629626,
  "pi_pub": 3.0,
  "sig_pub": 0.18,
  "bibcode": "2007AJ....133.1810B",

@@ -1,5 +1,6 @@
 {
- "name": "P3030",
+ "slug": "p3030",
+ "name": "HII 3030",
  "field": "pleiades",
  "targnames": [
   "H3030",
@@ -13,15 +14,16 @@
   2000.619,
   2004.131
  ],
- "pi_mas": 5.0566700046230295,
- "sigma_mas": 1.1868573983572734,
- "chi2red": 1.0144346176508885,
+ "pi_mas": 5.05667925349895,
+ "sigma_mas": 1.1783701238678885,
+ "parallax_measured": true,
+ "chi2red": 1.0144387572894729,
  "gaia_plx": 7.361137646917145,
  "gaia_sig": 0.011061311699450016,
  "gaia_ruwe": 0.976075291633606,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 13.476539611816406,
- "z_gaia": -1.94157071423538,
+ "z_gaia": -1.95554590597981,
  "pi_pub": 7.41,
  "sig_pub": 0.18,
  "bibcode": "2005AJ....129.1616S",

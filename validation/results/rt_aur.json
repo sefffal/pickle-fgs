@@ -1,4 +1,5 @@
 {
+ "slug": "rt_aur",
  "name": "RT Aur",
  "field": "rt_aur",
  "targnames": [
@@ -12,15 +13,16 @@
   2003.74,
   2005.226
  ],
- "pi_mas": 1.7534922932776813,
- "sigma_mas": 1.6092246806258899,
- "chi2red": 0.6685429457842157,
+ "pi_mas": 1.7535473288960022,
+ "sigma_mas": 1.6091609766019364,
+ "parallax_measured": true,
+ "chi2red": 0.6685387317371959,
  "gaia_plx": 2.044218144432203,
  "gaia_sig": 0.024481650441884995,
  "gaia_ruwe": 0.980880856513977,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 5.4138360023498535,
- "z_gaia": -0.18064116027695368,
+ "z_gaia": -0.1806141124272956,
  "pi_pub": 2.4,
  "sig_pub": 0.19,
  "bibcode": "2007AJ....133.1810B",
@@ -37,10 +39,10 @@
  ],
  "rejected_orbits": [],
  "hyper": {
-  "ref_x": 1.119,
+  "ref_x": 1.118,
   "ref_y": 1.242,
   "tgt_x": 1.107,
-  "tgt_y": 1.356,
+  "tgt_y": 1.357,
   "scale": 1.779,
   "plus": 0.68,
   "cross": 1.161,
@@ -106,7 +108,7 @@
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
   "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
-  "target_jitter_mas": 0.7046517505659722,
+  "target_jitter_mas": 0.7045355807895248,
   "loose_refs": "none",
   "wide_refs": "3435572931671277824:4.0",
   "dropped_refs": "joint-solve mis-locks: 1 exposures"

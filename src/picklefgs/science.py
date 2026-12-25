@@ -83,6 +83,8 @@ from .fitdata import (
 )
 
 MAS = 1e-3  # arcsec per mas
+#: error given to combinations of parameters that a fit cannot measure [mas]
+UNMEASURED_MAS = 1e6
 
 
 # --- field catalog (per-field CSV format) ------------------------------------
@@ -128,7 +130,7 @@ def load_field_catalog(path: str | Path) -> dict[str, np.ndarray]:
 
 #: How far outside the fitted SSE epoch table :meth:`FrozenModel.ss_at` will
 #: still evaluate the secular trend [years].  Set by production practice, not
-#: taste: the validation span is 2000.45-2006.25 (validation/fields.json)
+#: taste: the validation span is 2000.45-2006.25
 #: against an M35 support from 2000.98, i.e. up to 0.53 yr of deliberate,
 #: documented extrapolation, and the per-epoch scatter about the trend is
 #: largely plate-absorbable in a science solve (spec/03 §4.1 "Frozen-model
@@ -2208,8 +2210,11 @@ def fit_target_astrometry(
     dof = 2 * m - n_par
     chi2red = float(np.sum(r**2) / dof) if dof > 0 else np.nan
     # covariance on the scaled-parameter grid (mas / mas/yr), priors included
-    _, sv, vt = np.linalg.svd(J, full_matrices=False)
-    cov = (vt.T / sv**2) @ vt
+    _, sv, vt = np.linalg.svd(J, full_matrices=True)
+    sv = np.concatenate([sv, np.zeros(n_par - sv.size)])
+    # directions the data do not measure (two epochs, say) get a huge error, not none
+    var = np.where(sv > 1e-8 * sv.max(), 1.0 / np.maximum(sv, 1e-300) ** 2, UNMEASURED_MAS**2)
+    cov = (vt.T * var) @ vt
 
     names_t = (
         ("ra_deg", "dec_deg", "parallax_mas", "pmra_mas_yr", "pmdec_mas_yr")

@@ -1,4 +1,5 @@
 {
+ "slug": "ru_peg",
  "name": "RU Peg",
  "field": "ru_peg",
  "targnames": [
@@ -12,15 +13,16 @@
   2001.94,
   2002.949
  ],
- "pi_mas": 3.754577526621486,
- "sigma_mas": 0.929138040397315,
- "chi2red": 0.5997936835580596,
+ "pi_mas": 3.7544189446630596,
+ "sigma_mas": 0.9288225829023203,
+ "parallax_measured": true,
+ "chi2red": 0.6000129431937585,
  "gaia_plx": 3.666431656337524,
  "gaia_sig": 0.009535655379295349,
  "gaia_ruwe": 1.3687611818313599,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 12.486184120178223,
- "z_gaia": 0.09486343765809872,
+ "z_gaia": 0.09472492748930691,
  "pi_pub": 3.55,
  "sig_pub": 0.26,
  "bibcode": "2004AJ....127..460H",
@@ -33,12 +35,12 @@
   "tgt_x": 1.382,
   "tgt_y": 1.945,
   "scale": 0.215,
-  "plus": 0.518,
+  "plus": 0.519,
   "cross": 1.066,
   "curve": 0.407,
   "static": 0.326,
   "visit_x": 1.627,
-  "visit_y": 0.647
+  "visit_y": 0.646
  },
  "reference_offsets": {
   "2727971881332207872": {

@@ -1,4 +1,5 @@
 {
+ "slug": "hd140283",
  "name": "HD 140283",
  "field": "hd140283",
  "targnames": [
@@ -12,18 +13,19 @@
   2003.605,
   2006.169
  ],
- "pi_mas": 16.274482019179995,
- "sigma_mas": 1.279649815094841,
- "chi2red": 1.1141647546437832,
+ "pi_mas": 16.274467765901996,
+ "sigma_mas": 1.2122996969482034,
+ "parallax_measured": true,
+ "chi2red": 1.1141768411682036,
  "gaia_plx": 16.2221708188914,
  "gaia_sig": 0.010963364504277706,
  "gaia_ruwe": 1.0237470865249634,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 7.05171537399292,
- "z_gaia": 0.04087780884642158,
- "pi_pub": 17.15,
- "sig_pub": 0.14,
- "bibcode": "2013ApJ...765L..12B",
+ "z_gaia": 0.04313686520731552,
+ "pi_pub": 17.18,
+ "sig_pub": 0.26,
+ "bibcode": "2014ApJ...792..110V",
  "wedge": true,
  "mislocks": [],
  "rejected_orbits": [],
@@ -87,7 +89,7 @@
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
   "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
-  "target_jitter_mas": 0.32976684038658277,
+  "target_jitter_mas": 0.3297717625173391,
   "loose_refs": "none"
  }
 }

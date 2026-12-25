@@ -1,4 +1,5 @@
 {
+ "slug": "wz_sge",
  "name": "WZ Sge",
  "field": "wz_sge",
  "targnames": [
@@ -12,15 +13,16 @@
   2001.877,
   2002.873
  ],
- "pi_mas": 23.080650571598593,
- "sigma_mas": 1.29341487025525,
- "chi2red": 0.44905566411427167,
+ "pi_mas": 23.08050909964022,
+ "sigma_mas": 1.2934080135925292,
+ "parallax_measured": true,
+ "chi2red": 0.4490663464311768,
  "gaia_plx": 22.109450103054083,
  "gaia_sig": 0.019734369590878487,
  "gaia_ruwe": 0.9774782061576843,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 15.221063613891602,
- "z_gaia": 0.7507934739584601,
+ "z_gaia": 0.7506880866767378,
  "pi_pub": 22.97,
  "sig_pub": 0.15,
  "bibcode": "2004AJ....127..460H",
@@ -89,7 +91,7 @@
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
   "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
-  "target_jitter_mas": 1.0955018295317132,
+  "target_jitter_mas": 1.0956860400256119,
   "loose_refs": "none",
   "target_orbits_rejected": "f6kr04"
  }

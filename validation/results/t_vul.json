@@ -1,4 +1,5 @@
 {
+ "slug": "t_vul",
  "name": "T Vul",
  "field": "t_vul",
  "targnames": [
@@ -12,15 +13,16 @@
   2003.698,
   2005.373
  ],
- "pi_mas": 0.822858545327622,
- "sigma_mas": 1.2328861936355715,
- "chi2red": 0.8451272779254246,
+ "pi_mas": 0.8228350843987172,
+ "sigma_mas": 1.2329057743509146,
+ "parallax_measured": true,
+ "chi2red": 0.8451278557771456,
  "gaia_plx": 1.5978070576371353,
  "gaia_sig": 0.018597686663269997,
  "gaia_ruwe": 1.1807130575180054,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 5.608603000640869,
- "z_gaia": -0.6284930130572317,
+ "z_gaia": -0.6285020605588568,
  "pi_pub": 1.9,
  "sig_pub": 0.23,
  "bibcode": "2007AJ....133.1810B",
@@ -47,7 +49,7 @@
   "curve": 0.615,
   "static": 1.327,
   "visit_x": 1.356,
-  "visit_y": 0.758
+  "visit_y": 0.757
  },
  "reference_offsets": {
   "1857883864475654016": {

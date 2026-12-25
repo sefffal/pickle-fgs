@@ -1,4 +1,5 @@
 {
+ "slug": "hp_lib",
  "name": "HP Lib",
  "field": "hp_lib",
  "targnames": [
@@ -12,15 +13,16 @@
   2001.618,
   2003.146
  ],
- "pi_mas": 5.292924653944132,
- "sigma_mas": 0.8720284017211583,
- "chi2red": 1.0029769130434987,
+ "pi_mas": 5.293028881719013,
+ "sigma_mas": 0.8706712170019997,
+ "parallax_measured": true,
+ "chi2red": 1.0030757169476685,
  "gaia_plx": 3.4987109567909855,
  "gaia_sig": 0.011847096495330334,
  "gaia_ruwe": 0.972654402256012,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 13.619874000549316,
- "z_gaia": 2.0573276477628464,
+ "z_gaia": 2.0606536739981314,
  "pi_pub": 5.07,
  "sig_pub": 0.33,
  "bibcode": "2007ApJ...666.1174R",

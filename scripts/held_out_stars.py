@@ -85,9 +85,9 @@ def gaia_cov(row: dict, dt: np.ndarray) -> np.ndarray:
 def fields_of(slug: str) -> list[tuple[str, list]]:
     """(era, exposures) of a field, without its science targets and the exposures its settings drop."""
     exps = [e for e in rf.census(slug) if e.filter == "F583W"]
-    for entry in (e for e in rf.load_config()["entries"] if e["field"] == slug):
-        names = rf._names_at(exps, entry["ra_deg"], entry["dec_deg"])
-        bad = tuple(p.lower() for p in entry.get("settings", {}).get("drop_exposures", ()))
+    for t in (t for t in rf.load_targets().values() if t["field"] == slug):
+        names = {*t["targnames"], *t["other_targnames"]}
+        bad = tuple(p.lower() for p in t["settings"].get("drop_exposures", ()))
         exps = [e for e in exps if e.targname not in names and not (bad and e.median.rootname.lower().startswith(bad))]
     late = [e.median.time.utc.jyear > fgs1r_select.REALIGNMENT_JYEAR for e in exps]
     return [(name, [dataclasses.replace(e, role="ref") for e, x in zip(exps, late) if x == k])

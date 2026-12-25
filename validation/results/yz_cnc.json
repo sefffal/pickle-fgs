@@ -1,4 +1,5 @@
 {
+ "slug": "yz_cnc",
  "name": "YZ Cnc",
  "field": "yz_cnc",
  "targnames": [
@@ -12,15 +13,16 @@
   2001.828,
   2002.853
  ],
- "pi_mas": 4.934717429194527,
- "sigma_mas": 1.4829617090843803,
- "chi2red": 1.5974949005380954,
+ "pi_mas": 4.934612084288605,
+ "sigma_mas": 1.1733007115326013,
+ "parallax_measured": true,
+ "chi2red": 1.5973427502729958,
  "gaia_plx": 4.245281337362619,
  "gaia_sig": 0.01887323521077633,
  "gaia_ruwe": 1.7845114469528198,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 13.990906715393066,
- "z_gaia": 0.46486720502212453,
+ "z_gaia": 0.5874381363505107,
  "pi_pub": 3.34,
  "sig_pub": 0.45,
  "bibcode": "2004AJ....127..460H",
@@ -96,7 +98,7 @@
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
   "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
-  "target_jitter_mas": 1.9684882997171371,
+  "target_jitter_mas": 1.9682811023631075,
   "loose_refs": "none",
   "dropped_refs": "joint-solve mis-locks: 1 exposures"
  }
