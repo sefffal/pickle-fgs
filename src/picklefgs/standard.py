@@ -1,0 +1,106 @@
+"""One target, from classified exposures to an epoch-astrometry product.
+
+This is the recipe every shipped FGS1r file is made with: plates without wrong-lock
+gates, then :func:`picklefgs.jointplates.solve_standard`, then the export
+(:mod:`picklefgs.export`).  The drivers in ``scripts/`` only decide which exposures and
+which catalogue row belong to the target.
+"""
+
+from __future__ import annotations
+
+import collections
+import warnings
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+
+from . import export, fgs1r_select, jointplates, science
+from .crossfilter import WedgeModel
+from .crossmatch import admit_accelerating, catalog_epoch, crossmatch_exposure
+from .latcol import LatColModel
+
+PRODUCTS = Path(__file__).resolve().parents[2] / "products"
+WEDGE = PRODUCTS / "fgs1r_crossfilter_wedge_v1.npz"
+LATCOL = PRODUCTS / "fgs1r_latcol.npz"
+ACCELERATION = PRODUCTS / "gaia_dr4_acceleration.fits"
+RUWE_MAX = 2.5
+OFFSET_PRIOR_MAS = 2.0
+MIN_REF_STARS = 3  #: reference stars that fix a linear plate
+
+
+@dataclass
+class Reduction:
+    product: export.EpochAstrometry
+    field: science.ScienceField  #: after the joint solve
+    joint: jointplates.JointPlates
+    info: dict  #: provenance and warnings, as written to the product header
+
+
+def admit_needed_references(exposures, gaia: dict) -> tuple[dict, list[int]]:
+    """Accept accelerating reference stars where most visits would otherwise have fewer
+    than :data:`MIN_REF_STARS` (docs/calibration.md).  Returns (catalogue, their ids)."""
+    seen, visits = set(), collections.defaultdict(set)
+    for e in exposures:
+        visit = visits[e.median.rootname[:6].lower()]
+        if e.role != "ref":
+            continue
+        r = crossmatch_exposure(e.median, gaia)
+        if r.matched_sep is not None and r.matched_sep > 5.0:
+            continue  # not in the catalogue; the reduction drops it too
+        i = r.matched_index if r.matched_index is not None else r.nn_index
+        seen.add(i)
+        if gaia["ruwe"][i] <= RUWE_MAX or np.isfinite(gaia["wide_prior_mas"][i]):
+            visit.add(i)
+    if np.median([len(v) for v in visits.values()]) >= MIN_REF_STARS or not ACCELERATION.is_file():
+        return gaia, []
+    from astropy.io import fits
+
+    with fits.open(ACCELERATION) as h:
+        table = {c: np.array(h[1].data[c]) for c in h[1].columns.names}
+    have = set(map(int, table["source_id"]))
+    add = [int(gaia["source_id"][i]) for i in sorted(seen) if int(gaia["source_id"][i]) in have]
+    if not add:
+        return gaia, []
+    epoch = float(np.mean([e.median.time.utc.jyear for e in exposures]))
+    return admit_accelerating(gaia, table, add, epoch), add
+
+
+def reduce_target(exposures, gaia: dict, truth: dict, *, rv_kms: float = 0.0, bp_rp: float = np.nan,
+                  max_bad: int = 3, config: dict | None = None, model=None, vetting=None) -> Reduction:
+    """Reduce the exposures whose role is ``target`` against those with role ``ref``.
+
+    ``truth``: the astrometric solution the offsets are written against (source_id, ra,
+    dec, parallax, pmra, pmdec, epoch_jyear).  It is a numerical origin, not a prior.
+    ``max_bad``: most single exposures the mis-lock search may remove from one orbit;
+    its cost grows steeply with the number of exposures per orbit."""
+    model = model or fgs1r_select.load()
+    gaia, accelerating = admit_needed_references(exposures, gaia)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        field = science.reduce_field(exposures, gaia, model, drift=1, ruwe_max=RUWE_MAX, clip_nsigma=None,
+                                     star_offset_prior_mas=OFFSET_PRIOR_MAS, keep_pairs=True)
+    target = field.role == "target"
+    if not target.any():
+        raise ValueError("no target exposure survived the reduction")
+    f5nd = bool((field.filter[target] == science.ATTENUATOR_FILTER).any())
+    wedge = WedgeModel.load(WEDGE) if f5nd else None
+    lateral = LatColModel.load(LATCOL) if f5nd and np.isfinite(bp_rp) else None
+    field, joint, info = jointplates.solve_standard(
+        field, wedge="model" if f5nd else "none", wedge_model=wedge, rv_kms=rv_kms, max_bad=max_bad, vetting=vetting)
+    if accelerating:
+        info["accelerating_refs"] = ",".join(map(str, accelerating))
+    path = fgs1r_select.path()
+    cfg = dict(ruwe_max=RUWE_MAX, star_offset_prior_mas=OFFSET_PRIOR_MAS, drift=1, model_file=path.name,
+               model_sha256=fgs1r_select.sha256(path), sse_mode=model.sse_mode)
+    if wedge is None:
+        cfg["wedge_file"] = "none (no F5ND epochs in this series)"
+    else:
+        cfg.update(wedge_file=WEDGE.name, wedge_sha256=fgs1r_select.sha256(WEDGE))
+    if lateral is not None:
+        cfg.update(latcol_file=LATCOL.name, latcol_sha256=fgs1r_select.sha256(LATCOL))
+    truth = {"epoch_jyear": catalog_epoch(gaia), **truth, "rv_kms": rv_kms}
+    product = export.build_epoch_astrometry(
+        field, wedge, truth, rv_kms=rv_kms, gaia=gaia, config={**cfg, **info, **(config or {})},
+        latcol_model=lateral, target_color=float(bp_rp) if lateral is not None else None)
+    return Reduction(product, field, joint, info)

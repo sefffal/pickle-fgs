@@ -1,6 +1,6 @@
 """Export the frozen FGS1r instrument model from the M35 joint fit.
 
-Runs the seven-proposal joint solve (shared OFAD + per-LTSTAB-epoch
+Runs the nine-proposal joint solve (shared OFAD + per-LTSTAB-epoch
 delta-rho_A/delta-kappa_A + per-orbit quadratic drift; tests/test_multiproposal.py)
 and saves the pieces a *science-field* reduction consumes with the calibration
 held fixed (spec/03 §7, spec/06 §4):
@@ -12,8 +12,7 @@ held fixed (spec/03 §7, spec/06 §4):
   (sigma_star) -- the error-model inputs for science-era (2003-2005) data;
 * provenance (counts, CV, date).
 
-Run from the repo root with the M35 raw data under data/ofad_calibration/raw
-(data/README.md):
+Run from the repo root with the M35 raw data in place (data/README.md):
 
     python scripts/build_fgs1r_model.py
 
@@ -37,10 +36,13 @@ from picklefgs import refframe
 REPO = Path(__file__).resolve().parents[1]
 GAIA = REPO / "products/gaia_dr4_m35.fits"
 PROPOSALS = {
-    "8469": dict(raw="data/ofad_calibration/raw/proposal_8469/mastDownload/HST", dva=False),
+    "8469": dict(raw="data/ofad_calibration/raw/proposal_8469/mastDownload/HST", dva=True),
     "8897": dict(raw="data/ofad_calibration/raw/proposal_8897/mastDownload/HST", dva=True),
     "10010": dict(raw="data/ofad_calibration/raw/proposal_10010/mastDownload/HST", dva=True),
     "10386": dict(raw="data/ofad_calibration/raw/proposal_10386/mastDownload/HST", dva=True),
+    # monitoring that closes the 2002.3-2003.86 gap
+    "8832": dict(raw="data/m35_ltstab/proposal_8832/mastDownload/HST", dva=True),
+    "9602": dict(raw="data/m35_ltstab/proposal_9602/mastDownload/HST", dva=True),
     # LTSTAB monitoring of the same field to 2008.7 (before the 2008 FGS1r AMA
     # adjustment), so later science epochs stay inside the fitted SSE support
     "10756": dict(raw="data/ofad_calibration/raw/proposal_10756/mastDownload/HST", dva=True),
@@ -51,16 +53,20 @@ PROPOSALS = {
 
 def prep_proposal(name: str, cache: Path) -> fd.FitDataset:
     """Accepted per-proposal recipe (RUWE cut + 4-sigma clip under drift=2)."""
-    f = cache / f"ds_{name}.npz"
+    info = PROPOSALS[name]
+    f = cache / f"ds_{name}{'_dva' if info['dva'] else ''}.npz"
     if f.is_file():
         return fd.FitDataset.load(f)
-    info = PROPOSALS[name]
     gaia = cm.load_gaia_catalog(GAIA)
     raw = REPO / info["raw"]
     pass1 = cm.crossmatch_directory(raw, gaia)
     pass2 = cm.crossmatch_directory(raw, gaia, offset_xy=cm.alignment_offset(pass1))
     ds = fd.build_fit_dataset(pass2, gaia, apply_dva=info["dva"])
     ds.use &= fd.reference_ok(ds, 1.4)
+    # same guard as science.reduce_field: a star missing from the catalogue is otherwise
+    # matched to a neighbour (8832's M43, 8" off), and an outlier that large disables the
+    # clip for its whole proposal
+    ds.use &= np.array([x.matched_sep is None or x.matched_sep <= 5.0 for x in pass2])
     ds.use = fd.clip_outliers(ds, nsigma=4.0, drift=2).copy()
     cache.mkdir(parents=True, exist_ok=True)
     ds.save(f)
@@ -171,7 +177,7 @@ def main() -> None:
         n_stars=np.int64(joint.n_stars),
         fit_rms_mas=np.asarray(fit.rms_mas),
         built=str(date.today()),
-        apply_dva="8469:False, others:True",
+        apply_dva="all True" if all(p["dva"] for p in PROPOSALS.values()) else "mixed",
         proposals=np.array(sorted(PROPOSALS)),
         gaia_release="DR4",
         # ML GP hyperparameters of the SSE time series (picklefgs.sse_gp)

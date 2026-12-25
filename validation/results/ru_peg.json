@@ -4,145 +4,90 @@
  "targnames": [
   "RUPEG"
  ],
- "n_exposures": 141,
- "n_ref_used": 90,
- "n_normal_points": 6,
- "plate_rms_mas": [
-  1.1529575942651054,
-  1.4712399993815504
+ "model": "fgs1r_model.npz",
+ "n_epochs": 6,
+ "n_ref_stars": 4,
+ "n_roll_families": 2,
+ "jyear": [
+  2001.94,
+  2002.949
  ],
- "n_clip": 0,
- "gates": "on",
- "loose_reduction": false,
- "gate1_flagged": 0,
- "gate1_weak_visits": [],
- "gate2_dropped": [],
- "wedge": "none",
- "rv_kms": 0.0,
- "drift": 1,
- "clip_nsigma": 5.0,
- "tmin_jyear": 2000.85,
- "epoch_jyear": 2002.4391413887931,
- "pi_mas": 3.441115886473602,
- "sigma_mas": 0.3665864782805975,
- "chi2red": 2.257239948723916,
- "pmra_ref_epoch": -9.579466985580558,
- "pmdec_ref_epoch": 0.34389163086696006,
- "sigma_pmra": 0.8695469075783254,
- "sigma_pmdec": 1.026552760935657,
+ "pi_mas": 3.6515159869807996,
+ "sigma_mas": 0.9213739166227214,
+ "chi2red": 0.5889638284838029,
  "gaia_plx": 3.666431656337524,
  "gaia_sig": 0.009535655379295349,
  "gaia_ruwe": 1.3687611818313599,
+ "gaia_solution": "all_source_astrometry",
  "gaia_g": 12.486184120178223,
+ "z_gaia": -0.016187641460776208,
  "pi_pub": 3.55,
  "sig_pub": 0.26,
  "bibcode": "2004AJ....127..460H",
- "pubs": [
-  {
-   "pi": 3.55,
-   "sig": 0.26,
-   "bib": "2004AJ....127..460H",
-   "instr": "?"
-  }
- ],
- "note": "",
- "z_gaia": -0.6144241391830045,
- "z_pub": -0.24227258089333195,
- "latcol": {
-  "applied": "none",
-  "target_bp_rp": 1.055,
-  "pivot_mag": 0.856
+ "wedge": false,
+ "mislocks": [],
+ "rejected_orbits": [],
+ "hyper": {
+  "ref_x": 1.055,
+  "ref_y": 1.557,
+  "tgt_x": 1.381,
+  "tgt_y": 1.943,
+  "scale": 0.22,
+  "plus": 0.519,
+  "cross": 1.142,
+  "curve": 0.406,
+  "static": 0.339,
+  "visit_x": 1.606,
+  "visit_y": 0.657
  },
- "family_spread_mas": 1.1356744415351727,
- "ref_stars": [
-  {
-   "source_id": 2727971881332207872,
-   "g": 8.170711517333984,
-   "ruwe": 0.9860298037528992,
-   "plx": 2.876250810485806,
+ "reference_offsets": {
+  "2727971881332207872": {
    "offset_mas": [
-    0.33654900715163194,
-    -0.2228388420491001
+    0.46,
+    0.18
    ],
-   "offset_sig": [
-    1.6712696183054734,
-    1.6744538290834767
+   "sigma_mas": [
+    1.28,
+    1.4
    ]
   },
-  {
-   "source_id": 2727974733190294400,
-   "g": 14.277888298034668,
-   "ruwe": 1.192720890045166,
-   "plx": 0.4672352163971587,
+  "2727974733190294400": {
    "offset_mas": [
-    0.1035404434190923,
-    -0.06596297373562265
+    -0.53,
+    -0.44
    ],
-   "offset_sig": [
-    1.9724935953633906,
-    1.9727376396736342
+   "sigma_mas": [
+    1.35,
+    1.58
    ]
   },
-  {
-   "source_id": 2727974836269503360,
-   "g": 14.36644172668457,
-   "ruwe": 1.0613852739334106,
-   "plx": 0.9324440843393547,
+  "2727974836269503360": {
    "offset_mas": [
-    -0.4973265989924869,
-    0.3288884908663192
+    -0.45,
+    0.63
    ],
-   "offset_sig": [
-    1.1970266299199561,
-    1.2064345184628302
+   "sigma_mas": [
+    1.2,
+    1.16
    ]
   },
-  {
-   "source_id": 2727981051086384768,
-   "g": 13.318696975708008,
-   "ruwe": 0.9743059277534485,
-   "plx": 1.8236450529813033,
+  "2727981051086384768": {
    "offset_mas": [
-    0.05723711454663771,
-    -0.04008665362675856
+    0.53,
+    -0.37
    ],
-   "offset_sig": [
-    1.9924856491755054,
-    1.992553773953631
+   "sigma_mas": [
+    1.69,
+    1.22
    ]
   }
- ],
- "n_ref_stars": 4,
- "mixture": {
-  "recipe": "lockfold",
-  "pi_mas": 3.441115886473602,
-  "sigma_mas": 0.3665864782805975,
-  "chi2red": 2.257239948723916,
-  "n_normal_points": 6,
-  "n_ref_used_fold": 90,
-  "n_ref_lock_rows": 0,
-  "n_flipped_orbits": 0,
-  "anchored": true,
-  "lock_orbits": [],
-  "clusters": [],
-  "n_ref_group_flips": 0,
-  "ref_groups": [],
-  "plate_rms_fold_mas": [
-   1.1529575942651054,
-   1.4712399993815504
-  ],
-  "plate_rms_mixture_mas": [
-   1.1529575942651054,
-   1.4712399993815504
-  ],
-  "z_gaia": -0.6144241391830045,
-  "z_pub": -0.24227258089333195,
-  "converged": true
  },
- "accelerating_references": [],
- "fgs1r_model": {
-  "file": "fgs1r_model.npz",
-  "sse_mode": "gp",
-  "sse_propagate": true
+ "implausible": "",
+ "info": {
+  "recipe": "standard",
+  "plate_shape_file": "fgs1r_plate_shape.json",
+  "plate_shape_sha256": "6b6024e2597b11dba922e0263333910d514913fd32458559765828c1a0b05eba",
+  "target_jitter_mas": 0.0,
+  "loose_refs": "none"
  }
 }

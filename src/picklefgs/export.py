@@ -453,7 +453,22 @@ def build_epoch_astrometry(
     if getattr(npts, "cov_sse", None) is not None:
         sse_sig = np.sqrt(np.diagonal(T @ npts.cov_sse @ T.T / MAS**2)).reshape(-1, 2)
 
-    if so is not None:
+    joint = getattr(field, "joint", None)
+    if joint is not None:
+        # joint plate solve (picklefgs.jointplates): the same factorization, with
+        # the star offsets' regression design computed by the solver
+        sdd = joint.offset_cov
+        cov_cond_id = cov_marg_id - joint.design @ sdd @ joint.design.T
+        if np.linalg.eigvalsh(cov_cond_id)[0] <= 0.0:
+            raise AssertionError("joint-solve conditional covariance is not positive definite")
+        cov_cond = T @ cov_cond_id @ T.T / MAS**2
+        offset_design = T @ joint.design
+        offset_mean = joint.offset_mas.ravel().astype(float)
+        offset_cov = sdd / MAS**2
+        offset_source_id = joint.offset_source_id
+        offset_kind = np.array(["star"] * offset_source_id.size)
+        offset_prior = float(so.prior_mas)
+    elif so is not None:
         npl2 = 2 * so.npl
         B = npts.design
         Bp, Bd = B[:, :npl2], B[:, npl2:]
@@ -568,13 +583,15 @@ def build_epoch_astrometry(
     # target_normal_points: np.unique of the orbit index)
     idx = np.flatnonzero(rows)
     det = np.empty((m, 2))
-    for j, o in enumerate(np.unique(ds.orbit[rows])):
+    for j, o in enumerate(np.unique(ds.orbit[rows]) if joint is None else joint.orbit_index):
         s = ds.orbit[idx] == o
         det[j] = float(np.mean(ds.x[idx][s])), float(np.mean(ds.y[idx][s]))
 
     # reference-star table (per star: exclude ref-lock nuisance pairs)
     uniq_sid = (
-        so.source_id.astype(np.int64)
+        joint.offset_source_id
+        if joint is not None
+        else so.source_id.astype(np.int64)
         if so is not None
         else np.unique(ds.source_id[field.role == "ref"]).astype(np.int64)
     )
@@ -810,6 +827,15 @@ def write_product(prod: EpochAstrometry, path) -> None:
         ("gaia_file", "GAIAFIL"),
         ("gaia_sha256", "GAIASHA"),
         ("raw_dir", "RAWDIR"),
+        ("recipe", "RECIPE"),
+        ("target_jitter_mas", "TGTJIT"),
+        ("plate_shape_file", "PLSHFIL"),
+        ("plate_shape_sha256", "PLSHSHA"),
+        ("loose_refs", "LOOSEREF"),
+        ("wide_refs", "WIDEREF"),
+        ("accelerating_refs", "ACCREF"),
+        ("unvetted_refs", "UNVETREF"),
+        ("suspect", "SUSPECT"),
         ("created_utc", "DATE-OBS"),
     ):
         if key in prod.meta and prod.meta[key] is not None:

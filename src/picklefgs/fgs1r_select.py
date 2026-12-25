@@ -15,10 +15,13 @@ from __future__ import annotations
 
 import dataclasses
 import hashlib
+import json
 import os
 from pathlib import Path
 
 MODEL = Path(__file__).resolve().parents[2] / "products/fgs1r_model.npz"
+PLATE_SHAPE = MODEL.with_name("fgs1r_plate_shape.json")  #: scripts/plate_shape.py
+VETTING = MODEL.with_name("reference_vetting.json")  #: scripts/vet_references.py
 MODES = ("trend", "interp", "smooth", "gp")
 DEFAULT_MODE = "gp"
 
@@ -32,6 +35,19 @@ def sse_mode() -> str:
 
 def path() -> Path:
     return MODEL
+
+
+def sha256(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def plate_shape_path() -> Path:
+    """Scale and shear trend measured with the current model.  They are a gauge of the
+    polynomial fit, so a file made for another model is refused."""
+    made_for = json.loads(PLATE_SHAPE.read_text())["model_sha256"]
+    if made_for != sha256(path()):
+        raise ValueError(f"{PLATE_SHAPE.name} belongs to another model: run scripts/plate_shape.py")
+    return PLATE_SHAPE
 
 
 def propagate() -> bool:
@@ -56,7 +72,7 @@ def label() -> str:
 
 def model_hash() -> str:
     """First 8 hex digits of the model file's SHA-256."""
-    return hashlib.sha256(path().read_bytes()).hexdigest()[:8]
+    return sha256(path())[:8]
 
 
 def tag() -> str:

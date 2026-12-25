@@ -1169,6 +1169,10 @@ class ScienceField:
     #: (the fitted-reference mean color unless overridden); the fitted
     #: (Lx, Ly) live in ``star_offsets.color_coef_mas``.
     color_pivot: float | None = None
+    #: joint plate solve (:func:`picklefgs.jointplates.solve_joint_plates`), or
+    #: None.  When present it replaces the per-orbit plates for the target:
+    #: :func:`target_normal_points` returns its positions and covariance.
+    joint: object | None = None
 
 
 def reduce_field(
@@ -1188,6 +1192,7 @@ def reduce_field(
     color: str | None = None,
     color_pivot: float | None = None,
     color_prior: tuple | None = None,
+    keep_pairs: bool = False,
 ) -> ScienceField:
     """Solve the science-field plates from the Gaia references (module docstring).
 
@@ -1221,7 +1226,8 @@ def reduce_field(
     on their systemic motion with a wider offset prior
     (:func:`picklefgs.crossmatch.wide_priors`).  Accelerating and environment
     solutions are dropped, and so is any star in a close pair
-    (:func:`picklefgs.crossmatch.close_pairs`).  Unresolved binaries pass hand-selected reference lists
+    (:func:`picklefgs.crossmatch.close_pairs`) unless ``keep_pairs``: the joint solve
+    (:mod:`picklefgs.jointplates`) uses those with a loose position.  Unresolved binaries pass hand-selected reference lists
     (measured: a RUWE-14.2 and a RUWE-2.2 star among zeta Gem's five refs,
     with per-star residual offsets up to ~3.5 mas from their corrupted
     catalog-to-epoch propagation).  None keeps everything -- for very sparse
@@ -1329,7 +1335,7 @@ def reduce_field(
                           "reference rule cannot run (refetch with the DR4 extra columns)",
                           stacklevel=2)
         if g_ruwe is not None:
-            paired = close_pairs(gaia)
+            paired = np.zeros(len(g_ruwe), bool) if keep_pairs else close_pairs(gaia)
 
             def _ruwe_ok(r: MatchRecord) -> bool:
                 idx = r.matched_index if r.matched_index is not None else r.nn_index
@@ -1707,6 +1713,10 @@ def target_normal_points(field: ScienceField, rows: np.ndarray | None = None) ->
     ds = field.ds
     if rows is None:
         rows = field.role == "target"
+    if getattr(field, "joint", None) is not None:
+        if not np.array_equal(rows, field.role == "target"):
+            raise ValueError("a joint plate solve provides normal points for the target rows only")
+        return _joint_normal_points(field)
     idx = np.flatnonzero(rows)
     xi_h, eta_h, _, _ = propagate_rows(field, rows)
     white2, lev2 = _error_components(field, rows)
@@ -1774,6 +1784,30 @@ def target_normal_points(field: ScienceField, rows: np.ndarray | None = None) ->
         design=design_b,
         cov_sse=cov_sse,
     )
+
+
+def _joint_normal_points(field: ScienceField) -> NormalPoints:
+    """Normal points of a field solved by :mod:`picklefgs.jointplates`.
+
+    ``design`` stays None: its layout is that of the per-orbit plate solve.  The
+    export reads the star-offset factorization from ``field.joint`` instead."""
+    ds, jp = field.ds, field.joint
+    first, t, n, f5 = [], [], [], []
+    for o in jp.orbit_index:
+        i = np.flatnonzero((ds.orbit == o) & (field.role == "target"))
+        nd = field.filter[i] == ATTENUATOR_FILTER
+        if nd.any() != nd.all():
+            raise ValueError("mixed-filter target exposures within one orbit")
+        first.append(i[0])
+        t.append(ds.time_mjd_utc[i].mean())
+        n.append(i.size)
+        f5.append(bool(nd[0]))
+    k = np.asarray(first)
+    return NormalPoints(
+        time_mjd_utc=np.asarray(t), xi=jp.xi, sig=np.sqrt(np.diagonal(jp.cov)).reshape(-1, 2),
+        ra_v1=field.ra_v1[k], dec_v1=field.dec_v1[k], roll_v3=field.roll_v3[k],
+        fgs=ds.fgs[k].astype(int), is_f5nd=np.asarray(f5), orbit_id=ds.orbit_id[k],
+        n_exp=np.asarray(n, dtype=int), cov=jp.cov, cov_sse=jp.cov_sse)
 
 
 def wedge_witness(field: ScienceField):
