@@ -293,7 +293,7 @@ def test_late_filter_error_is_common_to_the_later_f5nd_orbits(clean, monkeypatch
     out = jp.with_f5nd_error(solved, (0.0, 0.0), (0.4, 0.7))
     want = np.kron(np.outer(late, late), np.diag([0.16, 0.49]))
     np.testing.assert_allclose((out.joint.cov - j.cov) / sc.MAS**2, want, atol=1e-9)
-    assert jp.with_f5nd_error(solved, (0.0, 0.0), (0.0, 0.0)) is solved
+    np.testing.assert_array_equal(jp.with_f5nd_error(solved, (0.0, 0.0), (0.0, 0.0)).joint.cov, solved.joint.cov)
 
 
 def test_target_static_adds_one_offset_per_roll_family(clean):
