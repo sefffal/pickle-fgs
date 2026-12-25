@@ -76,6 +76,8 @@ def why_not(d: dict) -> str | None:
         return "not a single-star solution in Gaia DR4"
     if d["gaia_ruwe"] > RUWE_MAX:
         return f"Gaia DR4 RUWE {d['gaia_ruwe']:.2f} > {RUWE_MAX}"
+    if not d["parallax_measured"]:
+        return "too few epochs for a parallax"
     return "a reference star does not repeat" if d["implausible"] else None
 
 

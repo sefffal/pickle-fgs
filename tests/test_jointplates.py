@@ -229,6 +229,73 @@ def test_plate_shape_prior_follows_its_own_epoch(clean):
     np.testing.assert_allclose(j.cov, flat.cov, rtol=0.1, atol=1e-8)
 
 
+def _realigned(field, jyear):
+    """The field's model with an era boundary at ``jyear`` and the same terms on both sides."""
+    m = field.model
+    return dataclasses.replace(field, model=dataclasses.replace(
+        m, coeffs=np.stack([m.coeffs, m.coeffs]), ofad_era_bounds_jyear=np.array([1998.0, jyear, 2030.0])))
+
+
+def _orbit_jyear(field):
+    return jp._jyear([field.ds.time_mjd_utc[field.ds.orbit == o].mean() for o in np.unique(field.ds.orbit)])
+
+
+def test_no_roll_family_spans_a_realignment():
+    """The same roll before and after: two families, each with the plate shape of its era."""
+    field, _, _ = _synth()
+    t = np.sort(_orbit_jyear(field))
+    cut = 0.5 * (t[t.size // 2 - 1] + t[t.size // 2])
+    assert np.array_equal(jp.field_families(field), jp.roll_families(field.roll_v3))
+    lab, late = jp.field_families(_realigned(field, cut)), jp._jyear(field.ds.time_mjd_utc) > cut
+    assert not set(lab[late]) & set(lab[~late])
+    for side in (late, ~late):
+        assert len(set(lab[side])) == len(set(field.roll_v3[side]))
+
+    ps = jp.PlateShape(np.zeros(3), np.full(3, 0.3), until_jyear=cut,
+                       later=jp.PlateShape(np.array([300.0, -200.0, 100.0]), np.full(3, 1.3)))
+    np.testing.assert_array_equal(ps.at([cut - 1, cut, cut + 1])[:, 0], [0.0, 300.0, 300.0])
+    np.testing.assert_array_equal(ps.sd_at([cut - 1, cut + 1])[:, 1], [0.3, 1.3])
+    # a field whose plate really jumps by that much solves as well as one that does not
+    ds, moved = field.ds, _realigned(field, cut)
+    for o in np.unique(ds.orbit[late]):
+        i = np.flatnonzero((ds.orbit == o) & (field.role == "ref"))
+        k = np.flatnonzero((ds.orbit == o) & (field.role == "target"))
+        ux, uy = ds.x[i] - ds.x[k].mean(), ds.y[i] - ds.y[k].mean()
+        ds.xi[i] += (100.0 * ux + 100.0 * uy) / 1e5
+        ds.eta[i] += (100.0 * ux + 500.0 * uy) / 1e5
+    _, j = jp.solve_joint_plates(moved, star_offset_prior_mas=1.0, plate_shape=ps)
+    flat = jp.PlateShape(np.zeros(3), np.full(3, 0.3), until_jyear=cut, later=jp.PlateShape(np.zeros(3), np.full(3, 1.3)))
+    _, ref = jp.solve_joint_plates(_realigned(_synth()[0], cut), star_offset_prior_mas=1.0, plate_shape=flat)
+    assert np.abs(j.xi - ref.xi).max() / sc.MAS < 0.5
+    assert not j.rejected_orbits and not j.bad_rows.size
+
+
+def test_orbits_that_cannot_fix_a_plate_are_named():
+    """Two stars, or none, cannot; one such orbit must not cost the whole field."""
+    ds = _synth()[0].ds
+    ids = np.unique(ds.orbit_id)
+    assert sc._thin_orbits(ds, drift=1) == []
+    ref = np.flatnonzero(ds.use & (ds.orbit_id == ids[2]))
+    ds.use[ref[~np.isin(ds.source_id[ref], np.unique(ds.source_id[ref])[:2])]] = False
+    ds.use[ds.orbit_id == ids[5]] = False
+    assert sc._thin_orbits(ds, drift=1) == [str(ids[2]), str(ids[5])]
+
+
+def test_late_filter_error_is_common_to_the_later_f5nd_orbits(clean, monkeypatch):
+    from picklefgs import fgs1r_select
+
+    solved, j = clean[3], clean[4]
+    npts = sc.target_normal_points(solved)
+    t = jp._jyear(npts.time_mjd_utc)
+    monkeypatch.setattr(fgs1r_select, "REALIGNMENT_JYEAR", float(np.median(t)))
+    late = (npts.is_f5nd & (t >= np.median(t))).astype(float)
+    assert 0 < late.sum() < late.size
+    out = jp.with_late_f5nd_error(solved, (0.4, 0.7))
+    want = np.kron(np.outer(late, late), np.diag([0.16, 0.49]))
+    np.testing.assert_allclose((out.joint.cov - j.cov) / sc.MAS**2, want, atol=1e-9)
+    assert jp.with_late_f5nd_error(solved, (0.0, 0.0)) is solved
+
+
 def test_target_static_adds_one_offset_per_roll_family(clean):
     field, _, _ = _synth()
     a = jp.solve_joint_plates(field, star_offset_prior_mas=1.0)[1]

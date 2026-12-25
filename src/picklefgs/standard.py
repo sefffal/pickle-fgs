@@ -17,9 +17,9 @@ from pathlib import Path
 import numpy as np
 
 from . import export, fgs1r_select, jointplates, science
-from .crossfilter import WedgeModel
+from .crossfilter import LATE_WEDGE_SD_MAS, WedgeModel
 from .crossmatch import admit_accelerating, catalog_epoch, crossmatch_exposure
-from .latcol import LatColModel
+from .latcol import LATE_SLOPE_SD_MAS_PER_MAG, LatColModel
 
 PRODUCTS = Path(__file__).resolve().parents[2] / "products"
 WEDGE = PRODUCTS / "fgs1r_crossfilter_wedge_v1.npz"
@@ -27,6 +27,7 @@ LATCOL = PRODUCTS / "fgs1r_latcol.npz"
 ACCELERATION = PRODUCTS / "gaia_dr4_acceleration.fits"
 RUWE_MAX = 2.5
 OFFSET_PRIOR_MAS = 2.0
+SIGMA_GATE_ARCSEC = 1e-3  #: largest standard error of an exposure's median position
 MIN_REF_STARS = 3  #: reference stars that fix a linear plate
 
 
@@ -97,23 +98,37 @@ def reduce_target(exposures, gaia: dict, truth: dict, *, rv_kms: float = 0.0, bp
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         field = science.reduce_field(exposures, gaia, model, drift=1, ruwe_max=RUWE_MAX, clip_nsigma=None,
-                                     star_offset_prior_mas=OFFSET_PRIOR_MAS, keep_pairs=True)
+                                     star_offset_prior_mas=OFFSET_PRIOR_MAS, keep_pairs=True,
+                                     sigma_gate_arcsec=SIGMA_GATE_ARCSEC,
+                                     drop_thin_orbits=True)
     if len(drop_refs):
         gone = np.isin(field.ds.source_id, [int(s) for s in drop_refs]) & (field.role == "ref")
         if not gone.any():
             raise ValueError(f"drop_refs: none of {list(drop_refs)} is a reference of this field")
         field = dataclasses.replace(field, ds=dataclasses.replace(field.ds, use=field.ds.use & ~gone))
+    # guiding was lost: the target drifts during the exposure.  Healthy exposures scatter
+    # by 0.05-0.6 mas from G 3 to 16.  References pass the same gate in reduce_field.
+    ds = field.ds
+    lost = (field.role == "target") & (np.maximum(ds.sigma_x, ds.sigma_y) > SIGMA_GATE_ARCSEC)
+    if lost.any():
+        field = dataclasses.replace(field, role=np.where(lost, "target_rej", field.role.astype("<U16")))
     target = field.role == "target"
     if not target.any():
         raise ValueError("no target exposure survived the reduction")
     f5nd = bool((field.filter[target] == science.ATTENUATOR_FILTER).any())
     wedge = WedgeModel.load(WEDGE) if f5nd else None
     lateral = LatColModel.load(LATCOL) if f5nd and np.isfinite(bp_rp) else None
+    late = np.hypot(LATE_WEDGE_SD_MAS, LATE_SLOPE_SD_MAS_PER_MAG * (bp_rp - lateral.pivot_mag) if lateral else 0.0)
     field, joint, info = jointplates.solve_standard(
         field, wedge="model" if f5nd else "none", wedge_model=wedge, rv_kms=rv_kms, max_bad=max_bad, vetting=vetting,
-        star_priors={int(s): v for s, v in (star_priors or {}).items()}, target_jitter_mas=target_jitter_mas)
+        star_priors={int(s): v for s, v in (star_priors or {}).items()}, target_jitter_mas=target_jitter_mas,
+        late_f5nd_sd_mas=late)
     if len(drop_refs):
         info["excluded_refs"] = ",".join(map(str, drop_refs))
+    if lost.any():
+        info["lost_lock"] = ",".join(str(r) for r in ds.rootname[lost])
+    if field.thin_orbits:
+        info["thin_orbits"] = ",".join(field.thin_orbits)
     if n_mixed:
         info["mixed_filter_dropped"] = n_mixed
     if accelerating:

@@ -37,9 +37,7 @@ def test_known_mislocks_are_found():
 
 @pytest.mark.skipif(not rf.raw_dir("ru_peg").is_dir(), reason="needs the raw RU Peg files")
 def test_ru_peg_from_raw_files(tmp_path):
-    cfg = rf.load_config()
-    entry = next(e for e in cfg["entries"] if e["field"] == "ru_peg")
-    red, row, _ = rf.reduce_entry(entry, cfg)
+    red, row = rf.reduce_entry(rf.load_targets()["ru_peg"])
     export.write_product(red.product, tmp_path / "p.fits")
     fit = export.refit_from_product(export.read_product(tmp_path / "p.fits"))
     want = _results()["ru_peg"]
@@ -68,13 +66,43 @@ def test_one_target_filter_per_orbit():
 
 @pytest.mark.skipif(not rf.raw_dir("ru_peg").is_dir(), reason="needs the raw RU Peg files")
 def test_settings_are_applied_and_recorded():
-    cfg = rf.load_config()
-    entry = next(e for e in cfg["entries"] if e["field"] == "ru_peg")
-    base = rf.reduce_entry(entry, cfg)[0]
+    entry = rf.load_targets()["ru_peg"]
+    base = rf.reduce_entry(entry)[0]
     star = int(base.joint.offset_source_id[0])
-    red = rf.reduce_entry(dict(entry, settings=dict(drop_refs=[star], target_jitter_mas=1.5, why="test")), cfg)[0]
+    red = rf.reduce_entry(dict(entry, settings=dict(drop_refs=[star], target_jitter_mas=1.5, why="test")))[0]
     assert star not in red.joint.offset_source_id
     m = red.product.meta
     assert m["excluded_refs"] == str(star) and m["target_jitter_mas"] == 1.5 and m["target_jitter_from"] == "fixed"
     with pytest.raises(ValueError, match="none of"):
-        rf.reduce_entry(dict(entry, settings=dict(drop_refs=[1])), cfg)
+        rf.reduce_entry(dict(entry, settings=dict(drop_refs=[1])))
+
+
+@pytest.mark.skipif(not rf.raw_dir("ru_peg").is_dir(), reason="needs the raw RU Peg files")
+def test_a_companions_orbit_does_not_inflate_the_errors(monkeypatch):
+    """The target moves by 30 mas between seasons: a parallax-only fit fails, the errors stay."""
+    from picklefgs import science
+
+    target = rf.load_targets()["ru_peg"]
+    base = rf.reduce_entry(target)[0].product
+    real = science._dataset_from_medians
+
+    def moved(exposures, apply_dva):
+        ds = real(exposures, apply_dva)
+        ds.x += 0.03 * np.sin(2 * np.pi * (ds.time_mjd_utc - 52000.0) / 211.0)
+        return ds
+    monkeypatch.setattr(science, "_dataset_from_medians", moved)
+    red = rf.reduce_entry(target)[0].product
+    assert red.meta["chi2red_5p"] > 3 * max(1.0, base.meta["chi2red_5p"]) and red.meta["sigma_inflation"] == 1.0
+    # motion within a season is jitter by definition, and that is all that is added
+    more = red.meta["target_jitter_mas"] ** 2 - base.meta["target_jitter_mas"] ** 2
+    np.testing.assert_allclose(np.diag(red.cov_marg) - np.diag(base.cov_marg), more, atol=0.05)
+
+
+@pytest.mark.skipif(not rf.raw_dir("ru_peg").is_dir(), reason="needs the raw RU Peg files")
+def test_two_epochs_give_positions_but_no_parallax():
+    target = rf.load_targets()["ru_peg"]
+    base = rf.reduce_entry(target)[0].product
+    late = [str(o) for o in base.orbit_id[2:]]
+    p = rf.reduce_entry(dict(target, settings=dict(drop_exposures=late)))[0].product
+    assert len(p.orbit_id) == 2 and not p.meta["plx_measured"] and p.meta["plx_check_sigma"] == 1000.0
+    assert np.isfinite(p.dxy_mas).all() and np.sqrt(np.diag(p.cov_marg)).max() < 10.0

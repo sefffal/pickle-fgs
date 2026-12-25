@@ -417,18 +417,22 @@ def crossmatch_directory(
     gaia: dict[str, np.ndarray],
     min_samples: int = MIN_FINELOCK,
     offset_xy: tuple[float, float] = (0.0, 0.0),
+    accept=None,
 ) -> list[MatchRecord]:
     """Cross-match every observation under a MAST download tree.
 
     ``raw_dir`` holds one folder per rootname (MAST layout); the astrometer
     file of each observation is used.  Observations with fewer than
     ``min_samples`` usable FineLock samples are skipped.  For ``offset_xy``
-    see :func:`crossmatch_exposure` (two-pass matching).
+    see :func:`crossmatch_exposure` (two-pass matching).  ``accept``: optional test of
+    the astrometer file (an :class:`picklefgs.io.FgsFile`); others are skipped.
     """
     raw_dir = Path(raw_dir)
     records = []
     for sub in sorted(p for p in raw_dir.iterdir() if p.is_dir() and not p.name.startswith(".")):
         obs = io.read_observation(sub)
+        if accept is not None and not accept(obs.astrometer):
+            continue
         med = finelock_median(obs.astrometer, min_samples)
         if med is not None:
             records.append(crossmatch_exposure(med, gaia, offset_xy))

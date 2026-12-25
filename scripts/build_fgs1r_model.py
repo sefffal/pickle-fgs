@@ -1,16 +1,17 @@
-"""Export the frozen FGS1r instrument model from the M35 joint fit.
+"""Export the frozen FGS1r instrument model from the M35 joint fits.
 
-Runs the nine-proposal joint solve (shared OFAD + per-LTSTAB-epoch
-delta-rho_A/delta-kappa_A + per-orbit quadratic drift; tests/test_multiproposal.py)
-and saves the pieces a *science-field* reduction consumes with the calibration
-held fixed (spec/03 §7, spec/06 §4):
+One joint solve on each side of the January 2009 realignment
+(picklefgs.fgs1r_select.REALIGNMENT_JYEAR): shared OFAD + per-epoch
+delta-rho_A/delta-kappa_A + per-orbit quadratic drift (tests/test_multiproposal.py).
+Saves the pieces a *science-field* reduction consumes with the calibration held fixed
+(spec/03 §7, spec/06 §4), each with a leading or indexed era:
 
-* the 13x2 OFAD polynomial coefficients (+ rnorm);
-* the per-epoch SSE offsets with their epochs, and the linear secular trend
-  used to evaluate delta-rho_A/delta-kappa_A at an arbitrary science epoch;
+* the 2x13 OFAD polynomial coefficients (+ rnorm);
+* the per-epoch SSE offsets with their epochs, and the Gaussian-process
+  hyperparameters used to evaluate them at an arbitrary science epoch;
 * per-proposal white floors (sigma_sys_grouped) and held-out star-level terms
-  (sigma_star) -- the error-model inputs for science-era (2003-2005) data;
-* provenance (counts, CV, date).
+  (sigma_star) -- the error-model inputs;
+* provenance (counts, held-out errors, date).
 
 Run from the repo root with the M35 raw data in place (data/README.md):
 
@@ -27,164 +28,173 @@ from datetime import date
 from pathlib import Path
 
 import numpy as np
+from astropy.time import Time
 
 from picklefgs import crossmatch as cm
 from picklefgs import fitdata as fd
-from picklefgs import sse_gp
-from picklefgs import refframe
+from picklefgs import fgs1r_select, refframe, sse_gp
 
 REPO = Path(__file__).resolve().parents[1]
 GAIA = REPO / "products/gaia_dr4_m35.fits"
-PROPOSALS = {
-    "8469": dict(raw="data/ofad_calibration/raw/proposal_8469/mastDownload/HST", dva=True),
-    "8897": dict(raw="data/ofad_calibration/raw/proposal_8897/mastDownload/HST", dva=True),
-    "10010": dict(raw="data/ofad_calibration/raw/proposal_10010/mastDownload/HST", dva=True),
-    "10386": dict(raw="data/ofad_calibration/raw/proposal_10386/mastDownload/HST", dva=True),
-    # monitoring that closes the 2002.3-2003.86 gap
-    "8832": dict(raw="data/m35_ltstab/proposal_8832/mastDownload/HST", dva=True),
-    "9602": dict(raw="data/m35_ltstab/proposal_9602/mastDownload/HST", dva=True),
-    # LTSTAB monitoring of the same field to 2008.7 (before the 2008 FGS1r AMA
-    # adjustment), so later science epochs stay inside the fitted SSE support
-    "10756": dict(raw="data/ofad_calibration/raw/proposal_10756/mastDownload/HST", dva=True),
-    "11018": dict(raw="data/ofad_calibration/raw/proposal_11018/mastDownload/HST", dva=True),
-    "11842": dict(raw="data/ofad_calibration/raw/proposal_11842/mastDownload/HST", dva=True),
-}
+_OFAD = "data/ofad_calibration/raw/proposal_{}/mastDownload/HST"
+_MONITOR = "data/m35_ltstab/proposal_{}/mastDownload/HST"
+#: distortion calibrations (many pointings within days) and long-term monitoring of M35
+PROPOSALS = {p: d.format(p) for d, ps in (
+    (_OFAD, ("8469", "8897", "10010", "10386", "10756", "11018", "11842")),
+    (_MONITOR, ("8832", "9602", "11870",
+                "11871", "12098", "12382", "12383", "12727", "13174", "13607", "14032", "14354")),
+) for p in ps}
+#: rootname prefixes of the distortion calibrations: one SSE epoch each, not one per orbit
+#: (held-out stars prefer it; docs/calibration.md)
+ONE_EPOCH = ("f6at", "fb8g", "fbec", "fbnu")  # 8469, 11870, 12098, 12383
+ERA_START_JYEAR = 1998.78  # the previous mirror adjustment, 1998 October 12
+ERA_END_JYEAR = 2030.0
+
+
+def usable(f) -> bool:
+    """Calibration exposures only: some of these proposals also observed with another
+    FGS, through the pupil stop, or in Transfer mode."""
+    return f.fgs_no == 1 and f.mode == "POSITION" and f.filter.strip() == "F583W"
 
 
 def prep_proposal(name: str, cache: Path) -> fd.FitDataset:
     """Accepted per-proposal recipe (RUWE cut + 4-sigma clip under drift=2)."""
-    info = PROPOSALS[name]
-    f = cache / f"ds_{name}{'_dva' if info['dva'] else ''}.npz"
+    f = cache / f"ds_{name}_dva.npz"
     if f.is_file():
         return fd.FitDataset.load(f)
     gaia = cm.load_gaia_catalog(GAIA)
-    raw = REPO / info["raw"]
-    pass1 = cm.crossmatch_directory(raw, gaia)
-    pass2 = cm.crossmatch_directory(raw, gaia, offset_xy=cm.alignment_offset(pass1))
-    ds = fd.build_fit_dataset(pass2, gaia, apply_dva=info["dva"])
+    raw = REPO / PROPOSALS[name]
+    pass1 = cm.crossmatch_directory(raw, gaia, accept=usable)
+    pass2 = cm.crossmatch_directory(raw, gaia, offset_xy=cm.alignment_offset(pass1), accept=usable)
+    ds = fd.build_fit_dataset(pass2, gaia, apply_dva=True)
     ds.use &= fd.reference_ok(ds, 1.4)
     # same guard as science.reduce_field: a star missing from the catalogue is otherwise
     # matched to a neighbour (8832's M43, 8" off), and an outlier that large disables the
     # clip for its whole proposal
     ds.use &= np.array([x.matched_sep is None or x.matched_sep <= 5.0 for x in pass2])
-    ds.use = fd.clip_outliers(ds, nsigma=4.0, drift=2).copy()
+    try:
+        ds.use = fd.clip_outliers(ds, nsigma=4.0, drift=2).copy()
+    except ValueError:  # one orbit on too few stars for its own polynomial (2014 on):
+        pass  # nothing to clip against here; the joint fit leaves no residual above 7 mas
     cache.mkdir(parents=True, exist_ok=True)
     ds.save(f)
     return ds
 
 
 def epoch_groups(joint: fd.FitDataset) -> np.ndarray:
-    """Per-LTSTAB-epoch SSE groups (test_multiproposal recipe): 8469's 12
-    orbits are one 5-day epoch; every other orbit is its own epoch."""
-    orbs = np.unique(joint.orbit_id)
-    is8469 = np.array([o.startswith("f6at") for o in orbs])
-    groups = np.empty(len(orbs), dtype=int)
-    groups[is8469] = 0
-    groups[~is8469] = np.arange(1, 1 + int((~is8469).sum()))
-    return groups
+    """SSE epoch of each orbit: a distortion calibration is one, any other orbit its own."""
+    labels = [o[:4] if o.startswith(ONE_EPOCH) else o for o in np.unique(joint.orbit_id)]
+    return np.unique(labels, return_inverse=True)[1]
+
+
+def jyear(ds: fd.FitDataset, rows) -> float:
+    return float(np.mean(refframe.jyear_tdb(Time(ds.time_mjd_utc[rows], format="mjd", scale="utc"))))
+
+
+def star_terms(joint, groups, prop, labels, ssys):
+    """Held-out star-level term per proposal [arcsec] (sigma_star, spec/06 §4), and the
+    held-out rms [mas] and reduced chi2 per axis."""
+    cvx, cvy, sgx, sgy = fd.cross_validate_by_star(
+        joint, drift=2, ss_params=True, ss_groups=groups, errors=True, error_groups=prop)
+    ok = np.isfinite(cvx)
+    out = np.full((labels.size, 2), np.nan)
+    for i, lab in enumerate(labels):
+        sel = ok & (prop == lab)
+        for axis, cv in enumerate((cvx, cvy)):
+            stars = [sel & (joint.star == s) for s in np.unique(joint.star[sel])]
+            stars = [m for m in stars if m.sum() >= 2]
+            if stars:
+                # star-mean variance minus the white-noise share of the mean
+                v = np.var([cv[m].mean() for m in stars]) - ssys[i, axis] ** 2 * np.mean([1.0 / m.sum() for m in stars])
+                out[i, axis] = np.sqrt(max(v, 0.0))
+    rms = [1e3 * np.sqrt(np.mean(c[ok] ** 2)) for c in (cvx, cvy)]
+    chi2 = [np.mean((c[ok] / s[ok]) ** 2) for c, s in ((cvx, sgx), (cvy, sgy))]
+    return out, np.array(rms), np.array(chi2)
+
+
+def epoch_noise(fit, n_groups: int) -> np.ndarray:
+    """Formal error of one epoch's SSE offsets [mdeg], (2,).  Their common part is a
+    gauge of the shared OFAD and is taken out."""
+    c = fit.gram_inv[0][-2 * n_groups:, -2 * n_groups:] * float(np.mean(fit.sigma_fit**2)) * 1e6
+    p = np.eye(n_groups) - 1.0 / n_groups
+    return np.array([np.sqrt(np.median(np.diag(p @ c[a::2, a::2] @ p))) for a in (0, 1)])
+
+
+def solve_era(joint: fd.FitDataset, smooth: bool, skip_cv: bool) -> dict:
+    """The joint solve of one era.  ``smooth``: the SSE offsets drift smoothly between
+    epochs (a Gaussian process with a fitted correlation time); otherwise they follow a
+    quadratic with independent scatter from orbit to orbit."""
+    groups = epoch_groups(joint)
+    print(f"{int(joint.use.sum())} used / {len(joint)} exposures, {joint.n_orbits} orbits, {joint.n_stars} stars")
+    fit = fd.fit_instrument(joint, mask=joint.use, drift=2, ss_params=True, ss_groups=groups)
+    print(f"  fit rms {fit.rms_mas[0]:.2f}/{fit.rms_mas[1]:.2f} mas")
+    orbs, n_grp = np.unique(joint.orbit_id), int(groups.max()) + 1
+    t = np.array([jyear(joint, joint.use & np.isin(joint.orbit_id, orbs[groups == g])) for g in range(n_grp)])
+    ss = np.array([fit.ss[np.flatnonzero(groups == g)[0]] for g in range(n_grp)])  # fit.ss is per orbit
+    o = np.argsort(t)
+    t, ss = t[o], ss[o]
+
+    prop = np.array([r[:4] for r in joint.orbit_id])  # one rootname prefix per proposal
+    labels, ssys, _ = fd.sigma_sys_grouped(fit, joint, prop)
+    sstar, rms, chi2 = np.full((labels.size, 2), np.nan), np.full(2, np.nan), np.full(2, np.nan)
+    if not skip_cv:
+        sstar, rms, chi2 = star_terms(joint, groups, prop, labels, ssys)
+        print(f"  held-out stars: {rms[0]:.2f}/{rms[1]:.2f} mas, chi2red {chi2[0]:.2f}/{chi2[1]:.2f}")
+    for lab, a, b in zip(labels, ssys * 1e3, sstar * 1e3):
+        print(f"  {lab}: floor {a[0]:.2f}/{a[1]:.2f}, star term {b[0]:.2f}/{b[1]:.2f} mas")
+
+    noise = epoch_noise(fit, n_grp)
+    if smooth:
+        hyp = np.stack([sse_gp.fit_hyper(t, ss[:, j] * 1e3) for j in (0, 1)])
+        grid = np.stack([sse_gp.fit_grid(t, ss[:, j] * 1e3) for j in (0, 1)])
+    else:
+        hyp = np.stack([sse_gp.fit_orbit_scatter(t, ss[:, j] * 1e3, noise[j]) for j in (0, 1)])
+        grid = np.zeros((2, sse_gp.ELL_GRID.size, 4))  # one row of weight 1, the rest unused
+        grid[:, 0] = np.column_stack([np.ones(2), hyp])
+    for n, h in zip(("rho", "kappa"), hyp):
+        print(f"  {n}: amplitude {h[0]:.2f} mdeg, correlation time {h[1]:.2g} yr, noise {h[2]:.2f} mdeg")
+    return dict(coeffs=fit.coeffs, rnorm=fit.rnorm, t=t, ss=ss, labels=labels, ssys=ssys, sstar=sstar, hyp=hyp,
+                grid=grid, fit_rms_mas=np.asarray(fit.rms_mas), cv_rms_mas=rms, cv_chi2red=chi2,
+                n=(int(joint.use.sum()), joint.n_orbits, joint.n_stars))
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(REPO / "products/fgs1r_model.npz"))
-    ap.add_argument("--cache", default=str(REPO / "products/cache"))
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--out", type=Path, default=REPO / "products/fgs1r_model.npz")
+    ap.add_argument("--cache", type=Path, default=REPO / "products/cache")
+    ap.add_argument("--without", nargs="*", default=[], help="proposals to leave out (for held-out checks)")
     ap.add_argument("--skip-cv", action="store_true", help="skip the (slow) held-out star-term computation")
     args = ap.parse_args()
-    cache = Path(args.cache)
 
-    parts = [prep_proposal(p, cache) for p in PROPOSALS]
-    joint = fd.concat_datasets(parts)
-    groups = epoch_groups(joint)
-    print(f"joint: {int(joint.use.sum())} used / {len(joint)} exposures, "
-          f"{joint.n_orbits} orbits, {joint.n_stars} stars")
+    boundary, eras = fgs1r_select.REALIGNMENT_JYEAR, ([], [])
+    for p in PROPOSALS:
+        if p not in args.without:
+            ds = prep_proposal(p, args.cache)
+            eras[int(jyear(ds, slice(None)) > boundary)].append(ds)
+    e = []
+    for k, parts in enumerate(eras):
+        print(f"{'after' if k else 'before'} {boundary}: ", end="")
+        e.append(solve_era(fd.concat_datasets(parts), smooth=k == 0, skip_cv=args.skip_cv))
 
-    fit = fd.fit_instrument(joint, mask=joint.use, drift=2, ss_params=True, ss_groups=groups)
-    print(f"fit rms {fit.rms_mas[0]:.2f}/{fit.rms_mas[1]:.2f} mas")
+    def join(key):
+        return np.concatenate([x[key] for x in e])
 
-    # per-SSE-group epochs [TDB jyear] and offsets [deg]
-    orbs = np.unique(joint.orbit_id)
-    n_grp = int(groups.max()) + 1
-    grp_jyear = np.empty(n_grp)
-    grp_ss = np.empty((n_grp, 2))
-    from astropy.time import Time
+    def stack(key):
+        return np.stack([x[key] for x in e])
 
-    for g in range(n_grp):
-        sel = joint.use & np.isin(joint.orbit_id, orbs[groups == g])
-        grp_jyear[g] = float(np.mean(refframe.jyear_tdb(Time(joint.time_mjd_utc[sel], format="mjd", scale="utc"))))
-        # fit.ss is expanded per-orbit; take the group's (identical) first-orbit value
-        grp_ss[g] = fit.ss[int(np.flatnonzero(groups == g)[0])]
-
-    # store the SSE table in epoch order (FrozenModel's interp mode requires a
-    # strictly increasing sse_epoch_jyear; the trend fit is order-independent)
-    o = np.argsort(grp_jyear)
-    grp_jyear, grp_ss = grp_jyear[o], grp_ss[o]
-
-    # linear secular trend of the SSE offsets (deg/yr about the mean epoch)
-    t0 = float(grp_jyear.mean())
-    A = np.stack([np.ones_like(grp_jyear), grp_jyear - t0], axis=1)
-    trend, *_ = np.linalg.lstsq(A, grp_ss, rcond=None)  # (2, 2): rows const/slope
-    resid = grp_ss - A @ trend
-    print(f"SSE trend: drho {trend[1,0]*1e3:+.3f} mdeg/yr, dkappa {trend[1,1]*1e3:+.3f} mdeg/yr, "
-          f"epoch scatter {np.std(resid, axis=0)*1e3} mdeg (t0={t0:.2f})")
-
-    # per-proposal white floors inside the joint model
-    prop = np.array([r[:4] for r in joint.orbit_id])  # f6at/f6iy/f8tk/f9aa-style prefixes
-    labels, ssys, sfit = fd.sigma_sys_grouped(fit, joint, prop)
-    for lab, s in zip(labels, ssys):
-        print(f"  floor {lab}: {s[0]*1e3:.2f}/{s[1]*1e3:.2f} mas")
-
-    # held-out star-level term per proposal (sigma_star, spec/06 §4)
-    sigma_star = np.full((labels.size, 2), np.nan)
-    if not args.skip_cv:
-        cvx, cvy, sgx, sgy = fd.cross_validate_by_star(
-            joint, drift=2, ss_params=True, ss_groups=groups, errors=True, error_groups=prop
-        )
-        ok = np.isfinite(cvx)
-        for i, lab in enumerate(labels):
-            sel = ok & (prop == lab)
-            for axis, cv in enumerate((cvx, cvy)):
-                means, ns = [], []
-                for s in np.unique(joint.star[sel]):
-                    m = sel & (joint.star == s)
-                    if m.sum() >= 2:
-                        means.append(cv[m].mean())
-                        ns.append(m.sum())
-                if not means:
-                    continue
-                # star-mean variance minus the white-noise share of the mean
-                white = ssys[i, axis] ** 2
-                v = np.var(means) - white * np.mean(1.0 / np.asarray(ns))
-                sigma_star[i, axis] = np.sqrt(max(v, 0.0))
-        for lab, s in zip(labels, sigma_star):
-            print(f"  sigma_star {lab}: {s[0]*1e3:.2f}/{s[1]*1e3:.2f} mas")
-
-    out = Path(args.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(
-        out,
-        coeffs=fit.coeffs,
-        rnorm=np.float64(fit.rnorm),
-        sse_epoch_jyear=grp_jyear,
-        sse_offsets_deg=grp_ss,
-        sse_trend_t0_jyear=np.float64(t0),
-        sse_trend_const_deg=trend[0],
-        sse_trend_rate_deg_per_yr=trend[1],
-        floor_labels=labels,
-        sigma_sys_arcsec=ssys,
-        sigma_star_arcsec=sigma_star,
-        n_exposures=np.int64(int(joint.use.sum())),
-        n_orbits=np.int64(joint.n_orbits),
-        n_stars=np.int64(joint.n_stars),
-        fit_rms_mas=np.asarray(fit.rms_mas),
-        built=str(date.today()),
-        apply_dva="all True" if all(p["dva"] for p in PROPOSALS.values()) else "mixed",
-        proposals=np.array(sorted(PROPOSALS)),
-        gaia_release="DR4",
-        # ML GP hyperparameters of the SSE time series (picklefgs.sse_gp)
-        sse_gp_hyp=np.stack([sse_gp.fit_hyper(grp_jyear, grp_ss[:, j] * 1e3) for j in (0, 1)]),
-        sse_gp_grid=np.stack([sse_gp.fit_grid(grp_jyear, grp_ss[:, j] * 1e3) for j in (0, 1)]),
-    )
-    print(f"wrote {out}")
+        args.out, sse_mode="gp",
+        ofad_era_bounds_jyear=np.array([ERA_START_JYEAR, boundary, ERA_END_JYEAR]),
+        coeffs=stack("coeffs"), rnorm=np.float64(e[0]["rnorm"]),
+        sse_epoch_jyear=join("t"), sse_offsets_deg=join("ss"),
+        sse_era_index=np.repeat([0, 1], [x["t"].size for x in e]),
+        sse_gp_hyp=stack("hyp"), sse_gp_grid=stack("grid"),
+        floor_labels=join("labels"), sigma_sys_arcsec=join("ssys"), sigma_star_arcsec=join("sstar"),
+        fit_rms_mas=stack("fit_rms_mas"), cv_rms_mas=stack("cv_rms_mas"), cv_chi2red=stack("cv_chi2red"),
+        n_exposures=[x["n"][0] for x in e], n_orbits=[x["n"][1] for x in e], n_stars=[x["n"][2] for x in e],
+        proposals=np.array(sorted(set(PROPOSALS) - set(args.without))), gaia_release="DR4", apply_dva="all True",
+        built=str(date.today()))
+    print(f"wrote {args.out}")
 
 
 if __name__ == "__main__":

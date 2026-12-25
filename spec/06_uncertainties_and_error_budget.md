@@ -274,6 +274,11 @@ The star-selector offsets between calibration epochs come from a Gaussian proces
 (`picklefgs.sse_gp`). Its posterior covariance is propagated through the plates into every target
 normal point (`science.sse_np_cov`).
 
+After the January 2009 mirror adjustment the offsets have their own model (spec/03 §4.1): a quadratic plus independent
+scatter from orbit to orbit. On fields of six reference stars it contributes ~1.6 mas to one epoch's position in 2009.6–2015 and 2.9 mas
+in 2018.7, against 0.5 mas in 2004.5 (`docs/calibration.md`). Nothing correlates across the adjustment, and visits on its two
+sides are separate roll families: neither the linear plate terms nor the detector-frame star offsets carry over.
+
 ### 4.6 Reference stars that are not single
 
 Stars that Gaia DR4 solves as astrometric binaries stay in the frame with a wider offset prior

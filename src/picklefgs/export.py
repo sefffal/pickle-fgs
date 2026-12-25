@@ -84,7 +84,7 @@ pre-subtracted from the epochs.
 
 Format v3 addendum -- **the OFAD-era flag**.  A frozen
 model with per-era OFAD blocks (:class:`picklefgs.science.FrozenModel`'s
-``ofad_era_bounds_jyear``; FGS3) reduces different parts of a long
+``ofad_era_bounds_jyear``; FGS1r and FGS3) reduces different parts of a long
 arc against *different* distortion solves whose held-out accuracies differ
 (docs/calibration.md).
 Which era an epoch was reduced under is therefore a property of the
@@ -92,7 +92,7 @@ measurement, so the ``EPOCHS`` table gains an ``OFAD_ERA`` integer column
 (primary header ``HASERA``) letting a consumer subset the series by era
 without re-running the pipeline.  It is a **label, not a nuisance**: nothing
 is pre-subtracted and no extra parameter is implied.  Older products and
-single-era (FGS1r) models simply do not carry the column; readers must treat
+single-era models simply do not carry the column; readers must treat
 it as optional.  This is an additive column, not a format bump -- v3 readers
 that ignore it are unaffected.
 
@@ -112,13 +112,16 @@ with the calibration sigma added in quadrature -- identical to what
 ``fit_target_astrometry(latcol_model=...)`` applies internally, so the
 consumer's prior matches the embedded validation fit.
 
-Honest-sigma export contract (rule ii): the shipped measurement covariances
+Error inflation: files made with the joint plate solve (``RECIPE = 'standard'``) are
+not inflated.  Their errors include the scatter measured within seasons, and the
+excess chi2 of a parallax-only fit may be a companion's orbit.  For the per-orbit
+plate solve the shipped measurement covariances
 (``cov_marg``, ``cov_cond``, ``offset_cov``) are inflated by
 ``max(1, chi2red_5p)`` of the embedded validation fit, so any downstream fit
 inherits sigma -> sigma * sqrt(max(1, chi2red)).  The applied factor ships
 as ``INFLCHI2`` (``meta['sigma_inflation']``; absent on pre-contract
 products = uninflated); ``CHI2R5P`` remains the pre-inflation gate
-diagnostic and ``PLXCHKS`` is the rule-(ii) stated sigma.  Calibration
+diagnostic and ``PLXCHKS`` is the stated sigma.  Calibration
 priors (wedge, lock conditioning) are not scaled.
 """
 
@@ -137,6 +140,8 @@ from . import dva, refframe
 from .crossmatch import natural_place, natural_place_parts
 from .science import MAS, ScienceField, fit_target_astrometry, target_normal_points
 
+#: error written for the check parallax of a series that cannot measure one [mas]
+PLX_UNMEASURED_MAS = 1000.0
 FORMAT_NAME = "PICKLEFGS-EPOCHASTROM"
 FORMAT_VERSION = 4  # v4: reference track (RA/DEC/PLX_REF, ROEMER_YR); v3: drift block
 #                     v2: lock-state block; reader accepts v1/v2/v3
@@ -245,7 +250,7 @@ class EpochAstrometry:
     drift_prior_mas_yr: float = DRIFT_PRIOR_MAS_YR
     # OFAD-era flag (format v3 addendum; module docstring): (m,) int
     # index of the frozen model's OFAD era each epoch was reduced under, or
-    # None for a single-era (FGS1r) model.  A label; nothing is subtracted.
+    # None for a single-era model.  A label; nothing is subtracted.
     ofad_era: np.ndarray | None = None
     ofad_era_bounds_jyear: np.ndarray | None = None
     # Reference track (format v4; spec/09 section 2).  The BARYCENTRIC half of
@@ -670,7 +675,7 @@ def build_epoch_astrometry(
             0, era_bounds.size - 2,
         ).astype(np.int32)
 
-    # rule (ii) export contract (validation/error_rules.md): the shipped measurement
+    # export contract (spec/09 section 6): the shipped measurement
     # covariances carry the chi2red-gated inflation sigma -> sigma *
     # sqrt(max(1, chi2red)) of the final validation fit, fixed form,
     # sample-wide.  Applied to every measurement-derived block (epoch
@@ -678,11 +683,23 @@ def build_epoch_astrometry(
     # rule iii's domain, lock conditioning) are NOT scaled.  chi2red_5p
     # stays the pre-inflation gate diagnostic; PLXCHKS is the rule-(ii)
     # stated sigma.
-    infl = float(max(1.0, af.chi2red)) ** 0.5
+    # Not for the joint plate solve: its errors include the scatter measured within
+    # seasons, and what is left over may be the companion the user wants to fit.
+    infl = 1.0 if joint is not None else float(max(1.0, af.chi2red)) ** 0.5
     cov_marg = cov_marg * infl**2
     if cov_cond is not None:
         cov_cond = cov_cond * infl**2
     offset_cov = offset_cov * infl**2
+
+    # a series too short for a parallax: say so instead of quoting the numerical noise
+    plx_sigma = float(np.sqrt(af.cov[i_p, i_p])) * infl if af.cov[i_p, i_p] > 0 else np.inf
+    plx_ok = bool(np.isfinite(plx_at_ref) and plx_sigma < PLX_UNMEASURED_MAS)
+    if not plx_ok:
+        plx_at_ref = plx_fit = float(ref_solution["parallax"])
+        plx_sigma = PLX_UNMEASURED_MAS
+    else:
+        plx_fit = float(af.params[i_p])
+    chi2red = float(af.chi2red) if np.isfinite(af.chi2red) else 0.0
 
     meta = dict(config or {})
     meta.update(
@@ -695,13 +712,14 @@ def build_epoch_astrometry(
         n_epochs=m,
         rv_kms=rv_kms,
         plx_check_mas=plx_at_ref,
-        plx_check_sigma=float(np.sqrt(af.cov[i_p, i_p])) * infl,
-        plx_fit_epoch_mas=float(af.params[i_p]),
+        plx_check_sigma=plx_sigma,
+        plx_measured=plx_ok,
+        plx_fit_epoch_mas=plx_fit,
         plx_fit_epoch_jyear=float(af.epoch_jyear),
         pmra_at_ref_mas_yr=float(np.atleast_1d(_prop["pmra_mas_yr"])[0]),
         pmdec_at_ref_mas_yr=float(np.atleast_1d(_prop["pmdec_mas_yr"])[0]),
-        chi2red_5p=float(af.chi2red),
-        chi2_ok=bool(0.5 < af.chi2red < 2.0),
+        chi2red_5p=chi2red,
+        chi2_ok=bool(0.5 < chi2red < 2.0),
         sigma_inflation=infl,
         pipeline_sha=_git_sha(Path(__file__).resolve().parents[2]),
     )
@@ -803,6 +821,7 @@ def write_product(prod: EpochAstrometry, path) -> None:
     for key, kw in (
         ("plx_check_mas", "PLXCHK"),
         ("plx_check_sigma", "PLXCHKS"),
+        ("plx_measured", "PLXOK"),
         ("plx_fit_epoch_mas", "PLXFTPI"),
         ("plx_fit_epoch_jyear", "PLXFTEP"),
         ("chi2red_5p", "CHI2R5P"),
@@ -835,6 +854,8 @@ def write_product(prod: EpochAstrometry, path) -> None:
         ("wide_refs", "WIDEREF"),
         ("set_refs", "SETREF"),
         ("excluded_refs", "EXCLREF"),
+        ("thin_orbits", "THINORB"),
+        ("lost_lock", "LOSTLOCK"),
         ("target_jitter_from", "TGTJFROM"),
         ("reference_solution", "REFSRC"),
         ("accelerating_refs", "ACCREF"),

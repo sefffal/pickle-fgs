@@ -28,7 +28,7 @@ FrozenModel stores deg; conversion at its interface).
 from __future__ import annotations
 
 import numpy as np
-from scipy.optimize import minimize
+from scipy.optimize import minimize, minimize_scalar
 
 BETA_PRIOR_MDEG = 100.0  #: sigma of each quadratic-mean coefficient (effectively flat)
 DEGREE = 2
@@ -86,6 +86,21 @@ def posterior(t: np.ndarray, y_mdeg: np.ndarray, hyp, tq) -> tuple[np.ndarray, n
     mean = a.T @ np.linalg.solve(lc, np.asarray(y_mdeg, float))
     cov = _prior_cov(tq, tq, t0, amp, ell) - a.T @ a
     return mean, 0.5 * (cov + cov.T)
+
+
+#: correlation time [yr] that makes every orbit independent (an orbit is 1.8e-4 yr)
+ORBIT_ELL = 1e-5
+
+
+def fit_orbit_scatter(t: np.ndarray, y_mdeg: np.ndarray, noise_mdeg: float) -> np.ndarray:
+    """(amp, :data:`ORBIT_ELL`, noise) for offsets that scatter from orbit to orbit about a
+    quadratic without any memory between epochs.  ``noise_mdeg`` is the measurement error
+    of one epoch, known from the calibration solve; the rest of the scatter is real and,
+    as ``amp``, enters the covariance of every science orbit."""
+    t, y = np.asarray(t, float), np.asarray(y_mdeg, float)
+    r = minimize_scalar(lambda x: neg_log_marginal((np.exp(x), ORBIT_ELL, noise_mdeg), t, y, float(t.mean())),
+                        bounds=(-6.0, 3.0), method="bounded")
+    return np.array([np.exp(r.x), ORBIT_ELL, noise_mdeg])
 
 
 #: length-scale grid for the hyperparameter-marginalized posterior [yr]

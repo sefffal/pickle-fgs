@@ -186,13 +186,20 @@ Every product embeds its own 5-param + wedge-prior GLS validation fit
 (`PLXCHK ± PLXCHKS`, `CHI2R5P`) and the boolean `CHI2OK` (0.5 < χ²red < 2.0).
 A product that fails the gate ships **flagged, not silently**.
 
-**Honest-σ inflation:** the shipped measurement
+`PLXOK` is false for a series too short to measure a parallax; `PLXCHK` then repeats the
+reference value with an error of 1000 mas. The epochs are still usable.
+
+**No inflation in the standard recipe** (`RECIPE = 'standard'`, `INFLCHI2 = 1`). The per-epoch errors
+include the target's scatter within a season (`TGTJIT`; `TGTJFROM = 'fixed'` when it was set by hand).
+A large `CHI2R5P` means the star does more than parallax and proper motion, such as follow an orbit,
+or that something is wrong; the errors are not enlarged for it either way.
+
+**Files from the earlier per-orbit plate solve** do inflate: the shipped measurement
 covariances (`COV_MARG`/`COV_COND`, `OFFSET_POST` covariance) carry the
 factor `max(1, CHI2R5P)` so downstream fits inherit
 σ → σ·√max(1, χ²red); the applied √-factor ships as header `INFLCHI2`
 (absent on products written before the contract = uninflated), `CHI2R5P`
-stays the pre-inflation diagnostic, and `PLXCHKS` is the rule-(ii) stated
-(inflated) σ. Calibration priors (wedge, `LOCKPRI`) are not scaled.
+stays the pre-inflation diagnostic, and `PLXCHKS` is the inflated σ. Calibration priors (wedge, `LOCKPRI`) are not scaled.
 
 Companion notes for joint fits:
 - The FGS epochs are **absolute in the Gaia DR4 frame** (anchored through the reference stars): no
@@ -260,12 +267,12 @@ unaffected, and every earlier product stays valid.
 
 1. **`OFAD_ERA` column + `HASERA`/`NOFADERA`/`ERABNDS` primary keys.**  A
    frozen model with per-era OFAD blocks (`FrozenModel.ofad_era_bounds_jyear`;
-   FGS3) reduces different parts of a long arc against *different*
+   FGS1r and FGS3) reduces different parts of a long arc against *different*
    distortion solves whose held-out accuracies differ (docs/calibration.md).  Which era an epoch was reduced under is a property of
    the measurement, so `EPOCHS` carries it as an integer label and the primary
    header carries the bin edges.  A **label, not a nuisance**: nothing is
    pre-subtracted and no parameter is implied — a consumer can subset the
-   series by era without re-running the pipeline.  Single-era (FGS1r) models
+   series by era without re-running the pipeline.  Single-era models
    and earlier products simply omit the column; treat it as optional.
 2. **Null wedge block (`wedge_model=None`).**  A field with no F5ND exposures
    at all (the whole FGS3 POS heritage is F583W-only, and no FGS3 cross-filter

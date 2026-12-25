@@ -1,4 +1,5 @@
 {
+ "slug": "wz_sge",
  "name": "WZ Sge",
  "field": "wz_sge",
  "targnames": [
@@ -12,15 +13,16 @@
   2001.877,
   2002.873
  ],
- "pi_mas": 23.274338665896217,
- "sigma_mas": 1.0469084614488018,
- "chi2red": 0.492295817212995,
+ "pi_mas": 23.08050909964022,
+ "sigma_mas": 1.2934080135925292,
+ "parallax_measured": true,
+ "chi2red": 0.4490663464311768,
  "gaia_plx": 22.109450103054083,
  "gaia_sig": 0.019734369590878487,
  "gaia_ruwe": 0.9774782061576843,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 15.221063613891602,
- "z_gaia": 1.1124961754213056,
+ "z_gaia": 0.7506880866767378,
  "pi_pub": 22.97,
  "sig_pub": 0.15,
  "bibcode": "2004AJ....127..460H",
@@ -30,57 +32,57 @@
   "f6kr04"
  ],
  "hyper": {
-  "ref_x": 0.993,
-  "ref_y": 1.055,
-  "tgt_x": 1.41,
-  "tgt_y": 2.349,
-  "scale": 0.237,
-  "plus": 0.399,
-  "cross": 0.604,
-  "curve": 0.624,
-  "static": 0.325,
-  "visit_x": 0.202,
-  "visit_y": 1.223
+  "ref_x": 0.996,
+  "ref_y": 1.052,
+  "tgt_x": 1.412,
+  "tgt_y": 2.347,
+  "scale": 0.223,
+  "plus": 0.513,
+  "cross": 0.428,
+  "curve": 0.628,
+  "static": 0.904,
+  "visit_x": 0.218,
+  "visit_y": 0.68
  },
  "reference_offsets": {
   "1809838646629841024": {
    "offset_mas": [
-    0.96,
-    1.61
+    0.73,
+    1.47
    ],
    "sigma_mas": [
-    1.2,
-    1.38
+    1.27,
+    1.41
    ]
   },
   "1809841532847804416": {
    "offset_mas": [
-    0.83,
-    -1.76
+    0.88,
+    -1.55
    ],
    "sigma_mas": [
-    1.25,
-    1.74
+    1.29,
+    1.75
    ]
   },
   "1809844522145096448": {
    "offset_mas": [
-    0.58,
-    0.28
+    0.5,
+    0.16
    ],
    "sigma_mas": [
-    1.1,
-    1.18
+    1.18,
+    1.2
    ]
   },
   "1809844831382766208": {
    "offset_mas": [
-    -2.37,
-    -0.13
+    -2.11,
+    -0.08
    ],
    "sigma_mas": [
-    1.62,
-    1.47
+    1.66,
+    1.46
    ]
   }
  },
@@ -88,8 +90,8 @@
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
-  "plate_shape_sha256": "6b6024e2597b11dba922e0263333910d514913fd32458559765828c1a0b05eba",
-  "target_jitter_mas": 1.1866127614302968,
+  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "target_jitter_mas": 1.0956860400256119,
   "loose_refs": "none",
   "target_orbits_rejected": "f6kr04"
  }

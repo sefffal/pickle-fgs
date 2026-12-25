@@ -1,4 +1,5 @@
 {
+ "slug": "y_sgr",
  "name": "Y Sgr",
  "field": "y_sgr",
  "targnames": [
@@ -12,15 +13,16 @@
   2003.731,
   2005.239
  ],
- "pi_mas": 0.34899061163960615,
- "sigma_mas": 1.1207112789975482,
- "chi2red": 1.2281371596193569,
+ "pi_mas": 0.510426795184048,
+ "sigma_mas": 0.9882716042621524,
+ "parallax_measured": true,
+ "chi2red": 1.2918911081400688,
  "gaia_plx": 1.9201514922281897,
  "gaia_sig": 0.021589793264865875,
  "gaia_ruwe": 1.0860352516174316,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 5.494683265686035,
- "z_gaia": -1.4016718220027502,
+ "z_gaia": -1.426114457819154,
  "pi_pub": 2.13,
  "sig_pub": 0.29,
  "bibcode": "2007AJ....133.1810B",
@@ -32,63 +34,63 @@
   "ref_y": 1.255,
   "tgt_x": 1.308,
   "tgt_y": 1.534,
-  "scale": 0.983,
-  "plus": 0.69,
-  "cross": 1.78,
+  "scale": 1.011,
+  "plus": 0.707,
+  "cross": 1.744,
   "curve": 0.482,
-  "static": 0.56,
-  "visit_x": 1.244,
-  "visit_y": 0.877
+  "static": 0.502,
+  "visit_x": 1.225,
+  "visit_y": 0.88
  },
  "reference_offsets": {
   "4096107634509520128": {
    "offset_mas": [
-    0.46,
-    -0.04
+    0.45,
+    0.03
    ],
    "sigma_mas": [
     1.84,
-    1.38
+    1.39
    ]
   },
   "4096107801943150208": {
    "offset_mas": [
-    -2.7,
-    3.85
+    -2.52,
+    4.02
    ],
    "sigma_mas": [
-    2.07,
-    1.6
+    2.06,
+    1.61
    ]
   },
   "4096108974539472512": {
    "offset_mas": [
-    -1.85,
-    1.29
+    -1.84,
+    1.32
    ],
    "sigma_mas": [
     1.29,
-    1.41
+    1.4
    ]
   },
   "4096109077618634624": {
    "offset_mas": [
-    0.27,
-    -0.66
+    0.29,
+    -0.72
    ],
    "sigma_mas": [
-    1.18,
+    1.17,
     1.13
    ]
   },
   "4096109141969288192": {
    "offset_mas": [
-    1.14,
-    -0.62
+    1.13,
+    -0.67
    ],
    "sigma_mas": [
     1.22,
-    1.11
+    1.1
    ]
   }
  },
@@ -96,7 +98,7 @@
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
-  "plate_shape_sha256": "6b6024e2597b11dba922e0263333910d514913fd32458559765828c1a0b05eba",
+  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
   "target_jitter_mas": 0.0,
   "loose_refs": "4096107801943150208"
  }

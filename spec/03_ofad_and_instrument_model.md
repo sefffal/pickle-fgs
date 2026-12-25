@@ -177,17 +177,23 @@ move: dropping the flipped Apr-2002 epoch changes the shared OFAD function by 1.
 joint multi-proposal solve (OFAD pinned by ~1000 exposures) to become estimable — exactly the
 multi-proposal configuration.
 
-**FGS1r joint model.** `scripts/build_fgs1r_model.py` fits seven M35 proposals together (8469,
-8897, 10010, 10386, 10756, 11018, 11842; Dec 2000 – Sept 2008) with one shared OFAD, per-epoch
-star-selector offsets δρ_A/δκ_A and per-orbit plates with drift. Reference positions are Gaia DR4,
+**FGS1r joint model.** `scripts/build_fgs1r_model.py` fits nineteen M35 proposals in two eras,
+before and after the January 2009 mirror adjustment (§5): ten of Aug 2000 – Dec 2008 and nine of
+Aug 2009 – Aug 2017. Each era has one shared OFAD, per-epoch
+star-selector offsets δρ_A/δκ_A and per-orbit plates with drift. A distortion calibration (8469, 11870,
+12098, 12383: many pointings within days) counts as one epoch; held-out stars prefer that in both eras. Reference positions are Gaia DR4,
 for single stars with RUWE ≤ 1.4 and binary-orbit solutions (`docs/calibration.md`). A static shared OFAD without the
 per-epoch offsets fails: star-selector geometry drift, not extra distortion freedom, is what
 the calibration epochs demand. The offsets evolve secularly, the same desorption-style behaviour
 McA02 measured on FGS3 (with the opposite sign in ρ_A).
 
-The frozen model (`products/fgs1r_model.npz`, loaded by `picklefgs.science.FrozenModel`) holds the
-OFAD coefficients, the per-epoch offset table, the hyperparameters of the Gaussian-process
-interpolation used at science epochs (`picklefgs.sse_gp`), and the per-proposal error terms.
+The frozen model (`products/fgs1r_model.npz`, loaded by `picklefgs.science.FrozenModel`) holds, per era,
+the OFAD coefficients, the per-epoch offset table, the hyperparameters of the Gaussian-process
+interpolation used at science epochs (`picklefgs.sse_gp`), and the per-proposal error terms. Before 2009
+the offsets drift smoothly (correlation times 0.3 yr in ρ_A, ~2 yr in κ_A). Afterwards the fitted correlation time is
+zero: κ_A rises by ~9 mdeg from 2009 to 2017 along a quadratic, and single orbits scatter about it by
+0.24 (ρ_A) and 0.79 mdeg (κ_A) beyond their measurement errors (0.07, 0.61). That scatter enters the covariance of every
+science orbit; nothing correlates across the adjustment.
 Its held-out performance is in `docs/calibration.md`. The polynomial is trustworthy only over
 the M35 detector footprint; check the footprint before applying it to a new field.
 
@@ -218,6 +224,16 @@ higher than spring in FGS 3 — an unexplained seasonal dichotomy (McA02 pp.376-
 | Fall 1995 delta | JD 2450052.7 | 3 | 11 | 3 | Triggered by LTSTAB drift; upgraded y-axis coverage; **catalog redetermined from all three OFADs "to minimize the OFAD distortion that could have been absorbed by the catalog positions"** (McA02 p.377) |
 | Spring 1997 delta | JD 2450560.5 | 3 | 5 | (3) | Post-SM2; coefficients not better than Fall 1995, orbits re-used as LTSTABs. FGS 3 stable across SM2: 0.965 mas rms with scale+offset removed (McA02 p.377) |
 | Winter 2000 | 2000-12 (JD 2451899.1) | 1r | 14 | 4 | FGS 1r (installed Feb 1997, SM2) replacing FGS 3 as prime astrometer |
+| Second epoch | 2008-12 | 1r | 18 | – | Proposal 11870, before the mirror adjustment; fits the Winter-2000 era |
+| Post-adjustment | 2010-03, 2010-12 | 1r | 6 + 6 | – | Proposals 12098, 12383 |
+
+The last two rows postdate McA02.
+
+**FGS 1r mirror adjustments.** The articulating mirror (AMA) was adjusted on 1998-10-12 (IHB App. B.4,
+p.165) and on **2009-01-22** (IHB §2.5, p.36; App. B.5, p.166). Proposal 11964 observed NGC 5617 for four orbits
+ending 02:39 UTC that day and four starting 22:48; the adjustment proposal 11963 exposed at 14:40. The distortion
+changed by ~3 mas rms after an affine fit, the scale by ~4 mas/100″, and the depth of the fringes by factors 0.6–1.2
+depending on the star. No Position-mode science orbit falls inside the gap.
 
 Winter-2000 solve architecture (McA02 p.377): simultaneous solution of OFAD polynomials, SSE
 parameters, proper motions, per-plate drift and rotation parameters, and catalog positions —

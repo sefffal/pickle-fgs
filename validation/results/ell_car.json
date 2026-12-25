@@ -1,4 +1,5 @@
 {
+ "slug": "ell_car",
  "name": "ell Car",
  "field": "ell_car",
  "targnames": [
@@ -12,15 +13,16 @@
   2003.483,
   2005.429
  ],
- "pi_mas": 1.7506286666000301,
- "sigma_mas": 1.345721424729779,
- "chi2red": 0.5248463085872189,
+ "pi_mas": 2.0243160936832147,
+ "sigma_mas": 1.339556544207723,
+ "parallax_measured": true,
+ "chi2red": 0.5179477218456678,
  "gaia_plx": 1.9764192138460082,
  "gaia_sig": 0.0351681225001812,
  "gaia_ruwe": 1.0669012069702148,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 3.6057822704315186,
- "z_gaia": -0.16772675302360807,
+ "z_gaia": 0.03574345713829587,
  "pi_pub": 2.01,
  "sig_pub": 0.2,
  "bibcode": "2007AJ....133.1810B",
@@ -31,29 +33,29 @@
   "ref_x": 1.191,
   "ref_y": 1.291,
   "tgt_x": 0.867,
-  "tgt_y": 1.199,
-  "scale": 0.342,
-  "plus": 0.352,
-  "cross": 0.176,
+  "tgt_y": 1.2,
+  "scale": 0.32,
+  "plus": 0.351,
+  "cross": 0.164,
   "curve": 0.404,
-  "static": 1.528,
-  "visit_x": 1.053,
-  "visit_y": 0.578
+  "static": 1.515,
+  "visit_x": 1.038,
+  "visit_y": 0.577
  },
  "reference_offsets": {
   "5250032477779153280": {
    "offset_mas": [
-    -1.33,
-    -0.64
+    -1.51,
+    -0.67
    ],
    "sigma_mas": [
-    1.21,
-    1.45
+    1.22,
+    1.44
    ]
   },
   "5250032512138851456": {
    "offset_mas": [
-    1.85,
+    1.91,
     -1.62
    ],
    "sigma_mas": [
@@ -64,7 +66,7 @@
   "5250032649577825792": {
    "offset_mas": [
     -0.27,
-    0.59
+    0.52
    ],
    "sigma_mas": [
     1.17,
@@ -73,17 +75,17 @@
   },
   "5250032855736177664": {
    "offset_mas": [
-    1.16,
-    1.15
+    1.38,
+    1.3
    ],
    "sigma_mas": [
-    1.45,
+    1.46,
     1.66
    ]
   },
   "5250032924444029312": {
    "offset_mas": [
-    1.06,
+    1.04,
     1.23
    ],
    "sigma_mas": [
@@ -93,12 +95,12 @@
   },
   "5250033405492042624": {
    "offset_mas": [
-    -1.41,
-    0.51
+    -1.52,
+    0.47
    ],
    "sigma_mas": [
     1.35,
-    1.33
+    1.34
    ]
   }
  },
@@ -106,7 +108,7 @@
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
-  "plate_shape_sha256": "6b6024e2597b11dba922e0263333910d514913fd32458559765828c1a0b05eba",
+  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
   "target_jitter_mas": 0.0,
   "loose_refs": "5250032924444029312"
  }

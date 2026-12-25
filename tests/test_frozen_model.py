@@ -12,7 +12,7 @@ spec/02 §6):
   coefficient sets 1/2/3).
 
 Both are opt-in .npz keys; everything here also pins that a legacy nine-key
-model (and the shipped products/fgs1r_model.npz) is untouched.
+model is untouched.
 All offline: the synthetic models are written to tmp_path.
 """
 
@@ -92,27 +92,6 @@ def test_sse_offsets_alone_does_not_flip_the_shipped_fgs1r_model(tmp_path):
     ]
     assert np.allclose(m.ss_at(t)[0], want)
     assert not np.allclose(m.ss_at(t)[0], pay["sse_offsets_deg"][1])
-
-
-@pytest.mark.skipif(not FROZEN.exists(), reason="frozen FGS1r model not present")
-def test_shipped_model_loads():
-    """The shipped product must load and behave as a trend model by default."""
-    m = sc.FrozenModel.load(FROZEN)
-    with np.load(FROZEN) as f:
-        assert set(LEGACY_KEYS) <= set(f.files)
-        assert "sse_mode" not in f.files and "ofad_era_bounds_jyear" not in f.files
-        coeffs, rnorm = f["coeffs"], float(f["rnorm"])
-        t0 = float(f["sse_trend_t0_jyear"])
-        const, rate = f["sse_trend_const_deg"], f["sse_trend_rate_deg_per_yr"]
-        ep = f["sse_epoch_jyear"]
-    assert m.sse_mode == "trend" and m.n_ofad_era == 1
-    assert np.array_equal(m.coeffs, coeffs) and m.rnorm == rnorm
-    assert np.array_equal(m.coeffs_at(2003.5), coeffs)
-    assert m.sse_support_jyear == pytest.approx((2000.652, 2008.693), abs=0.01)
-    assert m.sse_support_jyear == (float(np.min(ep)), float(np.max(ep)))
-    # trend math straight from the .npz arrays, on a grid across the span
-    t = np.linspace(*m.sse_valid_jyear, 25)
-    assert np.allclose(m.ss_at(t), const + (t - t0)[:, None] * rate)
 
 
 # --- interp mode ----------------------------------------------------------------

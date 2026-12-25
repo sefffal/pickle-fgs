@@ -1,4 +1,5 @@
 {
+ "slug": "cr_boo",
  "name": "CR Boo",
  "field": "cr_boo",
  "targnames": [
@@ -12,15 +13,16 @@
   2001.508,
   2003.127
  ],
- "pi_mas": 2.8363433961855598,
- "sigma_mas": 1.4884390422009501,
- "chi2red": 1.0328118086010774,
+ "pi_mas": 3.101529134030327,
+ "sigma_mas": 1.513091382885935,
+ "parallax_measured": true,
+ "chi2red": 1.0404610188176424,
  "gaia_plx": 2.846626797802201,
  "gaia_sig": 0.021540477871894836,
  "gaia_ruwe": 0.9594827890396118,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 15.544717788696289,
- "z_gaia": -0.00690812632822428,
+ "z_gaia": 0.1684475326806802,
  "pi_pub": 2.97,
  "sig_pub": 0.34,
  "bibcode": "2007ApJ...666.1174R",
@@ -39,7 +41,7 @@
    "star": "9168_21",
    "displacement_mas": [
     0.7,
-    76.6
+    76.7
    ]
   },
   {
@@ -47,7 +49,7 @@
    "star": "9168_21",
    "displacement_mas": [
     -2.2,
-    77.4
+    77.5
    ]
   },
   {
@@ -62,55 +64,55 @@
  "rejected_orbits": [],
  "hyper": {
   "ref_x": 0.899,
-  "ref_y": 1.183,
+  "ref_y": 1.184,
   "tgt_x": 1.067,
-  "tgt_y": 2.479,
-  "scale": 0.777,
-  "plus": 0.282,
-  "cross": 0.39,
-  "curve": 1.416,
-  "static": 1.509,
-  "visit_x": 1.225,
-  "visit_y": 1.285
+  "tgt_y": 2.478,
+  "scale": 0.819,
+  "plus": 0.296,
+  "cross": 0.396,
+  "curve": 1.417,
+  "static": 1.517,
+  "visit_x": 1.196,
+  "visit_y": 1.304
  },
  "reference_offsets": {
   "3721586761098014592": {
    "offset_mas": [
-    -1.43,
-    -0.07
+    -1.12,
+    -0.01
    ],
    "sigma_mas": [
-    1.52,
+    1.54,
     1.72
    ]
   },
   "3721586864177229056": {
    "offset_mas": [
-    1.61,
-    -0.02
+    1.38,
+    -0.09
    ],
    "sigma_mas": [
-    1.34,
+    1.35,
     1.41
    ]
   },
   "3721950012252127744": {
    "offset_mas": [
-    -0.95,
-    -0.48
+    -0.93,
+    -0.54
    ],
    "sigma_mas": [
-    1.43,
+    1.45,
     1.59
    ]
   },
   "3721961385325528064": {
    "offset_mas": [
-    0.77,
-    0.56
+    0.67,
+    0.64
    ],
    "sigma_mas": [
-    1.41,
+    1.42,
     1.51
    ]
   }
@@ -119,8 +121,8 @@
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
-  "plate_shape_sha256": "6b6024e2597b11dba922e0263333910d514913fd32458559765828c1a0b05eba",
-  "target_jitter_mas": 0.0,
+  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "target_jitter_mas": 0.7815289415702864,
   "loose_refs": "none",
   "dropped_refs": "joint-solve mis-locks: 4 exposures"
  }

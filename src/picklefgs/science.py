@@ -73,6 +73,7 @@ from .fitdata import (
     InstrumentFit,
     build_fit_dataset,
     concat_datasets,
+    subset_dataset,
     fit_instrument,
     ofad_basis,
     orbital_phase,
@@ -82,6 +83,8 @@ from .fitdata import (
 )
 
 MAS = 1e-3  # arcsec per mas
+#: error given to combinations of parameters that a fit cannot measure [mas]
+UNMEASURED_MAS = 1e6
 
 
 # --- field catalog (per-field CSV format) ------------------------------------
@@ -127,7 +130,7 @@ def load_field_catalog(path: str | Path) -> dict[str, np.ndarray]:
 
 #: How far outside the fitted SSE epoch table :meth:`FrozenModel.ss_at` will
 #: still evaluate the secular trend [years].  Set by production practice, not
-#: taste: the validation span is 2000.45-2006.25 (validation/fields.json)
+#: taste: the validation span is 2000.45-2006.25
 #: against an M35 support from 2000.98, i.e. up to 0.53 yr of deliberate,
 #: documented extrapolation, and the per-epoch scatter about the trend is
 #: largely plate-absorbable in a science solve (spec/03 §4.1 "Frozen-model
@@ -219,7 +222,8 @@ class FrozenModel:
     sse_gp_hyp: np.ndarray | None = None
     #: (2, K, 4) per-axis [weight, amp, ell, white] length-scale grid; when
     #: present the gp mean/covariance are the hyperparameter-marginalized
-    #: mixture moments (sse_gp.posterior_mixture), else the ML point
+    #: mixture moments (sse_gp.posterior_mixture), else the ML point.
+    #: With ``sse_era_index`` both arrays gain a leading era axis.
     sse_gp_grid: np.ndarray | None = None
     #: propagate the gp posterior SSE covariance into target normal points
     #: (science.sse_np_cov); only meaningful in gp mode
@@ -237,14 +241,22 @@ class FrozenModel:
         if self.sse_mode == "gp":
             from . import sse_gp
 
-            if self.sse_offsets_deg is None or self.sse_era_index is not None:
-                raise ValueError("sse_mode='gp' requires sse_offsets_deg and a single OFAD era")
+            if self.sse_offsets_deg is None:
+                raise ValueError("sse_mode='gp' requires sse_offsets_deg")
             off = np.asarray(self.sse_offsets_deg, dtype=np.float64) * 1e3  # mdeg
-            hyp = self.sse_gp_hyp
-            if hyp is None:
-                hyp = np.stack([sse_gp.fit_hyper(ep, off[:, j]) for j in (0, 1)])
-                object.__setattr__(self, "sse_gp_hyp", hyp)
-            object.__setattr__(self, "_sse_gp", (ep.copy(), off, np.asarray(hyp, float)))
+            one = self.sse_era_index is None
+            idx = np.zeros(ep.size, int) if one else np.asarray(self.sse_era_index, int)
+            parts = []
+            for k in range(int(idx.max()) + 1):
+                e, o = ep[idx == k], off[idx == k]
+                hyp = self.sse_gp_hyp if one or self.sse_gp_hyp is None else self.sse_gp_hyp[k]
+                if hyp is None:
+                    hyp = np.stack([sse_gp.fit_hyper(e, o[:, j]) for j in (0, 1)])
+                grid = self.sse_gp_grid if one or self.sse_gp_grid is None else self.sse_gp_grid[k]
+                parts.append((e, o, np.asarray(hyp, float), grid))
+            if self.sse_gp_hyp is None:
+                object.__setattr__(self, "sse_gp_hyp", parts[0][2] if one else np.stack([p[2] for p in parts]))
+            object.__setattr__(self, "_sse_gp", parts)
         if self.sse_mode == "smooth":
             if self.sse_offsets_deg is None or self.sse_era_index is not None:
                 raise ValueError("sse_mode='smooth' requires sse_offsets_deg and a single OFAD era")
@@ -418,10 +430,12 @@ class FrozenModel:
     def sse_valid_jyear(self) -> tuple[float, float]:
         """Epoch range over which :meth:`ss_at` will evaluate the trend.
 
-        The fitted support widened by :data:`SS_EXTRAPOLATION_MARGIN_YEAR`.
+        The fitted support widened by :data:`SS_EXTRAPOLATION_MARGIN_YEAR`, twice that
+        when the growing uncertainty is propagated (:meth:`ss_cov`).
         """
         lo, hi = self.sse_support_jyear
-        return lo - SS_EXTRAPOLATION_MARGIN_YEAR, hi + SS_EXTRAPOLATION_MARGIN_YEAR
+        margin = SS_EXTRAPOLATION_MARGIN_YEAR * (2.0 if self.sse_propagate else 1.0)
+        return lo - margin, hi + margin
 
     def _sse_era_index(self, t: np.ndarray) -> np.ndarray:
         """Which OFAD era each query epoch's SSE interpolation belongs to.
@@ -461,13 +475,20 @@ class FrozenModel:
 
     def _gp_post(self, axis: int, t: np.ndarray):
         """GP posterior (mean, cov) [mdeg] for one axis: grid mixture when
-        ``sse_gp_grid`` is set, else the ML point."""
+        ``sse_gp_grid`` is set, else the ML point.  Each era is predicted from its
+        own epochs, so the covariance is zero across a boundary."""
         from . import sse_gp
 
-        ep, off, hyp = self._sse_gp
-        if self.sse_gp_grid is not None:
-            return sse_gp.posterior_mixture(ep, off[:, axis], self.sse_gp_grid[axis], t)
-        return sse_gp.posterior(ep, off[:, axis], hyp[axis], t)
+        era = np.zeros(t.size, int) if self.sse_era_index is None else self._sse_era_index(t)
+        mean, cov = np.empty(t.size), np.zeros((t.size, t.size))
+        for k in np.unique(era):
+            i = np.flatnonzero(era == k)
+            ep, off, hyp, grid = self._sse_gp[k]
+            if grid is not None:
+                mean[i], cov[np.ix_(i, i)] = sse_gp.posterior_mixture(ep, off[:, axis], grid[axis], t[i])
+            else:
+                mean[i], cov[np.ix_(i, i)] = sse_gp.posterior(ep, off[:, axis], hyp[axis], t[i])
+        return mean, cov
 
     def ss_at(self, jyear_tdb, allow_extrapolation: bool = False) -> np.ndarray:
         """(delta-rho_A, delta-kappa_A) [deg] at TDB epoch(s), shape (m, 2).
@@ -513,12 +534,14 @@ class FrozenModel:
                     f"frozen-model SSE trend evaluated at epoch(s) "
                     f"{np.min(t[bad]):.3f}..{np.max(t[bad]):.3f} outside its validity "
                     f"range {lo:.3f}..{hi:.3f} (fitted support {s_lo:.3f}..{s_hi:.3f} "
-                    f"+/- {SS_EXTRAPOLATION_MARGIN_YEAR:g} yr).  This model is FGS1r-only; "
+                    f"+/- {s_lo - lo:g} yr).  This model is FGS1r-only; "
                     "an FGS3-era reduction needs the FGS3 frozen model — "
                     "the secular rho_A sign differs (spec/03 §4.1).  Pass "
                     "allow_extrapolation=True only for diagnostics."
                 )
         if self.sse_mode == "trend":
+            if self.sse_era_index is not None:
+                raise ValueError("sse_mode='trend' requires a single OFAD era")
             return self.sse_const_deg + (t - self.sse_t0_jyear)[:, None] * self.sse_rate_deg_yr
         if self.sse_mode == "gp":
 
@@ -1173,6 +1196,21 @@ class ScienceField:
     #: None.  When present it replaces the per-orbit plates for the target:
     #: :func:`target_normal_points` returns its positions and covariance.
     joint: object | None = None
+    #: orbits left out by ``reduce_field(drop_thin_orbits=True)``
+    thin_orbits: tuple = ()
+
+
+def _thin_orbits(ds: FitDataset, drift: int) -> list[str]:
+    """Orbits whose used rows cannot determine an affine plate plus its drift (exactly the
+    ones the plate solve would refuse, not merely weak ones)."""
+    out = []
+    for o in np.unique(ds.orbit_id):
+        i = np.flatnonzero(ds.use & (ds.orbit_id == o))
+        t = (ds.time_mjd_utc[i] - ds.time_mjd_utc[i].mean()) * 144.0 if i.size else np.empty(0)
+        a = np.column_stack([np.ones(i.size), ds.x[i] / 100.0, ds.y[i] / 100.0, *(t**k for k in range(1, drift + 1))])
+        if i.size < a.shape[1] or np.linalg.matrix_rank(a) < a.shape[1]:
+            out.append(str(o))
+    return out
 
 
 def reduce_field(
@@ -1193,6 +1231,7 @@ def reduce_field(
     color_pivot: float | None = None,
     color_prior: tuple | None = None,
     keep_pairs: bool = False,
+    drop_thin_orbits: bool = False,
 ) -> ScienceField:
     """Solve the science-field plates from the Gaia references (module docstring).
 
@@ -1202,6 +1241,10 @@ def reduce_field(
     science orbits carry ~10-13 reference rows for 3+drift per-axis plate
     parameters, so quadratic drift is a per-field choice to be justified by
     held-out checks, not a default.
+
+    ``drop_thin_orbits``: leave out orbits whose usable references cannot fix a plate
+    (two stars, say) instead of refusing the whole field; they are listed in
+    ``ScienceField.thin_orbits``.
 
     ``sigma_gate_arcsec``: reference exposures whose FineLock-scatter
     standard error exceeds this are dropped before the fit (typical medians
@@ -1403,8 +1446,16 @@ def reduce_field(
 
         ds.use = clip_outliers(ds, nsigma=clip_nsigma, ofad=False, mask=ds.use, drift=drift).copy()
     n_clip = n0 - int(ds.use.sum())
+    thin = _thin_orbits(ds, drift) if drop_thin_orbits else []
+    if thin:
+        rows = np.flatnonzero(~np.isin(ds.orbit_id, thin))
+        if not rows.size:
+            raise ValueError("no orbit has enough reference stars for a plate")
+        ds, role, filt, att = subset_dataset(ds, rows), role[rows], filt[rows], att[rows]
     color_rows = None
     if color is not None:
+        if thin:
+            raise ValueError("the color term cannot be combined with dropped orbits")
         if star_offset_prior_mas is None:
             raise ValueError("color term requires star_offset_prior_mas (joint solve)")
         cvals = np.asarray(gaia[color], float)
@@ -1454,6 +1505,7 @@ def reduce_field(
         fit=fit,
         model=model,
         offset_xy=off,
+        thin_orbits=tuple(thin),
         n_clip=n_clip,
         star_offsets=offsets,
         color_pivot=color_pivot if color is not None else None,
@@ -1828,9 +1880,9 @@ def wedge_witness(field: ScienceField):
     d = np.stack([xi_h - ds.xi[rows], eta_h - ds.eta[rows]], axis=1) / MAS  # mas
     w = d.mean(axis=0)
     se = d.std(axis=0, ddof=1) / np.sqrt(d.shape[0])
-    # star-level term: era value from the frozen model (mean over the
-    # science-era proposals), one persistent offset per witness star
-    star_term = float(np.nanmean(field.model.sigma_star_arcsec[-2:])) / MAS
+    # star-level term: mean over the frozen model's calibration proposals, one
+    # persistent offset per witness star
+    star_term = float(np.nanmean(field.model.sigma_star_arcsec)) / MAS
     n_stars = np.unique(ds.source_id[rows]).size
     sig = np.sqrt(se**2 + star_term**2 / n_stars)
     return w, sig, d
@@ -2158,8 +2210,11 @@ def fit_target_astrometry(
     dof = 2 * m - n_par
     chi2red = float(np.sum(r**2) / dof) if dof > 0 else np.nan
     # covariance on the scaled-parameter grid (mas / mas/yr), priors included
-    _, sv, vt = np.linalg.svd(J, full_matrices=False)
-    cov = (vt.T / sv**2) @ vt
+    _, sv, vt = np.linalg.svd(J, full_matrices=True)
+    sv = np.concatenate([sv, np.zeros(n_par - sv.size)])
+    # directions the data do not measure (two epochs, say) get a huge error, not none
+    var = np.where(sv > 1e-8 * sv.max(), 1.0 / np.maximum(sv, 1e-300) ** 2, UNMEASURED_MAS**2)
+    cov = (vt.T * var) @ vt
 
     names_t = (
         ("ra_deg", "dec_deg", "parallax_mas", "pmra_mas_yr", "pmdec_mas_yr")

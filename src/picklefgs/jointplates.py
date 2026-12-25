@@ -53,6 +53,8 @@ _FREE = 1e5  # conditioning width of the unconstrained parameters
 #: star-level widths above this [mas] mean that a star does not repeat: fields without
 #: such a star give 0.2-3.  Which width takes it depends on the pattern of the hops.
 PLAUSIBLE_MAS = 10.0
+#: per-orbit target jitter of a series that cannot measure its own: rms over the fields that can
+TYPICAL_JITTER_MAS = 0.6
 #: hyperparameters and their starting values
 HYPER = {"ref_x": 3.0, "ref_y": 3.0, "tgt_x": 1.7, "tgt_y": 1.7,  # exposure noise [mas]
          "scale": 3.0, "plus": 3.0, "cross": 2.0,  # orbit-to-orbit linear terms [mas/100"]
@@ -75,6 +77,22 @@ def roll_families(roll_deg: np.ndarray, gap_deg: float = 3.0) -> np.ndarray:
     return lab
 
 
+def field_families(field, gap_deg: float = 3.0) -> np.ndarray:
+    """Roll-family label of every row.  Orbits on two sides of a realignment (an era
+    boundary of the frozen model) are never one family: the linear terms and the residual
+    distortion that a family shares do not survive it."""
+    lab = roll_families(field.roll_v3, gap_deg)
+    bounds = getattr(field.model, "ofad_era_bounds_jyear", None)
+    if bounds is None:
+        return lab
+    era = np.searchsorted(bounds[1:-1], _jyear(field.ds.time_mjd_utc), side="right")
+    return np.unique(era * (lab.max() + 1) + lab, return_inverse=True)[1]
+
+
+def _jyear(mjd):
+    return 2000.0 + (np.asarray(mjd, float) - 51544.5) / 365.25
+
+
 @dataclass(frozen=True)
 class PlateShape:
     """Scale, plus and cross terms known from elsewhere [mas/100"]: linear in time."""
@@ -84,18 +102,35 @@ class PlateShape:
     rate_per_yr: np.ndarray | None = None  # (3,)
     epoch_jyear: float = 2004.0
     orbit_sd: np.ndarray | None = None  # (3,) orbit-to-orbit width; None: fitted
+    until_jyear: float = np.inf  #: the instrument was realigned then ...
+    later: PlateShape | None = None  #: ... and these are the terms since
 
     @classmethod
     def load(cls, path) -> PlateShape:
-        """From ``products/fgs1r_plate_shape_<model>.json`` (scripts/plate_shape.py).  The
+        """From ``products/fgs1r_plate_shape.json`` (scripts/plate_shape.py).  The
         terms are a gauge of the frozen model: never use them with another model."""
         with open(path) as fh:
             d = json.load(fh)
-        return cls(np.array(d["value"]), np.array(d["sd"]), np.array(d["rate_per_yr"]), d["epoch_jyear"])
+        shape = None
+        for e in reversed(d["eras"]):
+            shape = cls(np.array(e["value"]), np.array(e["sd"]), np.array(e["rate_per_yr"]), e["epoch_jyear"],
+                        until_jyear=e["until_jyear"] or np.inf, later=shape)
+        return shape
 
     def at(self, jyear) -> np.ndarray:
+        t = np.atleast_1d(np.asarray(jyear, float))
         rate = np.zeros(3) if self.rate_per_yr is None else np.asarray(self.rate_per_yr, float)
-        return np.asarray(self.value, float) + (np.atleast_1d(jyear)[:, None] - self.epoch_jyear) * rate
+        out, new = np.asarray(self.value, float) + (t[:, None] - self.epoch_jyear) * rate, t >= self.until_jyear
+        if new.any():
+            out[new] = self.later.at(t[new])
+        return out
+
+    def sd_at(self, jyear) -> np.ndarray:
+        t = np.atleast_1d(np.asarray(jyear, float))
+        out, new = np.tile(np.asarray(self.sd, float), (t.size, 1)), t >= self.until_jyear
+        if new.any():
+            out[new] = self.later.sd_at(t[new])
+        return out
 
 
 @dataclass
@@ -149,7 +184,7 @@ class _System:
         self.has_target = np.bincount(self.o, self.is_t, self.no) > 0
         self.sid = np.unique(ds.source_id[rows[~self.is_t]])
         self.star = np.where(self.is_t, 0, np.searchsorted(self.sid, ds.source_id[rows]))
-        self.fam_row = roll_families(field.roll_v3, family_gap_deg)
+        self.fam_row = field_families(field, family_gap_deg)
         fam = np.array([self.fam_row[rows[self.o == k][0]] for k in range(self.no)])
         used = np.unique(fam)
         self.fam = np.searchsorted(used, fam)
@@ -226,8 +261,9 @@ class _System:
         # known plate shape: the linear terms are solved relative to it
         self.shape = plate_shape
         if plate_shape is not None:
-            jyear = np.array([ds.time_mjd_utc[rows[self.o == k]].mean() for k in range(self.no)])
-            mean = plate_shape.at(2000.0 + (jyear - 51544.5) / 365.25)
+            jyear = _jyear([ds.time_mjd_utc[rows[self.o == k]].mean() for k in range(self.no)])
+            mean = plate_shape.at(jyear)
+            self.shape_sd = plate_shape.sd_at([jyear[self.fam == k][0] for k in range(self.nf)]).ravel()
             b = slice(2 * self.ns, 2 * self.ns + 3 * self.nf)
             # an orbit only has its own family's columns, so tiling is harmless
             self.y = self.y - np.einsum("oij,oj->oi", self.ag[:, :, b], np.tile(mean, self.nf))
@@ -274,7 +310,7 @@ class _System:
         g = np.full(self.ng, _FREE)
         g[: 2 * self.ns] = star_prior
         if self.shape is not None:
-            g[2 * self.ns: 2 * self.ns + 3 * self.nf] = np.tile(self.shape.sd, self.nf)
+            g[2 * self.ns: 2 * self.ns + 3 * self.nf] = self.shape_sd
         g[2 * self.ns + 3 * self.nf: self.ng - self.nm] = h["static"]
         if self.nm:
             g[self.ng - self.nm:] = self.motion_sd
@@ -283,11 +319,12 @@ class _System:
     def factor(self, sig, loc, gsd, good):
         w = self._pad(good[:, None] / sig**2)
         wl = self.al * w[..., None]
-        li = np.linalg.inv(np.einsum("oij,oik->ojk", wl, self.al) + loc[:, :, None] * np.eye(self.nl))
-        lg = np.einsum("oij,oik->ojk", wl, self.ag)
+        wlt = wl.transpose(0, 2, 1)
+        li = np.linalg.inv(wlt @ self.al + loc[:, :, None] * np.eye(self.nl))
+        lg = wlt @ self.ag
         k = li @ lg
-        s = (np.einsum("oi,oij,oik->jk", w, self.ag, self.ag) + np.diag(1.0 / gsd**2)
-             - np.einsum("oji,ojk->ik", lg, k))
+        wag = (np.sqrt(w)[..., None] * self.ag).reshape(-1, self.ng)
+        s = wag.T @ wag + np.diag(1.0 / gsd**2) - lg.reshape(-1, self.ng).T @ k.reshape(-1, self.ng)
         return w, wl, li, k, 0.5 * (s + s.T)
 
     def loglike(self, h, star_prior, good, loc_override=None, g_override=None):
@@ -585,7 +622,8 @@ def implausible_widths(jp: JointPlates) -> str:
 
 def solve_standard(field, *, wedge: str = "model", wedge_model=None, rv_kms: float = 0.0,
                    max_bad: int = 4, vetting=None, plate_shape: PlateShape | None = None,
-                   star_priors: dict | None = None, target_jitter_mas: float | None = None):
+                   star_priors: dict | None = None, target_jitter_mas: float | None = None,
+                   late_f5nd_sd_mas=(0.0, 0.0)):
     """The default FGS1r reduction: ``(field', JointPlates, info)``.
 
     :func:`solve_joint_plates` with the M35 plate shape as prior, probable pairs among
@@ -597,7 +635,8 @@ def solve_standard(field, *, wedge: str = "model", wedge_model=None, rv_kms: flo
     for the 5-parameter fit that measures the jitter.  ``star_priors``: overrides for
     single references, as in :func:`solve_joint_plates`.  ``target_jitter_mas``: use this
     value instead of measuring it, for a binary whose own motion within a season would
-    be taken for jitter.  ``info``: provenance for product headers."""
+    be taken for jitter.  ``late_f5nd_sd_mas``: see :func:`with_late_f5nd_error`.
+    ``info``: provenance for product headers."""
     from . import duplicity, fgs1r_select
     from .science import fit_target_astrometry
 
@@ -621,13 +660,14 @@ def solve_standard(field, *, wedge: str = "model", wedge_model=None, rv_kms: flo
         info["suspect"] = implausible_widths(jp)
         warnings.warn(f"a reference star does not repeat ({info['suspect']}): do not use this solve before "
                       "finding out which", stacklevel=2)
+    out = with_late_f5nd_error(out, late_f5nd_sd_mas)
     if target_jitter_mas is None:
         out = with_target_jitter(out, fit_target_astrometry(
             out, wedge=wedge, wedge_model=wedge_model, rv_kms=rv_kms).res_mas)
     else:
         info["target_jitter_from"] = "fixed"
-        out = dataclasses.replace(out, joint=dataclasses.replace(
-            jp, cov=jp.cov + (target_jitter_mas * MAS) ** 2 * np.eye(len(jp.cov)), target_jitter_mas=target_jitter_mas))
+        cov = out.joint.cov + (target_jitter_mas * MAS) ** 2 * np.eye(len(out.joint.cov))
+        out = dataclasses.replace(out, joint=dataclasses.replace(out.joint, cov=cov, target_jitter_mas=target_jitter_mas))
     info.update(target_jitter_mas=out.joint.target_jitter_mas, loose_refs=",".join(map(str, loose)) or "none")
     if star_priors:
         info["set_refs"] = ",".join(map(str, star_priors))
@@ -699,6 +739,23 @@ def season_chi2(res_mas: np.ndarray, cov_mas2: np.ndarray, season: np.ndarray):
     return float(r @ ci @ r), 2 * m - x.shape[1]
 
 
+def with_late_f5nd_error(field, sd_mas):
+    """Add the uncertainty of the F5ND filter terms after the 2009 realignment.
+
+    The cross-filter wedge and the lateral colour were calibrated before it.  Both are
+    detector-frame displacements of the F5ND target exposures, so their possible change
+    is one offset per axis, width ``sd_mas``, common to all of its later orbits."""
+    from .fgs1r_select import REALIGNMENT_JYEAR
+    from .science import target_normal_points
+
+    jp, npts = field.joint, target_normal_points(field)
+    late = (npts.is_f5nd & (_jyear(npts.time_mjd_utc) >= REALIGNMENT_JYEAR)).astype(float)
+    if not late.any() or not np.any(sd_mas):
+        return field
+    cov = jp.cov + np.kron(np.outer(late, late), np.diag((np.asarray(sd_mas, float) * MAS) ** 2))
+    return dataclasses.replace(field, joint=dataclasses.replace(jp, cov=cov))
+
+
 def with_target_jitter(field, res_mas: np.ndarray, gap_yr: float = 0.2):
     """Add the per-orbit target scatter that the references do not show.
 
@@ -718,11 +775,14 @@ def with_target_jitter(field, res_mas: np.ndarray, gap_yr: float = 0.2):
     from astropy.time import Time
 
     jy = refframe.jyear_tdb(Time(npts.time_mjd_utc, format="mjd", scale="utc"))
-    lab = seasons(jy, roll_families(npts.roll_v3), gap_yr)
+    fam = np.array([jp.family[field.ds.orbit == o][0] for o in jp.orbit_index])
+    lab = seasons(jy, fam, gap_yr)
     c0, eye = jp.cov / MAS**2, np.eye(2 * lab.size)
     chi2, dof = season_chi2(res_mas, c0, lab)
     lo, hi = 0.0, 20.0
-    if dof > 0 and chi2 > dof:
+    if dof <= 0:  # never twice in one season: nothing to measure it from
+        lo = TYPICAL_JITTER_MAS
+    elif chi2 > dof:
         for _ in range(40):
             mid = 0.5 * (lo + hi)
             lo, hi = (mid, hi) if season_chi2(res_mas, c0 + mid**2 * eye, lab)[0] > dof else (lo, mid)

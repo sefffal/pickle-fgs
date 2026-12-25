@@ -182,38 +182,23 @@ def frozen():
     return sc.FrozenModel.load(FROZEN)
 
 
-def test_shipped_model_still_loads_and_exposes_its_support(frozen):
-    """No .npz format change: the span comes from the stored epoch table."""
+def test_shipped_model_exposes_its_support(frozen):
     lo, hi = frozen.sse_support_jyear
-    assert (lo, hi) == pytest.approx((2000.652, 2008.69), abs=0.02)
+    assert (lo, hi) == pytest.approx((2000.652, 2017.62), abs=0.02)
     vlo, vhi = frozen.sse_valid_jyear
     assert vlo == pytest.approx(lo - sc.SS_EXTRAPOLATION_MARGIN_YEAR)
     assert vhi == pytest.approx(hi + sc.SS_EXTRAPOLATION_MARGIN_YEAR)
 
 
-def test_ss_at_inside_span_is_the_trend(frozen):
-    t = 2003.5
-    got = frozen.ss_at(t)
-    want = frozen.sse_const_deg + (t - frozen.sse_t0_jyear) * frozen.sse_rate_deg_yr
-    assert np.allclose(got[0], want)
-    # the whole validation span evaluates without complaint
-    assert frozen.ss_at(np.array([2000.45, 2003.0, 2006.25])).shape == (3, 2)
-
-
 def test_ss_at_refuses_the_fgs3_era(frozen):
-    """The headline case: extrapolating the FGS1r trend back to 1992-1999 —
-    where FGS3's secular rho_A runs the *other way* (spec/03 §4.1) — must fail
-    loudly, and only an explicit flag can override it."""
+    """Extrapolating the FGS1r model back to 1992-1999 -- where FGS3's secular rho_A runs
+    the *other way* (spec/03 §4.1) -- must fail loudly, and only an explicit flag can
+    override it."""
     with pytest.raises(ValueError, match="outside its validity range"):
         frozen.ss_at(1995.0)
     with pytest.raises(ValueError, match="FGS3 frozen model"):
         frozen.ss_at(np.array([2003.0, 1992.1]))  # one bad epoch is enough
-    forced = frozen.ss_at(1995.0, allow_extrapolation=True)
-    want = frozen.sse_const_deg + (1995.0 - frozen.sse_t0_jyear) * frozen.sse_rate_deg_yr
-    assert np.allclose(forced[0], want)
-    # and the extrapolated delta-rho_A has the sign the trend implies, i.e. it
-    # is *not* a small number: this is what would have been applied silently
-    assert abs(forced[0, 0] - frozen.sse_const_deg[0]) > 1e-3  # deg
+    assert np.isfinite(frozen.ss_at(1995.0, allow_extrapolation=True)).all()
 
 
 def test_ss_at_tolerates_nan_epochs(frozen):

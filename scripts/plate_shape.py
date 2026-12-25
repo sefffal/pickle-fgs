@@ -4,7 +4,9 @@ The frozen model leaves these three linear terms free (every calibration orbit h
 own plate), so a science field must supply them.  With five references that is what
 limits the frame.  The M35 orbits measure them to ~0.4 mas/100" each, with ~30 stars:
 
-    each term = value + rate * (t - 2004.0), + orbit-to-orbit scatter
+    each term = value + rate * (t - epoch), + orbit-to-orbit scatter
+
+on each side of the January 2009 realignment.
 
 Writes products/fgs1r_plate_shape.json.  Run after scripts/build_fgs1r_model.py, whose
 cached datasets it reads (rebuilt from the raw data if absent):
@@ -65,14 +67,18 @@ def main() -> None:
     ap.add_argument("--cache", type=Path, default=REPO / "products/cache")
     orb = m35_orbits(ap.parse_args().cache)
     t, v, e = (np.array([o[k] for o in orb]) for k in ("jyear", "value", "sigma"))
-    ps = jp.fit_plate_shape(t, v, e)
-    print(f"M35: {len(orb)} orbits, {t.min():.1f}-{t.max():.1f}")
-    for k, n in enumerate(TERMS):
-        print(f"  {n:6s} {ps.value[k]:+8.2f} {ps.rate_per_yr[k]:+.3f}/yr, orbit scatter {ps.sd[k]:.2f} mas/100\"")
+    late, eras = t > fs.REALIGNMENT_JYEAR, []
+    for sel, epoch, until in ((~late, 2004.0, fs.REALIGNMENT_JYEAR), (late, 2012.0, None)):
+        ps = jp.fit_plate_shape(t[sel], v[sel], e[sel], epoch)
+        print(f"M35: {sel.sum()} orbits, {t[sel].min():.1f}-{t[sel].max():.1f}; values at {epoch}")
+        for k, n in enumerate(TERMS):
+            print(f"  {n:6s} {ps.value[k]:+8.2f} {ps.rate_per_yr[k]:+.3f}/yr, orbit scatter {ps.sd[k]:.2f} mas/100\"")
+        eras.append(dict(
+            value=ps.value.tolist(), rate_per_yr=ps.rate_per_yr.tolist(), sd=ps.sd.tolist(), epoch_jyear=epoch,
+            until_jyear=until, measured_jyear=[float(t[sel].min()), float(t[sel].max())], n_orbits=int(sel.sum())))
     fs.PLATE_SHAPE.write_text(json.dumps(dict(
-        value=ps.value.tolist(), rate_per_yr=ps.rate_per_yr.tolist(), sd=ps.sd.tolist(), epoch_jyear=ps.epoch_jyear,
-        terms=TERMS, units="mas per 100 arcsec, per year", model=fs.path().name, model_sha256=fs.sha256(fs.path()),
-        valid_jyear=[float(t.min()), float(t.max())], n_orbits=len(orb)), indent=1) + "\n")
+        eras=eras, terms=TERMS, units="mas per 100 arcsec, per year", model=fs.path().name,
+        model_sha256=fs.sha256(fs.path())), indent=1) + "\n")
 
 
 if __name__ == "__main__":

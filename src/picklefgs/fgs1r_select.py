@@ -4,7 +4,7 @@ The production model is products/fgs1r_model.npz with ``sse_mode="gp"`` and
 the star-selector (SSE) calibration covariance propagated into the normal
 points (:func:`picklefgs.science.sse_np_cov`).  Override through the environment:
 
-    PICKLEFGS_SSE_MODE      = trend | interp | smooth | gp   (default gp)
+    PICKLEFGS_SSE_MODE      = interp | gp                    (default gp)
     PICKLEFGS_SSE_PROPAGATE = 1 | 0                          (default 1; gp only)
 
 :func:`tag` is the suffix for cache pickles, '_<label>_<model sha8>', so a
@@ -22,8 +22,12 @@ from pathlib import Path
 MODEL = Path(__file__).resolve().parents[2] / "products/fgs1r_model.npz"
 PLATE_SHAPE = MODEL.with_name("fgs1r_plate_shape.json")  #: scripts/plate_shape.py
 VETTING = MODEL.with_name("reference_vetting.json")  #: scripts/vet_references.py
-MODES = ("trend", "interp", "smooth", "gp")
+MODES = ("interp", "gp")
 DEFAULT_MODE = "gp"
+#: FGS1r's articulating mirror was adjusted on 2009 January 22, between 02:39 and 14:40 UTC
+#: (spec/03 §5): distortion, linear terms, star-selector offsets and fringes all change.
+#: The model file, the plate shape, the roll families and the fringe vetting split here.
+REALIGNMENT_JYEAR = 2009.0592
 
 
 def sse_mode() -> str:

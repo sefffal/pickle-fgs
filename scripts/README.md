@@ -27,6 +27,8 @@ Run in this order; each step reads the one before.
 | Script | Purpose |
 |---|---|
 | `build_fgs1r_model.py`, `build_fgs3_model.py` | Instrument models |
+| `plate_shape.py` | Scale and shear of the field, from the same orbits; run after `build_fgs1r_model.py` |
+| `held_out_stars.py` | Test of the stated errors: every reference star solved as if it were the target |
 | `build_crossfilter_wedge.py` | Cross-filter model |
 | `analyze_f5nd_census.py` | Bright-star table needed by the next script |
 | `build_lateral_color.py` | Lateral-color term |

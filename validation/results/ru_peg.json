@@ -1,4 +1,5 @@
 {
+ "slug": "ru_peg",
  "name": "RU Peg",
  "field": "ru_peg",
  "targnames": [
@@ -12,15 +13,16 @@
   2001.94,
   2002.949
  ],
- "pi_mas": 3.6515159869807996,
- "sigma_mas": 0.9213739166227214,
- "chi2red": 0.5889638284838029,
+ "pi_mas": 3.7544189446630596,
+ "sigma_mas": 0.9288225829023203,
+ "parallax_measured": true,
+ "chi2red": 0.6000129431937585,
  "gaia_plx": 3.666431656337524,
  "gaia_sig": 0.009535655379295349,
  "gaia_ruwe": 1.3687611818313599,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 12.486184120178223,
- "z_gaia": -0.016187641460776208,
+ "z_gaia": 0.09472492748930691,
  "pi_pub": 3.55,
  "sig_pub": 0.26,
  "bibcode": "2004AJ....127..460H",
@@ -29,22 +31,22 @@
  "rejected_orbits": [],
  "hyper": {
   "ref_x": 1.055,
-  "ref_y": 1.557,
-  "tgt_x": 1.381,
-  "tgt_y": 1.943,
-  "scale": 0.22,
+  "ref_y": 1.556,
+  "tgt_x": 1.382,
+  "tgt_y": 1.945,
+  "scale": 0.215,
   "plus": 0.519,
-  "cross": 1.142,
-  "curve": 0.406,
-  "static": 0.339,
-  "visit_x": 1.606,
-  "visit_y": 0.657
+  "cross": 1.066,
+  "curve": 0.407,
+  "static": 0.326,
+  "visit_x": 1.627,
+  "visit_y": 0.646
  },
  "reference_offsets": {
   "2727971881332207872": {
    "offset_mas": [
-    0.46,
-    0.18
+    0.54,
+    0.16
    ],
    "sigma_mas": [
     1.28,
@@ -53,18 +55,18 @@
   },
   "2727974733190294400": {
    "offset_mas": [
-    -0.53,
-    -0.44
+    -0.68,
+    -0.5
    ],
    "sigma_mas": [
-    1.35,
+    1.36,
     1.58
    ]
   },
   "2727974836269503360": {
    "offset_mas": [
-    -0.45,
-    0.63
+    -0.4,
+    0.66
    ],
    "sigma_mas": [
     1.2,
@@ -74,11 +76,11 @@
   "2727981051086384768": {
    "offset_mas": [
     0.53,
-    -0.37
+    -0.32
    ],
    "sigma_mas": [
     1.69,
-    1.22
+    1.23
    ]
   }
  },
@@ -86,7 +88,7 @@
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
-  "plate_shape_sha256": "6b6024e2597b11dba922e0263333910d514913fd32458559765828c1a0b05eba",
+  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
   "target_jitter_mas": 0.0,
   "loose_refs": "none"
  }

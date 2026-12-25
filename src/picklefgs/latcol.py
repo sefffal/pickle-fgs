@@ -37,6 +37,11 @@ from pathlib import Path
 import numpy as np
 
 
+#: extra slope error after the 2009 realignment [mas/mag], per axis.  Two orbits of 2009.97
+#: give -0.1 +/- 0.5 in x, where the slope was 1.05 +/- 0.67: it may have vanished.
+LATE_SLOPE_SD_MAS_PER_MAG = 1.05
+
+
 @dataclass
 class LatColModel:
     """Frozen FGS1r lateral-color term, linear in Gaia BP-RP.
