@@ -3299,6 +3299,15 @@
      },
      "rv_kms": 5.81,
      "rv_source": "Gaia DR4",
+     "reference_solution": {
+      "ra": 57.98703614112,
+      "dec": 23.90173362557,
+      "parallax": 7.5654,
+      "pmra": 20.569,
+      "pmdec": -45.9344,
+      "epoch_jyear": 2017.5,
+      "source": "Gaia DR3, propagated to J2017.5"
+     },
      "targnames": [
       "H3179",
       "H3179-A"
@@ -3311,7 +3320,7 @@
      "pi_pub_mas": 7.45,
      "sigma_pub_mas": 0.16,
      "bibcode": "2005AJ....129.1616S",
-     "note": "no single-star parallax in Gaia DR4"
+     "note": "no parallax in Gaia DR4 (DR3: 7.57 mas)"
     },
     {
      "slug": "p3063",
@@ -4524,6 +4533,15 @@
      },
      "rv_kms": 40.0,
      "rv_source": "Gaia DR4",
+     "reference_solution": {
+      "ra": 67.87166005895,
+      "dec": 17.71850541889,
+      "parallax": 22.2357,
+      "pmra": 104.7177,
+      "pmdec": -32.0055,
+      "epoch_jyear": 2017.5,
+      "source": "Gaia DR3, propagated to J2017.5"
+     },
      "targnames": [
       "VA622"
      ],
@@ -4534,7 +4552,8 @@
      },
      "pi_pub_mas": 24.11,
      "sigma_pub_mas": 0.3,
-     "bibcode": "2011AJ....141..172M"
+     "bibcode": "2011AJ....141..172M",
+     "note": "no parallax in Gaia DR4"
     },
     {
      "slug": "va627",
@@ -5126,6 +5145,15 @@
      },
      "rv_kms": -168.74,
      "rv_source": "Gaia DR4",
+     "reference_solution": {
+      "ra": 293.12285145826,
+      "dec": 56.38807506643,
+      "parallax": 1.5864,
+      "pmra": 85.0593,
+      "pmdec": -24.2258,
+      "epoch_jyear": 2017.5,
+      "source": "Gaia DR3, propagated to J2017.5"
+     },
      "targnames": [
       "XZ-CYG"
      ],
@@ -5136,7 +5164,8 @@
      },
      "pi_pub_mas": 1.67,
      "sigma_pub_mas": 0.17,
-     "bibcode": "2011AJ....142..187B"
+     "bibcode": "2011AJ....142..187B",
+     "note": "no parallax in Gaia DR4"
     }
    ]
   },

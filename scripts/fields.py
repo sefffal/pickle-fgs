@@ -366,22 +366,50 @@ def roll_families(roll_deg) -> np.ndarray:
     return lab
 
 
+def pointing_errors(records: list) -> np.ndarray:
+    """Measured minus predicted position of each exposure [arcsec], smoothed over the field.
+
+    An offset per orbit plus the instrument's scale and rotation, both uncorrected here and
+    together several arcsec: without them a star is easily taken for its neighbour."""
+    orbit = np.unique([r.median.rootname[:6].lower() for r in records], return_inverse=True)[1]
+    xy = np.array([[r.median.x_arcsec, r.median.y_arcsec] for r in records]) / 100.0
+    d = np.array([[r.dx_arcsec, r.dy_arcsec] for r in records])
+    a = np.column_stack([np.eye(orbit.max() + 1)[orbit], xy - xy.mean(0)])
+    use = np.array([r.matched_sep is None or r.matched_sep <= 5.0 for r in records])
+    prior = np.zeros((a.shape[1], a.shape[1]))  # weak: an orbit may have one star, a field two
+    prior[-2:] = 0.3 * np.eye(a.shape[1])[-2:]
+    for _ in range(5):
+        fit = np.linalg.lstsq(np.vstack([a[use], prior]), np.vstack([d[use], np.zeros((len(prior), 2))]), rcond=None)[0]
+        miss = np.hypot(*(d - a @ fit).T)
+        use = miss < max(1.0, 3.0 * np.median(miss[use]))
+    return a @ fit
+
+
 def identify_references(refs: list, cat: dict) -> list[dict]:
-    """The Gaia source behind each reference TARGNAME, and whether the reduction accepts it."""
+    """The Gaia source behind each reference TARGNAME, and whether it can anchor the frame.
+
+    ``source_id`` is the brightest source within 2.5" of the measured position, which is
+    itself good to a few tenths.  The reduction takes the source nearest to the commanded
+    coordinates; where that is another one, it is in ``commanded_source_id``.
+    A ``close pair`` still measures how the plate changes from orbit to orbit."""
     from picklefgs import crossmatch as cm
 
-    first = [cm.crossmatch_exposure(e.median, cat) for e in refs]
-    off = cm.alignment_offset([r for r in first if r.matched_sep is None or r.matched_sep <= 5.0])
+    pointing = pointing_errors([cm.crossmatch_exposure(e.median, cat) for e in refs])
     pairs = cm.close_pairs(cat)
     wide = cm.wide_priors(cat)  # DR4 binary orbits, accepted on their mean motion
     ids = {int(s): i for i, s in enumerate(cat["source_id"])}
     stars = collections.defaultdict(list)
-    for e in refs:
+    for e, off in zip(refs, pointing):
         stars[e.targname].append((e, cm.crossmatch_exposure(e.median, cat, off)))
     out = []
     for name, rows in sorted(stars.items(), key=lambda z: -len(z[1])):
-        got = collections.Counter(r.nn_source_id for _, r in rows if r.nn_sep < 3.0).most_common(1)
-        i = ids[got[0][0]] if got else None
+        far = float(np.median([r.nn_sep for _, r in rows]))
+        got = collections.Counter(r.nn_source_id for _, r in rows).most_common(1)[0][0]
+        i = ids[got] if far < 1.5 else None
+        if i is not None:
+            sep = np.hypot((cat["ra"] - cat["ra"][i]) * np.cos(np.radians(cat["dec"][i])), cat["dec"] - cat["dec"][i])
+            near = np.flatnonzero(sep < 2.5 / 3600.0)
+            i = int(near[np.argmin(cat["phot_g_mean_mag"][near])])
         kind = str(cat["astrometry_origin"][i]).strip() if i is not None and "astrometry_origin" in cat else ""
         if i is None:
             why = "not in the catalog"
@@ -396,12 +424,16 @@ def identify_references(refs: list, cat: dict) -> list[dict]:
         values = {k: None if i is None or not np.isfinite(cat[c][i]) else round(float(cat[c][i]), 3)
                   for k, c in (("g", "phot_g_mean_mag"), ("bp_rp", "bp_rp"), ("ruwe", "ruwe"))}
         offs = [r.matched_sep for _, r in rows if r.matched_sep is not None]
+        asked = collections.Counter(r.matched_source_id for _, r in rows if r.matched_source_id).most_common(1)
+        other = i is not None and asked and asked[0][0] != int(cat["source_id"][i])
         out.append(dict(
             name=name, source_id=None if i is None else int(cat["source_id"][i]), **values, solution=kind,
             n_exposures=len(rows), n_orbits=len({e.median.rootname[:6].lower() for e, _ in rows}),
             commanded_offset_arcsec=round(float(np.median(offs)), 2) if offs else None,
-            measured_offset_arcsec=round(float(np.median([r.nn_sep for _, r in rows])), 2),
-            usable=not why, **({"problem": why} if why else {})))
+            measured_offset_arcsec=round(far, 2),
+            usable=not why, **({"problem": why} if why else {}),
+            **({"commanded_source_id": asked[0][0], "commanded_g": round(float(
+                cat["phot_g_mean_mag"][ids[asked[0][0]]]), 2)} if other else {})))
     return out
 
 
