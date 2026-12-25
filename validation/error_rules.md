@@ -25,7 +25,8 @@ A star enters the statistics if Gaia DR4 gives it a single-star solution with RU
 - **HD 84937** and **HP Lib**: the published reduction of the same raw data misses Gaia in the same
   direction, so the offset is not specific to this pipeline.
 - Stars whose fitted error exceeds the parallax itself. This rule was added for DR4, which rejects
-  more reference stars and leaves some fields with too few.
+  more reference stars and leaves some fields with too few. No star triggers it at present: zeta Gem
+  and W Sgr did until references in close pairs were rejected (`docs/calibration.md`).
 
 **AM CVn** has too few reference stars without one that Gaia finds to be accelerating, so that star is
 used with a wide position error (`docs/calibration.md`).
@@ -36,8 +37,8 @@ Stars that host known planets are not part of this validation.
 
 | | Criterion | Result |
 |---|---|---|
-| C1 | mean z within ±0.25 | **missed** (-0.37) |
-| C2 | standard deviation of z within [0.65, 1.35] | met (0.98) |
+| C1 | mean z within ±0.25 | **missed** (-0.28) |
+| C2 | standard deviation of z within [0.67, 1.33] | met (0.95) |
 | C3 | F5ND and F583W stars separately consistent with zero | met |
 | C4 | 1σ, 2σ and 3σ coverage consistent with a normal distribution | met |
 | C5 | no star rejected at a 5 % false-discovery rate | met |

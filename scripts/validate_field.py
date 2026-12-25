@@ -63,6 +63,7 @@ from picklefgs.crossfilter import WedgeModel  # noqa: E402
 from picklefgs.crossmatch import (  # noqa: E402
     admit_accelerating,
     alignment_offset,
+    close_pairs,
     crossmatch_exposure,
     load_gaia_catalog,
 )
@@ -228,8 +229,11 @@ def wronglock_gate(exps: list, gaia: dict, model, entry: dict,
     # rank inside reduce_field (rank-deficient solve)
     match_ok = np.array([r.matched_sep is None or r.matched_sep <= 5.0
                          for r in recs])
+    paired = close_pairs(gaia)
+    single = np.array([not paired[r.matched_index if r.matched_index is not None else r.nn_index]
+                       for r in recs])
     base = (ds.use & (ds.sigma_x < 1e-3) & (ds.sigma_y < 1e-3)
-            & fd.reference_ok(ds, 2.5) & match_ok)
+            & fd.reference_ok(ds, 2.5) & match_ok & single)
 
     fam = ROLL_FAMILY_DEG
     rollmap = {e.median.rootname[:6].lower(): round(e.median.roll_v3_deg / fam) * fam
@@ -310,7 +314,7 @@ def fit_with_target_zclip(field, wedge: str, wedge_model=None, rv_kms: float = 0
 def _fallback_references(entry: dict, exps: list, gaia: dict) -> tuple[dict, list[int]]:
     """Admit accelerating reference stars only where most visits would otherwise
     have fewer than MIN_REF_STARS, too few for a plate (docs/calibration.md)."""
-    seen, visits = set(), collections.defaultdict(set)
+    seen, visits, paired = set(), collections.defaultdict(set), close_pairs(gaia)
     for e in exps:
         visit = visits[e.median.rootname[:6].lower()]
         if e.role == "ref":
@@ -318,6 +322,8 @@ def _fallback_references(entry: dict, exps: list, gaia: dict) -> tuple[dict, lis
             if r.matched_sep is not None and r.matched_sep > 5.0:
                 continue  # star not in the catalog; the reduction drops it too
             i = r.matched_index if r.matched_index is not None else r.nn_index
+            if paired[i]:
+                continue
             seen.add(i)
             if gaia["ruwe"][i] <= 2.5 or np.isfinite(gaia["wide_prior_mas"][i]):
                 visit.add(i)

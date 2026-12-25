@@ -37,6 +37,7 @@ from pathlib import Path
 
 import numpy as np
 from astropy.time import Time
+from scipy.spatial import cKDTree
 
 from . import dva, geometry, io, refframe
 
@@ -71,6 +72,27 @@ def wide_priors(gaia) -> np.ndarray:
     for k in ("parallax", "pmra", "pmdec"):
         orbit &= np.isfinite(np.asarray(gaia[k], float))
     return np.where(orbit, ORBIT_PRIOR_MAS, np.nan)
+
+
+#: a reference with another catalogue source closer than this is not used
+CLOSE_PAIR_ARCSEC = 1.0
+
+
+def close_pairs(gaia, max_sep_arcsec: float = CLOSE_PAIR_ARCSEC) -> np.ndarray:
+    """Mask of sources with another catalogue source within ``max_sep_arcsec``.
+
+    Such a star cannot anchor a plate: FGS may lock on either component, and the
+    exposure may be matched to the other one.  Measured on zeta Gem (a 0.35" pair):
+    FGS sat (351, -92) mas from the matched star, whose neighbour is at (339, -87).
+    RUWE does not catch these, because DR4 can fit both components well
+    (docs/calibration.md)."""
+    dec = np.radians(np.asarray(gaia["dec"], float))
+    ra = np.radians(np.asarray(gaia["ra"], float))
+    if ra.size < 2:
+        return np.zeros(ra.size, bool)
+    xyz = np.column_stack([np.cos(dec) * np.cos(ra), np.cos(dec) * np.sin(ra), np.sin(dec)])
+    chord, _ = cKDTree(xyz).query(xyz, k=2)
+    return np.degrees(2.0 * np.arcsin(chord[:, 1] / 2.0)) * 3600.0 < max_sep_arcsec
 
 
 def admit_accelerating(gaia, table, source_ids, epoch_jyear: float) -> dict:

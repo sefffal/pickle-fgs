@@ -63,6 +63,7 @@ from .crossmatch import (
     ExposureMedian,
     MatchRecord,
     alignment_offset,
+    close_pairs,
     crossmatch_exposure,
     finelock_median,
     natural_place,
@@ -1219,7 +1220,8 @@ def reduce_field(
     NaN, except stars that DR4 solves as astrometric binaries: these are kept
     on their systemic motion with a wider offset prior
     (:func:`picklefgs.crossmatch.wide_priors`).  Accelerating and environment
-    solutions are dropped.  Unresolved binaries pass hand-selected reference lists
+    solutions are dropped, and so is any star in a close pair
+    (:func:`picklefgs.crossmatch.close_pairs`).  Unresolved binaries pass hand-selected reference lists
     (measured: a RUWE-14.2 and a RUWE-2.2 star among zeta Gem's five refs,
     with per-star residual offsets up to ~3.5 mas from their corrupted
     catalog-to-epoch propagation).  None keeps everything -- for very sparse
@@ -1327,8 +1329,12 @@ def reduce_field(
                           "reference rule cannot run (refetch with the DR4 extra columns)",
                           stacklevel=2)
         if g_ruwe is not None:
+            paired = close_pairs(gaia)
+
             def _ruwe_ok(r: MatchRecord) -> bool:
                 idx = r.matched_index if r.matched_index is not None else r.nn_index
+                if paired[idx]:
+                    return False  # either component may be locked (crossmatch.close_pairs)
                 if g_wide is not None and np.isfinite(g_wide[idx]):
                     return True  # accepted non-single star (crossmatch.wide_priors)
                 if g_orig is not None and str(g_orig[idx]).strip() != "all_source_astrometry":
@@ -1341,8 +1347,8 @@ def reduce_field(
                 import warnings
 
                 warnings.warn(
-                    f"dropping references {cut}: Gaia RUWE > {ruwe_max} or an "
-                    "accelerating/environment solution", stacklevel=2
+                    f"dropping references {cut}: Gaia RUWE > {ruwe_max}, an "
+                    "accelerating/environment solution, or a close pair", stacklevel=2
                 )
                 recs["ref"] = [(e, r) for e, r in recs["ref"] if _ruwe_ok(r)]
 

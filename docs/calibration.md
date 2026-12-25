@@ -9,12 +9,18 @@ All reference positions come from Gaia DR4.
 | Single star, RUWE ≤ 1.4 (calibration) or ≤ 2.5 (targets) | Used | |
 | Binary orbit | Used on the system's average motion; position error 4 mas instead of 2 in target fields | FGS finds these stars 1–8 mas from that motion, mostly 1–4, about the same as single stars |
 | Accelerating | Rejected, except where most visits would have fewer than three reference stars | Off by up to 40 mas at the FGS epochs. When used, the star follows its straight-line motion with an error that grows with its acceleration; extrapolating the curve does worse |
+| Any star with another DR4 source within 1″ | Rejected | FGS may lock on either star of the pair, and RUWE does not flag them. On zeta Gem, FGS sat on the *other* star of a 0.35″ pair, 360 mas from where the catalog put the reference |
 | Environment (crowded or disturbed) | Rejected | Some are fine and others are off by 160 mas or more, with nothing in the catalog to tell which |
 
 This was measured on 43 affected stars in the calibration and validation fields. Down-weighting the
 accelerating stars instead of rejecting them made parallax errors about 20 % smaller but brought the
 parallaxes no closer to Gaia. The full orbits of the binaries have not been tried, only their average
 motion.
+
+The close-pair rule applies to the target fields, where it removes one reference each from zeta Gem,
+W Sgr and FF Aql. Separations of 1.1–1.5″ did no measurable harm. The calibration models contain no
+star with a neighbour within 1″, so they did not change. The catalogs stop near magnitude 17.5, so a
+fainter companion would be missed.
 
 ## Held-out performance
 

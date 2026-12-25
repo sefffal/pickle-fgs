@@ -1,6 +1,9 @@
 """Which DR4 non-single stars may anchor a plate (docs/calibration.md)."""
 
+from pathlib import Path
+
 import numpy as np
+import pytest
 
 from picklefgs import crossmatch as cm
 from picklefgs import fitdata as fd
@@ -58,3 +61,25 @@ def test_wide_prior_widens_that_star_only():
     _, wide = sc._fit_plates_with_offsets(ds, ds.use, 0, jac, 2.0)
     k = np.flatnonzero(wide.source_id == star)[0]
     assert (wide.sigma_mas[k] > base.sigma_mas[k]).all()
+
+
+def test_close_pairs_flag_both_components_and_nothing_else():
+    # separations in arcsec along RA at dec 60, where a degree of RA is half as wide
+    ra = 10.0 + np.array([0.0, 0.5, 30.0, 31.5]) / 3600.0 / np.cos(np.radians(60.0))
+    gaia = dict(ra=ra, dec=np.full(4, 60.0))
+    assert cm.close_pairs(gaia).tolist() == [True, True, False, False]
+    assert cm.close_pairs(gaia, max_sep_arcsec=2.0).all()
+    assert not cm.close_pairs(dict(ra=ra[:1], dec=np.array([60.0]))).any()
+
+
+@pytest.mark.parametrize("field, source_id", [
+    ("zeta_gem", 3366754219714547968),  # 0.35", FGS locked on the other component
+    ("ff_aql", 4514145460039289088),  # 0.57"
+    ("w_sgr", 4050308611452915456),  # 0.58"
+])
+def test_known_close_pairs_pass_the_ruwe_cut_but_not_the_pair_rule(field, source_id):
+    products = Path(__file__).resolve().parents[1] / "products"
+    gaia = cm.load_gaia_catalog(products / f"gaia_dr4_{field}.fits")
+    i = int(np.flatnonzero(gaia["source_id"] == source_id)[0])
+    assert gaia["ruwe"][i] <= 2.5
+    assert cm.close_pairs(gaia)[i]

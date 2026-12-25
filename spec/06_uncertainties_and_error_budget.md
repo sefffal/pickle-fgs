@@ -277,8 +277,9 @@ normal point (`science.sse_np_cov`).
 ### 4.6 Reference stars that are not single
 
 Stars that Gaia DR4 solves as astrometric binaries stay in the frame with a wider offset prior
-(4 mas); accelerating and environment solutions are dropped. `docs/calibration.md` has the
-evidence and the one exception.
+(4 mas); accelerating and environment solutions are dropped. Any star with another catalogue source
+within 1″ is dropped as well (`crossmatch.close_pairs`): FGS can lock on either component. `docs/calibration.md`
+has the evidence and the one exception.
 
 ## References
 

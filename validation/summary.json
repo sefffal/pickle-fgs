@@ -22,15 +22,15 @@
    "treatment": "recalibrated cross-filter prior",
    "wedge": "model",
    "gaia_ruwe": 0.8737423419952393,
-   "pi_mas": 3.279842768993795,
-   "sigma_fit_mas": 1.2284916584214411,
-   "sigma_mas": 1.693811816553196,
-   "chi2red": 1.9010165280517388,
+   "pi_mas": 3.6659463319530485,
+   "sigma_fit_mas": 1.2310290291835775,
+   "sigma_mas": 1.6899357519299878,
+   "chi2red": 1.8845332278948925,
    "gaia_mas": 2.962363769599872,
    "gaia_sigma_mas": 0.037952959537506104,
    "published_mas": 3.14,
    "published_sigma_mas": 0.16,
-   "z": 0.18738760029507023,
+   "z": 0.41623191591410935,
    "z_published": 1.080251242992733
   },
   {
@@ -54,15 +54,15 @@
    "treatment": "recalibrated cross-filter prior",
    "wedge": "model",
    "gaia_ruwe": 1.0669012069702148,
-   "pi_mas": 2.7899092348521912,
-   "sigma_fit_mas": 1.0436010116381813,
-   "sigma_mas": 1.0436010116381813,
-   "chi2red": 0.771722445709652,
+   "pi_mas": 3.0851526953551427,
+   "sigma_fit_mas": 1.0346650728623623,
+   "sigma_mas": 1.0346650728623623,
+   "chi2red": 0.7583903124710715,
    "gaia_mas": 1.9764192138460082,
    "gaia_sigma_mas": 0.0351681225001812,
    "published_mas": 2.01,
    "published_sigma_mas": 0.2,
-   "z": 0.7790606765286949,
+   "z": 1.0709683734125441,
    "z_published": 0.16536682858241386
   },
   {
@@ -118,15 +118,15 @@
    "treatment": "family offsets priced",
    "wedge": "model",
    "gaia_ruwe": 1.0237470865249634,
-   "pi_mas": 15.768718432499483,
-   "sigma_fit_mas": 2.534581559391337,
-   "sigma_mas": 2.534581559391337,
-   "chi2red": 0.9834553170354567,
+   "pi_mas": 15.770134448384152,
+   "sigma_fit_mas": 2.556360435200586,
+   "sigma_mas": 2.556360435200586,
+   "chi2red": 0.9850449645874841,
    "gaia_mas": 16.2221708188914,
    "gaia_sigma_mas": 0.010963364504277706,
    "published_mas": 17.15,
    "published_sigma_mas": 0.14,
-   "z": -0.17890453858576957,
+   "z": -0.17682647848645724,
    "z_published": 6.607123441593594
   },
   {
@@ -150,15 +150,15 @@
    "treatment": "recalibrated cross-filter prior",
    "wedge": "model",
    "gaia_ruwe": 0.980880856513977,
-   "pi_mas": 1.1520332855489739,
-   "sigma_fit_mas": 0.9970037836661965,
-   "sigma_mas": 1.3513915613599485,
-   "chi2red": 1.8372522690431004,
+   "pi_mas": 1.4730740482382614,
+   "sigma_fit_mas": 1.02193977258775,
+   "sigma_mas": 1.378614431530761,
+   "chi2red": 1.8198476724039574,
    "gaia_mas": 2.044218144432203,
    "gaia_sigma_mas": 0.024481650441884995,
    "published_mas": 2.4,
    "published_sigma_mas": 0.19,
-   "z": -0.6600888443328479,
+   "z": -0.414223185742466,
    "z_published": 1.8571825847309975
   },
   {
@@ -182,15 +182,15 @@
    "treatment": "recalibrated cross-filter prior",
    "wedge": "model",
    "gaia_ruwe": 1.1807130575180054,
-   "pi_mas": 0.5429826524742012,
-   "sigma_fit_mas": 1.173523768889555,
-   "sigma_mas": 1.80623757510423,
-   "chi2red": 2.369004930503147,
+   "pi_mas": 0.9045473347951268,
+   "sigma_fit_mas": 1.181926813591106,
+   "sigma_mas": 1.8226937720085012,
+   "chi2red": 2.378188357296383,
    "gaia_mas": 1.5978070576371353,
    "gaia_sigma_mas": 0.018597686663269997,
    "published_mas": 1.9,
    "published_sigma_mas": 0.23,
-   "z": -0.583958893580827,
+   "z": -0.3803291857567797,
    "z_published": 1.309608054423734
   },
   {
@@ -226,6 +226,22 @@
    "z_published": -2.5075042606961895
   },
   {
+   "name": "W Sgr",
+   "treatment": "recalibrated cross-filter prior",
+   "wedge": "model",
+   "gaia_ruwe": 1.3310532569885254,
+   "pi_mas": 2.2419129097927772,
+   "sigma_fit_mas": 1.0495982768833234,
+   "sigma_mas": 1.8779188078887925,
+   "chi2red": 3.2011601727908405,
+   "gaia_mas": 2.6286371223480556,
+   "gaia_sigma_mas": 0.0649808719754219,
+   "published_mas": 2.28,
+   "published_sigma_mas": 0.2,
+   "z": -0.20580916409712324,
+   "z_published": -1.6578755074439535
+  },
+  {
    "name": "WZ Sge",
    "treatment": "production",
    "wedge": "none",
@@ -246,15 +262,15 @@
    "treatment": "recalibrated cross-filter prior",
    "wedge": "model",
    "gaia_ruwe": 0.9111614227294922,
-   "pi_mas": 2.398125295518152,
-   "sigma_fit_mas": 0.6277774182585427,
-   "sigma_mas": 0.6277774182585427,
-   "chi2red": 0.9253966866426356,
+   "pi_mas": 2.743998082530504,
+   "sigma_fit_mas": 0.6155465443856213,
+   "sigma_mas": 0.6171476070733762,
+   "chi2red": 1.005208850308331,
    "gaia_mas": 2.774008135759574,
    "gaia_sigma_mas": 0.038075946271419525,
    "published_mas": 3.0,
    "published_sigma_mas": 0.18,
-   "z": -0.5976534959775809,
+   "z": -0.048534741327870876,
    "z_published": 1.228329534582203
   },
   {
@@ -262,16 +278,32 @@
    "treatment": "recalibrated cross-filter prior",
    "wedge": "model",
    "gaia_ruwe": 1.0860352516174316,
-   "pi_mas": 1.0352923586938294,
-   "sigma_fit_mas": 1.045829191312505,
-   "sigma_mas": 1.5796782692151976,
-   "chi2red": 2.281475283496658,
+   "pi_mas": 1.455448366106752,
+   "sigma_fit_mas": 1.0692345031053476,
+   "sigma_mas": 1.7775485466395764,
+   "chi2red": 2.763738904659562,
    "gaia_mas": 1.9201514922281897,
    "gaia_sigma_mas": 0.021589793264865875,
    "published_mas": 2.13,
    "published_sigma_mas": 0.29,
-   "z": -0.5600991795490085,
+   "z": -0.26140993675969915,
    "z_published": 0.7216185436722004
+  },
+  {
+   "name": "zeta Gem",
+   "treatment": "recalibrated cross-filter prior",
+   "wedge": "model",
+   "gaia_ruwe": 1.0419896841049194,
+   "pi_mas": 1.9971531364308412,
+   "sigma_fit_mas": 0.7460936577879212,
+   "sigma_mas": 1.0607516133650607,
+   "chi2red": 2.0213462143437124,
+   "gaia_mas": 2.6604810712860623,
+   "gaia_sigma_mas": 0.051690321415662766,
+   "published_mas": 2.78,
+   "published_sigma_mas": 0.18,
+   "z": -0.6245965181839586,
+   "z_published": 0.6382004568723832
   }
  ],
  "excluded": [
@@ -280,15 +312,15 @@
    "treatment": "recalibrated cross-filter prior",
    "wedge": "model",
    "gaia_ruwe": 1.835020661354065,
-   "pi_mas": 2.762425869079759,
-   "sigma_fit_mas": 1.9187865547631806,
-   "sigma_mas": 1.9187865547631806,
-   "chi2red": 0.43356324283193726,
+   "pi_mas": 1.8993399596367508,
+   "sigma_fit_mas": 1.2320339732999317,
+   "sigma_mas": 1.2320339732999317,
+   "chi2red": 0.636850432867014,
    "gaia_mas": 1.8660087444292222,
    "gaia_sigma_mas": 0.04608342796564102,
    "published_mas": 2.81,
    "published_sigma_mas": 0.18,
-   "z": 0.4670444979864604,
+   "z": 0.027034906310261664,
    "z_published": 5.080534623785473,
    "reason": "Gaia DR4 RUWE 1.84 > 1.4"
   },
@@ -361,42 +393,7 @@
    "reason": "Gaia DR4 RUWE 1.78 > 1.4"
   }
  ],
- "unusable": [
-  {
-   "name": "W Sgr",
-   "treatment": "recalibrated cross-filter prior",
-   "wedge": "model",
-   "gaia_ruwe": 1.3310532569885254,
-   "pi_mas": 4.666372241331416,
-   "sigma_fit_mas": 10.693235797236376,
-   "sigma_mas": 12.75910747558963,
-   "chi2red": 1.4237125201150431,
-   "gaia_mas": 2.6286371223480556,
-   "gaia_sigma_mas": 0.0649808719754219,
-   "published_mas": 2.28,
-   "published_sigma_mas": 0.2,
-   "z": 0.1597062095741996,
-   "z_published": -1.6578755074439535,
-   "reason": "no usable result: error larger than the parallax"
-  },
-  {
-   "name": "zeta Gem",
-   "treatment": "recalibrated cross-filter prior",
-   "wedge": "model",
-   "gaia_ruwe": 1.0419896841049194,
-   "pi_mas": 1.1381476020591816,
-   "sigma_fit_mas": 63.54649864245072,
-   "sigma_mas": 63.54649864245072,
-   "chi2red": 0.0015959836221883588,
-   "gaia_mas": 2.6604810712860623,
-   "gaia_sigma_mas": 0.051690321415662766,
-   "published_mas": 2.78,
-   "published_sigma_mas": 0.18,
-   "z": -0.023956205268817213,
-   "z_published": 0.6382004568723832,
-   "reason": "no usable result: error larger than the parallax"
-  }
- ],
+ "unusable": [],
  "failed": [
   {
    "name": "P3179",
@@ -404,38 +401,38 @@
   }
  ],
  "this_work": {
-  "n": 17,
-  "mean_z": -0.36951611350393204,
-  "std_z": 0.9807053376535453,
-  "rms_diff_mas": 1.3655288061587905,
-  "median_abs_diff_mas": 0.8134900210061831
+  "n": 19,
+  "mean_z": -0.27852874607327777,
+  "std_z": 0.9511678350395957,
+  "rms_diff_mas": 1.2863690378525128,
+  "median_abs_diff_mas": 0.5711440961939416
  },
  "published": {
-  "n": 17,
-  "mean_z": 0.11049513385287488,
-  "std_z": 3.3385568994050145,
-  "rms_diff_mas": 0.7529961250994032,
+  "n": 19,
+  "mean_z": 0.04519695920670019,
+  "std_z": 3.1768257146381425,
+  "rms_diff_mas": 0.7172640419806595,
   "median_abs_diff_mas": 0.30219294236286465
  },
  "criteria": {
   "C1_mean": {
-   "value": -0.36951611350393204,
+   "value": -0.27852874607327777,
    "limit": 0.25,
    "ok": false
   },
   "C2_std": {
-   "value": 0.9807053376535453,
+   "value": 0.9511678350395957,
    "band": [
-    0.65102223785787,
-    1.3504638578688568
+    0.6704502036159117,
+    1.3307208272608708
    ],
    "ok": true
   },
   "C3_subsamples": {
    "model": {
-    "n": 7,
-    "mean": -0.23060809645746697,
-    "limit": 0.7559289460184544,
+    "n": 9,
+    "mean": -0.06939210233641128,
+    "limit": 0.6666666666666666,
     "ok": true
    },
    "none": {
@@ -450,19 +447,19 @@
    "levels": [
     {
      "sigma": 1,
-     "within": 14,
-     "p": 0.29901202507001434,
+     "within": 15,
+     "p": 0.46029613792116586,
      "ok": true
     },
     {
      "sigma": 2,
-     "within": 15,
-     "p": 0.1797281611055799,
+     "within": 17,
+     "p": 0.213319362560761,
      "ok": true
     },
     {
      "sigma": 3,
-     "within": 17,
+     "within": 19,
      "p": 1.0,
      "ok": true
     }
