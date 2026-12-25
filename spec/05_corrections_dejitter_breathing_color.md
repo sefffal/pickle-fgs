@@ -301,6 +301,9 @@ purpose-built LATCOL field (12 stars, BP−RP 0.21–2.24, two rolls ~170° apar
 colour-permutation null. The slope is not significant on its own. It is applied to the target
 only, on F5ND fields, as a shift of the cross-filter prior with its full uncertainty
 (`fit_target_astrometry(latcol_model=...)`); there it is 100 % degenerate with the wedge.
+After the January 2009 mirror adjustment only two orbits exist (11872, 2009.97, rolls 340° and 175°). They give
+Lx = −0.1 ± 0.5 mas/mag: consistent with no term, and 1.4σ from the earlier value. Later F5ND epochs therefore share
+an extra error of 1.05 mas/mag × (colour − pivot) per axis.
 
 ## (f) Cross-filter (F583W ↔ F5ND) correction
 
@@ -351,6 +354,12 @@ catalog or prior enters, so the result does not depend on Gaia.
 At the usual bright-target spot (−2″, 727″): wx = 7.50 ± 0.63, wy = −0.55 ± 0.33 mas. Terms in y,
 time, roll and colour are all below 1.1σ; y is only covered over 613–751″. Repeated visits at fixed
 detector positions show no time variation (wx slope −0.02 ± 0.10 mas/yr).
+
+**After the January 2009 mirror adjustment** six star-orbits have both filters: UPGREN69 (2009.26), HD 233877
+(2010.03; both 11872) and two Hyades stars (2013.9, 13608), at x = −3…124″, y = 701–754″. Measured minus frozen model:
+−0.30 ± 0.36 mas in x (χ² 2.6 / 6) and −0.68 ± 0.33 in y (5.3 / 6). The model is kept; later F5ND epochs
+share an extra error of 0.4 / 0.7 mas (`jointplates.with_late_f5nd_error`). x is the axis that matters: at two opposite rolls a
+wedge error in x moves the parallax one to one, one in y by less than a tenth.
 
 **Use:** `fit_target_astrometry(wedge="model")` applies the prediction at the target's detector
 position as a Gaussian prior. Bright validation stars show extra field-to-field scatter in their

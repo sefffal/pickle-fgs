@@ -16,9 +16,9 @@ from pathlib import Path
 import numpy as np
 
 from . import export, fgs1r_select, jointplates, science
-from .crossfilter import WedgeModel
+from .crossfilter import LATE_WEDGE_SD_MAS, WedgeModel
 from .crossmatch import admit_accelerating, catalog_epoch, crossmatch_exposure
-from .latcol import LatColModel
+from .latcol import LATE_SLOPE_SD_MAS_PER_MAG, LatColModel
 
 PRODUCTS = Path(__file__).resolve().parents[2] / "products"
 WEDGE = PRODUCTS / "fgs1r_crossfilter_wedge_v1.npz"
@@ -86,8 +86,10 @@ def reduce_target(exposures, gaia: dict, truth: dict, *, rv_kms: float = 0.0, bp
     f5nd = bool((field.filter[target] == science.ATTENUATOR_FILTER).any())
     wedge = WedgeModel.load(WEDGE) if f5nd else None
     lateral = LatColModel.load(LATCOL) if f5nd and np.isfinite(bp_rp) else None
+    late = np.hypot(LATE_WEDGE_SD_MAS, LATE_SLOPE_SD_MAS_PER_MAG * (bp_rp - lateral.pivot_mag) if lateral else 0.0)
     field, joint, info = jointplates.solve_standard(
-        field, wedge="model" if f5nd else "none", wedge_model=wedge, rv_kms=rv_kms, max_bad=max_bad, vetting=vetting)
+        field, wedge="model" if f5nd else "none", wedge_model=wedge, rv_kms=rv_kms, max_bad=max_bad, vetting=vetting,
+        late_f5nd_sd_mas=late)
     if accelerating:
         info["accelerating_refs"] = ",".join(map(str, accelerating))
     path = fgs1r_select.path()

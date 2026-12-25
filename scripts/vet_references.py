@@ -46,8 +46,6 @@ DARK = np.array(BACKGROUND_DEFAULTS[1])
 CELL = 40.0  # arcsec: exposures summed when this close on the detector
 SKY_WINDOW = 200  # samples (5 s)
 SKY_MAX = 5.0  # counts; more than this is never clear of a star
-#: the instrument was realigned on 22 January 2009: depths are compared on one side only
-ERA_JYEAR = 2009.0592
 CATALOGUE_EPOCH = 2017.5
 
 
@@ -137,7 +135,7 @@ def main() -> None:
     sky = {f: float(np.clip(np.nanmin(v) - DARK.sum(), 0.0, SKY_MAX)) if np.isfinite(v).any() else 0.0
            for f, v in quiet.items()}
     sid = [ident[e[0], e[2]]["source_id"] for e in exps]
-    late_era = [e[7] > ERA_JYEAR for e in exps]
+    late_era = [e[7] > fgs1r_select.REALIGNMENT_JYEAR for e in exps]
     rows = defaultdict(list)
     for i, s in enumerate(sid):
         rows[s].append(i)

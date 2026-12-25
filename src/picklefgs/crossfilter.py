@@ -37,6 +37,13 @@ from . import dva, refframe
 from .science import MAS, FieldExposure
 
 
+#: how far the wedge may have moved at the 2009 realignment [mas], (x, y).  Six star-orbits
+#: of 2009.3-2014.0 agree with the earlier model (chi2 2.6 and 5.3 for 6), with a shift of
+#: -0.30 +/- 0.36 and -0.68 +/- 0.33: priced, not applied.  x is what matters, because
+#: the parallax of a target seen at two opposite rolls follows it one to one.
+LATE_WEDGE_SD_MAS = (0.4, 0.7)
+
+
 @dataclass
 class WedgeSample:
     """One drift-corrected differential wedge measurement (one star, one block)."""

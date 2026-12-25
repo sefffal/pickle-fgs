@@ -22,6 +22,42 @@ W Sgr and FF Aql. Separations of 1.1–1.5″ did no measurable harm. The calibr
 star with a neighbour within 1″, so they did not change. The catalogs stop near magnitude 17.5, so a
 fainter companion would be missed.
 
+## Two eras of FGS1r
+
+FGS1r's articulating mirror was adjusted on **2009 January 22**, between 02:39 and 14:40 UTC, to
+restore its fringes (FGS Instrument Handbook v28, §2.5). It is the only adjustment since 1998. The
+same 17 stars of NGC 5617 were observed on both sides of that gap. Orbits on one side repeat to
+2 mas; across it they differ by 3.3 / 4.3 mas (x / y) after an affine fit, with a scale jump of about
+4 mas per 100″. So the model has two eras, split at 2009.0592
+(`picklefgs.fgs1r_select.REALIGNMENT_JYEAR`), that share nothing but the star catalog: each has its own
+distortion polynomial, star-selector offsets and plate shape. A target observed on both sides is still
+reduced in one solve, with its visits before and after treated as separate roll families.
+
+One polynomial is enough for each era: a calibration program left out of the fit leaves 1.9–2.5 mas
+under the polynomial of its own era, against 1.8–2.5 with one of its own and 2.4–3.4 under that of
+the other era.
+
+**The later era is less well known**, and its files say so:
+
+| Date | Star-selector error (mdeg), ρ / κ | Its share of one epoch's position error on six reference stars (mas) |
+|---|---|---|
+| 2004.5 | 0.04 / 0.3 | 0.5 |
+| 2009.0 | 0.09 / 0.6 | 1.1 |
+| 2009.1 | 0.28 / 1.0 | 1.8 |
+| 2009.6–2015 | 0.25 / 0.85 | 1.6 |
+| 2016.6 | 0.28 / 1.0 | 1.9 |
+| 2018.7 | 0.40 / 1.5 | 2.9 |
+
+The total is 3–4 mas per epoch for such a field. After 2009 the offsets jump from orbit to orbit
+without memory, so the model is a quadratic in time plus that scatter. No calibration orbit falls between the
+adjustment and 2009.64, and only one per year after 2013. The linear plate terms also scatter more
+from orbit to orbit: 1.3 mas per 100″ in scale and cross, against 0.4 before.
+
+**Filters after 2009.** Six star-orbits (2009.3–2014.0) agree with the earlier F5ND cross-filter model
+(χ² 2.6 / 6 in x, 5.3 / 6 in y), with a shift of −0.30 ± 0.36 and −0.68 ± 0.33 mas. The files keep the
+model and add 0.4 / 0.7 mas of uncertainty. Two orbits cannot confirm the lateral-color term, so its
+slope gets an extra error as large as itself.
+
 ## Held-out performance
 
 "Held-out" errors come from leaving one star out of the fit at a time and predicting it. A reduced
@@ -29,12 +65,19 @@ fainter companion would be missed.
 
 | Model | Exposures used | Held-out error x / y (mas) | Held-out χ²red x / y |
 |---|---|---|---|
-| FGS1r, 2000.98–2008.69 | 990 of 1321 | 2.96 / 2.60 | 1.26 / 1.33 |
+| FGS1r, 2000.65–2009.06 | 1727 of 2406 | 2.53 / 2.66 | 1.24 / 1.24 |
+| FGS1r, 2009.06–2017.62 | 807 of 1055 | 3.22 / 3.23 | 1.37 / 1.29 |
 | FGS3, 1993.0–1995.9 | 932 | 3.96 / 3.60 | 1.37 / 1.50 |
 | FGS3, 1995.9–2000.0 | 777 | 5.03 / 3.04 | 1.71 / 1.44 |
 
 - **The stated errors are too small by about 10–30 %** (√χ²red) on held-out stars, mostly near the
   edge of the field of view.
+- **Held-out programs.** Whole M35 programs were left out of the calibration and cut into sparse
+  fields of six random references and one target star. The stated position errors should then grow by a factor
+  0.78 before 2009 (59 fields; programs 9602, 11018) and 0.99 after (101 fields; 11871, 12382,
+  12727); 3 % and 9 % of the stars fall beyond their 90 % limit.
+- **Held-out reference stars of the target fields** (`scripts/held_out_stars.py`): 98 stars in 22 fields
+  before 2009, off by 1.8 mas rms where 2.2 is stated, 5 % beyond their 90 % limit.
 - **Files:** `products/fgs1r_model.npz` and `products/fgs3_model.npz`; details of the FGS3 fit are in
   `fgs3_model.md`. Rebuild with `scripts/build_fgs1r_model.py` and `scripts/build_fgs3_model.py`.
 - **Binary orbit stars** improve FGS1r on both axes. For FGS3 they help y but not x: after 1996 the two
@@ -44,5 +87,3 @@ fainter companion would be missed.
 - **The cross-filter model** (`products/fgs1r_crossfilter_wedge_v1.npz`) compares each star with
   itself and does not use Gaia.
 - **The lateral-color term** (`products/fgs1r_latcol.npz`) is small and not significant on its own.
-- **One inconsistency:** the FGS1r fit reduces proposal 8469 without the differential
-  velocity-aberration correction, although later tests favour applying it (spec/04 §6).

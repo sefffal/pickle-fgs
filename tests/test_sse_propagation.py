@@ -25,8 +25,9 @@ MODEL = REPO / "products/fgs1r_model.npz"
 @pytest.mark.skipif(not MODEL.is_file(), reason="model not built")
 def test_gp_hyper_and_loo():
     m = sc.FrozenModel.load(MODEL)
-    t = np.asarray(m.sse_epoch_jyear)
-    y = np.asarray(m.sse_offsets_deg) * 1e3
+    k = np.asarray(m.sse_era_index) == 0
+    t = np.asarray(m.sse_epoch_jyear)[k]
+    y = np.asarray(m.sse_offsets_deg)[k] * 1e3
     inner = (t > t.min()) & (t < t.max())
     for ax, (amp_lo, amp_hi, w_lo, w_hi, rms_max) in enumerate(
             ((0.08, 0.3, 0.06, 0.13, 0.13), (1.0, 8.0, 0.5, 0.8, 0.80))):
@@ -42,7 +43,7 @@ def test_gp_hyper_and_loo():
         assert np.sqrt(np.mean(e**2)) < rms_max
         assert 0.8 < z.std() < 1.25
     g = dataclasses.replace(m, sse_mode="gp", sse_propagate=True)
-    c = g.ss_cov([2004.5, 2004.6, 2012.0])
+    c = g.ss_cov([2004.5, 2004.6, 2018.6])
     assert c.shape == (2, 3, 3) and np.all(np.linalg.eigvalsh(c) > -1e-15)
     assert c[1, 2, 2] > 10 * c[1, 0, 0]  # extrapolation inflates
 
@@ -76,7 +77,7 @@ def test_sse_design_matches_rereduction():
     warnings.simplefilter("ignore")
     gaia = load_gaia_catalog(REPO / "products/gaia_dr4_ru_peg.fits")
     exps, _ = vf.assign_roles(vf.census(entry["field"]), entry)
-    model = dataclasses.replace(sc.FrozenModel.load(MODEL), sse_mode="gp")
+    model = sc.FrozenModel.load(MODEL)
     kw = dict(drift=1, ruwe_max=2.5, clip_nsigma=None, star_offset_prior_mas=2.0)
     f0 = sc.reduce_field(exps, gaia, model, **kw)
     rows = f0.role == "target"
@@ -133,7 +134,7 @@ def test_gp_grid_marginalization():
 
     m = sc.FrozenModel.load(MODEL)
     assert m.sse_gp_grid is not None and m.sse_gp_grid.shape[0] == 2
-    assert np.allclose(m.sse_gp_grid[:, :, 0].sum(axis=1), 1.0)
+    assert np.allclose(m.sse_gp_grid[..., 0].sum(axis=-1), 1.0)
     mix = dataclasses.replace(m, sse_mode="gp")
     pt = dataclasses.replace(m, sse_mode="gp", sse_gp_grid=None)
     tq = np.array([2002.8, 2003.3, 2004.8])

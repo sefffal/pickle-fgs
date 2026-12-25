@@ -12,15 +12,15 @@
   2001.554,
   2003.066
  ],
- "pi_mas": 3.1333210910391647,
- "sigma_mas": 0.8040993396866603,
- "chi2red": 1.3066125082498468,
+ "pi_mas": 3.3129873184458414,
+ "sigma_mas": 0.7482119713592784,
+ "chi2red": 1.3915619224389557,
  "gaia_plx": 3.483470959037015,
  "gaia_sig": 0.017891667783260345,
  "gaia_ruwe": 1.2275922298431396,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 15.021041870117188,
- "z_gaia": -0.4353482280419591,
+ "z_gaia": -0.22778961820473842,
  "pi_pub": 2.88,
  "sig_pub": 0.24,
  "bibcode": "2007ApJ...666.1174R",
@@ -31,7 +31,7 @@
    "star": "9168_8",
    "displacement_mas": [
     -5.3,
-    66.7
+    66.6
    ]
   },
   {
@@ -61,23 +61,23 @@
  ],
  "rejected_orbits": [],
  "hyper": {
-  "ref_x": 1.471,
-  "ref_y": 1.912,
-  "tgt_x": 1.235,
-  "tgt_y": 2.093,
-  "scale": 0.736,
-  "plus": 0.558,
-  "cross": 1.199,
+  "ref_x": 1.472,
+  "ref_y": 1.91,
+  "tgt_x": 1.233,
+  "tgt_y": 2.096,
+  "scale": 0.697,
+  "plus": 0.563,
+  "cross": 1.231,
   "curve": 0.852,
-  "static": 0.762,
-  "visit_x": 0.259,
-  "visit_y": 0.712
+  "static": 0.645,
+  "visit_x": 0.26,
+  "visit_y": 0.721
  },
  "reference_offsets": {
   "6137047128233141504": {
    "offset_mas": [
-    -0.93,
-    -0.34
+    -0.73,
+    -0.4
    ],
    "sigma_mas": [
     1.34,
@@ -86,8 +86,8 @@
   },
   "6137049636494036352": {
    "offset_mas": [
-    1.31,
-    -0.59
+    1.34,
+    -0.55
    ],
    "sigma_mas": [
     1.45,
@@ -96,18 +96,18 @@
   },
   "6137049877012247168": {
    "offset_mas": [
-    -0.44,
-    2.7
+    -0.63,
+    2.74
    ],
    "sigma_mas": [
-    1.33,
-    1.48
+    1.31,
+    1.46
    ]
   },
   "6137050632926456704": {
    "offset_mas": [
-    -0.27,
-    0.25
+    -0.46,
+    0.26
    ],
    "sigma_mas": [
     1.39,
@@ -119,7 +119,7 @@
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
-  "plate_shape_sha256": "6b6024e2597b11dba922e0263333910d514913fd32458559765828c1a0b05eba",
+  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
   "target_jitter_mas": 0.0,
   "loose_refs": "none",
   "wide_refs": "6137049877012247168:4.0",
