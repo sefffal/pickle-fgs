@@ -46,8 +46,8 @@ DARK = np.array(BACKGROUND_DEFAULTS[1])
 CELL = 40.0  # arcsec: exposures summed when this close on the detector
 SKY_WINDOW = 200  # samples (5 s)
 SKY_MAX = 5.0  # counts; more than this is never clear of a star
-#: the instrument was realigned in late 2008: depths are compared on one side only
-ERA_JYEAR = 2008.8
+#: the instrument was realigned on 22 January 2009: depths are compared on one side only
+ERA_JYEAR = 2009.0592
 CATALOGUE_EPOCH = 2017.5
 
 
