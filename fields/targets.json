@@ -1,0 +1,5408 @@
+{
+ "comment": "Science targets of the FGS1r fields. ra_deg, dec_deg: ICRS at epoch_jyear, from SIMBAD. targnames: every TARGNAME under which the archive has the star. confirmed: position (commanded pointing against the star's place at that time), brightness (Gaia DR4 G against SIMBAD) and identity (SIMBAD's Gaia DR3 source against DR4). Published parallaxes are from HST/FGS papers, see bibcode.",
+ "fields": [
+  {
+   "slug": "14_her",
+   "targets": [
+    {
+     "slug": "14_her",
+     "name": "14 Her",
+     "simbad": "* 14 Her",
+     "aliases": [
+      "HD 145675",
+      "HIP 79248",
+      "GJ 614",
+      "G 202-30",
+      "G 180-35",
+      "BD+44 2549",
+      "TYC 3067-576-1",
+      "2MASS J16102432+4349037",
+      "LTT 14816"
+     ],
+     "source_id": 1385293808145621504,
+     "dr3_source_id": 1385293808145621504,
+     "ra_deg": 242.6013153,
+     "dec_deg": 43.8176409,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 131.745,
+     "pmdec_mas_yr": -297.025,
+     "gaia_dr4": {
+      "g": 6.417,
+      "bp_rp": 1.005,
+      "ruwe": null,
+      "parallax_mas": 55.819,
+      "parallax_error_mas": 0.011
+     },
+     "rv_kms": -13.85,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HD145675"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 54.77,
+     "sigma_pub_mas": 0.22,
+     "bibcode": "2023AJ....166...27B",
+     "planets": [
+      "14 Her b",
+      "HD 145675 c"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "abell31",
+   "targets": [
+    {
+     "slug": "abell31",
+     "name": "Abell 31 central star",
+     "simbad": "PN A66 31",
+     "aliases": [
+      "WD 0851+090",
+      "2MASS J08541316+0853531",
+      "PN G219.1+31.2",
+      "PN A55 20",
+      "PN ARO 135",
+      "PN VV' 81",
+      "PN A66 31"
+     ],
+     "source_id": 597324024095840512,
+     "dr3_source_id": 597324024095840512,
+     "ra_deg": 133.5548505,
+     "dec_deg": 8.8980393,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -9.967,
+     "pmdec_mas_yr": -8.567,
+     "gaia_dr4": {
+      "g": 15.495,
+      "bp_rp": -0.467,
+      "ruwe": 1.0,
+      "parallax_mas": 1.647,
+      "parallax_error_mas": 0.028
+     },
+     "rv_kms": 131.62,
+     "rv_source": "SIMBAD 2023ApJS..264...17Z",
+     "targnames": [
+      "ABELL31",
+      "PN-A66-31"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 1.51,
+     "sigma_pub_mas": 0.26,
+     "bibcode": "2009AJ....138.1969B"
+    }
+   ]
+  },
+  {
+   "slug": "am_cvn",
+   "targets": [
+    {
+     "slug": "am_cvn",
+     "name": "AM CVn",
+     "simbad": "V* AM CVn",
+     "aliases": [
+      "WD 1232+37",
+      "2MASS J12345460+3737440",
+      "PG 1232+379",
+      "EGGR 91"
+     ],
+     "source_id": 1519860699806445184,
+     "dr3_source_id": 1519860699806445184,
+     "ra_deg": 188.7275963,
+     "dec_deg": 37.6289224,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 30.869,
+     "pmdec_mas_yr": 12.431,
+     "gaia_dr4": {
+      "g": 14.071,
+      "bp_rp": -0.275,
+      "ruwe": 1.05,
+      "parallax_mas": 3.294,
+      "parallax_error_mas": 0.013
+     },
+     "rv_kms": -359.75,
+     "rv_source": "SIMBAD 2023ApJS..264...17Z",
+     "targnames": [
+      "AMCVN"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 1.65,
+     "sigma_pub_mas": 0.3,
+     "bibcode": "2007ApJ...666.1174R"
+    }
+   ]
+  },
+  {
+   "slug": "au_mic",
+   "targets": [
+    {
+     "slug": "au_mic",
+     "name": "AU Mic",
+     "simbad": "HD 197481",
+     "aliases": [
+      "HD 197481",
+      "HIP 102409",
+      "GJ 803",
+      "CD-31 17815",
+      "TYC 7457-641-1",
+      "2MASS J20450949-3120266",
+      "LTT 8214"
+     ],
+     "source_id": 6794047652729201024,
+     "dr3_source_id": 6794047652729201024,
+     "ra_deg": 311.2897187,
+     "dec_deg": -31.3408994,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 281.319,
+     "pmdec_mas_yr": -360.148,
+     "gaia_dr4": {
+      "g": 7.886,
+      "bp_rp": 2.119,
+      "ruwe": 0.96,
+      "parallax_mas": 102.891,
+      "parallax_error_mas": 0.013
+     },
+     "rv_kms": -4.71,
+     "rv_source": "SIMBAD 2018MNRAS.475.1960F",
+     "targnames": [
+      "AU-MIC"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "planets": [
+      "AU Mic b",
+      "AU Mic c",
+      "AU Mic d",
+      "AU Mic e"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "beta_dor",
+   "targets": [
+    {
+     "slug": "beta_dor",
+     "name": "beta Dor",
+     "simbad": "* bet Dor",
+     "aliases": [
+      "HD 37350",
+      "HIP 26069",
+      "HR 1922",
+      "bet Dor",
+      "CD-62 214",
+      "TYC 8883-1641-1",
+      "2MASS J05333753-6229232"
+     ],
+     "source_id": 4757601523650165120,
+     "dr3_source_id": 4757601523650165120,
+     "ra_deg": 83.4063166,
+     "dec_deg": -62.4898268,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -0.611,
+     "pmdec_mas_yr": 12.95,
+     "gaia_dr4": {
+      "g": 3.653,
+      "bp_rp": 1.057,
+      "ruwe": 0.87,
+      "parallax_mas": 2.962,
+      "parallax_error_mas": 0.038
+     },
+     "rv_kms": 21.52,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "BETADOR"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 3.14,
+     "sigma_pub_mas": 0.16,
+     "bibcode": "2007AJ....133.1810B"
+    }
+   ]
+  },
+  {
+   "slug": "bp_tau",
+   "targets": [
+    {
+     "slug": "bp_tau",
+     "name": "BP Tau",
+     "simbad": "V* BP Tau",
+     "aliases": [
+      "HD 281934",
+      "HIP 20160",
+      "TYC 1827-554-1",
+      "2MASS J04191583+2906269"
+     ],
+     "source_id": 164832740220756608,
+     "dr3_source_id": 164832740220756608,
+     "ra_deg": 64.8159749,
+     "dec_deg": 29.1074797,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 8.889,
+     "pmdec_mas_yr": -26.011,
+     "gaia_dr4": {
+      "g": 11.49,
+      "bp_rp": 1.634,
+      "ruwe": 1.12,
+      "parallax_mas": 7.709,
+      "parallax_error_mas": 0.013
+     },
+     "rv_kms": 16.62,
+     "rv_source": "SIMBAD 2020AJ....160..120J",
+     "targnames": [
+      "BP-TAU"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     }
+    }
+   ]
+  },
+  {
+   "slug": "cm_dra",
+   "targets": [
+    {
+     "slug": "cm_dra",
+     "name": "CM Dra",
+     "simbad": "V* CM Dra",
+     "aliases": [
+      "GJ 630.1 A",
+      "GJ 630.1 C",
+      "LHS 421",
+      "G 225-67",
+      "G 226-16",
+      "2MASS J16342040+5709439",
+      "2MASS J16342041+5709489"
+     ],
+     "source_id": 1431176943768690816,
+     "dr3_source_id": 1431176943768690816,
+     "ra_deg": 248.5847094,
+     "dec_deg": 57.1623247,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -1113.797,
+     "pmdec_mas_yr": 1180.977,
+     "gaia_dr4": {
+      "g": 11.51,
+      "bp_rp": 2.929,
+      "ruwe": 1.03,
+      "parallax_mas": 67.328,
+      "parallax_error_mas": 0.008
+     },
+     "rv_kms": -118.87,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "V-CM-DRA-COPY",
+      "V-CM-DRA"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 68.28,
+     "sigma_pub_mas": 0.44,
+     "bibcode": "2020PASP..132e4201V",
+     "note": "eclipsing binary; V-CM-DRA and V-CM-DRA-COPY were pointed 4\" and 0.4\" from the star"
+    }
+   ],
+   "not_references": [
+    "WD1633+572"
+   ]
+  },
+  {
+   "slug": "cnc55",
+   "targets": [
+    {
+     "slug": "cnc55",
+     "name": "55 Cnc",
+     "simbad": "* rho01 Cnc",
+     "aliases": [
+      "HD 75732",
+      "HIP 43587",
+      "HR 3522",
+      "GJ 324 A",
+      "rho01 Cnc",
+      "rho Cnc",
+      "LHS 2062",
+      "BD+28 1660",
+      "BD+28 1660A",
+      "TYC 1949-2012-1",
+      "2MASS J08523579+2819509",
+      "Copernicus",
+      "LTT 12310"
+     ],
+     "source_id": 704967037090946688,
+     "dr3_source_id": 704967037090946688,
+     "ra_deg": 133.1492129,
+     "dec_deg": 28.3308208,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -485.681,
+     "pmdec_mas_yr": -233.517,
+     "gaia_dr4": {
+      "g": 5.758,
+      "bp_rp": 0.994,
+      "ruwe": 1.87,
+      "parallax_mas": 79.438,
+      "parallax_error_mas": 0.027
+     },
+     "rv_kms": 27.24,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "55CNC"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 79.78,
+     "sigma_pub_mas": 0.3,
+     "bibcode": "2004ApJ...614L..81M",
+     "planets": [
+      "55 Cnc b",
+      "55 Cnc c",
+      "55 Cnc d",
+      "55 Cnc e",
+      "55 Cnc f"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "cr_boo",
+   "targets": [
+    {
+     "slug": "cr_boo",
+     "name": "CR Boo",
+     "simbad": "V* CR Boo",
+     "aliases": [
+      "2MASS J13485521+0757358",
+      "PG 1346+082"
+     ],
+     "source_id": 3721961488404743040,
+     "dr3_source_id": 3721961488404743040,
+     "ra_deg": 207.2300911,
+     "dec_deg": 7.9599234,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -34.412,
+     "pmdec_mas_yr": 13.105,
+     "gaia_dr4": {
+      "g": 15.545,
+      "bp_rp": 0.069,
+      "ruwe": 0.96,
+      "parallax_mas": 2.847,
+      "parallax_error_mas": 0.022
+     },
+     "targnames": [
+      "CRBOO"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 2.97,
+     "sigma_pub_mas": 0.34,
+     "bibcode": "2007ApJ...666.1174R"
+    }
+   ]
+  },
+  {
+   "slug": "deht5",
+   "targets": [
+    {
+     "slug": "deht5",
+     "name": "DeHt 5 central star",
+     "simbad": "WD 2218+706",
+     "aliases": [
+      "WD 2218+706",
+      "2MASS J22193372+7056031",
+      "PN G111.0+11.6",
+      "PN DeHt 5"
+     ],
+     "source_id": 2229624931896924160,
+     "dr3_source_id": 2229624931896924160,
+     "ra_deg": 334.8903444,
+     "dec_deg": 70.9342174,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -13.697,
+     "pmdec_mas_yr": -18.831,
+     "gaia_dr4": {
+      "g": 15.484,
+      "bp_rp": -0.289,
+      "ruwe": 1.04,
+      "parallax_mas": 2.888,
+      "parallax_error_mas": 0.019
+     },
+     "targnames": [
+      "PN-G111.0+11.6",
+      "DEHT5"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 2.86,
+     "sigma_pub_mas": 0.16,
+     "bibcode": "2009AJ....138.1969B",
+     "note": "Gaia lists a G 19 star 0.8\" away"
+    }
+   ]
+  },
+  {
+   "slug": "df_tau",
+   "targets": [
+    {
+     "slug": "df_tau",
+     "name": "DF Tau",
+     "simbad": "V* DF Tau",
+     "aliases": [
+      "HD 283654",
+      "HIP 20777",
+      "DF Tau B",
+      "DF Tau A",
+      "TYC 1820-1418-1",
+      "2MASS J04270280+2542223"
+     ],
+     "source_id": 151179966897747840,
+     "dr3_source_id": 151179966897747840,
+     "ra_deg": 66.7616383,
+     "dec_deg": 25.706237,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 2.207,
+     "pmdec_mas_yr": -26.458,
+     "gaia_dr4": {
+      "g": 11.117,
+      "bp_rp": 2.151,
+      "ruwe": 14.07,
+      "parallax_mas": 5.045,
+      "parallax_error_mas": 0.396
+     },
+     "rv_kms": 17.96,
+     "rv_source": "SIMBAD 2020AJ....160..120J",
+     "targnames": [
+      "DF-TAU",
+      "DF-TAU-0-REF",
+      "DF-TAU-REF1"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "note": "T Tauri binary; DF-TAU-0-REF and DF-TAU-REF1 are the target, not references"
+    }
+   ]
+  },
+  {
+   "slug": "dq_her",
+   "targets": [
+    {
+     "slug": "dq_her",
+     "name": "DQ Her",
+     "simbad": "V* DQ Her",
+     "aliases": [
+      "2MASS J18073024+4551325"
+     ],
+     "source_id": 2116226254706461568,
+     "dr3_source_id": 2116226254706461568,
+     "ra_deg": 271.876046,
+     "dec_deg": 45.8590458,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -0.925,
+     "pmdec_mas_yr": 12.412,
+     "gaia_dr4": {
+      "g": 14.678,
+      "bp_rp": 0.561,
+      "ruwe": 1.04,
+      "parallax_mas": 1.962,
+      "parallax_error_mas": 0.012
+     },
+     "rv_kms": 511.59,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "DQ-HER"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 2.594,
+     "sigma_pub_mas": 0.207,
+     "bibcode": "2013ApJ...767....7H"
+    }
+   ]
+  },
+  {
+   "slug": "dt_cyg",
+   "targets": [
+    {
+     "slug": "dt_cyg",
+     "name": "DT Cyg",
+     "simbad": "V* DT Cyg",
+     "aliases": [
+      "HD 201078",
+      "HIP 104185",
+      "HR 8084",
+      "BD+30 4318",
+      "TYC 2701-3917-1",
+      "2MASS J21063025+3111048"
+     ],
+     "source_id": 1853025642297186688,
+     "dr3_source_id": 1853025642297186688,
+     "ra_deg": 316.6260175,
+     "dec_deg": 31.1846564,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 3.694,
+     "pmdec_mas_yr": -4.926,
+     "gaia_dr4": {
+      "g": 5.651,
+      "bp_rp": 0.706,
+      "ruwe": 0.96,
+      "parallax_mas": 1.613,
+      "parallax_error_mas": 0.011
+     },
+     "rv_kms": -0.87,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "DT-CYG"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     }
+    }
+   ]
+  },
+  {
+   "slug": "elias_12",
+   "targets": [
+    {
+     "slug": "elias_12",
+     "name": "V807 Tau",
+     "simbad": "V* V807 Tau",
+     "aliases": [
+      "TYC 1829-214-1",
+      "2MASS J04330664+2409549",
+      "Elias 12N"
+     ],
+     "source_id": 147778490237623808,
+     "dr3_source_id": 147778490237623808,
+     "ra_deg": 68.2776494,
+     "dec_deg": 24.1652717,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 5.8,
+     "pmdec_mas_yr": -16.252,
+     "gaia_dr4": {
+      "g": 10.777,
+      "bp_rp": 1.967,
+      "ruwe": 27.85,
+      "parallax_mas": 4.436,
+      "parallax_error_mas": 0.653
+     },
+     "rv_kms": 18.25,
+     "rv_source": "SIMBAD 2020AJ....160..120J",
+     "targnames": [
+      "ELIAS-12",
+      "ELIAS-12-REF0"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "note": "T Tauri binary; position-mode exposures of the target are named ELIAS-12-REF0"
+    }
+   ]
+  },
+  {
+   "slug": "ell_car",
+   "targets": [
+    {
+     "slug": "ell_car",
+     "name": "ell Car",
+     "simbad": "* l Car",
+     "aliases": [
+      "HD 84810",
+      "HIP 47854",
+      "HR 3884",
+      "l Car",
+      "CD-61 2349",
+      "TYC 8946-3219-1",
+      "2MASS J09451481-6230284"
+     ],
+     "source_id": 5250032958818831360,
+     "dr3_source_id": 5250032958818831360,
+     "ra_deg": 146.3117154,
+     "dec_deg": -62.5079029,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -12.697,
+     "pmdec_mas_yr": 7.988,
+     "gaia_dr4": {
+      "g": 3.606,
+      "bp_rp": 1.528,
+      "ruwe": 1.07,
+      "parallax_mas": 1.976,
+      "parallax_error_mas": 0.035
+     },
+     "rv_kms": 2.5,
+     "rv_source": "SIMBAD 2012ApJ...748..107P",
+     "targnames": [
+      "ELLCAR"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 2.01,
+     "sigma_pub_mas": 0.2,
+     "bibcode": "2007AJ....133.1810B"
+    }
+   ]
+  },
+  {
+   "slug": "eps_eri",
+   "targets": [
+    {
+     "slug": "eps_eri",
+     "name": "eps Eri",
+     "simbad": "* eps Eri",
+     "aliases": [
+      "HD 22049",
+      "HIP 16537",
+      "HR 1084",
+      "GJ 144",
+      "GJ 144.0",
+      "18 Eri",
+      "LHS 1557",
+      "BD-09 697",
+      "TYC 5296-1533-1",
+      "2MASS J03325591-0927298",
+      "Ran",
+      "LTT 1675"
+     ],
+     "source_id": 5164707970261890560,
+     "dr3_source_id": 5164707970261890560,
+     "ra_deg": 53.2326854,
+     "dec_deg": -9.458261,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -974.758,
+     "pmdec_mas_yr": 20.876,
+     "gaia_dr4": {
+      "g": 3.48,
+      "bp_rp": 1.125,
+      "ruwe": 1.39,
+      "parallax_mas": 310.976,
+      "parallax_error_mas": 0.083
+     },
+     "rv_kms": 16.38,
+     "rv_source": "SIMBAD 2018A&A...616A...7S",
+     "targnames": [
+      "EPS-ERI"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 311.37,
+     "sigma_pub_mas": 0.11,
+     "bibcode": "2006AJ....132.2206B",
+     "planets": [
+      "eps Eri b"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "eta_aql",
+   "targets": [
+    {
+     "slug": "eta_aql",
+     "name": "eta Aql",
+     "simbad": "* eta Aql",
+     "aliases": [
+      "HD 187929",
+      "HIP 97804",
+      "HR 7570",
+      "55 Aql",
+      "BD+00 4337",
+      "TYC 480-3027-1",
+      "2MASS J19522835+0100203"
+     ],
+     "source_id": 4240272953377646592,
+     "dr3_source_id": 4240272953377646592,
+     "ra_deg": 298.1182038,
+     "dec_deg": 1.0056589,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 8.89,
+     "pmdec_mas_yr": -8.322,
+     "gaia_dr4": {
+      "g": 3.713,
+      "bp_rp": 1.15,
+      "ruwe": 1.17,
+      "parallax_mas": 3.508,
+      "parallax_error_mas": 0.068
+     },
+     "rv_kms": -1.64,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "ETAAQL"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     }
+    }
+   ]
+  },
+  {
+   "slug": "ex_hya",
+   "targets": [
+    {
+     "slug": "ex_hya",
+     "name": "EX Hya",
+     "simbad": "V* EX Hya",
+     "aliases": [
+      "2MASS J12522423-2914560"
+     ],
+     "source_id": 6185040879503491584,
+     "dr3_source_id": 6185040879503491584,
+     "ra_deg": 193.100926,
+     "dec_deg": -29.2488888,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -119.473,
+     "pmdec_mas_yr": 30.33,
+     "gaia_dr4": {
+      "g": 13.248,
+      "bp_rp": 0.426,
+      "ruwe": 1.15,
+      "parallax_mas": 17.545,
+      "parallax_error_mas": 0.01
+     },
+     "rv_kms": -21.0,
+     "rv_source": "SIMBAD 1995A&AS..114..269D",
+     "targnames": [
+      "EXHYA"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 15.5,
+     "sigma_pub_mas": 0.29,
+     "bibcode": "2003A&A...412..821B"
+    }
+   ]
+  },
+  {
+   "slug": "ff_aql",
+   "targets": [
+    {
+     "slug": "ff_aql",
+     "name": "FF Aql",
+     "simbad": "V* FF Aql",
+     "aliases": [
+      "HD 176155",
+      "HIP 93124",
+      "HR 7165",
+      "BD+17 3799",
+      "TYC 1589-2551-1",
+      "2MASS J18581474+1721391"
+     ],
+     "source_id": 4514145288240593408,
+     "dr3_source_id": 4514145288240593408,
+     "ra_deg": 284.5614513,
+     "dec_deg": 17.360916,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -1.151,
+     "pmdec_mas_yr": -9.823,
+     "gaia_dr4": {
+      "g": 5.165,
+      "bp_rp": 0.99,
+      "ruwe": 1.84,
+      "parallax_mas": 1.866,
+      "parallax_error_mas": 0.046
+     },
+     "rv_kms": -15.71,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "FFAQL"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 2.81,
+     "sigma_pub_mas": 0.18,
+     "bibcode": "2007AJ....133.1810B"
+    }
+   ]
+  },
+  {
+   "slug": "ff_tau",
+   "targets": [
+    {
+     "slug": "ff_tau",
+     "name": "FF Tau",
+     "simbad": "V* FF Tau",
+     "aliases": [
+      "2MASS J04352089+2254242"
+     ],
+     "source_id": 145213875069914496,
+     "dr3_source_id": 145213875069914496,
+     "ra_deg": 68.8371027,
+     "dec_deg": 22.9067315,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 9.975,
+     "pmdec_mas_yr": -19.136,
+     "gaia_dr4": {
+      "g": 12.815,
+      "bp_rp": 2.488,
+      "ruwe": 2.49,
+      "parallax_mas": 6.138,
+      "parallax_error_mas": 0.025
+     },
+     "rv_kms": 16.2,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "FF-TAU",
+      "FF-TAU-REF0"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "note": "T Tauri binary; position-mode exposures of the target are named FF-TAU-REF0"
+    }
+   ]
+  },
+  {
+   "slug": "g107_70",
+   "targets": [
+    {
+     "slug": "g107_70",
+     "name": "G 107-70",
+     "simbad": "G 107-70",
+     "aliases": [
+      "GJ 275.2 B",
+      "LHS 230",
+      "WD 0727+48",
+      "WD 0727+482",
+      "G 111-8",
+      "G 193-51",
+      "2MASS J07304735+4810275",
+      "EGGR 52"
+     ],
+     "source_id": 975968340910692608,
+     "dr3_source_id": null,
+     "ra_deg": 112.697123,
+     "dec_deg": 48.174059,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -224.0,
+     "pmdec_mas_yr": -1262.0,
+     "gaia_dr4": {
+      "g": 15.093,
+      "bp_rp": 1.18,
+      "ruwe": null,
+      "parallax_mas": 92.676,
+      "parallax_error_mas": 0.06
+     },
+     "gaia_components": [
+      {
+       "source_id": 975968340910692608,
+       "g": 15.09,
+       "sep_from_expected_arcsec": 0.804
+      },
+      {
+       "source_id": 975968340912517248,
+       "g": 15.28,
+       "sep_from_expected_arcsec": 0.253
+      }
+     ],
+     "rv_kms": -0.9,
+     "rv_source": "SIMBAD 2002AJ....124.1118S",
+     "targnames": [
+      "G107-70",
+      "WD0727+482"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": false,
+      "simbad_gaia_id": false
+     },
+     "note": "double white dwarf; Gaia lists both components; also scanned in transfer mode"
+    },
+    {
+     "slug": "g107_69",
+     "name": "G 107-69",
+     "simbad": "G 107-69",
+     "aliases": [
+      "GJ 275.2 A",
+      "LHS 229",
+      "G 111-7",
+      "G 193-50",
+      "2MASS J07304280+4811599"
+     ],
+     "source_id": 975968718869126144,
+     "dr3_source_id": 975968718869126144,
+     "ra_deg": 112.6782434,
+     "dec_deg": 48.199608,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -201.282,
+     "pmdec_mas_yr": -1272.162,
+     "gaia_dr4": {
+      "g": 12.145,
+      "bp_rp": 2.97,
+      "ruwe": 1.09,
+      "parallax_mas": 88.532,
+      "parallax_error_mas": 0.009
+     },
+     "rv_kms": -57.05,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "G107-69A",
+      "G107-69"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     }
+    }
+   ]
+  },
+  {
+   "slug": "g250_29",
+   "targets": [
+    {
+     "slug": "g250_29",
+     "name": "G 250-29",
+     "simbad": "G 250-29",
+     "aliases": [
+      "HIP 33142",
+      "GJ 3412",
+      "LHS 221",
+      "TYC 4110-2079-1",
+      "2MASS J06540419+6052191",
+      "LTT 11937"
+     ],
+     "source_id": 1003752587430126464,
+     "dr3_source_id": 1003752587430126464,
+     "ra_deg": 103.5182209,
+     "dec_deg": 60.8716956,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 483.206,
+     "pmdec_mas_yr": -980.53,
+     "gaia_dr4": {
+      "g": 10.132,
+      "bp_rp": 2.549,
+      "ruwe": 10.46,
+      "parallax_mas": 92.047,
+      "parallax_error_mas": 0.215
+     },
+     "gaia_components": [
+      {
+       "source_id": 1003752587430126464,
+       "g": 10.13,
+       "sep_from_expected_arcsec": 0.007
+      },
+      {
+       "source_id": 1003752587431220736,
+       "g": 11.54,
+       "sep_from_expected_arcsec": 0.221
+      }
+     ],
+     "rv_kms": -34.53,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "G250-29",
+      "G250-029AB",
+      "G-250-029"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 95.59,
+     "sigma_pub_mas": 0.28,
+     "bibcode": "2016AJ....152..141B",
+     "note": "M-dwarf binary scanned in transfer mode; Gaia resolves both components"
+    }
+   ]
+  },
+  {
+   "slug": "gamma_cep",
+   "targets": [
+    {
+     "slug": "gamma_cep",
+     "name": "gamma Cep",
+     "simbad": "* gam Cep",
+     "aliases": [
+      "HD 222404",
+      "HIP 116727",
+      "HR 8974",
+      "GJ 903",
+      "gam Cep",
+      "35 Cep",
+      "BD+76 928",
+      "TYC 4606-3584-1",
+      "2MASS J23392083+7737563",
+      "Errai"
+     ],
+     "source_id": 2281778105594488192,
+     "dr3_source_id": 2281778105594488192,
+     "ra_deg": 354.8371267,
+     "dec_deg": 77.6323641,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -64.86,
+     "pmdec_mas_yr": 171.159,
+     "gaia_dr4": {
+      "g": 2.951,
+      "bp_rp": 1.265,
+      "ruwe": 1.27,
+      "parallax_mas": 72.806,
+      "parallax_error_mas": 0.085
+     },
+     "rv_kms": -43.67,
+     "rv_source": "SIMBAD 2018A&A...616A...7S",
+     "targnames": [
+      "GAMMA-CEP",
+      "NSV-14656"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 74.27,
+     "sigma_pub_mas": 0.12,
+     "bibcode": "2018RNAAS...2....7B",
+     "planets": [
+      "gam Cep b"
+     ],
+     "note": "observed as NSV-14656 in proposal 11942; binary with a planet"
+    }
+   ]
+  },
+  {
+   "slug": "gd552",
+   "targets": [
+    {
+     "slug": "gd552",
+     "name": "GD 552",
+     "simbad": "GD 552",
+     "aliases": [
+      "2MASS J22503989+6328383"
+     ],
+     "source_id": 2208124536065383424,
+     "dr3_source_id": 2208124536065383424,
+     "ra_deg": 342.6664933,
+     "dec_deg": 63.477314,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 121.183,
+     "pmdec_mas_yr": -41.781,
+     "gaia_dr4": {
+      "g": 16.357,
+      "bp_rp": 0.264,
+      "ruwe": 1.07,
+      "parallax_mas": 12.309,
+      "parallax_error_mas": 0.025
+     },
+     "targnames": [
+      "GD552"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     }
+    }
+   ]
+  },
+  {
+   "slug": "gj1081",
+   "targets": [
+    {
+     "slug": "gj1081",
+     "name": "GJ 1081",
+     "simbad": "G 96-45",
+     "aliases": [
+      "G 101-1",
+      "G 96-45",
+      "2MASS J05331913+4448587",
+      "LTT 17822"
+     ],
+     "source_id": 207910437568776192,
+     "dr3_source_id": 207910437566174592,
+     "ra_deg": 83.3298141,
+     "dec_deg": 44.8163722,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 29.199,
+     "pmdec_mas_yr": -380.084,
+     "gaia_dr4": {
+      "g": 12.624,
+      "bp_rp": 2.681,
+      "ruwe": 82.25,
+      "parallax_mas": 63.408,
+      "parallax_error_mas": 0.726
+     },
+     "gaia_components": [
+      {
+       "source_id": 207910437568776192,
+       "g": 12.62,
+       "sep_from_expected_arcsec": 0.008
+      },
+      {
+       "source_id": 207910437568776323,
+       "g": 12.64,
+       "sep_from_expected_arcsec": 0.289
+      }
+     ],
+     "rv_kms": 20.47,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "GJ-1081",
+      "GJ1081"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": false,
+      "simbad_gaia_id": false
+     },
+     "pi_pub_mas": 65.2,
+     "sigma_pub_mas": 0.37,
+     "bibcode": "2016AJ....152..141B",
+     "note": "M-dwarf binary scanned in transfer mode; Gaia resolves both components"
+    }
+   ]
+  },
+  {
+   "slug": "gj1215",
+   "targets": [
+    {
+     "slug": "gj1215",
+     "name": "GJ 1215",
+     "simbad": "G 139-29",
+     "aliases": [
+      "LHS 3277",
+      "G 139-29",
+      "2MASS J17174408+1140117"
+     ],
+     "source_id": 4540481374832743040,
+     "dr3_source_id": 4540481374832743040,
+     "ra_deg": 259.4336727,
+     "dec_deg": 11.6701415,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -343.495,
+     "pmdec_mas_yr": -450.857,
+     "gaia_dr4": {
+      "g": 13.236,
+      "bp_rp": 3.464,
+      "ruwe": 48.79,
+      "parallax_mas": 79.276,
+      "parallax_error_mas": 0.741
+     },
+     "rv_kms": -62.56,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "GJ1215AB",
+      "GJ1215"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     }
+    }
+   ]
+  },
+  {
+   "slug": "gj1245",
+   "targets": [
+    {
+     "slug": "gj1245",
+     "name": "GJ 1245 AC",
+     "simbad": "G 208-44",
+     "aliases": [
+      "GJ 1245 A",
+      "GJ 1245 C",
+      "V1581 Cyg",
+      "LHS 3494",
+      "G 208-44",
+      "2MASS J19535443+4424541"
+     ],
+     "source_id": 2079074130463898624,
+     "dr3_source_id": 2079074130463898624,
+     "ra_deg": 298.4770088,
+     "dec_deg": 44.4142615,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 441.562,
+     "pmdec_mas_yr": -434.241,
+     "gaia_dr4": {
+      "g": 11.546,
+      "bp_rp": 3.694,
+      "ruwe": 66.66,
+      "parallax_mas": 210.184,
+      "parallax_error_mas": 2.286
+     },
+     "gaia_components": [
+      {
+       "source_id": 2079074130463898624,
+       "g": 11.55,
+       "sep_from_expected_arcsec": 0.202
+      },
+      {
+       "source_id": 2079073928615525760,
+       "g": 13.49,
+       "sep_from_expected_arcsec": 0.482
+      }
+     ],
+     "rv_kms": 5.75,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "GJ1245AC",
+      "GJ1245"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 219.9,
+     "sigma_pub_mas": 0.5,
+     "bibcode": "2016AJ....152..141B",
+     "note": "M-dwarf binary (A and C) scanned in transfer mode; Gaia resolves both; GJ 1245 B is 6\" away and must not be a reference"
+    }
+   ],
+   "not_references": [
+    "GJ1245B"
+   ]
+  },
+  {
+   "slug": "gj436",
+   "targets": [
+    {
+     "slug": "gj436",
+     "name": "GJ 436",
+     "simbad": "Ross 905",
+     "aliases": [
+      "HIP 57087",
+      "LHS 310",
+      "Ross 905",
+      "G 120-68",
+      "G 147-68",
+      "G 121-7",
+      "TYC 1984-2613-1",
+      "2MASS J11421096+2642251",
+      "LTT 13213"
+     ],
+     "source_id": 4017860992519744384,
+     "dr3_source_id": 4017860992519744384,
+     "ra_deg": 175.5462222,
+     "dec_deg": 26.7065697,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 895.088,
+     "pmdec_mas_yr": -813.55,
+     "gaia_dr4": {
+      "g": 9.614,
+      "bp_rp": 2.453,
+      "ruwe": 1.08,
+      "parallax_mas": 102.286,
+      "parallax_error_mas": 0.01
+     },
+     "rv_kms": 9.15,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "GJ436"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "planets": [
+      "GJ 436 b"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "gk_per",
+   "targets": [
+    {
+     "slug": "gk_per",
+     "name": "GK Per",
+     "simbad": "V* GK Per",
+     "aliases": [
+      "HD 21629",
+      "HR 1057",
+      "BD+43 740a",
+      "2MASS J03311201+4354154",
+      "PN G150.9-10.1"
+     ],
+     "source_id": 238540495056450048,
+     "dr3_source_id": 238540495056450048,
+     "ra_deg": 52.8000412,
+     "dec_deg": 43.9042972,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -6.878,
+     "pmdec_mas_yr": -17.348,
+     "gaia_dr4": {
+      "g": 12.566,
+      "bp_rp": 1.384,
+      "ruwe": 1.75,
+      "parallax_mas": 2.235,
+      "parallax_error_mas": 0.014
+     },
+     "rv_kms": 28.0,
+     "rv_source": "SIMBAD 1986ApJ...300..788C",
+     "targnames": [
+      "GK-PER"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 2.097,
+     "sigma_pub_mas": 0.116,
+     "bibcode": "2013ApJ...767....7H"
+    }
+   ]
+  },
+  {
+   "slug": "gl22",
+   "targets": [
+    {
+     "slug": "gl22",
+     "name": "GJ 22",
+     "simbad": "BD+66 34A",
+     "aliases": [
+      "GJ 22 A",
+      "GJ 22 C",
+      "V547 Cas",
+      "LHS 114",
+      "BD+66 34A",
+      "TYC 4027-803-1",
+      "2MASS J00322970+6714080",
+      "LTT 10178"
+     ],
+     "source_id": 527956488340229632,
+     "dr3_source_id": 527956488340229632,
+     "ra_deg": 8.1229493,
+     "dec_deg": 67.2358719,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 1748.319,
+     "pmdec_mas_yr": -347.589,
+     "gaia_dr4": {
+      "g": 9.633,
+      "bp_rp": 2.317,
+      "ruwe": 69.06,
+      "parallax_mas": 102.291,
+      "parallax_error_mas": 1.165
+     },
+     "gaia_components": [
+      {
+       "source_id": 527956488340229632,
+       "g": 9.63,
+       "sep_from_expected_arcsec": 0.049
+      },
+      {
+       "source_id": 527956522700943488,
+       "g": 12.31,
+       "sep_from_expected_arcsec": 0.373
+      }
+     ],
+     "rv_kms": -1.83,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "GJ0022AC",
+      "GL22"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 99.2,
+     "sigma_pub_mas": 0.6,
+     "bibcode": "2016AJ....152..141B",
+     "note": "M-dwarf binary scanned in transfer mode; Gaia resolves GJ 22 A and C; GJ 22 B is 3.6\" away"
+    }
+   ]
+  },
+  {
+   "slug": "gl234",
+   "targets": [
+    {
+     "slug": "gl234",
+     "name": "GJ 234",
+     "simbad": "Ross 614",
+     "aliases": [
+      "HIP 30920",
+      "GJ 234 A",
+      "V577 Mon",
+      "LHS 1849",
+      "Ross 614",
+      "G 106-49",
+      "G 108-3",
+      "TYC 4789-3303-1",
+      "2MASS J06292339-0248499",
+      "LTT 2564"
+     ],
+     "source_id": 3117120863523946368,
+     "dr3_source_id": null,
+     "ra_deg": 97.3474647,
+     "dec_deg": -2.8135566,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 750.14,
+     "pmdec_mas_yr": -802.947,
+     "gaia_dr4": {
+      "g": 9.688,
+      "bp_rp": 3.117,
+      "ruwe": 90.46,
+      "parallax_mas": 243.909,
+      "parallax_error_mas": 2.023
+     },
+     "gaia_components": [
+      {
+       "source_id": 3117120863523946368,
+       "g": 9.69,
+       "sep_from_expected_arcsec": 0.181
+      },
+      {
+       "source_id": 3117120863525952000,
+       "g": 12.01,
+       "sep_from_expected_arcsec": 0.624
+      }
+     ],
+     "rv_kms": 15.69,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "GL234"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": false
+     },
+     "pi_pub_mas": 240.98,
+     "sigma_pub_mas": 0.4,
+     "bibcode": "2016AJ....152..141B",
+     "note": "M-dwarf binary scanned in transfer mode; Gaia resolves both components"
+    }
+   ]
+  },
+  {
+   "slug": "gl469",
+   "targets": [
+    {
+     "slug": "gl469",
+     "name": "GJ 469",
+     "simbad": "Wolf 414",
+     "aliases": [
+      "HIP 60910",
+      "LHS 2565",
+      "Wolf 414",
+      "G 12-38",
+      "G 60-7",
+      "TYC 874-489-1",
+      "2MASS J12285759+0825316",
+      "LTT 13517"
+     ],
+     "source_id": 3902745286187581312,
+     "dr3_source_id": 3902745286187581312,
+     "ra_deg": 187.2399703,
+     "dec_deg": 8.4253187,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -638.329,
+     "pmdec_mas_yr": -243.232,
+     "gaia_dr4": {
+      "g": 10.804,
+      "bp_rp": 2.816,
+      "ruwe": 65.66,
+      "parallax_mas": 64.992,
+      "parallax_error_mas": 2.577
+     },
+     "gaia_components": [
+      {
+       "source_id": 3902745286187581312,
+       "g": 10.8,
+       "sep_from_expected_arcsec": 0.292
+      },
+      {
+       "source_id": 3902745286188570752,
+       "g": 11.03,
+       "sep_from_expected_arcsec": 0.019
+      }
+     ],
+     "rv_kms": 4.2,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "GL469",
+      "GJ0469AB",
+      "GJ-469"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 76.41,
+     "sigma_pub_mas": 0.46,
+     "bibcode": "2016AJ....152..141B",
+     "note": "M-dwarf binary scanned in transfer mode; Gaia resolves both components"
+    }
+   ]
+  },
+  {
+   "slug": "gl54",
+   "targets": [
+    {
+     "slug": "gl54",
+     "name": "GJ 54",
+     "simbad": "CD-68 47",
+     "aliases": [
+      "HIP 5496",
+      "LHS 1208",
+      "CD-68 47",
+      "TYC 8855-238-1",
+      "2MASS J01102281-6726425",
+      "LTT 660"
+     ],
+     "source_id": 4704272495284592512,
+     "dr3_source_id": 4704272495284592512,
+     "ra_deg": 17.5953371,
+     "dec_deg": -67.4449857,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 393.813,
+     "pmdec_mas_yr": 584.031,
+     "gaia_dr4": {
+      "g": 8.733,
+      "bp_rp": 2.515,
+      "ruwe": null,
+      "parallax_mas": 123.811,
+      "parallax_error_mas": 0.723
+     },
+     "rv_kms": 32.9,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "GJ0054AB",
+      "GL54",
+      "GJ-54"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "note": "M-dwarf binary scanned in transfer mode"
+    }
+   ]
+  },
+  {
+   "slug": "gl791_2",
+   "targets": [
+    {
+     "slug": "gl791_2",
+     "name": "GJ 791.2",
+     "simbad": "G 24-16",
+     "aliases": [
+      "GJ 791.2 B",
+      "GJ 791.2 A",
+      "HU Del",
+      "LHS 3556",
+      "G 144-8",
+      "G 24-16",
+      "2MASS J20294834+0941202",
+      "LTT 15983"
+     ],
+     "source_id": 1752805741531173632,
+     "dr3_source_id": 1752805741531173632,
+     "ra_deg": 307.4513247,
+     "dec_deg": 9.6890529,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 669.342,
+     "pmdec_mas_yr": 101.33,
+     "gaia_dr4": {
+      "g": 11.502,
+      "bp_rp": 3.169,
+      "ruwe": 24.07,
+      "parallax_mas": 117.548,
+      "parallax_error_mas": 1.273
+     },
+     "rv_kms": -29.12,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "GJ0791.2AB",
+      "GL791.2"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 113.4,
+     "sigma_pub_mas": 0.2,
+     "bibcode": "2016AJ....152..141B",
+     "note": "M-dwarf binary scanned in transfer mode"
+    }
+   ]
+  },
+  {
+   "slug": "gl876",
+   "targets": [
+    {
+     "slug": "gl876",
+     "name": "GJ 876",
+     "simbad": "BD-15 6290",
+     "aliases": [
+      "HIP 113020",
+      "GJ 876 A",
+      "IL Aqr",
+      "LHS 530",
+      "Ross 780",
+      "G 156-57",
+      "BD-15 6290",
+      "TYC 5819-1255-1",
+      "2MASS J22531672-1415489",
+      "NC 59",
+      "LTT 9244"
+     ],
+     "source_id": 2603090003484152064,
+     "dr3_source_id": 2603090003484152064,
+     "ra_deg": 343.3197191,
+     "dec_deg": -14.2636956,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 957.715,
+     "pmdec_mas_yr": -673.601,
+     "gaia_dr4": {
+      "g": 8.905,
+      "bp_rp": 2.811,
+      "ruwe": null,
+      "parallax_mas": 213.926,
+      "parallax_error_mas": 0.025
+     },
+     "rv_kms": -1.94,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "GL876"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "planets": [
+      "GJ 876 b",
+      "GJ 876 c",
+      "GJ 876 d",
+      "GJ 876 e"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "gp_com",
+   "targets": [
+    {
+     "slug": "gp_com",
+     "name": "GP Com",
+     "simbad": "G 61-29",
+     "aliases": [
+      "WD 1303+18",
+      "G 61-29",
+      "2MASS J13054243+1801039",
+      "LTT 18284",
+      "EGGR 389"
+     ],
+     "source_id": 3938156295111047680,
+     "dr3_source_id": 3938156295111047680,
+     "ra_deg": 196.4266707,
+     "dec_deg": 18.0177121,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -344.924,
+     "pmdec_mas_yr": 34.849,
+     "gaia_dr4": {
+      "g": 15.949,
+      "bp_rp": 0.05,
+      "ruwe": 0.96,
+      "parallax_mas": 13.725,
+      "parallax_error_mas": 0.03
+     },
+     "rv_kms": 9.0,
+     "rv_source": "SIMBAD 2020ApJS..249....3A",
+     "targnames": [
+      "GPCOM"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 13.34,
+     "sigma_pub_mas": 0.33,
+     "bibcode": "2007ApJ...666.1174R"
+    }
+   ]
+  },
+  {
+   "slug": "gu_boo",
+   "targets": [
+    {
+     "slug": "gu_boo",
+     "name": "GU Boo",
+     "simbad": "V* GU Boo",
+     "aliases": [
+      "2MASS J15215482+3356088"
+     ],
+     "source_id": 1278589709364139520,
+     "dr3_source_id": 1278589709364139520,
+     "ra_deg": 230.4784347,
+     "dec_deg": 33.935852,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 22.68,
+     "pmdec_mas_yr": -30.783,
+     "gaia_dr4": {
+      "g": 13.054,
+      "bp_rp": 1.667,
+      "ruwe": 1.03,
+      "parallax_mas": 6.157,
+      "parallax_error_mas": 0.007
+     },
+     "rv_kms": -48.64,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "V-GU-BOO"
+     ],
+     "confirmed": {
+      "position": false,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 3.21,
+     "sigma_pub_mas": 0.59,
+     "bibcode": "2020PASP..132e4201V",
+     "note": "eclipsing binary; commanded position is 6.5\" from the star, so check which star was locked; the published FGS parallax (3.2 mas) is half of Gaia's (6.2 mas)"
+    }
+   ]
+  },
+  {
+   "slug": "hd128311",
+   "targets": [
+    {
+     "slug": "hd128311",
+     "name": "HD 128311",
+     "simbad": "HD 128311",
+     "aliases": [
+      "HIP 71395",
+      "GJ 3860",
+      "HN Boo",
+      "G 66-11",
+      "G 135-72",
+      "BD+10 2710",
+      "TYC 910-165-1",
+      "2MASS J14360055+0944474",
+      "LTT 14312"
+     ],
+     "source_id": 1176209886733406592,
+     "dr3_source_id": 1176209886733406592,
+     "ra_deg": 219.0023345,
+     "dec_deg": 9.7465152,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 204.813,
+     "pmdec_mas_yr": -250.457,
+     "gaia_dr4": {
+      "g": 7.206,
+      "bp_rp": 1.176,
+      "ruwe": 1.53,
+      "parallax_mas": 61.103,
+      "parallax_error_mas": 0.021
+     },
+     "rv_kms": -9.81,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HD128311"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 60.53,
+     "sigma_pub_mas": 0.15,
+     "bibcode": "2014ApJ...795...41M",
+     "planets": [
+      "HD 128311 b",
+      "HD 128311 c"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "hd132475",
+   "targets": [
+    {
+     "slug": "hd132475",
+     "name": "HD 132475",
+     "simbad": "HD 132475",
+     "aliases": [
+      "HIP 73385",
+      "LHS 3008",
+      "BD-21 4009",
+      "TYC 6180-564-1",
+      "2MASS J14594983-2200451",
+      "LTT 5969"
+     ],
+     "source_id": 6232043867720079616,
+     "dr3_source_id": 6232043867720079616,
+     "ra_deg": 224.9573547,
+     "dec_deg": -22.0127264,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -558.393,
+     "pmdec_mas_yr": -500.762,
+     "gaia_dr4": {
+      "g": 8.406,
+      "bp_rp": 0.809,
+      "ruwe": 1.06,
+      "parallax_mas": 10.631,
+      "parallax_error_mas": 0.011
+     },
+     "rv_kms": 176.71,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HD132475"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 10.18,
+     "sigma_pub_mas": 0.21,
+     "bibcode": "2014ApJ...792..110V"
+    }
+   ]
+  },
+  {
+   "slug": "hd136118",
+   "targets": [
+    {
+     "slug": "hd136118",
+     "name": "HD 136118",
+     "simbad": "HD 136118",
+     "aliases": [
+      "HIP 74948",
+      "BD-01 3045",
+      "TYC 5002-997-1",
+      "2MASS J15185546-0135325"
+     ],
+     "source_id": 4415515934099120768,
+     "dr3_source_id": 4415515934099120768,
+     "ra_deg": 229.7311344,
+     "dec_deg": -1.5923868,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -123.024,
+     "pmdec_mas_yr": 22.18,
+     "gaia_dr4": {
+      "g": 6.829,
+      "bp_rp": 0.678,
+      "ruwe": null,
+      "parallax_mas": 19.629,
+      "parallax_error_mas": 0.019
+     },
+     "rv_kms": -3.17,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HD136118"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 19.12,
+     "sigma_pub_mas": 0.23,
+     "bibcode": "2010ApJ...708..625M",
+     "planets": [
+      "HD 136118 b"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "hd140283",
+   "targets": [
+    {
+     "slug": "hd140283",
+     "name": "HD 140283",
+     "simbad": "HD 140283",
+     "aliases": [
+      "HIP 76976",
+      "GJ 1195",
+      "LHS 405",
+      "BD-10 4149",
+      "TYC 5601-694-1",
+      "2MASS J15430307-1056009",
+      "LTT 6279"
+     ],
+     "source_id": 6268770373590148224,
+     "dr3_source_id": 6268770373590148224,
+     "ra_deg": 235.7629047,
+     "dec_deg": -10.9334988,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -1115.141,
+     "pmdec_mas_yr": -303.573,
+     "gaia_dr4": {
+      "g": 7.052,
+      "bp_rp": 0.749,
+      "ruwe": 1.02,
+      "parallax_mas": 16.222,
+      "parallax_error_mas": 0.011
+     },
+     "rv_kms": -170.17,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HD140283"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 17.18,
+     "sigma_pub_mas": 0.26,
+     "bibcode": "2014ApJ...792..110V"
+    }
+   ]
+  },
+  {
+   "slug": "hd160691",
+   "targets": [
+    {
+     "slug": "hd160691",
+     "name": "mu Ara",
+     "simbad": "* mu. Ara",
+     "aliases": [
+      "HD 160691",
+      "HIP 86796",
+      "HR 6585",
+      "GJ 691",
+      "GJ 691.0",
+      "mu. Ara",
+      "CD-51 11094",
+      "TYC 8355-436-1",
+      "2MASS J17440870-5150027",
+      "Cervantes",
+      "LTT 7053"
+     ],
+     "source_id": 5945941905576552064,
+     "dr3_source_id": 5945941905576552064,
+     "ra_deg": 266.0362631,
+     "dec_deg": -51.8340532,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -15.034,
+     "pmdec_mas_yr": -190.901,
+     "gaia_dr4": {
+      "g": 4.966,
+      "bp_rp": 0.841,
+      "ruwe": 0.94,
+      "parallax_mas": 64.124,
+      "parallax_error_mas": 0.037
+     },
+     "rv_kms": -9.4,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HD160691"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 64.11,
+     "sigma_pub_mas": 0.13,
+     "bibcode": "2022AJ....163..295B",
+     "planets": [
+      "HD 160691 b",
+      "HD 160691 c",
+      "HD 160691 d",
+      "HD 160691 e"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "hd168443",
+   "targets": [
+    {
+     "slug": "hd168443",
+     "name": "HD 168443",
+     "simbad": "HD 168443",
+     "aliases": [
+      "HIP 89844",
+      "GJ 4052",
+      "G 155-11",
+      "BD-09 4692",
+      "TYC 5681-1576-1",
+      "2MASS J18200394-0935446",
+      "LTT 7289"
+     ],
+     "source_id": 4157584215800708736,
+     "dr3_source_id": 4157584215800708736,
+     "ra_deg": 275.0163887,
+     "dec_deg": -9.5957263,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -91.792,
+     "pmdec_mas_yr": -223.979,
+     "gaia_dr4": {
+      "g": 6.765,
+      "bp_rp": 0.886,
+      "ruwe": null,
+      "parallax_mas": 25.487,
+      "parallax_error_mas": 0.015
+     },
+     "rv_kms": -48.77,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HD168443"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "planets": [
+      "HD 168443 b",
+      "HD 168443 c"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "hd202206",
+   "targets": [
+    {
+     "slug": "hd202206",
+     "name": "HD 202206",
+     "simbad": "HD 202206",
+     "aliases": [
+      "HIP 104903",
+      "BD-21 5972",
+      "TYC 6359-848-1",
+      "2MASS J21145777-2047210"
+     ],
+     "source_id": 6832155218215202944,
+     "dr3_source_id": 6832155218215202944,
+     "ra_deg": 318.7407025,
+     "dec_deg": -20.7892115,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -39.173,
+     "pmdec_mas_yr": -120.068,
+     "gaia_dr4": {
+      "g": 7.938,
+      "bp_rp": 0.853,
+      "ruwe": null,
+      "parallax_mas": 21.856,
+      "parallax_error_mas": 0.017
+     },
+     "rv_kms": 14.57,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HD202206"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 21.96,
+     "sigma_pub_mas": 0.12,
+     "bibcode": "2017AJ....153..258B",
+     "planets": [
+      "HD 202206 b",
+      "HD 202206 c"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "hd33636",
+   "targets": [
+    {
+     "slug": "hd33636",
+     "name": "HD 33636",
+     "simbad": "HD 33636",
+     "aliases": [
+      "HIP 24205",
+      "G 97-25",
+      "BD+04 858",
+      "TYC 107-1139-1",
+      "2MASS J05114645+0424127",
+      "LTT 11601"
+     ],
+     "source_id": 3238810137558836352,
+     "dr3_source_id": 3238810137558836352,
+     "ra_deg": 77.9435392,
+     "dec_deg": 4.4035395,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 181.259,
+     "pmdec_mas_yr": -138.193,
+     "gaia_dr4": {
+      "g": 6.88,
+      "bp_rp": 0.741,
+      "ruwe": null,
+      "parallax_mas": 33.741,
+      "parallax_error_mas": 0.014
+     },
+     "rv_kms": 5.62,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HD-33636",
+      "HD33636"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 35.6,
+     "sigma_pub_mas": 0.2,
+     "bibcode": "2007AJ....134..749B",
+     "note": "companion is an M dwarf (2007AJ....134..749B)"
+    }
+   ]
+  },
+  {
+   "slug": "hd38529",
+   "targets": [
+    {
+     "slug": "hd38529",
+     "name": "HD 38529",
+     "simbad": "HD 38529",
+     "aliases": [
+      "HIP 27253",
+      "HR 1988",
+      "BD+01 1126",
+      "TYC 116-1316-1",
+      "2MASS J05463492+0110053"
+     ],
+     "source_id": 3219847066672970368,
+     "dr3_source_id": 3219847066672970368,
+     "ra_deg": 86.6454714,
+     "dec_deg": 1.1681953,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -77.806,
+     "pmdec_mas_yr": -141.363,
+     "gaia_dr4": {
+      "g": 5.774,
+      "bp_rp": 0.898,
+      "ruwe": null,
+      "parallax_mas": 23.575,
+      "parallax_error_mas": 0.01
+     },
+     "rv_kms": 30.28,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HD-38529",
+      "HD38529"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 25.11,
+     "sigma_pub_mas": 0.19,
+     "bibcode": "2010AJ....139.1844B",
+     "planets": [
+      "HD 38529 b",
+      "HD 38529 c"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "hd47536",
+   "targets": [
+    {
+     "slug": "hd47536",
+     "name": "HD 47536",
+     "simbad": "HD 47536",
+     "aliases": [
+      "HIP 31688",
+      "HR 2447",
+      "CD-32 3216",
+      "TYC 7091-1257-1",
+      "2MASS J06374762-3220233"
+     ],
+     "source_id": 5583831735369515008,
+     "dr3_source_id": 5583831735369515008,
+     "ra_deg": 99.4484088,
+     "dec_deg": -32.3397335,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 107.755,
+     "pmdec_mas_yr": 65.122,
+     "gaia_dr4": {
+      "g": 4.903,
+      "bp_rp": 1.365,
+      "ruwe": 1.01,
+      "parallax_mas": 8.12,
+      "parallax_error_mas": 0.017
+     },
+     "rv_kms": 79.83,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HD47536",
+      "HD-47536"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 8.71,
+     "sigma_pub_mas": 0.16,
+     "bibcode": "2017PASP..129a2001B",
+     "planets": [
+      "HD 47536 b"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "hd47839",
+   "targets": [
+    {
+     "slug": "hd47839",
+     "name": "15 Mon",
+     "simbad": "* 15 Mon",
+     "aliases": [
+      "HD 47839",
+      "HIP 31978",
+      "HR 2456",
+      "S Mon",
+      "S Mon A",
+      "15 Mon A",
+      "BD+10 1220",
+      "TYC 750-1880-1",
+      "2MASS J06405866+0953447"
+     ],
+     "source_id": 3326740865570982400,
+     "dr3_source_id": 3326740865570982400,
+     "ra_deg": 100.2444151,
+     "dec_deg": 9.8957564,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -2.61,
+     "pmdec_mas_yr": -1.61,
+     "gaia_dr4": {
+      "g": 4.587,
+      "bp_rp": -0.382,
+      "ruwe": 4.41,
+      "parallax_mas": -1.628,
+      "parallax_error_mas": 0.407
+     },
+     "rv_kms": 27.73,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HD47839",
+      "HD47839-REF"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "note": "O star 15 Mon (S Mon), close binary scanned in transfer mode; Gaia DR4 parallax unusable (-1.6 mas, RUWE 4.4)"
+    }
+   ]
+  },
+  {
+   "slug": "hd84937",
+   "targets": [
+    {
+     "slug": "hd84937",
+     "name": "HD 84937",
+     "simbad": "HD 84937",
+     "aliases": [
+      "HIP 48152",
+      "LHS 2194",
+      "G 43-3",
+      "BD+14 2151",
+      "TYC 834-654-1",
+      "2MASS J09485609+1344395",
+      "LTT 12605"
+     ],
+     "source_id": 615943806835727872,
+     "dr3_source_id": 615943806835727872,
+     "ra_deg": 147.233747,
+     "dec_deg": 13.7442574,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 375.252,
+     "pmdec_mas_yr": -773.968,
+     "gaia_dr4": {
+      "g": 8.22,
+      "bp_rp": 0.604,
+      "ruwe": 1.05,
+      "parallax_mas": 13.457,
+      "parallax_error_mas": 0.014
+     },
+     "rv_kms": -14.41,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HD84937"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 12.24,
+     "sigma_pub_mas": 0.2,
+     "bibcode": "2014ApJ...792..110V"
+    }
+   ]
+  },
+  {
+   "slug": "hd93129a",
+   "targets": [
+    {
+     "slug": "hd93129a",
+     "name": "HD 93129A",
+     "simbad": "HD 93129A",
+     "aliases": [
+      "TYC 8626-2805-1"
+     ],
+     "source_id": 5350363910256783488,
+     "dr3_source_id": 5350363910256783488,
+     "ra_deg": 160.9894114,
+     "dec_deg": -59.5476097,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -6.277,
+     "pmdec_mas_yr": 2.801,
+     "gaia_dr4": {
+      "g": 7.188,
+      "bp_rp": 0.487,
+      "ruwe": 1.11,
+      "parallax_mas": 0.342,
+      "parallax_error_mas": 0.008
+     },
+     "rv_kms": -51.15,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HD93129A",
+      "HD93129A-REF0",
+      "HD93129A0",
+      "HD93129"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "note": "O2 binary scanned in transfer mode; HD93129A-REF0 and HD93129A0 are the target; HD 93129B is 2.8\" away"
+    }
+   ]
+  },
+  {
+   "slug": "hd98800",
+   "targets": [
+    {
+     "slug": "hd98800",
+     "name": "HD 98800",
+     "simbad": "HD 98800",
+     "aliases": [
+      "HIP 55505",
+      "GJ 2084",
+      "TV Crt",
+      "CD-24 9706",
+      "2MASS J11220530-2446393"
+     ],
+     "source_id": 3534414590303807232,
+     "dr3_source_id": null,
+     "ra_deg": 170.5220406,
+     "dec_deg": -24.7777103,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -85.4,
+     "pmdec_mas_yr": -33.1,
+     "gaia_dr4": {
+      "g": 9.033,
+      "bp_rp": 1.567,
+      "ruwe": 8.19,
+      "parallax_mas": 21.596,
+      "parallax_error_mas": 0.127
+     },
+     "gaia_components": [
+      {
+       "source_id": 3534414590303807232,
+       "g": 9.03,
+       "sep_from_expected_arcsec": 0.383
+      },
+      {
+       "source_id": 3534414594600352896,
+       "g": 9.33,
+       "sep_from_expected_arcsec": 0.852
+      }
+     ],
+     "rv_kms": 18.99,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HD98800"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": false
+     },
+     "note": "quadruple; FGS and Gaia resolve A and B 0.8\" apart"
+    }
+   ]
+  },
+  {
+   "slug": "hip103269",
+   "targets": [
+    {
+     "slug": "hip103269",
+     "name": "HIP 103269",
+     "simbad": "BD+41 3931",
+     "aliases": [
+      "G 212-7",
+      "BD+41 3931",
+      "TYC 3175-128-1",
+      "2MASS J20551675+4218003"
+     ],
+     "source_id": 2065901676227318272,
+     "dr3_source_id": 2065901676227318272,
+     "ra_deg": 313.8198133,
+     "dec_deg": 42.300189,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 55.442,
+     "pmdec_mas_yr": -390.016,
+     "gaia_dr4": {
+      "g": 10.105,
+      "bp_rp": 0.846,
+      "ruwe": 1.0,
+      "parallax_mas": 13.934,
+      "parallax_error_mas": 0.006
+     },
+     "rv_kms": -129.77,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HIP-103269"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 14.118,
+     "sigma_pub_mas": 0.099,
+     "bibcode": "2017ApJ...835..152C"
+    }
+   ]
+  },
+  {
+   "slug": "hip106924",
+   "targets": [
+    {
+     "slug": "hip106924",
+     "name": "HIP 106924",
+     "simbad": "BD+59 2407",
+     "aliases": [
+      "Ross 659",
+      "G 231-52",
+      "BD+59 2407",
+      "TYC 4249-358-1",
+      "2MASS J21391616+6017017",
+      "LTT 16330"
+     ],
+     "source_id": 2203746967971153024,
+     "dr3_source_id": 2203746967971153024,
+     "ra_deg": 324.8172887,
+     "dec_deg": 60.2838325,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -382.686,
+     "pmdec_mas_yr": 232.379,
+     "gaia_dr4": {
+      "g": 10.171,
+      "bp_rp": 0.875,
+      "ruwe": 0.96,
+      "parallax_mas": 15.002,
+      "parallax_error_mas": 0.006
+     },
+     "rv_kms": -244.13,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HIP-106924"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 14.474,
+     "sigma_pub_mas": 0.1,
+     "bibcode": "2017ApJ...835..152C"
+    }
+   ]
+  },
+  {
+   "slug": "hip108200",
+   "targets": [
+    {
+     "slug": "hip108200",
+     "name": "HIP 108200",
+     "simbad": "Wolf 1143",
+     "aliases": [
+      "LHS 3731",
+      "Wolf 1143",
+      "G 188-30",
+      "TYC 2723-1002-1",
+      "2MASS J21551617+3238413",
+      "LTT 16405"
+     ],
+     "source_id": 1946297900868982016,
+     "dr3_source_id": 1946297900868982016,
+     "ra_deg": 328.817276,
+     "dec_deg": 32.644764,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 760.984,
+     "pmdec_mas_yr": 124.572,
+     "gaia_dr4": {
+      "g": 10.799,
+      "bp_rp": 0.939,
+      "ruwe": 0.99,
+      "parallax_mas": 12.324,
+      "parallax_error_mas": 0.007
+     },
+     "rv_kms": -184.82,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HIP-108200"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 12.397,
+     "sigma_pub_mas": 0.085,
+     "bibcode": "2017ApJ...835..152C"
+    }
+   ]
+  },
+  {
+   "slug": "hip46120",
+   "targets": [
+    {
+     "slug": "hip46120",
+     "name": "HIP 46120",
+     "simbad": "CD-80 328",
+     "aliases": [
+      "GJ 345",
+      "LHS 268",
+      "CD-80 328",
+      "TYC 9404-1260-1",
+      "2MASS J09242096-8031212",
+      "LTT 3483"
+     ],
+     "source_id": 5195968563310843008,
+     "dr3_source_id": 5195968563310843008,
+     "ra_deg": 141.0873927,
+     "dec_deg": -80.5225831,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 202.016,
+     "pmdec_mas_yr": 1236.936,
+     "gaia_dr4": {
+      "g": 9.953,
+      "bp_rp": 0.816,
+      "ruwe": 1.02,
+      "parallax_mas": 14.723,
+      "parallax_error_mas": 0.006
+     },
+     "rv_kms": -94.8,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HIP-46120"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 15.011,
+     "sigma_pub_mas": 0.119,
+     "bibcode": "2017ApJ...835..152C"
+    }
+   ]
+  },
+  {
+   "slug": "hip54639",
+   "targets": [
+    {
+     "slug": "hip54639",
+     "name": "HIP 54639",
+     "simbad": "Wolf 365",
+     "aliases": [
+      "LHS 2365",
+      "Wolf 365",
+      "G 10-4",
+      "G 45-38",
+      "TYC 269-348-1",
+      "2MASS J11105999+0625113",
+      "LTT 13012"
+     ],
+     "source_id": 3817965105666070016,
+     "dr3_source_id": 3817965105665685504,
+     "ra_deg": 167.7499958,
+     "dec_deg": 6.4198523,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -567.731,
+     "pmdec_mas_yr": -514.249,
+     "gaia_dr4": {
+      "g": 11.148,
+      "bp_rp": 0.998,
+      "ruwe": 1.35,
+      "parallax_mas": 12.17,
+      "parallax_error_mas": 0.017
+     },
+     "rv_kms": 64.41,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HIP-54639"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": false
+     },
+     "pi_pub_mas": 11.116,
+     "sigma_pub_mas": 0.113,
+     "bibcode": "2017ApJ...835..152C"
+    }
+   ]
+  },
+  {
+   "slug": "hip56291",
+   "targets": [
+    {
+     "slug": "hip56291",
+     "name": "HIP 56291",
+     "simbad": "G 254-24",
+     "aliases": [
+      "LHS 2424",
+      "G 254-24",
+      "TYC 4549-63-1",
+      "2MASS J11322332+7639181",
+      "LTT 13142"
+     ],
+     "source_id": 1080623048803799040,
+     "dr3_source_id": 1080623048803799040,
+     "ra_deg": 173.0971449,
+     "dec_deg": 76.6550126,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 115.186,
+     "pmdec_mas_yr": -603.177,
+     "gaia_dr4": {
+      "g": 11.339,
+      "bp_rp": 0.943,
+      "ruwe": 0.96,
+      "parallax_mas": 10.209,
+      "parallax_error_mas": 0.005
+     },
+     "rv_kms": -120.97,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HIP-56291-FIX",
+      "HIP-56291"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "note": "HIP-56291-FIX is the target"
+    }
+   ]
+  },
+  {
+   "slug": "hip87062",
+   "targets": [
+    {
+     "slug": "hip87062",
+     "name": "HIP 87062",
+     "simbad": "BD-08 4501",
+     "aliases": [
+      "Wolf 1474",
+      "G 20-15",
+      "G 154-20",
+      "BD-08 4501",
+      "TYC 5661-873-1",
+      "2MASS J17472796-0846474",
+      "LTT 7086"
+     ],
+     "source_id": 4165370682239910144,
+     "dr3_source_id": 4165370682239910144,
+     "ra_deg": 266.866547,
+     "dec_deg": -8.7799259,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 246.395,
+     "pmdec_mas_yr": -364.31,
+     "gaia_dr4": {
+      "g": 10.367,
+      "bp_rp": 0.895,
+      "ruwe": 1.03,
+      "parallax_mas": 8.658,
+      "parallax_error_mas": 0.01
+     },
+     "rv_kms": 85.15,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HIP-87062"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 8.205,
+     "sigma_pub_mas": 0.11,
+     "bibcode": "2017ApJ...835..152C"
+    }
+   ]
+  },
+  {
+   "slug": "hip87788",
+   "targets": [
+    {
+     "slug": "hip87788",
+     "name": "HIP 87788",
+     "simbad": "G 154-34",
+     "aliases": [
+      "LHS 3340",
+      "G 154-34",
+      "TYC 6250-221-1",
+      "2MASS J17555845-1624323",
+      "LTT 7132"
+     ],
+     "source_id": 4144902306908889600,
+     "dr3_source_id": 4144902306908889600,
+     "ra_deg": 268.9935953,
+     "dec_deg": -16.4090952,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 7.596,
+     "pmdec_mas_yr": -628.294,
+     "gaia_dr4": {
+      "g": 11.112,
+      "bp_rp": 0.926,
+      "ruwe": 0.97,
+      "parallax_mas": 10.756,
+      "parallax_error_mas": 0.009
+     },
+     "rv_kms": -205.43,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HIP-87788"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 10.83,
+     "sigma_pub_mas": 0.127,
+     "bibcode": "2017ApJ...835..152C"
+    }
+   ]
+  },
+  {
+   "slug": "hip98492",
+   "targets": [
+    {
+     "slug": "hip98492",
+     "name": "HIP 98492",
+     "simbad": "G 23-20",
+     "aliases": [
+      "G 23-20",
+      "G 92-46",
+      "TYC 1071-404-1",
+      "2MASS J20003371+0921126",
+      "LTT 15846"
+     ],
+     "source_id": 4299974407538484096,
+     "dr3_source_id": 4299974407538484096,
+     "ra_deg": 300.1404833,
+     "dec_deg": 9.3535477,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -189.694,
+     "pmdec_mas_yr": -190.58,
+     "gaia_dr4": {
+      "g": 11.391,
+      "bp_rp": 0.907,
+      "ruwe": 0.99,
+      "parallax_mas": 2.669,
+      "parallax_error_mas": 0.007
+     },
+     "rv_kms": -265.68,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HIP-98492"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 3.487,
+     "sigma_pub_mas": 0.144,
+     "bibcode": "2017ApJ...835..152C"
+    }
+   ]
+  },
+  {
+   "slug": "hp_lib",
+   "targets": [
+    {
+     "slug": "hp_lib",
+     "name": "HP Lib",
+     "simbad": "V* HP Lib",
+     "aliases": [
+      "2MASS J15355307-1413122"
+     ],
+     "source_id": 6265476408553544320,
+     "dr3_source_id": 6265476408553544320,
+     "ra_deg": 233.9711313,
+     "dec_deg": -14.2200598,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -28.619,
+     "pmdec_mas_yr": -12.815,
+     "gaia_dr4": {
+      "g": 13.62,
+      "bp_rp": -0.143,
+      "ruwe": 0.97,
+      "parallax_mas": 3.499,
+      "parallax_error_mas": 0.012
+     },
+     "targnames": [
+      "HPLIB"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 5.07,
+     "sigma_pub_mas": 0.33,
+     "bibcode": "2007ApJ...666.1174R",
+     "note": "accretion-disk photocentre moves"
+    }
+   ]
+  },
+  {
+   "slug": "hv_tau",
+   "targets": [
+    {
+     "slug": "hv_tau",
+     "name": "HV Tau",
+     "simbad": "V* HV Tau",
+     "aliases": [
+      "2MASS J04383528+2610386",
+      "HV Tau AB"
+     ],
+     "source_id": 148450085683504896,
+     "dr3_source_id": 148450085683504896,
+     "ra_deg": 69.6470437,
+     "dec_deg": 26.1774,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 4.776,
+     "pmdec_mas_yr": -21.377,
+     "gaia_dr4": {
+      "g": 12.963,
+      "bp_rp": 3.336,
+      "ruwe": 2.1,
+      "parallax_mas": 6.98,
+      "parallax_error_mas": 0.039
+     },
+     "rv_kms": 17.23,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "HV-TAU",
+      "HV-TAU-REF0"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "note": "T Tauri binary; position-mode exposures of the target are named HV-TAU-REF0"
+    }
+   ]
+  },
+  {
+   "slug": "kappa_pav",
+   "targets": [
+    {
+     "slug": "kappa_pav",
+     "name": "kappa Pav",
+     "simbad": "* kap Pav",
+     "aliases": [
+      "HD 174694",
+      "HIP 93015",
+      "HR 7107",
+      "kap Pav",
+      "CD-67 2287",
+      "TYC 9082-1890-1",
+      "2MASS J18565700-6714005"
+     ],
+     "source_id": 6434564460631076864,
+     "dr3_source_id": 6434564460631076864,
+     "ra_deg": 284.2376208,
+     "dec_deg": -67.2334948,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -8.186,
+     "pmdec_mas_yr": 16.042,
+     "gaia_dr4": {
+      "g": 4.187,
+      "bp_rp": 0.793,
+      "ruwe": 0.93,
+      "parallax_mas": 5.606,
+      "parallax_error_mas": 0.037
+     },
+     "rv_kms": 39.28,
+     "rv_source": "SIMBAD 2022yCat.1355....0G",
+     "targnames": [
+      "KAPPA-PAV"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 5.57,
+     "sigma_pub_mas": 0.28,
+     "bibcode": "2011AJ....142..187B"
+    }
+   ]
+  },
+  {
+   "slug": "lhs224",
+   "targets": [
+    {
+     "slug": "lhs224",
+     "name": "LHS 224",
+     "simbad": "G 193-27",
+     "aliases": [
+      "GJ 3421",
+      "G 193-27",
+      "2MASS J07035565+5242075",
+      "LTT 11965"
+     ],
+     "source_id": 981548637301374336,
+     "dr3_source_id": 981548637301374336,
+     "ra_deg": 105.9822064,
+     "dec_deg": 52.7018244,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 675.775,
+     "pmdec_mas_yr": -921.88,
+     "gaia_dr4": {
+      "g": 11.718,
+      "bp_rp": 3.212,
+      "ruwe": 44.09,
+      "parallax_mas": 98.635,
+      "parallax_error_mas": 1.159
+     },
+     "rv_kms": 23.73,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "G193-027AB",
+      "LHS-224",
+      "LHS224AB",
+      "LHS224AB-0"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 110.2,
+     "sigma_pub_mas": 1.1,
+     "bibcode": "2016AJ....152..141B",
+     "note": "M-dwarf binary scanned in transfer mode; position-mode exposures are named LHS224AB-0 and G193-027AB"
+    }
+   ]
+  },
+  {
+   "slug": "muzzio10",
+   "targets": [
+    {
+     "slug": "muzzio10",
+     "name": "Muzzio 10",
+     "simbad": "[M79] Cir 10",
+     "aliases": [
+      "2MASS J15135520-5907516"
+     ],
+     "source_id": 5876933566535959936,
+     "dr3_source_id": 5876933566535959936,
+     "ra_deg": 228.48002,
+     "dec_deg": -59.1310003,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -4.431,
+     "pmdec_mas_yr": -2.143,
+     "gaia_dr4": {
+      "g": 11.776,
+      "bp_rp": 1.912,
+      "ruwe": 1.08,
+      "parallax_mas": 0.267,
+      "parallax_error_mas": 0.007
+     },
+     "targnames": [
+      "2MASS-J15135520-5907516"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "note": "O star near PSR B1509-58"
+    }
+   ]
+  },
+  {
+   "slug": "ngc6853",
+   "targets": [
+    {
+     "slug": "ngc6853",
+     "name": "NGC 6853 central star",
+     "simbad": "M 27",
+     "aliases": [
+      "WD 1957+225",
+      "BD+22 3878",
+      "2MASS J19593637+2243159",
+      "Diabolo Nebula",
+      "Dumbbell Nebula",
+      "PN G060.8-03.6",
+      "PN VV' 521",
+      "PN VV 246",
+      "PN ARO 14"
+     ],
+     "source_id": 1827256624493300096,
+     "dr3_source_id": 1827256624493300096,
+     "ra_deg": 299.9015133,
+     "dec_deg": 22.7211978,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 10.52,
+     "pmdec_mas_yr": 3.699,
+     "gaia_dr4": {
+      "g": 14.057,
+      "bp_rp": -0.521,
+      "ruwe": 0.92,
+      "parallax_mas": 2.564,
+      "parallax_error_mas": 0.014
+     },
+     "rv_kms": -42.0,
+     "rv_source": "SIMBAD 1953GCRV..C......0W",
+     "targnames": [
+      "NGC6853"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 2.22,
+     "sigma_pub_mas": 0.19,
+     "bibcode": "2009AJ....138.1969B",
+     "note": "Gaia lists a G 18.5 star 1.1\" away"
+    }
+   ]
+  },
+  {
+   "slug": "ngc7293",
+   "targets": [
+    {
+     "slug": "ngc7293",
+     "name": "NGC 7293 central star",
+     "simbad": "NGC 7293",
+     "aliases": [
+      "GJ 9785",
+      "WD 2226-210",
+      "2MASS J22293854-2050136",
+      "HELICAL NEB",
+      "Helix Nebula",
+      "PN G036.1-57.1",
+      "PN ARO 17",
+      "PN VV' 563",
+      "PN VV 275"
+     ],
+     "source_id": 6628874205642084224,
+     "dr3_source_id": 6628874205642084224,
+     "ra_deg": 337.4106059,
+     "dec_deg": -20.837152,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 38.79,
+     "pmdec_mas_yr": -3.347,
+     "gaia_dr4": {
+      "g": 13.477,
+      "bp_rp": -0.566,
+      "ruwe": 0.76,
+      "parallax_mas": 4.937,
+      "parallax_error_mas": 0.014
+     },
+     "rv_kms": -15.0,
+     "rv_source": "SIMBAD 1953GCRV..C......0W",
+     "targnames": [
+      "NGC7293"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 4.67,
+     "sigma_pub_mas": 0.33,
+     "bibcode": "2009AJ....138.1969B"
+    }
+   ]
+  },
+  {
+   "slug": "nsvs0103",
+   "targets": [
+    {
+     "slug": "nsvs0103",
+     "name": "NSVS 01031772",
+     "simbad": "FBS 1345+796",
+     "aliases": [
+      "2MASS J13453489+7923482"
+     ],
+     "source_id": 1715299716278321408,
+     "dr3_source_id": 1715299716278321408,
+     "ra_deg": 206.3952962,
+     "dec_deg": 79.3967473,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -106.854,
+     "pmdec_mas_yr": 59.023,
+     "gaia_dr4": {
+      "g": 12.38,
+      "bp_rp": 2.459,
+      "ruwe": 1.22,
+      "parallax_mas": 16.547,
+      "parallax_error_mas": 0.006
+     },
+     "targnames": [
+      "NSVS0103"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 15.34,
+     "sigma_pub_mas": 0.61,
+     "bibcode": "2020PASP..132e4201V",
+     "note": "eclipsing binary"
+    }
+   ]
+  },
+  {
+   "slug": "pg0122",
+   "targets": [
+    {
+     "slug": "pg0122",
+     "name": "PG 0122+200",
+     "simbad": "PG 0122+200",
+     "aliases": [
+      "BB Psc",
+      "WD 0122+200"
+     ],
+     "source_id": 2786529465445503488,
+     "dr3_source_id": 2786529465445503488,
+     "ra_deg": 21.3438007,
+     "dec_deg": 20.2991564,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 9.564,
+     "pmdec_mas_yr": -13.215,
+     "gaia_dr4": {
+      "g": 16.775,
+      "bp_rp": -0.48,
+      "ruwe": 0.93,
+      "parallax_mas": 1.431,
+      "parallax_error_mas": 0.044
+     },
+     "targnames": [
+      "PG0122+200"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     }
+    }
+   ]
+  },
+  {
+   "slug": "pleiades",
+   "targets": [
+    {
+     "slug": "p3179",
+     "name": "HII 3179",
+     "simbad": "HD 24194",
+     "aliases": [
+      "HD 24194",
+      "BD+23 573",
+      "TYC 1800-1415-1",
+      "2MASS J03515685+2354070",
+      "Cl* Melotte 22 HII 3179"
+     ],
+     "source_id": 66471220274934272,
+     "dr3_source_id": 66471220274934272,
+     "ra_deg": 57.9869268,
+     "dec_deg": 23.9019569,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 20.569,
+     "pmdec_mas_yr": -45.934,
+     "gaia_dr4": {
+      "g": 9.938,
+      "bp_rp": 0.755,
+      "ruwe": null,
+      "parallax_mas": null,
+      "parallax_error_mas": null
+     },
+     "rv_kms": 5.81,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "H3179",
+      "H3179-A"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 7.45,
+     "sigma_pub_mas": 0.16,
+     "bibcode": "2005AJ....129.1616S",
+     "note": "no single-star parallax in Gaia DR4"
+    },
+    {
+     "slug": "p3063",
+     "name": "HII 3063",
+     "simbad": "V* V677 Tau",
+     "aliases": [
+      "V677 Tau",
+      "2MASS J03512993+2353572",
+      "Cl* Melotte 22 HII 3063"
+     ],
+     "source_id": 66481837433947392,
+     "dr3_source_id": 66481837433947392,
+     "ra_deg": 57.8747508,
+     "dec_deg": 23.8992395,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 18.763,
+     "pmdec_mas_yr": -45.89,
+     "gaia_dr4": {
+      "g": 13.033,
+      "bp_rp": 1.567,
+      "ruwe": null,
+      "parallax_mas": 7.433,
+      "parallax_error_mas": 0.012
+     },
+     "rv_kms": 5.17,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "H3063",
+      "H3063-A"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 7.43,
+     "sigma_pub_mas": 0.16,
+     "bibcode": "2005AJ....129.1616S",
+     "note": "not a single-star solution in Gaia DR4"
+    },
+    {
+     "slug": "p3030",
+     "name": "HII 3030",
+     "simbad": "V* V382 Tau",
+     "aliases": [
+      "V382 Tau",
+      "2MASS J03512533+2353215",
+      "Cl* Melotte 22 HII 3030"
+     ],
+     "source_id": 66481734354737792,
+     "dr3_source_id": 66481734354737792,
+     "ra_deg": 57.8555876,
+     "dec_deg": 23.8893801,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 19.114,
+     "pmdec_mas_yr": -46.862,
+     "gaia_dr4": {
+      "g": 13.477,
+      "bp_rp": 1.741,
+      "ruwe": 0.98,
+      "parallax_mas": 7.361,
+      "parallax_error_mas": 0.011
+     },
+     "rv_kms": 7.7,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "H3030",
+      "H3030-A"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 7.41,
+     "sigma_pub_mas": 0.18,
+     "bibcode": "2005AJ....129.1616S"
+    }
+   ]
+  },
+  {
+   "slug": "pleiades_b",
+   "targets": [
+    {
+     "slug": "p193",
+     "name": "HII 193",
+     "simbad": "Cl Melotte 22 193",
+     "aliases": [
+      "TYC 1799-816-1",
+      "2MASS J03435070+2414508",
+      "Cl* Melotte 22 HII 193"
+     ],
+     "source_id": 65289279632597760,
+     "dr3_source_id": 65289279632597760,
+     "ra_deg": 55.9612613,
+     "dec_deg": 24.2474918,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 21.608,
+     "pmdec_mas_yr": -44.803,
+     "gaia_dr4": {
+      "g": 11.121,
+      "bp_rp": 1.003,
+      "ruwe": 1.24,
+      "parallax_mas": 7.471,
+      "parallax_error_mas": 0.015
+     },
+     "rv_kms": 5.66,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "H193",
+      "H193-B"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     }
+    },
+    {
+     "slug": "p263",
+     "name": "HII 263",
+     "simbad": "V* V1168 Tau",
+     "aliases": [
+      "V1168 Tau",
+      "2MASS J03440484+2416318",
+      "Cl* Melotte 22 HII 263"
+     ],
+     "source_id": 65289623229979136,
+     "dr3_source_id": 65289623229979136,
+     "ra_deg": 56.0201647,
+     "dec_deg": 24.2755208,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 20.134,
+     "pmdec_mas_yr": -45.356,
+     "gaia_dr4": {
+      "g": 11.226,
+      "bp_rp": 1.058,
+      "ruwe": 0.97,
+      "parallax_mas": 7.224,
+      "parallax_error_mas": 0.009
+     },
+     "rv_kms": 5.01,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "H263",
+      "H263-B"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     }
+    },
+    {
+     "slug": "p134",
+     "name": "HII 134",
+     "simbad": "V* LZ Tau",
+     "aliases": [
+      "LZ Tau",
+      "2MASS J03433662+2413562",
+      "Cl* Melotte 22 HII 134"
+     ],
+     "source_id": 65266494828710400,
+     "dr3_source_id": null,
+     "ra_deg": 55.9028856,
+     "dec_deg": 24.2323098,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 38.6,
+     "pmdec_mas_yr": -45.4,
+     "gaia_dr4": {
+      "g": 14.216,
+      "bp_rp": 2.243,
+      "ruwe": 5.1,
+      "parallax_mas": 7.403,
+      "parallax_error_mas": 0.08
+     },
+     "gaia_components": [
+      {
+       "source_id": 65266494828710400,
+       "g": 14.22,
+       "sep_from_expected_arcsec": 0.328
+      },
+      {
+       "source_id": 65266499126062080,
+       "g": 14.46,
+       "sep_from_expected_arcsec": 2.172
+      }
+     ],
+     "rv_kms": -5.13,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "H134"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": false
+     },
+     "note": "Gaia resolves two stars of similar brightness 2.2\" apart"
+    }
+   ]
+  },
+  {
+   "slug": "pleiades_c",
+   "targets": [
+    {
+     "slug": "p923",
+     "name": "HII 923",
+     "simbad": "BD+22 548",
+     "aliases": [
+      "BD+22 548",
+      "TYC 1800-1917-1",
+      "2MASS J03461005+2320240",
+      "Cl* Melotte 22 HII 923"
+     ],
+     "source_id": 64971177174850304,
+     "dr3_source_id": 64971177174850304,
+     "ra_deg": 56.5418431,
+     "dec_deg": 23.3400127,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 21.082,
+     "pmdec_mas_yr": -49.851,
+     "gaia_dr4": {
+      "g": 10.012,
+      "bp_rp": 0.793,
+      "ruwe": 0.97,
+      "parallax_mas": 8.14,
+      "parallax_error_mas": 0.01
+     },
+     "rv_kms": 6.2,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "H923"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     }
+    },
+    {
+     "slug": "p915",
+     "name": "HII 915",
+     "simbad": "V* V790 Tau",
+     "aliases": [
+      "V790 Tau",
+      "2MASS J03460836+2320510",
+      "Cl* Melotte 22 HII 915"
+     ],
+     "source_id": 64971933089093760,
+     "dr3_source_id": 64971933089093760,
+     "ra_deg": 56.5348393,
+     "dec_deg": 23.3475223,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 19.543,
+     "pmdec_mas_yr": -45.247,
+     "gaia_dr4": {
+      "g": 13.24,
+      "bp_rp": 1.654,
+      "ruwe": 0.97,
+      "parallax_mas": 7.362,
+      "parallax_error_mas": 0.01
+     },
+     "rv_kms": 4.24,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "H915"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     }
+    }
+   ]
+  },
+  {
+   "slug": "polaris_b",
+   "targets": [
+    {
+     "slug": "polaris_b",
+     "name": "Polaris B",
+     "simbad": "* alf UMi B",
+     "aliases": [
+      "alf UMi B",
+      "BD+88 7"
+     ],
+     "source_id": 576402619921510144,
+     "dr3_source_id": 576402619921510144,
+     "ra_deg": 37.6503585,
+     "dec_deg": 89.2608898,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 41.961,
+     "pmdec_mas_yr": -13.562,
+     "gaia_dr4": {
+      "g": 8.642,
+      "bp_rp": 0.499,
+      "ruwe": 0.99,
+      "parallax_mas": 7.283,
+      "parallax_error_mas": 0.007
+     },
+     "rv_kms": -31.56,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "POLARIS-B"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "note": "companion of Polaris, 18\" away"
+    }
+   ]
+  },
+  {
+   "slug": "re0317",
+   "targets": [
+    {
+     "slug": "re0317",
+     "name": "RE J0317-853",
+     "simbad": "V* CL Oct",
+     "aliases": [
+      "CL Oct",
+      "WD 0316-849",
+      "2MASS J03171580-8532254"
+     ],
+     "source_id": 4613612951211823104,
+     "dr3_source_id": 4613612951211823104,
+     "ra_deg": 49.3160286,
+     "dec_deg": -85.5404328,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -73.818,
+     "pmdec_mas_yr": -12.011,
+     "gaia_dr4": {
+      "g": 14.771,
+      "bp_rp": -0.362,
+      "ruwe": 0.95,
+      "parallax_mas": 33.928,
+      "parallax_error_mas": 0.012
+     },
+     "targnames": [
+      "RE-0317-853"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 34.38,
+     "sigma_pub_mas": 0.26,
+     "bibcode": "2010A&A...524A..36K",
+     "note": "white dwarf, 7\" from LB 9802"
+    },
+    {
+     "slug": "lb9802",
+     "name": "LB 9802",
+     "simbad": "LB 9802",
+     "aliases": [
+      "WD 0325-857",
+      "WD 0317-855J",
+      "2MASS J03171915-8532312"
+     ],
+     "source_id": 4613612951211823616,
+     "dr3_source_id": 4613612951211823616,
+     "ra_deg": 49.3297012,
+     "dec_deg": -85.5420245,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -61.772,
+     "pmdec_mas_yr": -22.366,
+     "gaia_dr4": {
+      "g": 14.095,
+      "bp_rp": -0.177,
+      "ruwe": 1.06,
+      "parallax_mas": 33.928,
+      "parallax_error_mas": 0.01
+     },
+     "targnames": [
+      "LB9802"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 33.28,
+     "sigma_pub_mas": 0.24,
+     "bibcode": "2010A&A...524A..36K",
+     "note": "white dwarf, 7\" from RE J0317-853"
+    }
+   ]
+  },
+  {
+   "slug": "rr_lyr",
+   "targets": [
+    {
+     "slug": "rr_lyr",
+     "name": "RR Lyr",
+     "simbad": "V* RR Lyr",
+     "aliases": [
+      "HD 182989",
+      "HIP 95497",
+      "G 125-7",
+      "BD+42 3338",
+      "TYC 3142-494-1",
+      "2MASS J19252793+4247040",
+      "LTT 15677"
+     ],
+     "source_id": 2125982599343482624,
+     "dr3_source_id": 2125982599343482624,
+     "ra_deg": 291.366304,
+     "dec_deg": 42.7843592,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -109.599,
+     "pmdec_mas_yr": -195.851,
+     "gaia_dr4": {
+      "g": 7.652,
+      "bp_rp": 0.582,
+      "ruwe": 1.06,
+      "parallax_mas": 3.935,
+      "parallax_error_mas": 0.009
+     },
+     "rv_kms": -78.07,
+     "rv_source": "SIMBAD 2022ApJS..259...35A",
+     "targnames": [
+      "RRLYR"
+     ],
+     "confirmed": {
+      "position": false,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 3.77,
+     "sigma_pub_mas": 0.13,
+     "bibcode": "2011AJ....142..187B",
+     "note": "commanded position 4-6\" from the star"
+    }
+   ]
+  },
+  {
+   "slug": "rr_pic",
+   "targets": [
+    {
+     "slug": "rr_pic",
+     "name": "RR Pic",
+     "simbad": "V* RR Pic",
+     "aliases": [
+      "HIP 31481",
+      "TYC 8899-1342-1",
+      "2MASS J06353606-6238242"
+     ],
+     "source_id": 5477422099543150592,
+     "dr3_source_id": 5477422099543150592,
+     "ra_deg": 98.9002626,
+     "dec_deg": -62.6400809,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 3.464,
+     "pmdec_mas_yr": -3.539,
+     "gaia_dr4": {
+      "g": 12.439,
+      "bp_rp": 0.028,
+      "ruwe": 1.06,
+      "parallax_mas": 2.009,
+      "parallax_error_mas": 0.006
+     },
+     "targnames": [
+      "RR-PIC"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 1.92,
+     "sigma_pub_mas": 0.182,
+     "bibcode": "2013ApJ...767....7H"
+    }
+   ]
+  },
+  {
+   "slug": "rt_aur",
+   "targets": [
+    {
+     "slug": "rt_aur",
+     "name": "RT Aur",
+     "simbad": "* 48 Aur",
+     "aliases": [
+      "HD 45412",
+      "HIP 30827",
+      "HR 2332",
+      "48 Aur",
+      "BD+30 1238",
+      "TYC 2422-1408-1",
+      "2MASS J06283406+3029351"
+     ],
+     "source_id": 3435571660360952704,
+     "dr3_source_id": 3435571660360952704,
+     "ra_deg": 97.1420341,
+     "dec_deg": 30.493036,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -0.492,
+     "pmdec_mas_yr": -13.441,
+     "gaia_dr4": {
+      "g": 5.414,
+      "bp_rp": 0.961,
+      "ruwe": 0.98,
+      "parallax_mas": 2.044,
+      "parallax_error_mas": 0.024
+     },
+     "rv_kms": 17.42,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "RTAUR"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 2.4,
+     "sigma_pub_mas": 0.19,
+     "bibcode": "2007AJ....133.1810B"
+    }
+   ]
+  },
+  {
+   "slug": "ru_peg",
+   "targets": [
+    {
+     "slug": "ru_peg",
+     "name": "RU Peg",
+     "simbad": "V* RU Peg",
+     "aliases": [
+      "2MASS J22140254+1242113"
+     ],
+     "source_id": 2727974767550030080,
+     "dr3_source_id": 2727974767550030080,
+     "ra_deg": 333.5106275,
+     "dec_deg": 12.7031328,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -5.237,
+     "pmdec_mas_yr": 3.382,
+     "gaia_dr4": {
+      "g": 12.486,
+      "bp_rp": 1.055,
+      "ruwe": 1.37,
+      "parallax_mas": 3.666,
+      "parallax_error_mas": 0.01
+     },
+     "rv_kms": -7.0,
+     "rv_source": "SIMBAD 1962ApJ...135..408K",
+     "targnames": [
+      "RUPEG"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 3.55,
+     "sigma_pub_mas": 0.26,
+     "bibcode": "2004AJ....127..460H"
+    }
+   ]
+  },
+  {
+   "slug": "rz_cep",
+   "targets": [
+    {
+     "slug": "rz_cep",
+     "name": "RZ Cep",
+     "simbad": "V* RZ Cep",
+     "aliases": [
+      "HIP 111839",
+      "BD+64 1694",
+      "TYC 4273-949-1",
+      "2MASS J22391317+6451305",
+      "LTT 16653"
+     ],
+     "source_id": 2211629018927324288,
+     "dr3_source_id": 2211629018927324288,
+     "ra_deg": 339.8049035,
+     "dec_deg": 64.8585032,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 92.658,
+     "pmdec_mas_yr": 190.65,
+     "gaia_dr4": {
+      "g": 9.266,
+      "bp_rp": 0.745,
+      "ruwe": 1.03,
+      "parallax_mas": 2.368,
+      "parallax_error_mas": 0.007
+     },
+     "rv_kms": 12.8,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "RZ-CEP"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 2.12,
+     "sigma_pub_mas": 0.16,
+     "bibcode": "2011AJ....142..187B"
+    }
+   ]
+  },
+  {
+   "slug": "su_cas",
+   "targets": [
+    {
+     "slug": "su_cas",
+     "name": "SU Cas",
+     "simbad": "V* SU Cas",
+     "aliases": [
+      "HD 17463",
+      "HIP 13367",
+      "HR 829",
+      "BD+68 200",
+      "TYC 4313-1573-1",
+      "2MASS J02515871+6853185"
+     ],
+     "source_id": 541716257882226560,
+     "dr3_source_id": 541716257882226560,
+     "ra_deg": 42.9947966,
+     "dec_deg": 68.8885019,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 3.101,
+     "pmdec_mas_yr": -8.145,
+     "gaia_dr4": {
+      "g": 5.752,
+      "bp_rp": 0.983,
+      "ruwe": 2.09,
+      "parallax_mas": 2.317,
+      "parallax_error_mas": 0.027
+     },
+     "rv_kms": -5.81,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "SUCAS"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "note": "Cepheid"
+    }
+   ]
+  },
+  {
+   "slug": "su_dra",
+   "targets": [
+    {
+     "slug": "su_dra",
+     "name": "SU Dra",
+     "simbad": "V* SU Dra",
+     "aliases": [
+      "HD 100971",
+      "HIP 56734",
+      "BD+68 652",
+      "TYC 4159-532-1",
+      "2MASS J11375658+6719470"
+     ],
+     "source_id": 1058066262817534336,
+     "dr3_source_id": 1058066262817534336,
+     "ra_deg": 174.485863,
+     "dec_deg": 67.3297389,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -46.259,
+     "pmdec_mas_yr": -77.887,
+     "gaia_dr4": {
+      "g": 9.688,
+      "bp_rp": 0.538,
+      "ruwe": 1.15,
+      "parallax_mas": 1.332,
+      "parallax_error_mas": 0.009
+     },
+     "rv_kms": -163.31,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "SU-DRA"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 1.42,
+     "sigma_pub_mas": 0.16,
+     "bibcode": "2011AJ....142..187B"
+    }
+   ]
+  },
+  {
+   "slug": "t_vul",
+   "targets": [
+    {
+     "slug": "t_vul",
+     "name": "T Vul",
+     "simbad": "V* T Vul",
+     "aliases": [
+      "HD 198726",
+      "HIP 102949",
+      "HR 7988",
+      "BD+27 3890",
+      "TYC 2183-2726-1",
+      "2MASS J20512823+2815018"
+     ],
+     "source_id": 1857884212378132096,
+     "dr3_source_id": 1857884212378132096,
+     "ra_deg": 312.8676599,
+     "dec_deg": 28.2505055,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 3.401,
+     "pmdec_mas_yr": -5.291,
+     "gaia_dr4": {
+      "g": 5.609,
+      "bp_rp": 0.814,
+      "ruwe": 1.18,
+      "parallax_mas": 1.598,
+      "parallax_error_mas": 0.019
+     },
+     "rv_kms": 0.59,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "TVUL"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 1.9,
+     "sigma_pub_mas": 0.23,
+     "bibcode": "2007AJ....133.1810B"
+    }
+   ]
+  },
+  {
+   "slug": "tres_her0",
+   "targets": [
+    {
+     "slug": "tres_her0",
+     "name": "TrES-Her0-07621",
+     "simbad": "NAME TrES-Her0-07621",
+     "aliases": [
+      "2MASS J16502074+4639013"
+     ],
+     "source_id": 1407718450873494784,
+     "dr3_source_id": 1407718450873494784,
+     "ra_deg": 252.5863592,
+     "dec_deg": 46.6503805,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -11.936,
+     "pmdec_mas_yr": 29.801,
+     "gaia_dr4": {
+      "g": 14.58,
+      "bp_rp": 2.601,
+      "ruwe": 1.07,
+      "parallax_mas": 7.138,
+      "parallax_error_mas": 0.012
+     },
+     "targnames": [
+      "TRES-HER0"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 6.11,
+     "sigma_pub_mas": 0.49,
+     "bibcode": "2020PASP..132e4201V",
+     "note": "eclipsing binary"
+    }
+   ]
+  },
+  {
+   "slug": "ups_and",
+   "targets": [
+    {
+     "slug": "ups_and",
+     "name": "ups And",
+     "simbad": "* ups And",
+     "aliases": [
+      "HD 9826",
+      "HIP 7513",
+      "HR 458",
+      "GJ 61",
+      "50 And",
+      "BD+40 332",
+      "TYC 2822-2210-1",
+      "2MASS J01364784+4124200",
+      "Titawin",
+      "LTT 10561"
+     ],
+     "source_id": 348020482735930112,
+     "dr3_source_id": 348020482735930112,
+     "ra_deg": 24.1993398,
+     "dec_deg": 41.4054587,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -171.892,
+     "pmdec_mas_yr": -381.815,
+     "gaia_dr4": {
+      "g": 3.97,
+      "bp_rp": 0.686,
+      "ruwe": 1.23,
+      "parallax_mas": 74.215,
+      "parallax_error_mas": 0.052
+     },
+     "rv_kms": -28.67,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "UPS-AND"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 73.71,
+     "sigma_pub_mas": 0.1,
+     "bibcode": "2010ApJ...715.1203M",
+     "planets": [
+      "ups And b",
+      "ups And c",
+      "ups And d"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "uv_oct",
+   "targets": [
+    {
+     "slug": "uv_oct",
+     "name": "UV Oct",
+     "simbad": "V* UV Oct",
+     "aliases": [
+      "HD 146008",
+      "HIP 80990",
+      "CD-83 210",
+      "TYC 9522-447-1",
+      "2MASS J16322554-8354104",
+      "LTT 6538"
+     ],
+     "source_id": 5768557209320424320,
+     "dr3_source_id": 5768557209320424320,
+     "ra_deg": 248.1064005,
+     "dec_deg": -83.9029155,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -58.488,
+     "pmdec_mas_yr": -120.55,
+     "gaia_dr4": {
+      "g": 9.394,
+      "bp_rp": 0.627,
+      "ruwe": 1.11,
+      "parallax_mas": 1.797,
+      "parallax_error_mas": 0.007
+     },
+     "rv_kms": 111.68,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "UV-OCT"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 1.71,
+     "sigma_pub_mas": 0.1,
+     "bibcode": "2011AJ....142..187B"
+    }
+   ]
+  },
+  {
+   "slug": "v1223_sgr",
+   "targets": [
+    {
+     "slug": "v1223_sgr",
+     "name": "V1223 Sgr",
+     "simbad": "V* V1223 Sgr",
+     "aliases": [
+      "2MASS J18550231-3109495"
+     ],
+     "source_id": 6760253239457454592,
+     "dr3_source_id": 6760253239457454592,
+     "ra_deg": 283.7596283,
+     "dec_deg": -31.1637735,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 2.927,
+     "pmdec_mas_yr": -24.636,
+     "gaia_dr4": {
+      "g": 13.839,
+      "bp_rp": 0.248,
+      "ruwe": 1.02,
+      "parallax_mas": 1.713,
+      "parallax_error_mas": 0.012
+     },
+     "targnames": [
+      "V1223SGR"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": false,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 1.96,
+     "sigma_pub_mas": 0.18,
+     "bibcode": "2004A&A...419..291B"
+    }
+   ]
+  },
+  {
+   "slug": "v1334_cyg",
+   "targets": [
+    {
+     "slug": "v1334_cyg",
+     "name": "V1334 Cyg",
+     "simbad": "V* V1334 Cyg",
+     "aliases": [
+      "HD 203156",
+      "HIP 105269",
+      "HR 8157",
+      "BD+37 4271",
+      "TYC 3169-3875-1",
+      "2MASS J21192218+3814149"
+     ],
+     "source_id": 1964855904803120640,
+     "dr3_source_id": 1964855904803120640,
+     "ra_deg": 319.8424131,
+     "dec_deg": 38.2374636,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 2.293,
+     "pmdec_mas_yr": 0.226,
+     "gaia_dr4": {
+      "g": 5.754,
+      "bp_rp": 0.706,
+      "ruwe": null,
+      "parallax_mas": 1.272,
+      "parallax_error_mas": 0.015
+     },
+     "rv_kms": -2.3,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "V1334-CYG"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "note": "Cepheid in a binary"
+    }
+   ]
+  },
+  {
+   "slug": "v471_tau",
+   "targets": [
+    {
+     "slug": "v471_tau",
+     "name": "V471 Tau",
+     "simbad": "V* V471 Tau",
+     "aliases": [
+      "HIP 17962",
+      "WD 0347+171",
+      "WD 0347+17",
+      "BD+16 516",
+      "TYC 1252-212-1",
+      "2MASS J03502496+1714474"
+     ],
+     "source_id": 43789772861265792,
+     "dr3_source_id": 43789772861265792,
+     "ra_deg": 57.6040277,
+     "dec_deg": 17.2465086,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 127.278,
+     "pmdec_mas_yr": -22.321,
+     "gaia_dr4": {
+      "g": 9.242,
+      "bp_rp": 1.088,
+      "ruwe": 1.02,
+      "parallax_mas": 20.955,
+      "parallax_error_mas": 0.01
+     },
+     "rv_kms": 37.4,
+     "rv_source": "SIMBAD 2004MNRAS.349.1069K",
+     "targnames": [
+      "V471-TAU"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "note": "eclipsing binary; HD 24040 in the same field was observed only through F550W, which has no calibration"
+    }
+   ],
+   "not_references": [
+    "HD24040"
+   ]
+  },
+  {
+   "slug": "v603_aql",
+   "targets": [
+    {
+     "slug": "v603_aql",
+     "name": "V603 Aql",
+     "simbad": "V* V603 Aql",
+     "aliases": [
+      "HD 174107",
+      "HIP 92316",
+      "TYC 448-423-1",
+      "2MASS J18485464+0035030",
+      "Nova Aquila No 3"
+     ],
+     "source_id": 4266547566124966912,
+     "dr3_source_id": 4266547566124966912,
+     "ra_deg": 282.2276541,
+     "dec_deg": 0.584127,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 11.337,
+     "pmdec_mas_yr": -9.52,
+     "gaia_dr4": {
+      "g": 12.137,
+      "bp_rp": 0.182,
+      "ruwe": 1.03,
+      "parallax_mas": 3.139,
+      "parallax_error_mas": 0.009
+     },
+     "rv_kms": -25.0,
+     "rv_source": "SIMBAD 2004A&A...424..727P",
+     "targnames": [
+      "V603-AQL"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 4.011,
+     "sigma_pub_mas": 0.137,
+     "bibcode": "2013ApJ...767....7H"
+    }
+   ]
+  },
+  {
+   "slug": "v803_cen",
+   "targets": [
+    {
+     "slug": "v803_cen",
+     "name": "V803 Cen",
+     "simbad": "V* V803 Cen",
+     "aliases": [
+      "2MASS J13234454-4144294",
+      "AE 1"
+     ],
+     "source_id": 6137049739573759872,
+     "dr3_source_id": 6137049739573759872,
+     "ra_deg": 200.9355788,
+     "dec_deg": -41.741513,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -3.907,
+     "pmdec_mas_yr": 11.978,
+     "gaia_dr4": {
+      "g": 15.021,
+      "bp_rp": 0.187,
+      "ruwe": 1.23,
+      "parallax_mas": 3.483,
+      "parallax_error_mas": 0.018
+     },
+     "targnames": [
+      "V803CEN"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": false,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 2.88,
+     "sigma_pub_mas": 0.24,
+     "bibcode": "2007ApJ...666.1174R"
+    }
+   ]
+  },
+  {
+   "slug": "v853_oph",
+   "targets": [
+    {
+     "slug": "v853_oph",
+     "name": "V853 Oph",
+     "simbad": "EM* SR 13",
+     "aliases": [
+      "2MASS J16284527-2428190"
+     ],
+     "source_id": 6049102961266075392,
+     "dr3_source_id": 6049102961266075392,
+     "ra_deg": 247.1886534,
+     "dec_deg": -24.4719182,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -10.409,
+     "pmdec_mas_yr": -29.627,
+     "gaia_dr4": {
+      "g": 12.228,
+      "bp_rp": 2.559,
+      "ruwe": null,
+      "parallax_mas": 7.636,
+      "parallax_error_mas": 0.019
+     },
+     "gaia_components": [
+      {
+       "source_id": 6049102961266075392,
+       "g": 12.23,
+       "sep_from_expected_arcsec": 0.012
+      },
+      {
+       "source_id": 6049102961266075395,
+       "g": 14.05,
+       "sep_from_expected_arcsec": 0.24
+      }
+     ],
+     "rv_kms": -5.83,
+     "rv_source": "SIMBAD 2020AJ....160..120J",
+     "targnames": [
+      "V853-OPH",
+      "V853-OPH-REF0"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "note": "T Tauri binary; position-mode exposures of the target are named V853-OPH-REF0"
+    }
+   ]
+  },
+  {
+   "slug": "va548",
+   "targets": [
+    {
+     "slug": "va548",
+     "name": "vA 548",
+     "simbad": "HD 285805",
+     "aliases": [
+      "HD 285805",
+      "V995 Tau",
+      "BD+15 634",
+      "TYC 1265-971-1",
+      "2MASS J04293098+1614413",
+      "Cl* Melotte 25 VA 548"
+     ],
+     "source_id": 3312899491645515776,
+     "dr3_source_id": 3312899491645515776,
+     "ra_deg": 67.3791016,
+     "dec_deg": 16.244786,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 104.463,
+     "pmdec_mas_yr": -21.071,
+     "gaia_dr4": {
+      "g": 9.953,
+      "bp_rp": 1.372,
+      "ruwe": 1.02,
+      "parallax_mas": 21.783,
+      "parallax_error_mas": 0.009
+     },
+     "rv_kms": 39.59,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "VA548"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 20.69,
+     "sigma_pub_mas": 0.17,
+     "bibcode": "2011AJ....141..172M"
+    }
+   ]
+  },
+  {
+   "slug": "va622",
+   "targets": [
+    {
+     "slug": "va622",
+     "name": "vA 622",
+     "simbad": "HG 7-249",
+     "aliases": [
+      "2MASS J04312905+1743072",
+      "Cl* Melotte 25 VA 622"
+     ],
+     "source_id": 3314150048683152896,
+     "dr3_source_id": 3314150048683152896,
+     "ra_deg": 67.8711257,
+     "dec_deg": 17.718661,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 104.718,
+     "pmdec_mas_yr": -32.006,
+     "gaia_dr4": {
+      "g": 11.21,
+      "bp_rp": 1.884,
+      "ruwe": null,
+      "parallax_mas": null,
+      "parallax_error_mas": null
+     },
+     "rv_kms": 40.0,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "VA622"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 24.11,
+     "sigma_pub_mas": 0.3,
+     "bibcode": "2011AJ....141..172M"
+    },
+    {
+     "slug": "va627",
+     "name": "vA 627",
+     "simbad": "HD 28634",
+     "aliases": [
+      "HD 28634",
+      "HIP 21123",
+      "BD+17 744",
+      "TYC 1269-1027-1",
+      "2MASS J04313708+1742352",
+      "Cl* Melotte 25 VA 627"
+     ],
+     "source_id": 3314151251273992832,
+     "dr3_source_id": 3314151251273992832,
+     "ra_deg": 67.9046419,
+     "dec_deg": 17.7097349,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 98.724,
+     "pmdec_mas_yr": -22.038,
+     "gaia_dr4": {
+      "g": 9.267,
+      "bp_rp": 1.179,
+      "ruwe": null,
+      "parallax_mas": 22.677,
+      "parallax_error_mas": 0.014
+     },
+     "rv_kms": 39.63,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "VA627"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 21.74,
+     "sigma_pub_mas": 0.25,
+     "bibcode": "2011AJ....141..172M",
+     "note": "binary"
+    }
+   ]
+  },
+  {
+   "slug": "vy_pyx",
+   "targets": [
+    {
+     "slug": "vy_pyx",
+     "name": "VY Pyx",
+     "simbad": "V* VY Pyx",
+     "aliases": [
+      "HD 76296",
+      "HIP 43736",
+      "BD-22 2440",
+      "CD-23 7878",
+      "TYC 6572-1275-1",
+      "2MASS J08542962-2331185"
+     ],
+     "source_id": 5653136461526964224,
+     "dr3_source_id": 5653136461526964224,
+     "ra_deg": 133.6234604,
+     "dec_deg": -23.5218263,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 11.081,
+     "pmdec_mas_yr": 29.509,
+     "gaia_dr4": {
+      "g": 7.111,
+      "bp_rp": 0.78,
+      "ruwe": 1.0,
+      "parallax_mas": 3.903,
+      "parallax_error_mas": 0.009
+     },
+     "gaia_components": [
+      {
+       "source_id": 5653136461526964224,
+       "g": 7.11,
+       "sep_from_expected_arcsec": 0.0
+      },
+      {
+       "source_id": 5653136461530334208,
+       "g": 9.03,
+       "sep_from_expected_arcsec": 0.429
+      }
+     ],
+     "rv_kms": 21.22,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "VY-PYX"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 6.44,
+     "sigma_pub_mas": 0.23,
+     "bibcode": "2011AJ....142..187B",
+     "note": "type II Cepheid; Gaia lists a second star 0.43\" away (G 9.0) without a parallax; the published FGS parallax (6.4 mas) disagrees with Gaia (3.9 mas)"
+    }
+   ]
+  },
+  {
+   "slug": "w922",
+   "targets": [
+    {
+     "slug": "w922",
+     "name": "GJ 831",
+     "simbad": "Wolf 922",
+     "aliases": [
+      "HIP 106255",
+      "GJ 831 B",
+      "GJ 831 A",
+      "BB Cap",
+      "LHS 511",
+      "Wolf 922",
+      "G 26-7",
+      "TYC 5790-1233-1",
+      "2MASS J21311859-0947263",
+      "LTT 8556"
+     ],
+     "source_id": 6894054664842632448,
+     "dr3_source_id": 6894054664842632448,
+     "ra_deg": 322.827371,
+     "dec_deg": -9.7906895,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 1246.51,
+     "pmdec_mas_yr": -61.066,
+     "gaia_dr4": {
+      "g": 10.515,
+      "bp_rp": 3.061,
+      "ruwe": 104.45,
+      "parallax_mas": 120.926,
+      "parallax_error_mas": 2.249
+     },
+     "gaia_components": [
+      {
+       "source_id": 6894054664842632448,
+       "g": 10.51,
+       "sep_from_expected_arcsec": 0.127
+      },
+      {
+       "source_id": 6894054664843574144,
+       "g": 10.54,
+       "sep_from_expected_arcsec": 0.028
+      }
+     ],
+     "rv_kms": -55.06,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "W922"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 125.3,
+     "sigma_pub_mas": 0.3,
+     "bibcode": "2016AJ....152..141B",
+     "note": "M-dwarf binary (Wolf 922) scanned in transfer mode; Gaia resolves both components"
+    }
+   ]
+  },
+  {
+   "slug": "w_sgr",
+   "targets": [
+    {
+     "slug": "w_sgr",
+     "name": "W Sgr",
+     "simbad": "* gam01 Sgr",
+     "aliases": [
+      "HD 164975",
+      "HIP 88567",
+      "HR 6742",
+      "gam01 Sgr",
+      "CD-29 14447",
+      "TYC 6854-4373-1",
+      "2MASS J18050123-2934482"
+     ],
+     "source_id": 4050309195613114624,
+     "dr3_source_id": 4050309195613114624,
+     "ra_deg": 271.2551101,
+     "dec_deg": -29.5800895,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 4.372,
+     "pmdec_mas_yr": -4.588,
+     "gaia_dr4": {
+      "g": 4.453,
+      "bp_rp": 1.008,
+      "ruwe": 1.33,
+      "parallax_mas": 2.629,
+      "parallax_error_mas": 0.065
+     },
+     "rv_kms": -27.43,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "WSGR"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 2.28,
+     "sigma_pub_mas": 0.2,
+     "bibcode": "2007AJ....133.1810B"
+    }
+   ]
+  },
+  {
+   "slug": "wd1639_153",
+   "targets": [
+    {
+     "slug": "wd1639_153",
+     "name": "WD 1639+153",
+     "simbad": "EGGR 196",
+     "aliases": [
+      "LHS 3236",
+      "WD 1639+15",
+      "G 138-56",
+      "2MASS J16413661+1512377",
+      "PG 1639+153",
+      "EGGR 196"
+     ],
+     "source_id": 4462612140287443840,
+     "dr3_source_id": 4462612140287443840,
+     "ra_deg": 250.4025496,
+     "dec_deg": 15.2105355,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 15.451,
+     "pmdec_mas_yr": -670.667,
+     "gaia_dr4": {
+      "g": 15.633,
+      "bp_rp": 0.474,
+      "ruwe": 8.95,
+      "parallax_mas": 31.419,
+      "parallax_error_mas": 0.221
+     },
+     "targnames": [
+      "WD1639+153"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "note": "white dwarf binary scanned in transfer mode; Gaia RUWE 9"
+    }
+   ]
+  },
+  {
+   "slug": "wd1818_126",
+   "targets": [
+    {
+     "slug": "wd1818_126",
+     "name": "WD 1818+126",
+     "simbad": "G 141-2",
+     "aliases": [
+      "WD 1818+12",
+      "G 141-2",
+      "2MASS J18203086+1239183",
+      "LTT 15423",
+      "EGGR 579"
+     ],
+     "source_id": 4485114023716013440,
+     "dr3_source_id": 4485114023712850304,
+     "ra_deg": 275.1286898,
+     "dec_deg": 12.65523,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 72.0,
+     "pmdec_mas_yr": 223.0,
+     "gaia_dr4": {
+      "g": 15.984,
+      "bp_rp": 0.775,
+      "ruwe": 13.64,
+      "parallax_mas": 31.712,
+      "parallax_error_mas": 0.948
+     },
+     "gaia_components": [
+      {
+       "source_id": 4485114023716013440,
+       "g": 15.98,
+       "sep_from_expected_arcsec": 0.253
+      },
+      {
+       "source_id": 4485114023716013568,
+       "g": 16.35,
+       "sep_from_expected_arcsec": 0.356
+      }
+     ],
+     "targnames": [
+      "WD1818+126"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": false
+     },
+     "note": "white dwarf binary scanned in transfer mode; Gaia resolves two components of similar brightness 0.5\" apart"
+    }
+   ]
+  },
+  {
+   "slug": "wz_sge",
+   "targets": [
+    {
+     "slug": "wz_sge",
+     "name": "WZ Sge",
+     "simbad": "V* WZ Sge",
+     "aliases": [
+      "WD 2003+17",
+      "2MASS J20073649+1742147",
+      "EGGR 136"
+     ],
+     "source_id": 1809844934461976832,
+     "dr3_source_id": 1809844934461976832,
+     "ra_deg": 301.902099,
+     "dec_deg": 17.7040926,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 71.506,
+     "pmdec_mas_yr": -24.329,
+     "gaia_dr4": {
+      "g": 15.221,
+      "bp_rp": 0.175,
+      "ruwe": 0.98,
+      "parallax_mas": 22.109,
+      "parallax_error_mas": 0.02
+     },
+     "rv_kms": -687.45,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "WZSGE"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 22.97,
+     "sigma_pub_mas": 0.15,
+     "bibcode": "2004AJ....127..460H"
+    }
+   ]
+  },
+  {
+   "slug": "x_sgr",
+   "targets": [
+    {
+     "slug": "x_sgr",
+     "name": "X Sgr",
+     "simbad": "V* X Sgr",
+     "aliases": [
+      "HD 161592",
+      "HIP 87072",
+      "HR 6616",
+      "3 Sgr",
+      "CD-27 11930",
+      "TYC 6836-118-1",
+      "2MASS J17473363-2749507"
+     ],
+     "source_id": 4057701830728920064,
+     "dr3_source_id": 4057701830728920064,
+     "ra_deg": 266.8900998,
+     "dec_deg": -27.8307877,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -4.948,
+     "pmdec_mas_yr": -10.553,
+     "gaia_dr4": {
+      "g": 4.312,
+      "bp_rp": 1.019,
+      "ruwe": 0.91,
+      "parallax_mas": 2.774,
+      "parallax_error_mas": 0.038
+     },
+     "rv_kms": -13.31,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "XSGR"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 3.0,
+     "sigma_pub_mas": 0.18,
+     "bibcode": "2007AJ....133.1810B"
+    }
+   ]
+  },
+  {
+   "slug": "xo1",
+   "targets": [
+    {
+     "slug": "xo1",
+     "name": "XO-1",
+     "simbad": "BD+28 2507",
+     "aliases": [
+      "BD+28 2507",
+      "TYC 2041-1657-1",
+      "2MASS J16021184+2810105"
+     ],
+     "source_id": 1316708918505350528,
+     "dr3_source_id": 1316708918505350528,
+     "ra_deg": 240.5493593,
+     "dec_deg": 28.1695612,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -17.349,
+     "pmdec_mas_yr": 14.78,
+     "gaia_dr4": {
+      "g": 11.018,
+      "bp_rp": 0.865,
+      "ruwe": 1.03,
+      "parallax_mas": 6.105,
+      "parallax_error_mas": 0.007
+     },
+     "rv_kms": 2.2,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "GSC02041-01657"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "planets": [
+      "XO-1 b"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "xo2",
+   "targets": [
+    {
+     "slug": "xo2n",
+     "name": "XO-2N",
+     "simbad": "BD+50 1471",
+     "aliases": [
+      "BD+50 1471",
+      "TYC 3413-5-1",
+      "2MASS J07480647+5013328"
+     ],
+     "source_id": 934346809278715776,
+     "dr3_source_id": 934346809278715776,
+     "ra_deg": 117.0269679,
+     "dec_deg": 50.2258113,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -29.552,
+     "pmdec_mas_yr": -154.227,
+     "gaia_dr4": {
+      "g": 10.985,
+      "bp_rp": 1.003,
+      "ruwe": 0.97,
+      "parallax_mas": 6.654,
+      "parallax_error_mas": 0.008
+     },
+     "rv_kms": 47.37,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "X0-2A"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "planets": [
+      "XO-2 N b"
+     ],
+     "note": "X0-2A in the archive; the transiting-planet host; XO-2S is 31\" away"
+    },
+    {
+     "slug": "xo2s",
+     "name": "XO-2S",
+     "simbad": "BD+50 1471B",
+     "aliases": [
+      "BD+50 1471B",
+      "TYC 3413-210-1",
+      "2MASS J07480748+5013032"
+     ],
+     "source_id": 934346740559239296,
+     "dr3_source_id": 934346740559239296,
+     "ra_deg": 117.0311725,
+     "dec_deg": 50.217571,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -29.308,
+     "pmdec_mas_yr": -154.233,
+     "gaia_dr4": {
+      "g": 10.942,
+      "bp_rp": 0.976,
+      "ruwe": 0.98,
+      "parallax_mas": 6.66,
+      "parallax_error_mas": 0.007
+     },
+     "rv_kms": 47.03,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "X0-2B"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "planets": [
+      "XO-2 S b",
+      "XO-2 S c",
+      "XO-2 S d"
+     ],
+     "note": "X0-2B in the archive; wide companion of XO-2N, also a planet host"
+    }
+   ]
+  },
+  {
+   "slug": "xo3",
+   "targets": [
+    {
+     "slug": "xo3",
+     "name": "XO-3",
+     "simbad": "BD+57 793",
+     "aliases": [
+      "BD+57 793",
+      "TYC 3727-1064-1",
+      "2MASS J04215269+5749018"
+     ],
+     "source_id": 470650560779277952,
+     "dr3_source_id": 470650560779277952,
+     "ra_deg": 65.4696034,
+     "dec_deg": 57.8171915,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -2.721,
+     "pmdec_mas_yr": 4.186,
+     "gaia_dr4": {
+      "g": 9.754,
+      "bp_rp": 0.566,
+      "ruwe": 1.06,
+      "parallax_mas": 4.853,
+      "parallax_error_mas": 0.009
+     },
+     "rv_kms": -11.45,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "XO-3"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 5.67,
+     "sigma_pub_mas": 0.14,
+     "bibcode": null,
+     "planets": [
+      "XO-3 b"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "xz_cyg",
+   "targets": [
+    {
+     "slug": "xz_cyg",
+     "name": "XZ Cyg",
+     "simbad": "V* XZ Cyg",
+     "aliases": [
+      "HD 239124",
+      "HIP 96112",
+      "BD+56 2257",
+      "TYC 3929-1961-1",
+      "2MASS J19322930+5623174"
+     ],
+     "source_id": 2142052889490819328,
+     "dr3_source_id": 2142052889490819328,
+     "ra_deg": 293.1221045,
+     "dec_deg": 56.3881928,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 85.059,
+     "pmdec_mas_yr": -24.226,
+     "gaia_dr4": {
+      "g": 9.623,
+      "bp_rp": 0.474,
+      "ruwe": null,
+      "parallax_mas": null,
+      "parallax_error_mas": null
+     },
+     "rv_kms": -168.74,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "XZ-CYG"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 1.67,
+     "sigma_pub_mas": 0.17,
+     "bibcode": "2011AJ....142..187B"
+    }
+   ]
+  },
+  {
+   "slug": "y_sgr",
+   "targets": [
+    {
+     "slug": "y_sgr",
+     "name": "Y Sgr",
+     "simbad": "V* Y Sgr",
+     "aliases": [
+      "HD 168608",
+      "HIP 89968",
+      "HR 6863",
+      "BD-18 4926",
+      "TYC 6273-200-1",
+      "2MASS J18212299-1851360"
+     ],
+     "source_id": 4096107909387492992,
+     "dr3_source_id": 4096107909387492992,
+     "ra_deg": 275.345776,
+     "dec_deg": -18.8600018,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -3.249,
+     "pmdec_mas_yr": -7.253,
+     "gaia_dr4": {
+      "g": 5.495,
+      "bp_rp": 1.075,
+      "ruwe": 1.09,
+      "parallax_mas": 1.92,
+      "parallax_error_mas": 0.022
+     },
+     "rv_kms": -0.32,
+     "rv_source": "SIMBAD 2022ApJS..259...35A",
+     "targnames": [
+      "YSGR"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 2.13,
+     "sigma_pub_mas": 0.29,
+     "bibcode": "2007AJ....133.1810B"
+    }
+   ]
+  },
+  {
+   "slug": "yy_gem",
+   "targets": [
+    {
+     "slug": "yy_gem",
+     "name": "YY Gem",
+     "simbad": "V* YY Gem",
+     "aliases": [
+      "HD 60179C",
+      "GJ 278 C",
+      "GJ 278 D",
+      "BD+32 1582",
+      "TYC 2453-1918-1",
+      "2MASS J07343745+3152102",
+      "Castor C",
+      "LTT 12039"
+     ],
+     "source_id": 892348454394856064,
+     "dr3_source_id": 892348454394856064,
+     "ra_deg": 113.656031,
+     "dec_deg": 31.8694943,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -201.406,
+     "pmdec_mas_yr": -97.0,
+     "gaia_dr4": {
+      "g": 8.34,
+      "bp_rp": 1.947,
+      "ruwe": 1.02,
+      "parallax_mas": 66.268,
+      "parallax_error_mas": 0.012
+     },
+     "rv_kms": 32.66,
+     "rv_source": "SIMBAD 2018MNRAS.475.1960F",
+     "targnames": [
+      "V-YY-GEM"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 67.4,
+     "sigma_pub_mas": 0.47,
+     "bibcode": "2020PASP..132e4201V",
+     "note": "eclipsing binary, companion of Castor"
+    }
+   ]
+  },
+  {
+   "slug": "yz_cnc",
+   "targets": [
+    {
+     "slug": "yz_cnc",
+     "name": "YZ Cnc",
+     "simbad": "V* YZ Cnc",
+     "aliases": [
+      "2MASS J08105664+2808334"
+     ],
+     "source_id": 683908812437792000,
+     "dr3_source_id": 683908812437792000,
+     "ra_deg": 122.7360466,
+     "dec_deg": 28.1425724,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 21.965,
+     "pmdec_mas_yr": -55.11,
+     "gaia_dr4": {
+      "g": 13.991,
+      "bp_rp": 0.546,
+      "ruwe": 1.78,
+      "parallax_mas": 4.245,
+      "parallax_error_mas": 0.019
+     },
+     "targnames": [
+      "YZCNC"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 3.34,
+     "sigma_pub_mas": 0.45,
+     "bibcode": "2004AJ....127..460H"
+    }
+   ]
+  },
+  {
+   "slug": "zeta_cyg",
+   "targets": [
+    {
+     "slug": "zeta_cyg",
+     "name": "zeta Cyg",
+     "simbad": "* zet Cyg",
+     "aliases": [
+      "HD 202109",
+      "HIP 104732",
+      "HR 8115",
+      "zet Cyg",
+      "64 Cyg",
+      "WD 2110+300",
+      "BD+29 4348",
+      "TYC 2702-2764-1",
+      "2MASS J21125619+3013370"
+     ],
+     "source_id": 1851924859353116928,
+     "dr3_source_id": 1851924859353116928,
+     "ra_deg": 318.2341083,
+     "dec_deg": 30.2268987,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -3.792,
+     "pmdec_mas_yr": -45.429,
+     "gaia_dr4": {
+      "g": 2.986,
+      "bp_rp": 1.226,
+      "ruwe": 1.26,
+      "parallax_mas": 22.198,
+      "parallax_error_mas": 0.087
+     },
+     "rv_kms": 16.72,
+     "rv_source": "SIMBAD 2004A&A...424..727P",
+     "targnames": [
+      "ZETA-CYG"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "note": "binary with a white dwarf"
+    }
+   ]
+  },
+  {
+   "slug": "zeta_gem",
+   "targets": [
+    {
+     "slug": "zeta_gem",
+     "name": "zeta Gem",
+     "simbad": "* zet Gem",
+     "aliases": [
+      "HD 52973",
+      "HIP 34088",
+      "HR 2650",
+      "zet Gem",
+      "43 Gem",
+      "BD+20 1687",
+      "TYC 1353-1550-1",
+      "2MASS J07040653+2034131",
+      "Mekbuda"
+     ],
+     "source_id": 3366754155291545344,
+     "dr3_source_id": 3366754155291545344,
+     "ra_deg": 106.0272135,
+     "dec_deg": 20.5702985,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": -7.738,
+     "pmdec_mas_yr": -0.943,
+     "gaia_dr4": {
+      "g": 3.707,
+      "bp_rp": 1.005,
+      "ruwe": 1.04,
+      "parallax_mas": 2.66,
+      "parallax_error_mas": 0.052
+     },
+     "rv_kms": 1.02,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "ZETAGEM"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "pi_pub_mas": 2.78,
+     "sigma_pub_mas": 0.18,
+     "bibcode": "2007AJ....133.1810B"
+    }
+   ]
+  },
+  {
+   "slug": "zz_tau",
+   "targets": [
+    {
+     "slug": "zz_tau",
+     "name": "ZZ Tau",
+     "simbad": "V* ZZ Tau",
+     "aliases": [
+      "2MASS J04305137+2442222"
+     ],
+     "source_id": 147869784062378624,
+     "dr3_source_id": 147869784062378624,
+     "ra_deg": 67.7141114,
+     "dec_deg": 24.7062042,
+     "epoch_jyear": 2000.0,
+     "pmra_mas_yr": 7.123,
+     "pmdec_mas_yr": -21.14,
+     "gaia_dr4": {
+      "g": 12.761,
+      "bp_rp": 2.977,
+      "ruwe": 9.09,
+      "parallax_mas": 7.207,
+      "parallax_error_mas": 0.1
+     },
+     "rv_kms": 16.3,
+     "rv_source": "Gaia DR4",
+     "targnames": [
+      "ZZ-TAU-REF0",
+      "ZZ-TAU"
+     ],
+     "confirmed": {
+      "position": true,
+      "brightness": true,
+      "simbad_gaia_id": true
+     },
+     "note": "T Tauri binary; position-mode exposures of the target are named ZZ-TAU-REF0"
+    }
+   ]
+  }
+ ]
+}
