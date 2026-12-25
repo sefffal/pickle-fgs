@@ -1,15 +1,16 @@
 #!/usr/bin/env python
 """Everything needed to judge one reduced field.
 
-    python scripts/field_report.py ru_peg
+    python scripts/field_report.py ru_peg             # without the target's result
+    python scripts/field_report.py ru_peg --compare   # only the target against Gaia DR4
 
-Prints, and writes to validation/reports/<star>.json:
+Decisions about a field are taken from the first and written down before the second is
+run (fields/README.md).  Prints, and writes to validation/reports/<star>.json:
 
 orbits      date, roll, side of the 2009 realignment, exposures, references, residual
 references  each star's Gaia quality, treatment, brightness check, mis-locks, fitted offset
 held out    each reference solved as if it were the target, against its own Gaia place
 left out    how far the target moves when each reference is removed
-target      place, motion and parallax against Gaia DR4
 
 Brightness check: log counts against Gaia G over all vetted stars.  A star more than
 0.5 mag off is probably not the star the exposure looked at.
@@ -142,12 +143,34 @@ def left_out(a) -> dict:
         return dict(source_id=sid, error=f"{type(exc).__name__}: {exc}"[:150])
 
 
+def compare(red, row, summary) -> None:
+    """The target against its Gaia DR4 solution: parallax, and place over time."""
+    s, p = summary, red.product
+    if s["parallax_measured"]:
+        print(f"parallax {s['pi_mas']:.3f} +/- {s['sigma_mas']:.3f}, Gaia {s['gaia_plx']:.3f} +/- {s['gaia_sig']:.3f}, z {s['z_gaia']:+.2f}"
+              + (f"; published FGS {s['pi_pub']} +/- {s['sig_pub']}" if s["pi_pub"] else ""))
+    else:
+        print("the series cannot measure a parallax")
+    m = p.ideal_to_sky.reshape(-1, 2) * np.repeat(p.is_f5nd, 2)[:, None]
+    dt = p.jyear_tdb - p.ref_solution["epoch_jyear"]
+    c = p.cov_marg + (m * p.wedge_prior_sigma**2) @ m.T + catalogue_cov({k: [v] for k, v in row.items()}, 0, dt)
+    o = constant_offset(p.dxy_mas.ravel() - m @ p.wedge_prior_mean, c)
+    print(f"offset from the reference solution ({red.info.get('reference_solution', 'Gaia DR4')}) at the FGS epochs: "
+          f"{o['offset_mas']} +/- {o['sigma_mas']} mas, q {o['q']}")
+    print("epoch      d(RA*)   d(Dec)   +/-            [mas, from the reference solution]")
+    e = np.sqrt(np.diag(p.cov_marg)).reshape(-1, 2)
+    for t, d, x, i in zip(p.jyear_tdb, p.dxy_mas - (m @ p.wedge_prior_mean).reshape(-1, 2), e, p.orbit_id):
+        print(f"{t:.3f} {i} {d[0]:+8.2f} {d[1]:+8.2f}   {x[0]:.2f} {x[1]:.2f}")
+
+
 def main() -> None:
     slug = sys.argv[1]
     entry = rf.load_targets()[slug]
     settings, names = entry["settings"], entry["targnames"]
     warnings.simplefilter("ignore")
     red, row = rf.reduce_entry(entry)
+    if "--compare" in sys.argv:
+        return compare(red, row, rf.summarize(entry, red, row))
     f, j, prod, ds = red.field, red.joint, red.product, red.field.ds
     gaia = load_gaia_catalog(rf.gaia_path(entry["field"]))
     vet = {int(s["source_id"]): s for s in VETTING["stars"]}
@@ -162,7 +185,7 @@ def main() -> None:
     bad = collections.Counter(ds.source_id[j.bad_rows].tolist())
     loose = red.info["loose_refs"]
 
-    with ProcessPoolExecutor(4) as pool:
+    with ProcessPoolExecutor(2) as pool:
         ho = list(pool.map(held_out, [(f, int(s), gaia, settings) for s in used])) if used.size > 3 else []
         lo = list(pool.map(left_out, [(entry, s) for s in [None, *map(int, used)]]))
     ho = {h["source_id"]: h for h in ho}
@@ -200,14 +223,15 @@ def main() -> None:
                    n_ref_stars=int(np.unique(ds.source_id[ds.use & (f.role == "ref") & (ds.orbit_id == o)]).size),
                    f5nd=bool(b)) for o, t, r, n, b in zip(prod.orbit_id, year, prod.roll_v3, prod.n_exp, prod.is_f5nd)]
     summary = rf.summarize(entry, red, row)
-    out = dict(summary, orbits=orbits, references=refs, names_not_used=not_used, settings=settings)
+    hidden = ("pi_mas", "gaia_plx", "gaia_sig", "z_gaia", "pi_pub", "sig_pub")
+    out = dict({k: v for k, v in summary.items() if k not in hidden}, orbits=orbits, references=refs, names_not_used=not_used, settings=settings)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{slug}.json").write_text(json.dumps(out, indent=1) + "\n")
 
     s = summary
     print(f"{s['name']}  ({', '.join(names)})  Gaia G {s['gaia_g']:.2f} RUWE {s['gaia_ruwe']:.2f} {s['gaia_solution']}")
-    print(f"parallax {s['pi_mas']:.3f} +/- {s['sigma_mas']:.3f}, Gaia {s['gaia_plx']:.3f} +/- {s['gaia_sig']:.3f}, z {s['z_gaia']:+.2f}; "
-          f"chi2red {s['chi2red']:.2f}; {s['n_epochs']} epochs, {s['n_roll_families']} roll families; jitter {j.target_jitter_mas:.2f} mas")
+    print(("parallax error {:.3f} mas; ".format(s["sigma_mas"]) if s["parallax_measured"] else "too few epochs for a parallax; ")
+          + f"chi2red {s['chi2red']:.2f}; {s['n_epochs']} epochs, {s['n_roll_families']} roll families; jitter {j.target_jitter_mas:.2f} mas")
     print("widths [mas]: " + ", ".join(f"{k} {v}" for k, v in s["hyper"].items()) + (f"   IMPLAUSIBLE: {s['implausible']}" if s["implausible"] else ""))
     print("rejected orbits:", ", ".join(j.rejected_orbits) or "none", "| notes:", {k: v for k, v in red.info.items() if "sha" not in k and "file" not in k})
     print("star names observed but not used: " + ("; ".join(f"{n} ({v['n_exposures']} exp): {v['why']}" for n, v in not_used.items()) or "none"))
