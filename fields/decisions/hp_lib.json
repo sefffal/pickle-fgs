@@ -1,0 +1,12 @@
+{
+ "slug": "hp_lib",
+ "grade": "B",
+ "summary": "Ten visits from 2001.6 to 2003.1 with four reference stars that all agree with Gaia. The data look healthy, but the parallax comes out 2 sigma higher than Gaia's.",
+ "caveats": [
+  "The parallax is 2.1 sigma higher than Gaia's. All visits of one half-year were taken at roll angles of 74-80 deg and all of the other half-year at 256 deg, so an error of about 2 mas that is fixed to the instrument would look almost the same as parallax."
+ ],
+ "settings": {},
+ "checks": "Target identified by position and brightness, which is constant to about 5 % between visits. Each of the four references, solved as if it were the target, falls within 1.3 sigma of its Gaia place. HPREF-5 is mis-locked in seven of eight exposures at roll 74 deg (64-76 mas, all along the same axis and in the same direction). This is real: the eighth exposure, in the same visit as three of them, is 65 mas away from those three and agrees with the other reference stars, and the star is normal at the other two rolls. A fifth reference star (HPREF-2) has an accelerating Gaia solution and is not used. When a reference star is left out, the parallax changes by about as much as its error grows, at most 1.5 mas.",
+ "comparison": "Parallax 5.29 +- 0.87 mas; Gaia DR4 3.499 +- 0.012 (2.1 sigma lower). The published FGS value from the same data is also high, 5.07 +- 0.33. The position agrees with Gaia's prediction for 2001-2003 to (0.5 +- 1.5, -0.5 +- 1.4) mas. No single reference star or visit is responsible.",
+ "after_comparison": "Grade lowered from A to B and the caveat on the parallax added. No setting was changed, because nothing independent of Gaia points to an error."
+}

@@ -1,0 +1,16 @@
+{
+ "slug": "14_her",
+ "grade": "B",
+ "summary": "14 Her on 18 orbits against eight reference stars, but in only three short seasons (2005.85, 2006.2 and 2007.2). No fault was found in the data, but the parallax and proper motion they give on their own are barely over-determined.",
+ "caveats": [
+  "The 18 orbits fall in three seasons at two roll angles. A fit of position, proper motion and parallax has almost no freedom left to reveal an error or a planet: combine the file with other data.",
+  "The two roll angles used different reference stars, with only one in common. The positions at the two angles therefore have almost independent frame errors of about 1.2 mas, which are included in the covariance.",
+  "The star was observed through the neutral filter F5ND and the reference stars through F583W; the small offset between the two filters is a free parameter with a prior, supplied in the file, and must be fitted with it.",
+  "The reflex motion caused by the planets (of order 1 mas) has not been removed. Gaia DR4 itself gives an orbital solution for this star.",
+  "The FGS positions lie 3.6 +/- 1.3 mas (RA) and 2.4 +/- 1.2 mas (Dec) from the place that the Gaia DR4 parallax, position and proper motion predict; no cause was found in the FGS data. The two planets may contribute a few mas."
+ ],
+ "settings": {},
+ "checks": "No lost guiding, no exposure on the wrong part of the fringe. All eight references match their Gaia brightness and fall on their Gaia places within 2.4 sigma per axis when solved as if they were the target; no single star changes the parallax by more than 0.3 sigma. Only one reference (REF-HD14-276) was observed at both roll angles, so it alone ties the two together; leaving it out raises the parallax error from 1.3 to 1.7 mas and changes the parallax by 0.3 mas. REF-HD14-86 is not used because its RUWE is 14.6.",
+ "comparison": "Parallax 57.57 +/- 1.29 mas; Gaia DR4 55.82 +/- 0.01 (1.4 sigma), published FGS value 54.77 +/- 0.22. The position is offset from the Gaia DR4 prediction by -3.6 +/- 1.3 mas in RA and 2.4 +/- 1.2 mas in Dec, a 3-sigma difference. Leaving out any one reference star moves the position by at most 1.6 mas.",
+ "after_comparison": ""
+}

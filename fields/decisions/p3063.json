@@ -1,0 +1,16 @@
+{
+ "slug": "p3063",
+ "grade": "B",
+ "summary": "HII 3063 (V677 Tau), a binary according to Gaia DR4, on six orbits from 2000.6 to 2004.1 against nine reference stars. The frame is good, but the orbits cover only four dates and the parallax error is 1.1 mas.",
+ "caveats": [
+  "Gaia DR4 fits this star with a binary orbit. A fit without the orbit describes these six epochs well, but the orbital motion is in the data and can shift the parallax and proper motion. The fringes show no second star, so the companion is faint or very close, and the position is that of the brighter star or very near it.",
+  "HII 3030 was measured in the same orbits against the same reference stars. The parallaxes from the two files differ by 4.4 mas, although both stars are Pleiades members and Gaia finds them equal to 0.1 mas. Each is within 2 sigma of Gaia, on opposite sides, but the difference itself is at least 2.7 sigma. No cause was found; the orbit of this star may contribute.",
+  "The August and February observations were made at opposite telescope orientations, so errors that are fixed to the instrument look like parallax. The covariance matrix in the file includes this; use it in full, not only its diagonal.",
+  "The last epoch (2004.13) has only four reference stars; the others have seven to nine.",
+  "The zero point of the offsets is the Gaia DR4 solution. It is only a numerical origin; do not use it as a constraint if you want an independent result."
+ ],
+ "settings": {},
+ "checks": "The star is at the commanded place and has the expected brightness. Four exposures of reference stars were locked on the wrong fringe (about 70 mas off along one sensor axis, the known signature) and were removed. Three more, during which the sensor slid by several tenths of an arcsecond or more, were rejected automatically. All nine reference stars have the right brightness, and each falls within 1.4 sigma of its Gaia position when predicted from the others. One of the three exposures of the target in the first orbit (f657010km) was also on the wrong fringe, 70 mas from the other two in the same direction as the reference exposures, and was removed. Leaving out any one reference star moves the parallax by at most 0.5 mas and the positions by at most 0.5 mas. Three more stars are not used: PA-2-REF (RUWE 3.4), PA-3-REF (Gaia sees it accelerate) and PA-7-REF (no Gaia source brighter than G 17.5 within 20 arcsec of the place observed). The other two targets of this field are not used as references.",
+ "comparison": "A fit without the orbit gives a parallax of 9.5 +/- 1.1 mas. Gaia DR4, with the orbit, gives 7.43 +/- 0.01 (1.8 sigma lower) and the earlier FGS analysis (2005AJ....129.1616S) 7.43 +/- 0.16. The mean position is (-1.3, 1.7) +/- (1.2, 1.2) mas from the Gaia prediction.",
+ "after_comparison": ""
+}

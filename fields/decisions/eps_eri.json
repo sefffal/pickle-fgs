@@ -1,0 +1,15 @@
+{
+ "slug": "eps_eri",
+ "grade": "B",
+ "summary": "eps Eri on 53 orbits from 2001.1 to 2004.1 against five faint reference stars. The parallax agrees with Gaia DR4, but the absolute position is about 10 mas in right ascension from where Gaia DR4 predicts it.",
+ "caveats": [
+  "The star was observed through the neutral filter F5ND and the reference stars through F583W; the small offset between the two filters is a free parameter with a prior, supplied in the file, and must be fitted with it.",
+  "The five reference stars are faint (G 15.3 to 16.4), so most of the error of each epoch (about 3.3 mas along one detector axis and 4.1 mas along the other) is shared by all orbits. Use the full covariance matrix, not the single-epoch errors.",
+  "The reflex motion caused by the planet has not been removed.",
+  "The FGS positions lie 9.7 +/- 2.1 mas (RA) and 1.8 +/- 3.2 mas (Dec) from the place that the Gaia DR4 position and proper motion predict for 2001-2004. The planet can account for part of this, because Gaia saw less than one orbit of it. The rest is unexplained, so be careful when the absolute positions are combined with Gaia's."
+ ],
+ "settings": {},
+ "checks": "Guiding was steady in all 54 orbits. EPS-ERI-REF-105 is an unresolved pair: its fringe has 65 % of the normal depth, more than the scattered light of eps Eri can explain, its RUWE is 1.36, and FGS finds it 7 mas from its Gaia place. The standard treatment gives it a free position, so it only helps to measure how the field changes from orbit to orbit. The other four references, each solved as if it were the target, fall on their Gaia places within 0.5 sigma per axis. In 15 reference exposures FGS settled on the wrong part of the fringe, 59-86 mas along one axis, as expected for such faint stars; they were found and removed. Two more removed exposures (one of REF-105, one of a star seen only in the first orbit) are cases where FGS did not hold the star. Orbit f8q516 is not used: its reference exposures contradict each other and it is not clear which of them are wrong. No single reference changes the parallax by more than 0.8 sigma.",
+ "comparison": "Parallax 311.50 +/- 1.22 mas; Gaia DR4 310.98 +/- 0.08, published FGS value 311.37 +/- 0.11. The position offset from the Gaia DR4 prediction, 9.7 +/- 2.1 mas in RA, is the same at opposite roll angles and in all years, so it is not an error of the filter offset or of the detector calibration, and leaving out any one reference star moves the position by no more than 1.1 mas. The planet's reflex motion (about 1 mas) biases the Gaia proper motion, which is measured over three quarters of its orbit; carried back 15 years this gives typically 5 mas and at most 7 mas per axis.",
+ "after_comparison": ""
+}

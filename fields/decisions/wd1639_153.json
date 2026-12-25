@@ -1,0 +1,14 @@
+{
+ "slug": "wd1639_153",
+ "grade": "X",
+ "summary": "Not released. WD 1639+153 is a pair of white dwarfs about 0.04-0.14 arcsec apart, and FGS measured now one star, now the other, in a way that cannot be sorted out from these data.",
+ "caveats": [
+  "FGS chooses a star separately on each detector axis, so a position can combine the x of one white dwarf with the y of the other. Exposures minutes apart differ by 30-100 mas on four orbits.",
+  "On most orbits the two stars are less than 60 mas apart along at least one axis. Their signals then overlap and the measured point lies somewhere between them.",
+  "Orbit fits with a period near 3.6-3.7 years describe most of the positions to 5-10 mas, but several different assignments of the measurements to the two stars fit equally well. Using this series needs the scans taken on the same orbits, which measure the separation directly."
+ ],
+ "settings": {},
+ "checks": "The reference frame itself is sound: all four usable references fall on their Gaia places within 1.1 sigma per axis. Of 13 orbits, one has too few references and two have no usable target exposure, because FGS lost the star. Most orbits have only three usable reference stars. REF7 (RUWE 7.9) and REF6 (a pair 1 arcsec apart or less) are not used.",
+ "comparison": "A fit of parallax and proper motion alone gives 9 mas, against 31.4 +/- 0.2 mas in Gaia DR4, as expected when positions of two different stars are mixed. No published orbit was available for comparison.",
+ "after_comparison": ""
+}

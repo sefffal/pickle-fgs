@@ -1,0 +1,20 @@
+{
+ "slug": "ngc6853",
+ "grade": "C",
+ "summary": "Two epochs 3.6 days apart in October 2004, at the same roll angle, against six reference stars. They give one absolute position near 2004.8 and cannot measure a parallax or a proper motion by themselves.",
+ "caveats": [
+  "Both epochs share the same reference stars and roll angle, so most of their error is common to both. Use the full covariance and do not count them as two independent positions.",
+  "Each reference star was observed only one to five times, and only five are seen in each orbit.",
+  "Gaia lists a G 18.5 star 1.1 arcsec from the target. It gives 2 % of the light and is too faint to be mistaken for the target."
+ ],
+ "settings": {
+  "star_priors": {
+   "1827256491378730624": 2.0,
+   "1827256834976124544": 2.0
+  },
+  "why": "The fringes of NGC6853-2-REF and NGC6853-4-REF are 0.68 and 0.72 as deep as those of other stars, and the reduction therefore treated both as close pairs with an uncertain position (20 mas). The light of the nebula explains this instead. The two stars are 0.49 and 0.38 mag too bright for their Gaia magnitudes, and that much extra light without fringes predicts depths of 0.64 and 0.71. The same relation holds for NGC6853-6-REF (0.23 mag, predicted 0.81, measured 0.78), and a star at the edge of the field without extra light has normal fringes. Gaia finds both stars single (RUWE 0.98), and with their positions left free they agree with Gaia within 1.6 sigma. They get the normal position error of 2 mas."
+ },
+ "checks": "No exposure is mis-locked, and the seven exposures of the target in each orbit agree to 2 mas. Solved as if it were the target, each reference star lands within 4.9 mas of its Gaia place (at most 2.2 sigma per axis). Leaving out one star at a time moves the position by less than 1 mas. The fringes of the target are diluted too (0.80 of the normal depth), as expected from the light of the nebula. One bright reference star has a neighbour five magnitudes fainter at 1.0 arcsec; it is kept with a free position.",
+ "comparison": "The positions lie 0.1 +/- 1.6 mas (RA) and -0.7 +/- 1.7 mas (Dec) from the Gaia DR4 solution carried back to 2004.8.",
+ "after_comparison": ""
+}

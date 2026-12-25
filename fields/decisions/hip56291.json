@@ -1,0 +1,20 @@
+{
+ "slug": "hip56291",
+ "grade": "B",
+ "summary": "Eight usable HST orbits over 1.5 years (2011.9 to 2013.4), tied to five reference stars in each orbit. The series is short, and its errors are about twice those of similar fields.",
+ "caveats": [
+  "The eight orbits fall on five dates only: three pairs were taken on the same day or one day apart.",
+  "Six more orbits, from 2008.8 to 2010.4, contain no usable measurement of the target: the instrument did not reach or hold fine lock on it.",
+  "All usable orbits date from after the realignment of January 2009, when the instrument's calibration is less well known. The errors in the file include this.",
+  "Observations at the two seasons were made at opposite telescope orientations, so errors of the reference frame that are fixed to the instrument look like parallax. The covariance matrix in the file includes this; use it in full, not only its diagonal."
+ ],
+ "settings": {
+  "why": "HIP-56291-REF4 (Gaia DR4 1080623637215365504) is left out. It is a pair of nearly equal stars (G 14.56 and 14.67) 0.19 arcsec apart. 20 of its 21 exposures are 100 to 190 mas from the catalogued place, at several different spots, and its fringes have about half the normal contrast. It can fix neither the frame nor its changes. Leaving it out changes neither the target's positions nor their errors.",
+  "drop_refs": [
+   1080623637215365504
+  ]
+ },
+ "checks": "The star is at the commanded place and has the expected brightness; the names HIP-56291 and HIP-56291-FIX are the same star. HIP-56291-REF1 was planned 6 arcsec from its star, but the star observed was identified and agrees with Gaia. All reference stars that are used have the right brightness, and each one, when left out and predicted from the others, falls within 1.4 sigma of its Gaia position. Leaving out any one of them moves the parallax by at most 1.2 mas (0.7 sigma). Once the double star is removed, no exposure locked on a wrong fringe. HIP-56291-REF6 is not used: it has faint companions at 0.6 and 0.8 arcsec, and it was observed only in orbits without the target.",
+ "comparison": "Parallax 11.27 ± 1.75 mas; Gaia DR4 gives 10.209 ± 0.005 (0.6 sigma lower). The mean position is 4.1 ± 2.0 mas west of the Gaia place (2 sigma) and agrees in declination (0.9 ± 2.0 mas).",
+ "after_comparison": ""
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "hip46120",
+ "grade": "A",
+ "summary": "Eleven HST orbits over 2.5 years, all after the instrument was realigned in January 2009, tied to seven reference stars. Nothing unusual was found.",
+ "caveats": [
+  "All orbits date from after the realignment of January 2009, when the instrument's calibration is less well known. The errors in the file include this.",
+  "Observations at the two seasons were made at opposite telescope orientations, so errors of the reference frame that are fixed to the instrument look like parallax. The covariance matrix in the file includes this; use it in full, not only its diagonal."
+ ],
+ "settings": {},
+ "checks": "The star is at the commanded place and has the expected brightness. All seven reference stars have the right brightness, and each one, when left out and predicted from the others, falls within 2.2 sigma of its Gaia position on both axes. Leaving out any one of them moves the parallax by at most 0.3 mas. HIP-46120-REF6 has a companion 0.42 arcsec away that is 4 mag fainter: HST locked on the bright star every time, and the star is used with a loose position (without it the parallax changes by 0.2 mas). HIP-46120-REF4 is a binary with a Gaia orbit and gets a wider position error. HIP-46120-REF3 is not used: it has a companion at 0.52 arcsec and Gaia gives no reliable solution. Two exposures (one of the target in 2011.15, one of HIP-46120-REF5 in 2009.20) are off by about 15 mas and are left out. These are not wrong fringes: the guide stars show that the telescope pointing moved by about the same amount during them.",
+ "comparison": "Parallax 14.81 ± 0.82 mas; Gaia DR4 gives 14.723 ± 0.006 and the published HST value is 15.01 ± 0.12. The mean position agrees with Gaia within 0.3 mas.",
+ "after_comparison": ""
+}

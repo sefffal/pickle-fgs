@@ -1,0 +1,17 @@
+{
+ "slug": "va627",
+ "grade": "C",
+ "summary": "vA 627 (HD 28634), a binary, on one orbit in 2008.95 and five orbits within a week in 2009.70, against only three reference stars. These are in effect two positions with errors of 6 to 11 mas; they give no parallax on their own.",
+ "caveats": [
+  "There are only three reference stars, and the target lies outside the triangle they form. None of them can be checked against the others: leaving out one moves the position by up to 14 mas. The errors in the file include this.",
+  "The errors are large, about 7 and 11 mas in right ascension and declination in 2008.95 and 6 and 10 mas for the mean of the five orbits in 2009.70. The five orbits share most of their error, so averaging them gains little. Use the full covariance matrix in the file.",
+  "The instrument was realigned on 2009 January 22, between the two dates. Each date is reduced with its own calibration.",
+  "vA 622 was measured in the same orbits against the same reference stars, so the errors of the two files are related.",
+  "The star is a binary (Gaia DR4 gives an orbit), so its positions contain orbital motion. The fringes show no clear sign of a second star; the position is that of the brighter star or very near it.",
+  "The zero point of the offsets is the Gaia DR4 solution. It is only a numerical origin; do not use it as a constraint if you want an independent result."
+ ],
+ "settings": {},
+ "checks": "The star is at the commanded place and has the expected brightness and normal fringes. The three reference stars have the right brightness, clean Gaia solutions and normal fringes. With only three, they cannot be tested against each other. No exposure was locked on the wrong fringe. One exposure of AST112-REF, during which the sensor slid by 0.6 arcsec, was rejected automatically. Five more visits, all in 2008 December, contain no data: no guide star was tracked and no light was recorded. vA 622, the other target of this field, is a binary and is not used as a reference. The five orbits of 2009 agree with each other within their errors.",
+ "comparison": "The mean position is (4, 11) +/- (5, 9) mas from the prediction of Gaia DR4 for the centre of mass of the binary, which agrees. A parallax cannot be measured from this file (formal error 147 mas), so the published FGS value (2011AJ....141..172M, 21.74 +/- 0.25 mas, against 22.68 +/- 0.01 in Gaia DR4) cannot be tested with it.",
+ "after_comparison": ""
+}

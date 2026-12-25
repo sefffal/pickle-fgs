@@ -1,0 +1,14 @@
+{
+ "slug": "y_sgr",
+ "grade": "B",
+ "summary": "Y Sgr on 11 orbits from 2003.7 to 2005.2 against five reference stars. No fault was found in the series, but the absolute position in right ascension rests largely on one reference star.",
+ "caveats": [
+  "The absolute position in right ascension depends on one reference star, YS-7, the only one far to the south-east: without it the position would shift by 3.5 mas and its error would grow from 1.7 to 4.9 mas. The parallax would change by only 0.3 mas. YS-7 itself shows no problem.",
+  "All orbits were taken at two roll angles, 180 degrees apart.",
+  "The star was observed through the neutral filter F5ND and the reference stars through F583W; the small offset between the two filters is a free parameter with a prior, supplied in the file, and must be fitted with it."
+ ],
+ "settings": {},
+ "checks": "No mis-locked exposure, no lost orbit; each reference was observed on all eleven orbits. All fall on their Gaia places within 2.3 sigma per axis. YS-9 has a shallow fringe, at least partly because a star of G 16.7 lies 1.5 arcsec away; its position is not used to fix the frame. YS-10 is not used because its RUWE is 7.0.",
+ "comparison": "The parallax from this file, 0.5 +/- 1.0 mas, is 1.4 sigma below Gaia DR4 (1.92 +/- 0.02 mas) and 1.6 sigma below the FGS parallax published from the same data (2007AJ....133.1810B), 2.13 +/- 0.29 mas. The mean position is 1.3 sigma in declination and 1.2 sigma in right ascension from Gaia DR4 carried back to the FGS epochs.",
+ "after_comparison": ""
+}

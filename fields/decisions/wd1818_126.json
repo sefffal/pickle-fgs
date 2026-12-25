@@ -1,0 +1,24 @@
+{
+ "slug": "wd1818_126",
+ "grade": "B",
+ "summary": "Component B, the fainter star in Gaia, of the double white dwarf WD 1818+126 on 12 orbits from 2004.2 to 2015.2 against seven reference stars. The positions follow B alone, so a fit must include its orbit of 12 to 14 years about the centre of mass.",
+ "caveats": [
+  "WD 1818+126 is a pair of white dwarfs 0.16-0.20 arcsec apart. FGS measured one star at a time, not the combined light, and chose the star separately on each detector axis. This file has only the exposures in which both axes were on component B, Gaia DR4 4485114023716013568 (G 16.35).",
+  "The offsets in the file are written against the Gaia DR4 solution of the other component, 4485114023716013440 (G 15.98), which serves only as an origin. That solution is itself disturbed by the orbit (RUWE 14) and must not be used as a prior for this series.",
+  "B moves around the centre of mass by 100-115 mas with a period of 12 to 14 years. This file covers 10.9 years, less than one period, and gives 12.9 +/- 0.6 years on its own. A fit of parallax and proper motion alone is meaningless (reduced chi-square of several hundred).",
+  "Four orbits (2004.83, 2005.61, 2006.24, 2007.30) rest on a single exposure each. In 2006.24 and 2011.73 the two stars are less than 60 mas apart along the detector x axis, so their signals overlap there; no error from this is seen above 4 mas.",
+  "After an orbit is fitted, the scatter is about 1.4 times the stated errors; add an error of about 2 mas per epoch in the fit or let the fit find it."
+ ],
+ "settings": {
+  "drop_exposures": [
+   "f8r903",
+   "f9260302m",
+   "f9pe0402m"
+  ],
+  "target_jitter_mas": 0.6,
+  "why": "drop_exposures: on three orbits the two exposures, 15 minutes apart, differ by 115-175 mas along one axis, which is the separation of the two white dwarfs and not a mis-lock. A Kepler orbit with a free choice of star for each axis and epoch was fitted to all 13 orbits together with these jumps. Two solutions fit to 7 mas or better per coordinate. They have periods of 11.9 and 13.1 years, and differ only in which star was measured along y in 2003.83. The second fits slightly better (chi-square 21 against 28), but only the first agrees with the relative position of the two stars that Gaia DR4 gives for 2017.5 (to 20 mas, against 90 mas for the second), which was not used in the fit. Both put the same star on every exposure that is kept, so the choice does not affect this file. The exposures with an axis on component A were left out, and so was the orbit of 2003.83, where one exposure is on A along x and the star measured along y is uncertain in both. target_jitter_mas: the orbital motion within a season would be taken for scatter, so the typical value was set by hand."
+ },
+ "checks": "All seven references fall on their Gaia places within 2 sigma per axis. The brightest, REF1, is a very red star (BP-RP 4.7) with RUWE 1.7; it lies 2.8 +/- 1.4 mas from its place in right ascension and was kept. In two exposures, of 2005.61 and 2006.24, FGS lost the star. A second check repeated the orbit fit and found the second solution described under settings; no setting changed, but the period and the description of the orbit were corrected.",
+ "comparison": "A fit of parallax, proper motion and a Kepler orbit to this file, with the period held near 11.9 years, gives a parallax of 32.4 +/- 1.0 mas, in agreement with Gaia DR4 for both components (31.7 +/- 0.9 and 32.9 +/- 1.1 mas), and an orbit of B with a semi-major axis of 101 mas. The remaining scatter is 1.4 times the stated errors (chi-square 26 for 13 degrees of freedom). With the period free the fit gives 12.9 +/- 0.6 years and nearly the same parallax, 32.6 +/- 1.0 mas (chi-square 22 for 12).",
+ "after_comparison": ""
+}

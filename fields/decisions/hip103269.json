@@ -1,0 +1,13 @@
+{
+ "slug": "hip103269",
+ "grade": "A",
+ "summary": "Eleven visits in 2009-2011 at two spacecraft rolls, tied to nine well-behaved reference stars; use the errors as they are.",
+ "caveats": [
+  "All visits were made after the January 2009 adjustment of the instrument, when its calibration is less well known; the stated errors include this.",
+  "The visits of one season share one spacecraft roll, and the other season has the opposite roll, so a small instrumental offset that depends on roll would look like parallax. The stated errors allow for 1.7 mas of it."
+ ],
+ "settings": {},
+ "checks": "The target and all references have the brightness Gaia gives them (within 0.1 mag) and their fringes show no close pairs. Each reference, solved as if it were the target, falls on its Gaia place within 1.1 sigma. No exposure had to be removed. Leaving out one reference at a time moves the position by at most 0.3 mas and the parallax by at most 0.6 mas.",
+ "comparison": "Parallax 14.08 +/- 1.32 mas, against 13.934 +/- 0.006 in Gaia DR4 (0.1 sigma). The positions agree with the Gaia DR4 solution to 0.3 +/- 1.8 mas. The published FGS parallax from the same data is 14.12 +/- 0.10 mas (Chaboyer et al. 2017).",
+ "after_comparison": ""
+}

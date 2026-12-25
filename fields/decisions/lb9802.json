@@ -1,0 +1,18 @@
+{
+ "slug": "lb9802",
+ "grade": "C",
+ "summary": "Six visits on only three dates (2007.23, 2007.74, 2008.24), tied to four good reference stars: usable positions, but too few dates to check the errors from the data themselves.",
+ "caveats": [
+  "A fit of position, proper motion and parallax uses up five of the six coordinates that the three dates provide. The parallax is the difference between the middle date, at one spacecraft roll, and the other two, at the opposite roll, so an error that depends on the roll would look like parallax. The stated errors allow for about 1.2 mas of this.",
+  "RE J0317-853, 7 arcsec away, was observed in the same visits against the same reference stars. The errors of the two files are therefore strongly correlated: do not average them as if they were independent."
+ ],
+ "settings": {
+  "star_priors": {
+   "4613600856583931776": 20.0
+  },
+  "why": "REF2 (Gaia DR4 4613600856583931776) has a neighbour of G 13.5 at 2.8 arcsec, with 48 % of its light. Its counts are 0.31 mag too high, its fringes are 16 % too shallow, and all six attempts to observe it at the second roll failed to lock. Solved as if it were the target it lands 4.2 +/- 2.4 mas from its Gaia place. It gets the 20 mas position error that the standard recipe gives to probable pairs, so that it still measures the plate but does not fix the position."
+ },
+ "checks": "The position and brightness are those of LB 9802 and not of its neighbour RE J0317-853, which is outside the 5 arcsec aperture. Each reference, solved as if it were the target, falls on its Gaia place within 1.8 sigma. No wrong locks. Leaving out one reference at a time moves the position by up to 2.3 mas (REF9) and the parallax by at most 0.5 mas. The brightest star of the field (REF1, G 9.4) is not used: it has a companion 1 arcsec away and no reliable Gaia solution.",
+ "comparison": "Parallax 34.69 +/- 1.14 mas, against 33.928 +/- 0.010 in Gaia DR4 (0.7 sigma). The positions agree with the Gaia DR4 solution to 1.7 +/- 1.6 mas. The parallax is 1.2 +/- 1.4 mas smaller than that of its companion RE J0317-853 from the same visits (error without the part common to both), so the two agree, as they should for a wide pair. The published FGS parallax is 33.28 +/- 0.24 mas (Külebi et al. 2010).",
+ "after_comparison": ""
+}

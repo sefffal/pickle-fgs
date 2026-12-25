@@ -1,0 +1,15 @@
+{
+ "slug": "v1334_cyg",
+ "grade": "C",
+ "summary": "V1334 Cyg, a Cepheid in a 5.3-year binary, on four orbits one year apart (2013.6 to 2016.6) against eight reference stars. The four positions are good to about 2.5 mas each, but they cannot give a parallax on their own.",
+ "caveats": [
+  "All four orbits were taken at the same time of year and the same roll angle. The parallax shifts the star by the same amount each time and cannot be separated from its position.",
+  "The star is a binary with a separation of at most about 10 mas (published interferometric orbit), which FGS does not resolve. The positions refer to the light centre of the pair, which moves by a few mas over the orbit. Fit the orbit together with the motion; a straight-line fit is not meaningful.",
+  "The star was observed through the neutral filter F5ND and the reference stars through F583W; the small offset between the two filters is a free parameter with a prior, supplied in the file, and must be fitted with it. These orbits were taken after the 2009 adjustment of the instrument, when the filter offset is less well known; the file includes that uncertainty.",
+  "No season was observed twice, so the scatter of the star from orbit to orbit could not be measured. A typical value of 0.6 mas is included."
+ ],
+ "settings": {},
+ "checks": "Eight references in every orbit, no mis-locked exposure, no lost orbit. Every reference, solved as if it were the target, falls on its Gaia place within 2.3 sigma per axis, and no single star moves the target by more than 0.7 mas. V1334-REF9 is not used because it has a neighbour 0.8 arcsec away.",
+ "comparison": "No parallax can be compared. The mean position agrees with Gaia DR4, carried to the FGS epochs with the mean motion of its binary solution, within its 1.7 mas error. The first epoch lies about 4 mas from the other three, the size expected from the orbit.",
+ "after_comparison": ""
+}

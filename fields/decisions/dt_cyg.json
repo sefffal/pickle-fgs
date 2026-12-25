@@ -1,0 +1,18 @@
+{
+ "slug": "dt_cyg",
+ "grade": "A",
+ "summary": "DT Cyg on 10 orbits from 2003.8 to 2006.4 against nine reference stars. One reference star lies 8 mas from its Gaia place and is no longer used to fix the frame; the rest agree.",
+ "caveats": [
+  "The star was observed through the neutral filter F5ND and the reference stars through F583W; the small offset between the two filters is a free parameter with a prior, supplied in the file, and must be fitted with it.",
+  "All orbits fall in two seasons half a year apart, always at the same two roll angles (102 and 287 degrees). An error that stays fixed to the detector then looks like parallax, which is why the parallax error (1.4 mas) is large although the epochs repeat well. The covariance in the file contains this; do not replace it by the scatter of the epochs."
+ ],
+ "settings": {
+  "star_priors": {
+   "1853025917175096448": 10.0
+  },
+  "why": "DT-CYG-REF1 (G 13.0) lies (-3.2, -7.3) +/- (1.7, 1.6) mas from its Gaia place when it is predicted from the other references. The offset is the same on the sky in all ten orbits although the telescope was turned by 185 degrees in between, so it belongs to the star or its catalogue entry and not to the instrument. Its RUWE, 1.42, is the highest of the field. Once it no longer fixes the frame the other references agree better with each other (the largest misfit, DT-CYG-REF2, halves). It is kept to measure the plate, with a position free to 10 mas. The change moves DT Cyg by (-0.4, -1.0) mas and the parallax by 0.02 mas."
+ },
+ "checks": "Nine references, two roll angles (102 and 287 degrees), one mis-locked reference exposure (69 mas along one axis, a normal size), no lost orbit. Solved as if it were the target, DT-CYG-REF1 falls at (-3, -7) mas from its Gaia place; the other eight are within 1.7 sigma per axis of theirs. The reference stars have the brightness Gaia gives to 0.2 mag (DT-CYG-REF10, observed once, was not tested). DT-CYG-REF3 is not used because Gaia flags its surroundings as disturbed.",
+ "comparison": "The parallax from this file, 1.1 +/- 1.4 mas, agrees with Gaia DR4 (1.61 +/- 0.01 mas). The mean position agrees with Gaia DR4 carried back to the FGS epochs within its 1.5 mas error.",
+ "after_comparison": ""
+}

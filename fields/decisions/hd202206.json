@@ -1,0 +1,16 @@
+{
+ "slug": "hd202206",
+ "grade": "B",
+ "summary": "HD 202206 on 35 orbits from 2007.51 to 2010.42 against five reference stars that all agree with Gaia. The star scatters by about 2 mas from orbit to orbit for no known reason, which is included in the errors.",
+ "caveats": [
+  "Eighteen orbits are from before the realignment of the instrument in January 2009 and seventeen from after it. The two sets are calibrated separately and tied together only by the reference stars. The calibration after 2009 is less well known; the errors in the file include this.",
+  "HD 202206 has two companions, with periods of 256 and about 1300 days; the inner one moves the star by about 1 mas. Neither signal has been removed, so the chi-squared of a fit of parallax and proper motion alone means little. The companions are far too faint to shift the measured light.",
+  "The scatter of 1.9 mas from orbit to orbit, added to all errors, is not the inner companion: removing an orbit with its period and eccentricity leaves the scatter as it was. A model of the companions should therefore keep these errors.",
+  "In the orbits after 2009 a sixth star, observed five or six times per orbit under the name HD202-379-REF, is not used. The same name was given to a different star before 2009, and the reduction knows only that one.",
+  "The errors of different epochs are correlated, because they share the reference stars. Use the full covariance matrix in the file, not only its diagonal."
+ ],
+ "settings": {},
+ "checks": "The star was confirmed by position, proper motion and brightness. Each reference star, solved as if it were the target, falls on its Gaia place within 1.5 sigma per axis, and the parallax changes by 0.4 mas or less when one is left out (the test failed for HD202-2-REF, the faintest). HD202-206-REF and HD202-379-REF are the same star in the first program. In the second, HD202-379-REF is Gaia DR4 6832155974129449984, 171 arcsec away. A trial with this star included put it within 1 mas of its Gaia place, lowered the scatter of HD 202206 to 1.7 mas and moved its parallax by 0.4 sigma. The orbit of 2009.75 was left out because guiding was lost: every star wanders by up to an arcsecond. Three more orbits gave no usable data. One reference exposure locked on a wrong fringe, 61 mas along one axis. The orbits in which HD 202206 is furthest off (2008.26, 2008.41, 2008.43) look normal in the reference stars and were kept.",
+ "comparison": "Position, proper motion and parallax were fitted to this file alone. The parallax is 21.61 +/- 1.21 mas; Gaia DR4 has 21.86 +/- 0.02 (0.2 sigma) and the published analysis of the same HST data 21.96 +/- 0.12. The companions are not in this fit. On average the positions agree with the mean motion of the Gaia DR4 solution within 1.2 sigma, (+1.5, +0.6) +/- (1.3, 1.4) mas.",
+ "after_comparison": ""
+}

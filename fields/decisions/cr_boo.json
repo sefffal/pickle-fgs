@@ -1,0 +1,12 @@
+{
+ "slug": "cr_boo",
+ "grade": "A",
+ "summary": "Ten visits from 2001.5 to 2003.1 with two to four reference stars that all agree with Gaia. Nothing wrong was found.",
+ "caveats": [
+  "The first two visits (f6cs19, f6cs20) have only two reference stars, close together and 200 arcsec from the target; one coordinate of the target is uncertain by about 8 mas there. The errors in the file say so."
+ ],
+ "settings": {},
+ "checks": "Target identified by position; it varies between visits by a factor of seven in brightness, as this star does. Each of the four references, solved as if it were the target, falls within 1.4 sigma of its Gaia place. Four mis-locked reference exposures (59-78 mas along one axis) were found by the reduction; two of them are plain jumps against other exposures of the same star in the same visit, the other two against the same pointing a year later. Two planned reference stars were never acquired (one recorded only sky), and a fifth star, G 6.7, was observed only through the attenuating filter and is a multiple system, so it is not used. Leaving out the first two visits changes the parallax by 0.4 mas, a quarter of its error.",
+ "comparison": "Parallax 3.1 +- 1.5 mas; Gaia DR4 2.847 +- 0.022, published FGS value 2.97 +- 0.34. The position agrees with Gaia's prediction for 2001-2003 to (0.8 +- 1.7, 0.7 +- 1.8) mas.",
+ "after_comparison": ""
+}

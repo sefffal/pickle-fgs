@@ -1,0 +1,20 @@
+{
+ "slug": "w_sgr",
+ "grade": "B",
+ "summary": "W Sgr on 11 orbits from 2003.5 to 2005.2 against five reference stars. The Cepheid is a spectroscopic binary with a period of about 4.4 years, longer than the series, so the orbit has to be included in a fit.",
+ "caveats": [
+  "W Sgr is a spectroscopic binary (period about 1600 days) with a further, wider companion. Orbital motion has not been removed, and the series covers less than half of the orbit: a fit of parallax and proper motion alone will absorb part of it.",
+  "The mean position is 6 mas north of the place that Gaia DR4 predicts for these epochs. Gaia's proper motion is the likely cause, not the FGS data: the Hipparcos position of 1991.25 lies 18 mas north of the same prediction. Do not tie the FGS and Gaia positions together with Gaia's proper motion alone; include the orbit.",
+  "The positions refer to the combined light of the Cepheid and its spectroscopic companion, which FGS does not resolve; the companion is several magnitudes fainter.",
+  "The star was observed through the neutral filter F5ND and the reference stars through F583W; the small offset between the two filters is a free parameter with a prior, supplied in the file, and must be fitted with it."
+ ],
+ "settings": {
+  "drop_refs": [
+   4050308611452915456
+  ],
+  "why": "WS-9 is two stars of nearly equal brightness 0.58 arcsec apart. In 8 of its 11 exposures FGS was 418-458 mas away from the brighter star along one detector axis but not along the other, so the two axes had locked on different stars and the measured point is neither of them. The star has no usable position. Leaving it out moves the target by less than 0.05 mas."
+ },
+ "checks": "Four roll angles, no lost orbit, no mis-lock among the five references used, each observed on all eleven orbits. All fall on their Gaia places within 1.2 sigma per axis, and no single star changes the parallax by more than 0.3 sigma. The scatter within a season, 0.2 mas, is small, so orbital motion has not been taken for noise. A second check compared the position with Hipparcos (see the comparison); no setting was changed.",
+ "comparison": "The parallax from this file, 1.7 +/- 1.1 mas, agrees with Gaia DR4 (2.63 +/- 0.07 mas; 0.8 sigma) and with the FGS parallax published from the same data (2007AJ....133.1810B), 2.28 +/- 0.20 mas, which included the orbit. The mean position is 6.3 +/- 1.3 mas north of Gaia DR4 carried back to the FGS epochs (4.8 sigma). The shift is the same at opposite roll angles, so it does not come from the instrument or the filter, and the five reference stars show nothing like it. The Hipparcos position (new reduction, epoch 1991.25) is (4, 18) +/- (2, 1) mas from the same prediction, which for a uniform motion means (2, 9) mas in 2004, in the direction and of about the size that FGS finds. Gaia's proper motion in declination, -4.2 mas per year, is therefore 0.5-0.7 mas per year off the motion of the last decades. The orbit, whose period of 4.3 years is close to the time span of Gaia DR4, is the likely reason, but no orbit has been fitted to check it.",
+ "after_comparison": ""
+}

@@ -1,0 +1,19 @@
+{
+ "slug": "gd552",
+ "grade": "C",
+ "summary": "Three epochs within 11 months (2002.96 to 2003.87), each the average of 15 to 17 exposures over three hours, against five reference stars. They measure the parallax to about 1.1 mas but leave almost nothing over to test it.",
+ "caveats": [
+  "Three epochs give six numbers for the five unknowns of position, parallax and proper motion. The fit has one degree of freedom, so its chi-square says nothing about the errors. Use the series together with other astrometry.",
+  "The target jitter cannot be measured from three epochs. A typical value of 0.6 mas is included in the errors.",
+  "Two of the five reference stars are binaries in Gaia DR4. They are used with a larger position error (4 mas instead of 2)."
+ ],
+ "settings": {
+  "drop_exposures": [
+   "f8fx0307m"
+  ],
+  "why": "During the first half of exposure f8fx0307m the star was still drifting into place, by more than 0.5 arcsec along one axis. The median position of the exposure is therefore about 3 mas away from where the star settled. This is seen in the 40 Hz positions within the exposure alone. Leaving it out moves that epoch by 0.3 mas."
+ },
+ "checks": "The star is faint for this instrument (G 16.4), and in 5 of its 54 exposures the lock drifted away by 0.2 to 1 arcsec; the reduction finds these and leaves them out. In one more the star was only settled for the second half, and it is left out by hand. The remaining 48 give a settled position (one of them after starting on the neighbouring fringe), and the reference stars, observed in between, never lost lock, so the pointing itself was good in all three visits. All five reference stars have the brightness Gaia gives them, to 0.06 mag, and lie within 4 mas of their Gaia places (at most 1.4 sigma per axis). Leaving out any one of them changes the parallax by at most 0.7 mas. The orbital motion of the 1.7 h binary is far below 0.1 mas.",
+ "comparison": "The parallax is 14.7 +/- 1.1 mas. Gaia DR4 gives 12.31 +/- 0.03, which is 2.2 sigma lower. The positions lie 2.3 +/- 1.9 mas (RA) and -0.5 +/- 2.0 mas (Dec) from the Gaia DR4 solution carried back to 2003. There is no published FGS parallax to compare with.",
+ "after_comparison": ""
+}

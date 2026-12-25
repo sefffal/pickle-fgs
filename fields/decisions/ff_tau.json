@@ -1,0 +1,17 @@
+{
+ "slug": "ff_tau",
+ "grade": "C",
+ "summary": "Two epochs (2000.69 and 2001.16) of FF Tau, a close binary, tied to three reference stars. The errors are 2 mas along right ascension but 5-6 mas along declination.",
+ "caveats": [
+  "The star is an unresolved binary, separated by a few tens of mas. The positions refer to a point between the two stars, near the brighter one, not exactly to the centre of light that Gaia measures.",
+  "In declination both epochs lie 30 mas (7 sigma) south of the extrapolated Gaia DR4 solution. The likely cause is Gaia's proper motion, which contains orbital motion of the pair, and not the FGS data (see the comparison). Do not use Gaia's proper motion as the long-term motion of the system.",
+  "Each visit fills two HST orbits with 78 minutes between them. The field drifts within each orbit by about 10 mas along y, which one smooth drift per visit does not follow. This is why the errors in declination are large; they include it.",
+  "Three reference stars, two of them fainter than G 15, are the minimum for a plate. An error in one of them could not be noticed.",
+  "Two epochs half a year apart cannot separate parallax from proper motion.",
+  "Each epoch's error includes 0.6 mas of extra scatter per orbit, the typical value for this data set, because the series cannot measure its own."
+ ],
+ "settings": {},
+ "checks": "FF Tau was identified by position and brightness; FF-TAU-REF0 in the archive is FF Tau itself. The three reference stars have the brightness Gaia gives them (within 0.07 mag) and show no close pairs. In the longer second half of each visit the two faint ones were often not tracked along y, and those exposures are not used. A separate reduction that uses only the first orbit of each visit gives the same positions within 5 mas along y and 1 mas along x, well inside the errors. One exposure of FF Tau, 10 mas off along y, was left out by the reduction; this is the drift, not a lock on the wrong part of the fringe, and it changes nothing important. The planned star FF-TAU-REF2 was never acquired. A second check compared the long-term motion with that of the neighbouring stars (see the comparison); no setting was changed.",
+ "comparison": "The two epochs lie 30 +/- 4 mas south and 4 +/- 2 mas east of the Gaia DR4 solution extrapolated from 2017.5 (7 sigma in declination). Both epochs show the same offset, 32 and 26 mas, although the spacecraft was turned by 180 degrees between them, so it is not an error fixed to the instrument such as a lock on the wrong part of the fringe. An error of 1.8 mas per year in the DR4 proper motion explains it, as can happen for a binary that Gaia fits as a single star (RUWE 2.5). Two facts support this. Gaia's own value has changed, from -19.14 +/- 0.03 mas per year in declination in DR3 to -18.80 +/- 0.01 in DR4. And the FGS and Gaia positions together give -17.0 +/- 0.3 mas per year over 16.6 years, which is the motion of the neighbouring stars at the same distance (ten well-measured stars within 0.8 degrees have a median of -17.1 and a scatter of 0.7). The change between the two epochs agrees with the DR4 parallax and motion.",
+ "after_comparison": ""
+}

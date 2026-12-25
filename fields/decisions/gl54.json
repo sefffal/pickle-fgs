@@ -1,0 +1,17 @@
+{
+ "slug": "gl54",
+ "grade": "C",
+ "summary": "Seven epochs (2003.45-2008.01) of the brighter star of GJ 54 AB, a binary with a 1.15-year orbit. The frame rests on only three reference stars, so an error in one of them could not be detected.",
+ "caveats": [
+  "The star is a binary, so a fit of position, proper motion and parallax alone fails. Include the orbit in the fit.",
+  "The parallax from this file is lower than Gaia's and the earlier FGS value by several sigma (see the comparison). The orbital period is close to one year, so parallax and orbit are partly mixed; use an independent orbit.",
+  "Only three reference stars exist, and one orbit (2006.41) has two of them. An error in any one Gaia position passes straight into the target's positions, nearly as a constant offset.",
+  "The positions are close to those of the brighter component. The companion is about 1 mag fainter and 65-130 mas away. Where the separation along one sensor axis falls below about 50 mas (2004.39, 2005.46, 2007.41), its fringe pulls the position towards it by 1-5 mas. The positions in the file are not corrected for this, and the errors do not include it. Correcting for it raises the parallax by 2-4 mas.",
+  "The offsets are written relative to the average motion of the pair in the orbital solution of Gaia DR4. It is only a numerical origin.",
+  "Each epoch's error includes 0.6 mas of extra scatter per orbit, the typical value for this data set, because the series cannot measure its own."
+ ],
+ "settings": {},
+ "checks": "With three reference stars, none can be tested by leaving it out. All three have normal Gaia solutions, normal brightness and normal fringes, and no exposure was locked on the wrong fringe. A fourth star in the observing plan is not usable: the sensor did not settle on it in either exposure, and Gaia lists no star brighter than G 17.5 within 50 arcsec of its planned place. The fringe of the companion is visible in four orbits at the expected place. With the published relative orbit (2016AJ....152..141B, which partly uses the same HST visits) and a correction for the overlap of the two fringes, the residuals have chi2 8 for 8 degrees of freedom, and the amplitude of the brighter star is 0.399 +/- 0.009 of the relative orbit (published mass fraction 0.410 +/- 0.003). The same component was therefore measured in every orbit. A second reviewer repeated the orbit fit and added the uncorrected parallax to the comparison, which had given only the value corrected for the overlap of the fringes.",
+ "comparison": "With the published relative orbit held fixed and its amplitude fitted, the positions as they are in the file give a parallax of 117.3 +/- 1.4 mas (chi2 14 for 8 degrees of freedom). A correction for the overlap of the two fringes raises it to 119-121 mas, depending on the shape assumed for the fringe (120.4 +/- 1.6 with the best one, chi2 8). Gaia DR4, from an orbital solution, gives 123.8 +/- 0.7, which is 2.0 sigma higher than the corrected value and 4 sigma higher than the uncorrected one. The earlier FGS analysis gave 126.9 +/- 0.4, which is 4 sigma higher than the corrected value and 3.7 sigma higher than Gaia. On average the positions lie 23 mas west of Gaia's mean motion carried back to 2005.9 (2 mas error from this file) and agree in declination. With three reference stars the cause cannot be traced, and nothing was changed.",
+ "after_comparison": ""
+}

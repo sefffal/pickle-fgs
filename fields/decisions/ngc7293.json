@@ -1,0 +1,14 @@
+{
+ "slug": "ngc7293",
+ "grade": "C",
+ "summary": "Eleven epochs from 2004.9 to 2006.7, but against only two reference stars. The parallax is usable with care; its stated error of 0.9 mas is probably somewhat too small.",
+ "caveats": [
+  "Two stars fix the shift, rotation and scale of each epoch, and the remaining distortion is taken from calibration fields. Nothing in this field can show an error in either star, and the absolute position rests on both. The two cannot be left out or tested in turn.",
+  "As a test, a third star with a poor Gaia solution (RUWE 12) was added with a free position. The parallax changed by 0.2 mas, but its error grew to 1.3 mas. That is a more cautious error to assume.",
+  "One of the two reference stars is a binary in Gaia DR4 and gets a larger position error (4 mas instead of 2)."
+ ],
+ "settings": {},
+ "checks": "Both reference stars have the brightness Gaia gives them, to 0.01 mag, normal fringes, and exposures that agree to about 2 mas in every orbit. One target exposure was locked on the wrong fringe (71 mas along one axis) and is left out; the other 52 are steady. Two more stars were observed: one with a RUWE of 12, the other a 0.2 arcsec pair. Neither has a position good enough to help fix the frame.",
+ "comparison": "The parallax is 6.8 +/- 0.9 mas. Gaia DR4 gives 4.94 +/- 0.01, which is 2.0 sigma lower (1.4 sigma with the more cautious error of 1.3 mas), and the published FGS analysis (2009AJ....138.1969B) 4.67 +/- 0.33. The positions lie -0.2 +/- 2.4 mas (RA) and -0.8 +/- 2.6 mas (Dec) from the Gaia DR4 solution carried back to 2005-2007.",
+ "after_comparison": ""
+}

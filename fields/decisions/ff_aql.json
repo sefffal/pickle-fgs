@@ -1,0 +1,14 @@
+{
+ "slug": "ff_aql",
+ "grade": "B",
+ "summary": "FF Aql on 11 orbits from 2003.5 to 2005.3 against six reference stars. The Cepheid is a spectroscopic binary with a period of about 3.9 years, twice as long as the series, so the orbit has to be included in a fit.",
+ "caveats": [
+  "FF Aql is a spectroscopic binary (period about 1430 days). Orbital motion has not been removed, and the series covers less than half of the orbit: a fit of parallax and proper motion alone will absorb part of it.",
+  "The positions refer to the combined light of the Cepheid and its spectroscopic companion, which FGS does not resolve; the companion is several magnitudes fainter.",
+  "The star was observed through the neutral filter F5ND and the reference stars through F583W; the small offset between the two filters is a free parameter with a prior, supplied in the file, and must be fitted with it."
+ ],
+ "settings": {},
+ "checks": "Five roll angles, no lost orbit. FF-4 is a pair that Gaia resolves (0.6 arcsec); its position is not used to fix the frame, and one exposure in which FGS measured the other star, 246 mas away, was removed. FF-3 is an astrometric binary in Gaia DR4 and gets twice the usual position error. FF-5 is missing from the four orbits near roll 96 degrees: FGS did not hold the star and drifted by 1 to 3 arcsec, so those eight exposures cannot be recovered. All references fall on their Gaia places within 1.7 sigma per axis, and no single star changes the parallax by more than 0.8 sigma.",
+ "comparison": "The parallax from this file, 1.2 +/- 1.4 mas without an orbit, agrees with Gaia DR4 (1.87 +/- 0.05 mas; 0.5 sigma) and with the FGS parallax published from the same data (2007AJ....133.1810B), 2.81 +/- 0.18 mas, which included the orbit (1.1 sigma). The published orbit of the light centre has a semi-major axis of 3.4 mas and would change the parallax of a fit without an orbit by about 0.4 mas. The mean position is 1.2 sigma from Gaia DR4 carried back to the FGS epochs.",
+ "after_comparison": ""
+}

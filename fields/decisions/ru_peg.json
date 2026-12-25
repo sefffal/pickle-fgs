@@ -1,0 +1,10 @@
+{
+ "slug": "ru_peg",
+ "grade": "A",
+ "summary": "Six visits in three seasons from 2001.9 to 2002.9 with four reference stars that all agree with Gaia. Nothing wrong was found.",
+ "caveats": [],
+ "settings": {},
+ "checks": "Target identified by position and brightness. Each of the four references, solved as if it were the target, falls within 1 sigma of its Gaia place; no mis-locked exposure was found. RUPEG-REF-2 has an accelerating Gaia solution and is not used. No reference star changes the parallax by more than 0.4 mas when left out.",
+ "comparison": "Parallax 3.75 +- 0.93 mas; Gaia DR4 3.666 +- 0.010, published FGS value 3.55 +- 0.26. The position agrees with Gaia's prediction for 2001-2003 to (-2.8 +- 1.6, 0.3 +- 1.5) mas.",
+ "after_comparison": ""
+}

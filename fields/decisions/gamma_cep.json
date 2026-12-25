@@ -1,0 +1,16 @@
+{
+ "slug": "gamma_cep",
+ "grade": "B",
+ "summary": "gamma Cep on 24 orbits from 2007.7 to 2010.0 against six reference stars, two to six of them per orbit. The star is a binary with a period of about 67 years, so its path curves slightly over the series.",
+ "caveats": [
+  "gamma Cep is a binary (period about 67 years) with a planet. The positions are those of the primary, which outshines its companion by several magnitudes; the orbital motion has not been removed.",
+  "Orbits f9ym57, f9ym61, f9ym63 and fb1z61 have only two reference stars, which lie close together. Their errors reach 11-14 mas in one direction. This is included in the covariance.",
+  "FGS1r was realigned in January 2009. The orbits after that date have larger calibration errors, which are included in the stated covariance.",
+  "The star was observed through the neutral filter F5ND and the reference stars through F583W; the small offset between the two filters is a free parameter with a prior, supplied in the file, and must be fitted with it.",
+  "The FGS positions lie about 33 mas (RA) and 31 mas (Dec) from the place that the Gaia DR4 position and proper motion predict, as expected from the orbit of the binary. Do not combine the two with a straight-line motion."
+ ],
+ "settings": {},
+ "checks": "Six of the orbits belong to another program in which the star is called NSV-14656. Orbits f9ym55 and f9ym56 have no data because the guide stars were never acquired. All references fall on their Gaia places within 1.0 sigma per axis when solved as if they were the target, and no single star changes the parallax by more than 0.4 sigma. The four orbits with two reference stars need both of them. GC-3-REF and GC-5-REF have shallow fringes and more light than Gaia lists. The extra light falls off with distance from gamma Cep, and in the same way around zeta Cyg, which is as bright; it is scattered light and not evidence of companions. The standard treatment, which does not trust the positions of these two stars, was kept because trusting them changes the errors by no more than 3 %. GC-40-REF has a neighbour 0.46 arcsec away and is not trusted either. GC-2-REF is not used because its RUWE is 4.5. One reference exposure, 14 mas off at the start of an orbit guided on a single guide star, was removed.",
+ "comparison": "Parallax 72.43 +/- 1.25 mas; Gaia DR4 72.81 +/- 0.09, published FGS value 74.27 +/- 0.12. The offset from the Gaia DR4 straight-line prediction is -33 mas in RA and -31 mas in Dec on average and shrinks by 7 to 9 mas per year during the series. That is what a constant acceleration of about 0.8 mas/yr^2 per axis gives over the nine years to the Gaia epoch, and it is of the size expected from the 67-year binary.",
+ "after_comparison": ""
+}

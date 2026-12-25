@@ -1,0 +1,13 @@
+{
+ "slug": "g107_69",
+ "grade": "A",
+ "summary": "The M dwarf G 107-69 on 22 orbits from 2000.8 to 2018.7 against five reference stars. Nothing wrong was found; the double white dwarf G 107-70, 1.7 arcmin away, was observed on the same orbits and has its own file.",
+ "caveats": [
+  "G 107-69 was reported from ground-based plates to be an astrometric binary with a period of 0.94 years (1981AJ.....86..909H). This series shows no such motion: a sine wave of that period has an amplitude of 1 +/- 1 mas.",
+  "FGS1r was adjusted in January 2009. The six later orbits have larger errors, and the last one (2018.68) the largest; the file includes this."
+ ],
+ "settings": {},
+ "checks": "Two target names, one star. Three exposures were removed, none a normal mis-lock (45-90 mas along one axis): the first exposure of the 2008.79 orbit is off by 15 mas, and the exposure of G 107-70 taken next to it is off in the same direction by a similar amount, so the telescope had not settled; in 2018.68 the measured position of every star jitters by 6-13 mas along one axis, and two exposures are off by 14 mas. All references fall on their Gaia places within 1.8 sigma per axis, and none changes the parallax by more than one sigma. The three orbits of October-November 2008 scatter by 1.3 mas more than their errors, which was added to every epoch; the reduced chi-square, 0.6, suggests that this is generous. REF9 was observed 26 times but is not used, because Gaia DR4 finds it accelerating.",
+ "comparison": "The parallax from this file, 88.0 +/- 0.8 mas, agrees with Gaia DR4 (88.53 +/- 0.01 mas; 0.7 sigma). The mean position agrees with Gaia DR4 carried back to the FGS epochs within 1.1 sigma.",
+ "after_comparison": ""
+}

@@ -1,0 +1,15 @@
+{
+ "slug": "kappa_pav",
+ "grade": "B",
+ "summary": "kappa Pav on 13 orbits from 2007.5 to 2009.9 at many roll angles, against six reference stars. The reference stars agree with Gaia, but not all of them were observed in every orbit.",
+ "caveats": [
+  "The star was observed through the neutral filter F5ND and the reference stars through F583W; the small offset between the two filters is a free parameter with a prior, supplied in the file, and must be fitted with it.",
+  "The epochs 2008.223 and 2009.868 rest on two reference stars, and 2008.368, 2008.527 and 2008.803 on three. Their larger errors are in the file. Leaving out the two weakest epochs changes the parallax by 0.15 mas.",
+  "Two orbits are missing. In 2008.28 the instrument recorded no light on any star. In 2009.42 the reference stars do not fit together the way they do in all other orbits (scale and shear off by 6 mas per 100 arcsec), so that orbit was left out; the target's position played no part in this.",
+  "No season was observed twice at the same roll angle, so the scatter of the star from orbit to orbit could not be measured. A typical value of 0.6 mas is included."
+ ],
+ "settings": {},
+ "checks": "Six references, twelve roll angles, no mis-locked exposure. Every reference, solved as if it were the target, falls on its Gaia place within 1.4 sigma per axis. The parallax rests mostly on KP-440, present in every orbit, and KP-REF-2, present in all but two: it changes by 0.5 and 0.9 mas without them, less than its error of 1.2 mas. In the orbit of 2009.42 no single star is to blame: the misfit stays when any one of them is removed. KP-430 (58 exposures) and KP-REF-3 (38) are not used because Gaia's fit to them is poor (RUWE 11).",
+ "comparison": "The parallax from this file, 6.2 +/- 1.2 mas, agrees with Gaia DR4 (5.61 +/- 0.04 mas) and with the FGS parallax published from the same orbits (2011AJ....142..187B), 5.57 +/- 0.28 mas. The mean position agrees with Gaia DR4 carried back to the FGS epochs within its 1.2 mas error.",
+ "after_comparison": ""
+}
