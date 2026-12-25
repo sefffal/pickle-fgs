@@ -110,24 +110,42 @@ def assign_roles(exps: list, entry: dict, peers=(), tmin=-np.inf, tmax=np.inf) -
     return out, targets
 
 
-def reduce_entry(entry: dict, cfg: dict, **kw):
-    """(:class:`picklefgs.standard.Reduction`, Gaia row of the target, TARGNAMEs)."""
+def reduce_entry(entry: dict, cfg: dict, extra_drop=()):
+    """(:class:`picklefgs.standard.Reduction`, Gaia row of the target, TARGNAMEs).
+
+    ``entry["settings"]`` holds the decisions taken for this star, each explained in
+    ``entry["settings"]["why"]``: ``drop_refs``, ``star_priors``, ``target_jitter_mas``,
+    ``max_bad`` (picklefgs.standard.reduce_target) and ``drop_exposures`` (rootname
+    prefixes)."""
+    kw = {k: v for k, v in entry.get("settings", {}).items() if k != "why"}
+    skip = tuple(p.lower() for p in kw.pop("drop_exposures", ()))
+    kw["drop_refs"] = [*kw.get("drop_refs", ()), *extra_drop]
     gaia = load_gaia_catalog(gaia_path(entry["field"]))
     f = next((f for f in cfg["fields"] if f["slug"] == entry["field"]), {})
     peers = [e for e in cfg["entries"] if e["field"] == entry["field"] and e["name"] != entry["name"]]
     exps, names = assign_roles(census(entry["field"]), entry, peers, f.get("tmin_jyear", cfg["tmin_jyear"]),
                                f.get("tmax_jyear", cfg["tmax_jyear"]))
+    if skip:
+        exps = [e for e in exps if not e.median.rootname.lower().startswith(skip)]
     i = np.flatnonzero(gaia["source_id"] == entry["gaia_source_id"])
     if not i.size:
         raise ValueError(f"{entry['name']}: Gaia source {entry['gaia_source_id']} is not in the field catalogue")
     row = {k: v[i[0]] for k, v in gaia.items()}
     rv = entry.get("rv_kms") or float(row["radial_velocity"])
+    # numerical origin of the exported offsets.  Gaia publishes no parallax or motion for
+    # some binaries: the registry then names another solution, at the catalogue's epoch
     truth = {k: float(row[k]) for k in ("ra", "dec", "parallax", "pmra", "pmdec")}
+    source = "Gaia DR4"
+    if not np.isfinite(list(truth.values())).all():
+        if "reference_solution" not in entry:
+            raise ValueError(f"{entry['name']}: Gaia DR4 gives no parallax and motion; add a reference_solution")
+        truth.update({k: float(entry["reference_solution"][k]) for k in truth})
+        source = entry["reference_solution"]["source"]
     red = standard.reduce_target(
         exps, gaia, dict(truth, source_id=int(row["source_id"])), rv_kms=rv if np.isfinite(rv) else 0.0,
         bp_rp=float(row["bp_rp"]), config=dict(
             gaia_file=gaia_path(entry["field"]).name, gaia_sha256=fgs1r_select.sha256(gaia_path(entry["field"])),
-            raw_dir=f"data/raw/{entry['field']}", created_utc=Time.now().utc.isot), **kw)
+            raw_dir=f"data/raw/{entry['field']}", reference_solution=source, created_utc=Time.now().utc.isot), **kw)
     return red, row, names
 
 

@@ -34,3 +34,4 @@ data/*
 
 # Validation variants (non-default star-selector modes)
 validation/results_*/
+validation/reports/
