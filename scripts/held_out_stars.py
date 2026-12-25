@@ -83,11 +83,12 @@ def gaia_cov(row: dict, dt: np.ndarray) -> np.ndarray:
 
 
 def fields_of(slug: str) -> list[tuple[str, list]]:
-    """(era, exposures) of a field.  Its science targets take no part."""
+    """(era, exposures) of a field, without its science targets and the exposures its settings drop."""
     exps = [e for e in rf.census(slug) if e.filter == "F583W"]
     for entry in (e for e in rf.load_config()["entries"] if e["field"] == slug):
-        drop = rf._names_at(exps, entry["ra_deg"], entry["dec_deg"])
-        exps = [e for e in exps if e.targname not in drop]
+        names = rf._names_at(exps, entry["ra_deg"], entry["dec_deg"])
+        bad = tuple(p.lower() for p in entry.get("settings", {}).get("drop_exposures", ()))
+        exps = [e for e in exps if e.targname not in names and not (bad and e.median.rootname.lower().startswith(bad))]
     late = [e.median.time.utc.jyear > fgs1r_select.REALIGNMENT_JYEAR for e in exps]
     return [(name, [dataclasses.replace(e, role="ref") for e, x in zip(exps, late) if x == k])
             for name, k in (("before 2009", False), ("after 2009", True))]
@@ -105,7 +106,8 @@ def run(slug: str) -> list[dict]:
             continue
         try:
             field = science.reduce_field(exps, gaia, fgs1r_select.load(), drift=1, ruwe_max=standard.RUWE_MAX,
-                                         clip_nsigma=None, star_offset_prior_mas=standard.OFFSET_PRIOR_MAS, keep_pairs=True)
+                                         clip_nsigma=None, star_offset_prior_mas=standard.OFFSET_PRIOR_MAS, keep_pairs=True,
+                                         drop_thin_orbits=True)
             bad = solve(field)[1].bad_rows
         except Exception as exc:  # noqa: BLE001 -- a survey: record it and go on
             out.append(dict(field=slug, era=era, error=f"{type(exc).__name__}: {exc}"))

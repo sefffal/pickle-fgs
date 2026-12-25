@@ -270,6 +270,17 @@ def test_no_roll_family_spans_a_realignment():
     assert not j.rejected_orbits and not j.bad_rows.size
 
 
+def test_orbits_that_cannot_fix_a_plate_are_named():
+    """Two stars, or none, cannot; one such orbit must not cost the whole field."""
+    ds = _synth()[0].ds
+    ids = np.unique(ds.orbit_id)
+    assert sc._thin_orbits(ds, drift=1) == []
+    ref = np.flatnonzero(ds.use & (ds.orbit_id == ids[2]))
+    ds.use[ref[~np.isin(ds.source_id[ref], np.unique(ds.source_id[ref])[:2])]] = False
+    ds.use[ds.orbit_id == ids[5]] = False
+    assert sc._thin_orbits(ds, drift=1) == [str(ids[2]), str(ids[5])]
+
+
 def test_late_filter_error_is_common_to_the_later_f5nd_orbits(clean, monkeypatch):
     from picklefgs import fgs1r_select
 

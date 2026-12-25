@@ -97,7 +97,8 @@ def reduce_target(exposures, gaia: dict, truth: dict, *, rv_kms: float = 0.0, bp
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         field = science.reduce_field(exposures, gaia, model, drift=1, ruwe_max=RUWE_MAX, clip_nsigma=None,
-                                     star_offset_prior_mas=OFFSET_PRIOR_MAS, keep_pairs=True)
+                                     star_offset_prior_mas=OFFSET_PRIOR_MAS, keep_pairs=True,
+                                     drop_thin_orbits=True)
     if len(drop_refs):
         gone = np.isin(field.ds.source_id, [int(s) for s in drop_refs]) & (field.role == "ref")
         if not gone.any():
@@ -116,6 +117,8 @@ def reduce_target(exposures, gaia: dict, truth: dict, *, rv_kms: float = 0.0, bp
         late_f5nd_sd_mas=late)
     if len(drop_refs):
         info["excluded_refs"] = ",".join(map(str, drop_refs))
+    if field.thin_orbits:
+        info["thin_orbits"] = ",".join(field.thin_orbits)
     if n_mixed:
         info["mixed_filter_dropped"] = n_mixed
     if accelerating:

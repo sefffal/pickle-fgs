@@ -76,8 +76,12 @@ slope gets an extra error as large as itself.
   fields of six random references and one target star. The stated position errors should then grow by a factor
   0.78 before 2009 (59 fields; programs 9602, 11018) and 0.99 after (101 fields; 11871, 12382,
   12727); 3 % and 9 % of the stars fall beyond their 90 % limit.
-- **Held-out reference stars of the target fields** (`scripts/held_out_stars.py`): 98 stars in 22 fields
-  before 2009, off by 1.8 mas rms where 2.2 is stated, 5 % beyond their 90 % limit.
+- **Held-out reference stars of the target fields** (`scripts/held_out_stars.py`): 106 stars in 23 fields
+  before 2009, off by 1.9 mas rms where 2.1 is stated, 7 % beyond their 90 % limit. After 2009, 24 stars in
+  the fields of HIP 54639, HIP 98492, HIP 106924, gamma Cep and AU Mic: 2.0 mas where 2.9 is stated, 4 %.
+- **An independent field.** NGC 5617 was observed right before and right after the realignment (8 stars that can be
+  scored). The two eras place each star at the same spot within their errors (χ² 11.5 for 16). Against Gaia the
+  factor is 1.5 before and 1.2 after, from two stars that are 6–9 mas off by the same amount in both eras.
 - **Files:** `products/fgs1r_model.npz` and `products/fgs3_model.npz`; details of the FGS3 fit are in
   `fgs3_model.md`. Rebuild with `scripts/build_fgs1r_model.py` and `scripts/build_fgs3_model.py`.
 - **Binary orbit stars** improve FGS1r on both axes. For FGS3 they help y but not x: after 1996 the two

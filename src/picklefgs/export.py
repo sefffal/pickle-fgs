@@ -84,7 +84,7 @@ pre-subtracted from the epochs.
 
 Format v3 addendum -- **the OFAD-era flag**.  A frozen
 model with per-era OFAD blocks (:class:`picklefgs.science.FrozenModel`'s
-``ofad_era_bounds_jyear``; FGS3) reduces different parts of a long
+``ofad_era_bounds_jyear``; FGS1r and FGS3) reduces different parts of a long
 arc against *different* distortion solves whose held-out accuracies differ
 (docs/calibration.md).
 Which era an epoch was reduced under is therefore a property of the
@@ -92,7 +92,7 @@ measurement, so the ``EPOCHS`` table gains an ``OFAD_ERA`` integer column
 (primary header ``HASERA``) letting a consumer subset the series by era
 without re-running the pipeline.  It is a **label, not a nuisance**: nothing
 is pre-subtracted and no extra parameter is implied.  Older products and
-single-era (FGS1r) models simply do not carry the column; readers must treat
+single-era models simply do not carry the column; readers must treat
 it as optional.  This is an additive column, not a format bump -- v3 readers
 that ignore it are unaffected.
 
@@ -245,7 +245,7 @@ class EpochAstrometry:
     drift_prior_mas_yr: float = DRIFT_PRIOR_MAS_YR
     # OFAD-era flag (format v3 addendum; module docstring): (m,) int
     # index of the frozen model's OFAD era each epoch was reduced under, or
-    # None for a single-era (FGS1r) model.  A label; nothing is subtracted.
+    # None for a single-era model.  A label; nothing is subtracted.
     ofad_era: np.ndarray | None = None
     ofad_era_bounds_jyear: np.ndarray | None = None
     # Reference track (format v4; spec/09 section 2).  The BARYCENTRIC half of
@@ -835,6 +835,7 @@ def write_product(prod: EpochAstrometry, path) -> None:
         ("wide_refs", "WIDEREF"),
         ("set_refs", "SETREF"),
         ("excluded_refs", "EXCLREF"),
+        ("thin_orbits", "THINORB"),
         ("target_jitter_from", "TGTJFROM"),
         ("reference_solution", "REFSRC"),
         ("accelerating_refs", "ACCREF"),

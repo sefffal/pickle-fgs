@@ -73,6 +73,7 @@ from .fitdata import (
     InstrumentFit,
     build_fit_dataset,
     concat_datasets,
+    subset_dataset,
     fit_instrument,
     ofad_basis,
     orbital_phase,
@@ -1193,6 +1194,21 @@ class ScienceField:
     #: None.  When present it replaces the per-orbit plates for the target:
     #: :func:`target_normal_points` returns its positions and covariance.
     joint: object | None = None
+    #: orbits left out by ``reduce_field(drop_thin_orbits=True)``
+    thin_orbits: tuple = ()
+
+
+def _thin_orbits(ds: FitDataset, drift: int) -> list[str]:
+    """Orbits whose used rows cannot determine an affine plate plus its drift (exactly the
+    ones the plate solve would refuse, not merely weak ones)."""
+    out = []
+    for o in np.unique(ds.orbit_id):
+        i = np.flatnonzero(ds.use & (ds.orbit_id == o))
+        t = (ds.time_mjd_utc[i] - ds.time_mjd_utc[i].mean()) * 144.0 if i.size else np.empty(0)
+        a = np.column_stack([np.ones(i.size), ds.x[i] / 100.0, ds.y[i] / 100.0, *(t**k for k in range(1, drift + 1))])
+        if i.size < a.shape[1] or np.linalg.matrix_rank(a) < a.shape[1]:
+            out.append(str(o))
+    return out
 
 
 def reduce_field(
@@ -1213,6 +1229,7 @@ def reduce_field(
     color_pivot: float | None = None,
     color_prior: tuple | None = None,
     keep_pairs: bool = False,
+    drop_thin_orbits: bool = False,
 ) -> ScienceField:
     """Solve the science-field plates from the Gaia references (module docstring).
 
@@ -1222,6 +1239,10 @@ def reduce_field(
     science orbits carry ~10-13 reference rows for 3+drift per-axis plate
     parameters, so quadratic drift is a per-field choice to be justified by
     held-out checks, not a default.
+
+    ``drop_thin_orbits``: leave out orbits whose usable references cannot fix a plate
+    (two stars, say) instead of refusing the whole field; they are listed in
+    ``ScienceField.thin_orbits``.
 
     ``sigma_gate_arcsec``: reference exposures whose FineLock-scatter
     standard error exceeds this are dropped before the fit (typical medians
@@ -1423,8 +1444,16 @@ def reduce_field(
 
         ds.use = clip_outliers(ds, nsigma=clip_nsigma, ofad=False, mask=ds.use, drift=drift).copy()
     n_clip = n0 - int(ds.use.sum())
+    thin = _thin_orbits(ds, drift) if drop_thin_orbits else []
+    if thin:
+        rows = np.flatnonzero(~np.isin(ds.orbit_id, thin))
+        if not rows.size:
+            raise ValueError("no orbit has enough reference stars for a plate")
+        ds, role, filt, att = subset_dataset(ds, rows), role[rows], filt[rows], att[rows]
     color_rows = None
     if color is not None:
+        if thin:
+            raise ValueError("the color term cannot be combined with dropped orbits")
         if star_offset_prior_mas is None:
             raise ValueError("color term requires star_offset_prior_mas (joint solve)")
         cvals = np.asarray(gaia[color], float)
@@ -1474,6 +1503,7 @@ def reduce_field(
         fit=fit,
         model=model,
         offset_xy=off,
+        thin_orbits=tuple(thin),
         n_clip=n_clip,
         star_offsets=offsets,
         color_pivot=color_pivot if color is not None else None,

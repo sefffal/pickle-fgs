@@ -260,12 +260,12 @@ unaffected, and every earlier product stays valid.
 
 1. **`OFAD_ERA` column + `HASERA`/`NOFADERA`/`ERABNDS` primary keys.**  A
    frozen model with per-era OFAD blocks (`FrozenModel.ofad_era_bounds_jyear`;
-   FGS3) reduces different parts of a long arc against *different*
+   FGS1r and FGS3) reduces different parts of a long arc against *different*
    distortion solves whose held-out accuracies differ (docs/calibration.md).  Which era an epoch was reduced under is a property of
    the measurement, so `EPOCHS` carries it as an integer label and the primary
    header carries the bin edges.  A **label, not a nuisance**: nothing is
    pre-subtracted and no parameter is implied — a consumer can subset the
-   series by era without re-running the pipeline.  Single-era (FGS1r) models
+   series by era without re-running the pipeline.  Single-era models
    and earlier products simply omit the column; treat it as optional.
 2. **Null wedge block (`wedge_model=None`).**  A field with no F5ND exposures
    at all (the whole FGS3 POS heritage is F583W-only, and no FGS3 cross-filter
