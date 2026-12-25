@@ -295,7 +295,33 @@ and position dependence should be modeled. Science fields with red/blue mixes (a
 vs faint references) are where this matters; treat as a fit-and-validate research task, not a
 lookup.
 
-**Measured** (`scripts/build_lateral_color.py`, frozen in `products/fgs1r_latcol.npz`): on the
+**What the standard recipe applies** (`scripts/measure_star_terms.py`, `products/fgs1r_star_terms.json`,
+`picklefgs.latcol.StarTerms`): a colour and a brightness term, removed from every star of a field, target and
+references alike:
+
+    measured = true + a (BP−RP − 0.9) + b 10^(0.4 (G − 14))      per axis, ideal frame
+
+They are measured on the reference stars of all science fields: each field is solved with the four coefficients
+free, and the information of the fields is added. Errors come from resampling whole fields.
+
+| 15,647 reference exposures | a_x [mas/mag] | b_x [mas at G 14] | a_y | b_y |
+|---|---|---|---|---|
+| before January 2009 | +0.77 ± 0.15 | −0.148 ± 0.037 | +0.24 ± 0.12 | +0.070 ± 0.044 |
+| after | +0.82 ± 0.23 | −0.134 ± 0.082 | +0.28 ± 0.13 | +0.237 ± 0.091 |
+| **all (adopted)** | **+0.79 ± 0.14** | **−0.144 ± 0.035** | **+0.25 ± 0.09** | **+0.115 ± 0.044** |
+
+- *Independent check.* Parallax responds to a shift of the target in x almost one to one (−1.0 mas/mas), because HST's roll
+  follows the season. No target entered the measurement, yet the parallaxes of 65 single stars move closer to Gaia DR4:
+  scatter of z 1.06 → 0.90, rms difference 1.50 → 1.25 mas.
+- *The colour term does not depend on field position*: slopes with x, y, x² and y² are all zero within 1.3 σ.
+- *Form of the brightness term.* The background counts of the two tubes of an axis differ, which shifts the balance point
+  in inverse proportion to the star's counts. A term linear in G describes the data almost as well (Δ ln L = 1); the two differ
+  by up to 0.5 mas for targets brighter than G 9.
+- *F5ND targets* keep their unattenuated magnitude: the cross-filter wedge was measured on bright stars through both
+  filters and already contains the filter's five magnitudes.
+- The uncertainties are shared by all epochs of a target and are part of its covariance.
+
+**The dedicated calibration field** (`scripts/build_lateral_color.py`, frozen in `products/fgs1r_latcol.npz`): on the
 purpose-built LATCOL field (12 stars, BP−RP 0.21–2.24, two rolls ~170° apart per epoch, six epochs
 2001.0–2006.0) the joint solve gives **Lx = +1.05 ± 0.67, Ly = +0.01 ± 0.42 mas/mag** at pivot BP−RP = 0.856, with σ set by a
 colour-permutation null. The slope is not significant on its own. It is applied to the target

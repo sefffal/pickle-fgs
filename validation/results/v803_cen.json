@@ -13,16 +13,16 @@
   2001.554,
   2003.066
  ],
- "pi_mas": 3.3129741829730794,
- "sigma_mas": 0.6342841226251209,
+ "pi_mas": 2.6406508278070624,
+ "sigma_mas": 0.6593646459102379,
  "parallax_measured": true,
- "chi2red": 1.3915620576433738,
+ "chi2red": 1.3085516126530605,
  "gaia_plx": 3.483470959037015,
  "gaia_sig": 0.017891667783260345,
  "gaia_ruwe": 1.2275922298431396,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 15.021041870117188,
- "z_gaia": -0.26869502277686613,
+ "z_gaia": -1.2777603813789609,
  "pi_pub": 2.88,
  "sig_pub": 0.24,
  "bibcode": "2007ApJ...666.1174R",
@@ -33,7 +33,7 @@
    "star": "9168_8",
    "displacement_mas": [
     -5.3,
-    66.6
+    66.7
    ]
   },
   {
@@ -41,7 +41,7 @@
    "star": "9168_8",
    "displacement_mas": [
     -2.4,
-    74.6
+    74.5
    ]
   },
   {
@@ -63,23 +63,23 @@
  ],
  "rejected_orbits": [],
  "hyper": {
-  "ref_x": 1.472,
-  "ref_y": 1.91,
-  "tgt_x": 1.233,
-  "tgt_y": 2.096,
-  "scale": 0.697,
-  "plus": 0.562,
-  "cross": 1.231,
-  "curve": 0.852,
-  "static": 0.645,
-  "visit_x": 0.26,
-  "visit_y": 0.721
+  "ref_x": 1.476,
+  "ref_y": 1.919,
+  "tgt_x": 1.232,
+  "tgt_y": 2.073,
+  "scale": 0.713,
+  "plus": 0.547,
+  "cross": 1.214,
+  "curve": 0.848,
+  "static": 0.668,
+  "visit_x": 0.268,
+  "visit_y": 0.676
  },
  "reference_offsets": {
   "6137047128233141504": {
    "offset_mas": [
-    -0.73,
-    -0.4
+    -0.77,
+    -0.42
    ],
    "sigma_mas": [
     1.34,
@@ -88,8 +88,8 @@
   },
   "6137049636494036352": {
    "offset_mas": [
-    1.34,
-    -0.55
+    1.38,
+    -0.53
    ],
    "sigma_mas": [
     1.45,
@@ -98,18 +98,18 @@
   },
   "6137049877012247168": {
    "offset_mas": [
-    -0.63,
-    2.74
+    -0.67,
+    2.68
    ],
    "sigma_mas": [
-    1.31,
+    1.32,
     1.46
    ]
   },
   "6137050632926456704": {
    "offset_mas": [
-    -0.46,
-    0.26
+    -0.44,
+    0.28
    ],
    "sigma_mas": [
     1.39,
@@ -122,6 +122,8 @@
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
   "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "star_terms_file": "fgs1r_star_terms.json",
+  "star_terms_sha256": "e1125a977f87e8fce8d649e3bc4d7394320e1c46b1bc1763cb94b2b636cfe682",
   "target_jitter_mas": 0.0,
   "loose_refs": "none",
   "wide_refs": "6137049877012247168:4.0",

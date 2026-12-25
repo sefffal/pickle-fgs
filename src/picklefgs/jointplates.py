@@ -167,7 +167,7 @@ class _System:
     """Linear system of the solve: per-orbit blocks bordered by global columns."""
 
     def __init__(self, field, family_gap_deg: float, motion_sd: float | None = None,
-                 plate_shape=None):
+                 plate_shape=None, star_terms=None):
         from . import science as sc
         from .fitdata import ss_jacobian
 
@@ -258,6 +258,15 @@ class _System:
         self.al = self._pad(al)
         self.ag = self._pad(ag)
         self.y = self._pad(z)
+        # colour and brightness: measured = true + coef @ values for every star, so the data
+        # (true - measured) are raised by it.  ``term_rows``: response to each coefficient,
+        # x terms first.
+        self.term_rows = None
+        if star_terms is not None:
+            v = star_terms.values(*field.photometry[rows].T)
+            self.term_rows = np.zeros((self.n, 2, 2 * v.shape[1]))
+            self.term_rows[:, 0, : v.shape[1]] = self.term_rows[:, 1, v.shape[1]:] = v
+            self.y = self.y + self._pad(self.term_rows @ np.ravel(star_terms.coef))
         # known plate shape: the linear terms are solved relative to it
         self.shape = plate_shape
         if plate_shape is not None:
@@ -357,6 +366,10 @@ class _System:
         ct = kt @ si @ kt.T
         for j in range(self.no):
             ct[2 * j:2 * j + 2, 2 * j:2 * j + 2] += li[j, 8:10, 8:10]
+        dt = None
+        if self.term_rows is not None:
+            dt = np.stack([self._means(self._pad(v), w, wl, li, k, si)[0][:, 8:10].ravel()
+                           for v in np.moveaxis(self.term_rows, 2, 0)], 1)
         # response of every target position to a star-selector error in each orbit
         d = np.zeros((2 * self.no, 2 * self.no))
         for a in (0, 1):
@@ -364,7 +377,7 @@ class _System:
                 dz = np.where((self.o == j)[:, None], self.sse_rows[:, :, a], 0.0)
                 dl, _ = self._means(self._pad(dz), w, wl, li, k, si)
                 d[:, 2 * j + a] = dl[:, 8:10].ravel()
-        return dict(ml=ml, mg=mg, res=res, cov_t=ct, cov_tg=-kt @ si, cov_g=si, sse=d)
+        return dict(ml=ml, mg=mg, res=res, cov_t=ct, cov_tg=-kt @ si, cov_g=si, sse=d, terms=dt)
 
     def fit(self, star_prior, good, start=None):
         """Noise widths by marginal likelihood (weak log-normal regularization)."""
@@ -471,7 +484,7 @@ def solve_joint_plates(field, *, star_offset_prior_mas: float = 2.0, family_gap_
                        reject_lnbf: float = 5.0, max_iter: int = 10,
                        star_motion_mas_yr: float | None = None, star_priors=None,
                        plate_shape: PlateShape | None = None, target_static: bool = False,
-                       thorough: bool = False):
+                       thorough: bool = False, star_terms=None):
     """Solve ``field`` jointly and return ``(field', JointPlates)``.
 
     ``field``: a reduced :class:`picklefgs.science.ScienceField` in which no
@@ -488,6 +501,8 @@ def solve_joint_plates(field, *, star_offset_prior_mas: float = 2.0, family_gap_
     than without the star (spec/06 §5).
     ``plate_shape``: :class:`PlateShape`, the scale, plus and cross terms known from the
     M35 calibration orbits.  Default: each roll family measures its own.
+    ``star_terms``: :class:`picklefgs.latcol.StarTerms`, removed from every star
+    (``field.photometry``); its uncertainty is common to all positions of the target.
     ``target_static``: give the target the per-roll-family detector offset (width
     ``static``) that every reference has.  Without it the target's error is too small
     once ``plate_shape`` has removed most of the frame error (spec/06 §5).
@@ -503,7 +518,7 @@ def solve_joint_plates(field, *, star_offset_prior_mas: float = 2.0, family_gap_
     from . import refframe
 
     cov_ss = field.model.ss_cov if getattr(field.model, "sse_propagate", False) else None
-    sy = _System(field, family_gap_deg, star_motion_mas_yr, plate_shape)
+    sy = _System(field, family_gap_deg, star_motion_mas_yr, plate_shape, star_terms)
     star_offset_prior_mas = sy.star_priors(star_offset_prior_mas, star_priors)
     ds = field.ds
     good, seen, hyper = np.ones(sy.n, bool), set(), None
@@ -578,6 +593,10 @@ def solve_joint_plates(field, *, star_offset_prior_mas: float = 2.0, family_gap_
         d = sol["sse"][ii]
         cov_sse = d @ sel @ d.T * MAS**2
         cov = cov + cov_sse
+    if star_terms is not None:
+        dt, nt = sol["terms"][ii] * MAS, star_terms.coef.shape[1]
+        for a in (0, 1):
+            cov = cov + dt[:, a * nt:(a + 1) * nt] @ star_terms.cov[a] @ dt[:, a * nt:(a + 1) * nt].T
     if target_static:
         same = (sy.fam[keep][:, None] == sy.fam[keep][None]).astype(float)
         cov = cov + np.kron(same, np.eye(2)) * (hyper["static"] * MAS) ** 2
@@ -623,7 +642,7 @@ def implausible_widths(jp: JointPlates) -> str:
 def solve_standard(field, *, wedge: str = "model", wedge_model=None, rv_kms: float = 0.0,
                    max_bad: int = 4, vetting=None, plate_shape: PlateShape | None = None,
                    star_priors: dict | None = None, target_jitter_mas: float | None = None,
-                   late_f5nd_sd_mas=(0.0, 0.0)):
+                   f5nd_sd_mas=(0.0, 0.0), late_f5nd_sd_mas=(0.0, 0.0), star_terms=None):
     """The default FGS1r reduction: ``(field', JointPlates, info)``.
 
     :func:`solve_joint_plates` with the M35 plate shape as prior, probable pairs among
@@ -635,7 +654,9 @@ def solve_standard(field, *, wedge: str = "model", wedge_model=None, rv_kms: flo
     for the 5-parameter fit that measures the jitter.  ``star_priors``: overrides for
     single references, as in :func:`solve_joint_plates`.  ``target_jitter_mas``: use this
     value instead of measuring it, for a binary whose own motion within a season would
-    be taken for jitter.  ``late_f5nd_sd_mas``: see :func:`with_late_f5nd_error`.
+    be taken for jitter.  ``f5nd_sd_mas``,
+    ``late_f5nd_sd_mas``: see :func:`with_f5nd_error`.  ``star_terms``: default from
+    products/fgs1r_star_terms.json; False switches them off.
     ``info``: provenance for product headers."""
     from . import duplicity, fgs1r_select
     from .science import fit_target_astrometry
@@ -645,6 +666,15 @@ def solve_standard(field, *, wedge: str = "model", wedge_model=None, rv_kms: flo
         path = fgs1r_select.plate_shape_path()
         plate_shape = PlateShape.load(path)
         info.update(plate_shape_file=path.name, plate_shape_sha256=fgs1r_select.sha256(path))
+    if star_terms is None:
+        from .latcol import StarTerms
+
+        if field.photometry is None:
+            raise ValueError("the colour and brightness terms need field.photometry (or star_terms=False)")
+        path = fgs1r_select.STAR_TERMS
+        star_terms = StarTerms.load(path)
+        info.update(star_terms_file=path.name, star_terms_sha256=fgs1r_select.sha256(path))
+    star_terms = star_terms or None
     if vetting is None:
         vetting = json.loads(fgs1r_select.VETTING.read_text())
     ids = _System(field, 3.0).sid
@@ -655,12 +685,12 @@ def solve_standard(field, *, wedge: str = "model", wedge_model=None, rv_kms: flo
     if unvetted:
         warnings.warn(f"references without a fringe check (scripts/vet_references.py): {unvetted}", stacklevel=2)
     out, jp = solve_joint_plates(field, max_bad=max_bad, star_priors={**wide, **loose, **(star_priors or {})}, plate_shape=plate_shape,
-                                 target_static=True, thorough=True)
+                                 target_static=True, thorough=True, star_terms=star_terms)
     if implausible_widths(jp):
         info["suspect"] = implausible_widths(jp)
         warnings.warn(f"a reference star does not repeat ({info['suspect']}): do not use this solve before "
                       "finding out which", stacklevel=2)
-    out = with_late_f5nd_error(out, late_f5nd_sd_mas)
+    out = with_f5nd_error(out, f5nd_sd_mas, late_f5nd_sd_mas)
     if target_jitter_mas is None:
         out = with_target_jitter(out, fit_target_astrometry(
             out, wedge=wedge, wedge_model=wedge_model, rv_kms=rv_kms).res_mas)
@@ -739,20 +769,21 @@ def season_chi2(res_mas: np.ndarray, cov_mas2: np.ndarray, season: np.ndarray):
     return float(r @ ci @ r), 2 * m - x.shape[1]
 
 
-def with_late_f5nd_error(field, sd_mas):
-    """Add the uncertainty of the F5ND filter terms after the 2009 realignment.
+def with_f5nd_error(field, sd_mas, late_sd_mas):
+    """Add the uncertainty of the F5ND filter terms beyond the cross-filter wedge's own.
 
-    The cross-filter wedge and the lateral colour were calibrated before it.  Both are
-    detector-frame displacements of the F5ND target exposures, so their possible change
-    is one offset per axis, width ``sd_mas``, common to all of its later orbits."""
+    ``sd_mas``: the filter's unmeasured colour term, common to all F5ND orbits.
+    ``late_sd_mas``: the wedge was calibrated before the 2009 realignment; its possible
+    change is common to all later ones.  Both are detector-frame displacements per axis."""
     from .fgs1r_select import REALIGNMENT_JYEAR
     from .science import target_normal_points
 
     jp, npts = field.joint, target_normal_points(field)
-    late = (npts.is_f5nd & (_jyear(npts.time_mjd_utc) >= REALIGNMENT_JYEAR)).astype(float)
-    if not late.any() or not np.any(sd_mas):
-        return field
-    cov = jp.cov + np.kron(np.outer(late, late), np.diag((np.asarray(sd_mas, float) * MAS) ** 2))
+    f5nd = npts.is_f5nd.astype(float)
+    late = f5nd * (_jyear(npts.time_mjd_utc) >= REALIGNMENT_JYEAR)
+    cov = jp.cov
+    for who, sd in ((f5nd, sd_mas), (late, late_sd_mas)):
+        cov = cov + np.kron(np.outer(who, who), np.diag((np.asarray(sd, float) * MAS) ** 2))
     return dataclasses.replace(field, joint=dataclasses.replace(jp, cov=cov))
 
 

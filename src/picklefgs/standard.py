@@ -19,11 +19,10 @@ import numpy as np
 from . import export, fgs1r_select, jointplates, science
 from .crossfilter import LATE_WEDGE_SD_MAS, WedgeModel
 from .crossmatch import admit_accelerating, catalog_epoch, crossmatch_exposure
-from .latcol import LATE_SLOPE_SD_MAS_PER_MAG, LatColModel
+from .latcol import StarTerms
 
 PRODUCTS = Path(__file__).resolve().parents[2] / "products"
 WEDGE = PRODUCTS / "fgs1r_crossfilter_wedge_v1.npz"
-LATCOL = PRODUCTS / "fgs1r_latcol.npz"
 ACCELERATION = PRODUCTS / "gaia_dr4_acceleration.fits"
 RUWE_MAX = 2.5
 OFFSET_PRIOR_MAS = 2.0
@@ -80,7 +79,7 @@ def one_target_filter_per_orbit(exposures) -> tuple[list, int]:
     return keep, len(exposures) - len(keep)
 
 
-def reduce_target(exposures, gaia: dict, truth: dict, *, rv_kms: float = 0.0, bp_rp: float = np.nan,
+def reduce_target(exposures, gaia: dict, truth: dict, *, rv_kms: float = 0.0, bp_rp: float = np.nan, g_mag: float = np.nan,
                   identities: dict | None = None, max_bad: int = 3, drop_refs=(), star_priors: dict | None = None,
                   target_jitter_mas: float | None = None, config: dict | None = None, model=None,
                   vetting=None) -> Reduction:
@@ -89,6 +88,7 @@ def reduce_target(exposures, gaia: dict, truth: dict, *, rv_kms: float = 0.0, bp
     ``truth``: the astrometric solution the offsets are written against (source_id, ra,
     dec, parallax, pmra, pmdec, epoch_jyear).  It is a numerical origin, not a prior.
     ``identities``: {TARGNAME: Gaia source_id} of the reference stars.
+    ``bp_rp``, ``g_mag``: the target's Gaia photometry, for the colour and brightness terms.
     ``max_bad``: most single exposures the mis-lock search may remove from one orbit;
     its cost grows steeply with the number of exposures per orbit.
     ``drop_refs``, ``star_priors``, ``target_jitter_mas``: decisions about one field,
@@ -118,12 +118,16 @@ def reduce_target(exposures, gaia: dict, truth: dict, *, rv_kms: float = 0.0, bp
         raise ValueError("no target exposure survived the reduction")
     f5nd = bool((field.filter[target] == science.ATTENUATOR_FILTER).any())
     wedge = WedgeModel.load(WEDGE) if f5nd else None
-    lateral = LatColModel.load(LATCOL) if f5nd and np.isfinite(bp_rp) else None
-    late = np.hypot(LATE_WEDGE_SD_MAS, LATE_SLOPE_SD_MAS_PER_MAG * (bp_rp - lateral.pivot_mag) if lateral else 0.0)
+    # an F5ND target keeps its unattenuated magnitude: the cross-filter wedge, measured on
+    # bright stars seen through both filters, already contains the filter's five magnitudes
+    mine = np.isin(field.role, ("target", "target_rej"))[:, None]
+    field = dataclasses.replace(field, photometry=np.where(mine, [[bp_rp, g_mag]], field.photometry))
+    terms = StarTerms.load(fgs1r_select.STAR_TERMS)
+    color_excess = float(terms.values(bp_rp, g_mag)[0, 0])
     field, joint, info = jointplates.solve_standard(
         field, wedge="model" if f5nd else "none", wedge_model=wedge, rv_kms=rv_kms, max_bad=max_bad, vetting=vetting,
         star_priors={int(s): v for s, v in (star_priors or {}).items()}, target_jitter_mas=target_jitter_mas,
-        late_f5nd_sd_mas=late)
+        f5nd_sd_mas=np.full(2, terms.sd_f5nd * abs(color_excess)), late_f5nd_sd_mas=LATE_WEDGE_SD_MAS)
     if len(drop_refs):
         info["excluded_refs"] = ",".join(map(str, drop_refs))
     if lost.any():
@@ -141,10 +145,7 @@ def reduce_target(exposures, gaia: dict, truth: dict, *, rv_kms: float = 0.0, bp
         cfg["wedge_file"] = "none (no F5ND epochs in this series)"
     else:
         cfg.update(wedge_file=WEDGE.name, wedge_sha256=fgs1r_select.sha256(WEDGE))
-    if lateral is not None:
-        cfg.update(latcol_file=LATCOL.name, latcol_sha256=fgs1r_select.sha256(LATCOL))
     truth = {"epoch_jyear": catalog_epoch(gaia), **truth, "rv_kms": rv_kms}
     product = export.build_epoch_astrometry(
-        field, wedge, truth, rv_kms=rv_kms, gaia=gaia, config={**cfg, **info, **(config or {})},
-        latcol_model=lateral, target_color=float(bp_rp) if lateral is not None else None)
+        field, wedge, truth, rv_kms=rv_kms, gaia=gaia, config={**cfg, **info, **(config or {})})
     return Reduction(product, field, joint, info)

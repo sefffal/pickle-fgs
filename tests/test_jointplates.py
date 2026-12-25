@@ -290,10 +290,10 @@ def test_late_filter_error_is_common_to_the_later_f5nd_orbits(clean, monkeypatch
     monkeypatch.setattr(fgs1r_select, "REALIGNMENT_JYEAR", float(np.median(t)))
     late = (npts.is_f5nd & (t >= np.median(t))).astype(float)
     assert 0 < late.sum() < late.size
-    out = jp.with_late_f5nd_error(solved, (0.4, 0.7))
+    out = jp.with_f5nd_error(solved, (0.0, 0.0), (0.4, 0.7))
     want = np.kron(np.outer(late, late), np.diag([0.16, 0.49]))
     np.testing.assert_allclose((out.joint.cov - j.cov) / sc.MAS**2, want, atol=1e-9)
-    assert jp.with_late_f5nd_error(solved, (0.0, 0.0)) is solved
+    assert jp.with_f5nd_error(solved, (0.0, 0.0), (0.0, 0.0)) is solved
 
 
 def test_target_static_adds_one_offset_per_roll_family(clean):
@@ -315,7 +315,7 @@ def _vetted(field, **pairs):
 
 def test_standard_recipe_handles_pairs_steady_or_hopping():
     """FGS can lock on either star of a pair Gaia resolves (W Sgr's 9879_65)."""
-    flat = dict(plate_shape=jp.PlateShape(np.zeros(3), np.full(3, 0.3)), wedge="fit")
+    flat = dict(plate_shape=jp.PlateShape(np.zeros(3), np.full(3, 0.3)), wedge="fit", star_terms=False)
     star = 100 + LEVER
     off = np.zeros((5, 2))
     off[LEVER] = (150.0, -90.0)
@@ -378,7 +378,7 @@ def test_star_mislocked_for_a_whole_roll_family_is_found():
 def test_standard_recipe_warns_about_references_nobody_looked_at():
     field, _, _ = _synth()
     with pytest.warns(UserWarning, match="without a fringe check"):
-        _, _, info = jp.solve_standard(field, vetting=dict(stars=[]), wedge="fit",
+        _, _, info = jp.solve_standard(field, vetting=dict(stars=[]), wedge="fit", star_terms=False,
                                        plate_shape=jp.PlateShape(np.zeros(3), np.full(3, 0.3)))
     assert len(info["unvetted_refs"].split(",")) == 5
 
@@ -407,3 +407,45 @@ def test_target_jitter_ignores_season_offsets():
     chi2, dof = jp.season_chi2(res, np.eye(2 * lab.size), lab)
     assert dof == 2 * lab.size - 16
     assert chi2 / dof == pytest.approx(1.0, abs=0.15)
+
+
+def test_star_terms_are_removed_from_every_star_and_priced():
+    """Displace each star by its colour and brightness: with the calibration the target lands
+    where it did, and the calibration's uncertainty is common to all its positions."""
+    from picklefgs.latcol import StarTerms
+
+    kw = dict(star_offset_prior_mas=1.0, plate_shape=jp.PlateShape(np.zeros(3), np.full(3, 0.3)))
+    field, _, _ = _synth()
+    ds = field.ds
+    ids = np.unique(ds.source_id)
+    phot = np.stack([np.linspace(-0.5, 2.5, ids.size), np.linspace(15.5, 9.0, ids.size)], 1)[np.searchsorted(ids, ds.source_id)]
+    terms = StarTerms(np.array([[2.0, -0.4], [0.5, 0.2]]), np.zeros((2, 2, 2)))
+    clean_xi = jp.solve_joint_plates(field, **kw)[1].xi
+    shift = terms.values(*phot.T) @ terms.coef.T * sc.MAS
+    ds.x += shift[:, 0]
+    ds.y += shift[:, 1]
+    field = dataclasses.replace(field, photometry=phot)
+    off = jp.solve_joint_plates(field, **kw)[1]
+    on = jp.solve_joint_plates(field, **kw, star_terms=terms)[1]
+    assert np.abs(off.xi - clean_xi).max() / sc.MAS > 1.0
+    assert np.abs(on.xi - clean_xi).max() / sc.MAS < 0.05
+
+    unsure = dataclasses.replace(terms, cov=np.array([np.diag([0.25, 0.0]), np.zeros((2, 2))]))
+    more = jp.solve_joint_plates(field, **kw, star_terms=unsure)[1].cov - on.cov
+    vals, vecs = np.linalg.eigh(more / sc.MAS**2)
+    assert vals[-1] > 0.01 and np.abs(vals[:-1]).max() < 1e-6 * vals[-1] + 1e-9  # one shared direction
+    assert np.abs(vecs[1::2, -1]).max() < 0.3 * np.abs(vecs[0::2, -1]).max()  # along x
+
+
+def test_a_star_without_photometry_counts_as_average():
+    from picklefgs.latcol import StarTerms
+
+    t = StarTerms(np.ones((2, 2)), np.zeros((2, 2, 2)))
+    v = t.values([np.nan, 1.9], [np.nan, 14.0])
+    np.testing.assert_allclose(v, [[0.0, 0.6], [1.0, 1.0]])
+
+
+def test_standard_recipe_needs_photometry():
+    field, _, _ = _synth()
+    with pytest.raises(ValueError, match="photometry"):
+        jp.solve_standard(field, vetting=_vetted(field), wedge="fit", plate_shape=jp.PlateShape(np.zeros(3), np.full(3, 0.3)))

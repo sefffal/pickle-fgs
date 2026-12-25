@@ -14,16 +14,16 @@
   2005.62,
   2008.865
  ],
- "pi_mas": 21.336770301109347,
- "sigma_mas": 2.5382633312587033,
+ "pi_mas": 21.140732497673394,
+ "sigma_mas": 2.5429003838000033,
  "parallax_measured": true,
- "chi2red": 0.712594591292419,
+ "chi2red": 0.7169371837903504,
  "gaia_plx": 23.575266229055572,
  "gaia_sig": 0.010457470081746578,
  "gaia_ruwe": NaN,
  "gaia_solution": "nss_multiple_orbits",
  "gaia_g": 5.773595809936523,
- "z_gaia": -0.8818931049012421,
+ "z_gaia": -0.9573765298690683,
  "pi_pub": 25.11,
  "sig_pub": 0.19,
  "bibcode": "2010AJ....139.1844B",
@@ -43,20 +43,20 @@
   "ref_x": 1.111,
   "ref_y": 1.403,
   "tgt_x": 1.371,
-  "tgt_y": 1.798,
+  "tgt_y": 1.799,
   "scale": 0.08,
   "plus": 0.126,
   "cross": 0.092,
   "curve": 0.801,
-  "static": 0.945,
+  "static": 0.947,
   "visit_x": 1.191,
-  "visit_y": 1.012
+  "visit_y": 1.011
  },
  "reference_offsets": {
   "3219846997953494656": {
    "offset_mas": [
-    -2.43,
-    0.42
+    -2.16,
+    0.49
    ],
    "sigma_mas": [
     1.19,
@@ -65,8 +65,8 @@
   },
   "3219848544141708800": {
    "offset_mas": [
-    0.46,
-    0.68
+    0.28,
+    0.57
    ],
    "sigma_mas": [
     1.21,
@@ -75,8 +75,8 @@
   },
   "3219850090329948288": {
    "offset_mas": [
-    1.17,
-    0.91
+    1.0,
+    0.95
    ],
    "sigma_mas": [
     1.07,
@@ -85,18 +85,18 @@
   },
   "3219850090329949568": {
    "offset_mas": [
-    0.72,
-    -0.81
+    0.99,
+    -0.75
    ],
    "sigma_mas": [
-    1.09,
+    1.1,
     1.34
    ]
   },
   "3219850159049419648": {
    "offset_mas": [
-    0.09,
-    -1.21
+    -0.12,
+    -1.26
    ],
    "sigma_mas": [
     1.09,
@@ -109,6 +109,8 @@
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
   "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "star_terms_file": "fgs1r_star_terms.json",
+  "star_terms_sha256": "e1125a977f87e8fce8d649e3bc4d7394320e1c46b1bc1763cb94b2b636cfe682",
   "target_jitter_mas": 0.0,
   "loose_refs": "none",
   "dropped_refs": "joint-solve mis-locks: 1 exposures"

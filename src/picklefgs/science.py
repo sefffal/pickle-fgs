@@ -1198,6 +1198,15 @@ class ScienceField:
     joint: object | None = None
     #: orbits left out by ``reduce_field(drop_thin_orbits=True)``
     thin_orbits: tuple = ()
+    #: Gaia (BP-RP, G) per dataset row [mag]; NaN for the target until the caller sets them
+    photometry: np.ndarray | None = None
+
+
+def _photometry(ds: FitDataset, gaia: dict) -> np.ndarray:
+    blank = np.full(len(gaia["source_id"]), np.nan)
+    v = np.stack([np.asarray(gaia.get(k, blank), float) for k in ("bp_rp", "phot_g_mean_mag")], 1)
+    row = {int(s): i for i, s in enumerate(gaia["source_id"])}
+    return np.array([v[row[int(s)]] if int(s) in row else (np.nan, np.nan) for s in ds.source_id])
 
 
 def _thin_orbits(ds: FitDataset, drift: int) -> list[str]:
@@ -1511,6 +1520,7 @@ def reduce_field(
         model=model,
         offset_xy=off,
         thin_orbits=tuple(thin),
+        photometry=_photometry(ds, gaia),
         n_clip=n_clip,
         star_offsets=offsets,
         color_pivot=color_pivot if color is not None else None,

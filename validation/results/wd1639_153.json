@@ -13,16 +13,16 @@
   2003.632,
   2009.656
  ],
- "pi_mas": 9.2182600019296,
- "sigma_mas": 1.2041768585097998,
+ "pi_mas": 8.43032502920474,
+ "sigma_mas": 1.1812463521343706,
  "parallax_measured": true,
- "chi2red": 101.35882773667427,
+ "chi2red": 102.36618434835025,
  "gaia_plx": 31.418511359578048,
  "gaia_sig": 0.22081628441810608,
  "gaia_ruwe": 8.954118728637695,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 15.633196830749512,
- "z_gaia": -18.133673740173172,
+ "z_gaia": -19.12958979062321,
  "pi_pub": null,
  "sig_pub": null,
  "bibcode": null,
@@ -55,57 +55,57 @@
  ],
  "rejected_orbits": [],
  "hyper": {
-  "ref_x": 0.71,
-  "ref_y": 0.995,
-  "tgt_x": 2.121,
-  "tgt_y": 1.825,
-  "scale": 0.355,
-  "plus": 0.335,
-  "cross": 2.942,
-  "curve": 1.759,
-  "static": 1.543,
-  "visit_x": 0.651,
-  "visit_y": 1.473
+  "ref_x": 0.709,
+  "ref_y": 0.994,
+  "tgt_x": 2.122,
+  "tgt_y": 1.826,
+  "scale": 0.369,
+  "plus": 0.351,
+  "cross": 2.958,
+  "curve": 1.762,
+  "static": 1.463,
+  "visit_x": 0.642,
+  "visit_y": 1.448
  },
  "reference_offsets": {
   "4462565204884819584": {
    "offset_mas": [
-    -1.18,
-    0.5
+    -1.2,
+    0.53
    ],
    "sigma_mas": [
-    1.26,
-    1.34
+    1.25,
+    1.33
    ]
   },
   "4462565372385630464": {
    "offset_mas": [
-    -0.3,
-    -0.54
+    -0.35,
+    -0.56
    ],
    "sigma_mas": [
     1.34,
-    1.6
+    1.59
    ]
   },
   "4462610868977131392": {
    "offset_mas": [
-    1.23,
-    -0.49
+    1.32,
+    -0.5
    ],
    "sigma_mas": [
-    1.67,
+    1.66,
     1.9
    ]
   },
   "4462612174647178368": {
    "offset_mas": [
-    0.25,
+    0.24,
     0.53
    ],
    "sigma_mas": [
-    1.28,
-    1.44
+    1.27,
+    1.42
    ]
   }
  },
@@ -114,6 +114,8 @@
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
   "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "star_terms_file": "fgs1r_star_terms.json",
+  "star_terms_sha256": "e1125a977f87e8fce8d649e3bc4d7394320e1c46b1bc1763cb94b2b636cfe682",
   "target_jitter_mas": 0.6,
   "loose_refs": "none",
   "dropped_refs": "joint-solve mis-locks: 3 exposures",

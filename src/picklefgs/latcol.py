@@ -1,5 +1,10 @@
 """Lateral-color calibration model (spec/05 (e)).
 
+:class:`StarTerms` is what the standard recipe uses: a colour and a brightness term applied to
+every star of a field, measured on the reference stars of all fields
+(scripts/measure_star_terms.py).  :class:`LatColModel` is the older measurement on the
+dedicated calibration field, used only for the target of the per-orbit plate solve:
+
 Refractive elements in the FGS train (corrector group, polarizing beam
 splitter, filter, Koesters prisms) impose a color-dependent wavefront tilt,
 i.e. a detector-frame position displacement proportional to the star's color
@@ -37,9 +42,34 @@ from pathlib import Path
 import numpy as np
 
 
-#: extra slope error after the 2009 realignment [mas/mag], per axis.  Two orbits of 2009.97
-#: give -0.1 +/- 0.5 in x, where the slope was 1.05 +/- 0.67: it may have vanished.
-LATE_SLOPE_SD_MAS_PER_MAG = 1.05
+@dataclass(frozen=True)
+class StarTerms:
+    """Where FGS measures a star depends slightly on its colour and brightness.
+
+    measured = true + coef[axis] @ (BP-RP - pivot, 10^(0.4 (G - 14))), ideal frame, mas.
+    Colour: the refractive elements bend red and blue light differently.  Brightness: the
+    detectors' background, unequal between the two tubes of an axis, shifts the balance point
+    by an amount inverse to the star's counts.  The zero point is arbitrary: only differences
+    within a field matter."""
+
+    coef: np.ndarray  # (2 axes, 2 terms)
+    cov: np.ndarray  # (2 axes, 2, 2), common to all stars and epochs
+    pivot_mag: float = 0.9
+    #: extra colour slope uncertainty for F5ND exposures: the filter's own is not measured
+    sd_f5nd: float = 0.0
+
+    @classmethod
+    def load(cls, path: str | Path) -> "StarTerms":
+        import json
+
+        d = json.loads(Path(path).read_text())
+        return cls(np.array(d["coef"]), np.array(d["cov"]), d["pivot_mag"], d["sd_f5nd_mas_per_mag"])
+
+    def values(self, bp_rp, g_mag) -> np.ndarray:
+        """(n, 2) colour minus pivot, and relative faintness; unknown counts as average."""
+        c = np.atleast_1d(np.asarray(bp_rp, float)) - self.pivot_mag
+        h = 10.0 ** (0.4 * (np.atleast_1d(np.asarray(g_mag, float)) - 14.0))
+        return np.stack([np.where(np.isfinite(c), c, 0.0), np.where(np.isfinite(h), h, 0.6)], 1)
 
 
 @dataclass

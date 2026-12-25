@@ -42,18 +42,22 @@ import reduce_field as rf  # noqa: E402
 from picklefgs import duplicity, fgs1r_select, science, standard  # noqa: E402
 from picklefgs import jointplates as jp  # noqa: E402
 from picklefgs.crossmatch import load_gaia_catalog  # noqa: E402
+from picklefgs.latcol import StarTerms  # noqa: E402
 
 OUT = REPO / "validation/held_out_stars.json"
 MIN_EXPOSURES, MAX_SIGMA_MAS, RUWE_MAX = 5, 30.0, 1.4
 
 
-def solve(field):
-    """The standard recipe without the target's own jitter, which needs a science target."""
+def solve(field, star_terms=False):
+    """The standard recipe without the target's own jitter, which needs a science target.
+    ``star_terms``: False for the default calibration, None for no correction."""
+    if star_terms is False:
+        star_terms = StarTerms.load(fgs1r_select.STAR_TERMS)
     vetting = json.loads(fgs1r_select.VETTING.read_text())
     loose, _ = duplicity.loose_priors(jp._System(field, 3.0).sid, vetting)
     return jp.solve_joint_plates(
         field, max_bad=3, star_priors=loose, plate_shape=jp.PlateShape.load(fgs1r_select.plate_shape_path()),
-        target_static=True, thorough=True)
+        target_static=True, thorough=True, star_terms=star_terms)
 
 
 def held_out(field, sid: int):

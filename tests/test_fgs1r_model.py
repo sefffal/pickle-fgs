@@ -113,3 +113,18 @@ def test_held_out_stars():
     """The stated position errors are right to 20% on stars solved as if they were the target."""
     s = json.loads((REPO / "validation/held_out_stars.json").read_text())["summary"]
     assert s["before 2009"]["n"] >= 90 and 0.8 < s["before 2009"]["error_scale"] < 1.2
+
+
+def test_star_terms_agree_on_both_sides_of_the_realignment():
+    import json
+
+    from picklefgs import fgs1r_select as fs
+    from picklefgs.latcol import StarTerms
+
+    d, t = json.loads(fs.STAR_TERMS.read_text()), StarTerms.load(fs.STAR_TERMS)
+    color, sd = t.coef[0, 0], t.cov[0, 0, 0] ** 0.5
+    assert color > 4 * sd and 0.4 < color < 1.3  # redder stars are measured at larger x
+    assert t.coef[0, 1] < -3 * t.cov[0, 1, 1] ** 0.5  # fainter ones at smaller x
+    a, b = (d["by_era"][k] for k in ("before 2009", "after 2009"))
+    z = (np.array(a["coef"]) - b["coef"]) / np.hypot(a["sigma"], b["sigma"])
+    assert np.abs(z).max() < 2.5

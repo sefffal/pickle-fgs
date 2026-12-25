@@ -13,16 +13,16 @@
   2007.516,
   2010.367
  ],
- "pi_mas": 63.32758572681217,
- "sigma_mas": 0.9067586461540323,
+ "pi_mas": 63.21800219416411,
+ "sigma_mas": 0.9003933758895413,
  "parallax_measured": true,
- "chi2red": 0.6001859258307093,
+ "chi2red": 0.6145916432495934,
  "gaia_plx": 64.12379071336699,
  "gaia_sig": 0.036548249423503876,
  "gaia_ruwe": 0.9359216094017029,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 4.966353416442871,
- "z_gaia": -0.8773657849212279,
+ "z_gaia": -1.0051642391780944,
  "pi_pub": 64.11,
  "sig_pub": 0.13,
  "bibcode": "2022AJ....163..295B",
@@ -32,39 +32,39 @@
    "exposure": "f9ym440bm",
    "star": "11210_25",
    "displacement_mas": [
-    -3.7,
-    1000.0
+    -4.0,
+    999.9
    ]
   },
   {
    "exposure": "f9ym440im",
    "star": "11210_25",
    "displacement_mas": [
-    -7.5,
-    963.5
+    -7.8,
+    963.4
    ]
   },
   {
    "exposure": "f9ym440qm",
    "star": "11210_25",
    "displacement_mas": [
-    -6.0,
-    1015.5
+    -6.3,
+    1015.4
    ]
   },
   {
    "exposure": "f9ym450bm",
    "star": "11210_25",
    "displacement_mas": [
-    -4.6,
-    1004.6
+    -4.9,
+    1004.5
    ]
   },
   {
    "exposure": "f9ym450im",
    "star": "11210_25",
    "displacement_mas": [
-    -6.0,
+    -6.3,
     1038.9
    ]
   },
@@ -72,7 +72,7 @@
    "exposure": "f9ym450qm",
    "star": "11210_25",
    "displacement_mas": [
-    -4.2,
+    -4.5,
     1026.5
    ]
   },
@@ -80,7 +80,7 @@
    "exposure": "fb1z410am",
    "star": "11788_25",
    "displacement_mas": [
-    -4.8,
+    -5.1,
     1128.2
    ]
   },
@@ -96,7 +96,7 @@
    "exposure": "fb1z410hm",
    "star": "11788_25",
    "displacement_mas": [
-    -6.6,
+    -6.9,
     1147.5
    ]
   },
@@ -104,7 +104,7 @@
    "exposure": "fb1z410pm",
    "star": "11788_25",
    "displacement_mas": [
-    -6.1,
+    -6.4,
     1144.1
    ]
   },
@@ -112,7 +112,7 @@
    "exposure": "fb1z430cm",
    "star": "11788_27",
    "displacement_mas": [
-    4.8,
+    4.9,
     8.8
    ]
   },
@@ -128,42 +128,42 @@
  "rejected_orbits": [],
  "hyper": {
   "ref_x": 1.056,
-  "ref_y": 1.453,
-  "tgt_x": 1.09,
-  "tgt_y": 1.421,
-  "scale": 0.427,
-  "plus": 0.963,
-  "cross": 0.813,
-  "curve": 0.501,
-  "static": 1.308,
-  "visit_x": 0.998,
-  "visit_y": 0.676
+  "ref_y": 1.454,
+  "tgt_x": 1.089,
+  "tgt_y": 1.422,
+  "scale": 0.438,
+  "plus": 0.947,
+  "cross": 0.82,
+  "curve": 0.5,
+  "static": 1.246,
+  "visit_x": 0.988,
+  "visit_y": 0.704
  },
  "reference_offsets": {
   "5945930154546000384": {
    "offset_mas": [
-    1.01,
-    -0.07
+    0.95,
+    0.01
    ],
    "sigma_mas": [
     1.45,
-    1.15
+    1.14
    ]
   },
   "5945941871216805120": {
    "offset_mas": [
-    0.04,
-    -0.33
+    -0.03,
+    -0.34
    ],
    "sigma_mas": [
-    1.22,
+    1.21,
     0.95
    ]
   },
   "5945942146094743040": {
    "offset_mas": [
-    -1.47,
-    -0.24
+    -1.42,
+    -0.26
    ],
    "sigma_mas": [
     0.97,
@@ -172,8 +172,8 @@
   },
   "5946024059712401024": {
    "offset_mas": [
-    0.17,
-    0.18
+    0.1,
+    0.24
    ],
    "sigma_mas": [
     0.99,
@@ -182,18 +182,18 @@
   },
   "5946035772071083520": {
    "offset_mas": [
-    -0.2,
-    0.24
+    -0.08,
+    0.14
    ],
    "sigma_mas": [
-    1.11,
-    0.96
+    1.1,
+    0.95
    ]
   },
   "5946035776383014400": {
    "offset_mas": [
-    1.21,
-    0.18
+    1.19,
+    0.21
    ],
    "sigma_mas": [
     0.99,
@@ -206,7 +206,9 @@
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
   "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
-  "target_jitter_mas": 1.139585824275855,
+  "star_terms_file": "fgs1r_star_terms.json",
+  "star_terms_sha256": "e1125a977f87e8fce8d649e3bc4d7394320e1c46b1bc1763cb94b2b636cfe682",
+  "target_jitter_mas": 1.137844182212575,
   "loose_refs": "none",
   "wide_refs": "5945930154546000384:4.0",
   "dropped_refs": "joint-solve mis-locks: 12 exposures"

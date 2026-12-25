@@ -13,16 +13,16 @@
   2003.74,
   2005.226
  ],
- "pi_mas": 1.7535473288960022,
- "sigma_mas": 1.6091609766019364,
+ "pi_mas": 1.460491949708517,
+ "sigma_mas": 1.5621288091010896,
  "parallax_measured": true,
- "chi2red": 0.6685387317371959,
+ "chi2red": 0.6746273019812855,
  "gaia_plx": 2.044218144432203,
  "gaia_sig": 0.024481650441884995,
  "gaia_ruwe": 0.980880856513977,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 5.4138360023498535,
- "z_gaia": -0.1806141124272956,
+ "z_gaia": -0.37362765461895425,
  "pi_pub": 2.4,
  "sig_pub": 0.19,
  "bibcode": "2007AJ....133.1810B",
@@ -39,23 +39,23 @@
  ],
  "rejected_orbits": [],
  "hyper": {
-  "ref_x": 1.118,
+  "ref_x": 1.119,
   "ref_y": 1.242,
   "tgt_x": 1.107,
-  "tgt_y": 1.357,
-  "scale": 1.779,
-  "plus": 0.68,
-  "cross": 1.161,
+  "tgt_y": 1.356,
+  "scale": 1.816,
+  "plus": 0.683,
+  "cross": 1.165,
   "curve": 0.907,
-  "static": 1.834,
-  "visit_x": 0.439,
-  "visit_y": 0.355
+  "static": 1.758,
+  "visit_x": 0.435,
+  "visit_y": 0.356
  },
  "reference_offsets": {
   "3435571660360954240": {
    "offset_mas": [
-    0.11,
-    0.57
+    0.13,
+    0.58
    ],
    "sigma_mas": [
     1.39,
@@ -65,41 +65,41 @@
   "3435571832159649152": {
    "offset_mas": [
     0.49,
-    -0.63
+    -0.61
    ],
    "sigma_mas": [
-    1.27,
-    1.26
+    1.26,
+    1.25
    ]
   },
   "3435571900879124224": {
    "offset_mas": [
-    -1.7,
-    -0.39
+    -1.76,
+    -0.43
    ],
    "sigma_mas": [
-    1.27,
-    1.25
+    1.25,
+    1.24
    ]
   },
   "3435572824295164032": {
    "offset_mas": [
-    1.02,
-    0.04
+    1.04,
+    0.05
    ],
    "sigma_mas": [
-    1.48,
+    1.47,
     1.73
    ]
   },
   "3435572931671277824": {
    "offset_mas": [
-    0.36,
-    1.64
+    0.42,
+    1.69
    ],
    "sigma_mas": [
-    1.85,
-    1.84
+    1.83,
+    1.82
    ]
   }
  },
@@ -108,7 +108,9 @@
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
   "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
-  "target_jitter_mas": 0.7045355807895248,
+  "star_terms_file": "fgs1r_star_terms.json",
+  "star_terms_sha256": "e1125a977f87e8fce8d649e3bc4d7394320e1c46b1bc1763cb94b2b636cfe682",
+  "target_jitter_mas": 0.7133182154939277,
   "loose_refs": "none",
   "wide_refs": "3435572931671277824:4.0",
   "dropped_refs": "joint-solve mis-locks: 1 exposures"

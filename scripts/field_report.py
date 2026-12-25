@@ -39,6 +39,7 @@ sys.path[:0] = [str(REPO / "src"), str(REPO / "scripts")]
 import reduce_field as rf  # noqa: E402
 from picklefgs import duplicity, fgs1r_select, jointplates, science  # noqa: E402
 from picklefgs.crossmatch import catalog_epoch, load_gaia_catalog  # noqa: E402
+from picklefgs.latcol import StarTerms  # noqa: E402
 
 VETTING = json.loads(fgs1r_select.VETTING.read_text())
 OUT = REPO / "validation/reports"
@@ -96,6 +97,7 @@ def solve_kw(ids, settings) -> dict:
     loose, _ = duplicity.loose_priors(ids, VETTING)
     loose.update({int(s): v for s, v in settings.get("star_priors", {}).items() if int(s) in ids})
     return dict(star_priors={s: v for s, v in loose.items() if s in ids}, target_static=True, thorough=True, max_bad=2,
+                star_terms=StarTerms.load(fgs1r_select.STAR_TERMS),
                 plate_shape=jointplates.PlateShape.load(fgs1r_select.plate_shape_path()))
 
 

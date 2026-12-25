@@ -850,6 +850,8 @@ def write_product(prod: EpochAstrometry, path) -> None:
         ("target_jitter_mas", "TGTJIT"),
         ("plate_shape_file", "PLSHFIL"),
         ("plate_shape_sha256", "PLSHSHA"),
+        ("star_terms_file", "STRMFIL"),
+        ("star_terms_sha256", "STRMSHA"),
         ("loose_refs", "LOOSEREF"),
         ("wide_refs", "WIDEREF"),
         ("set_refs", "SETREF"),

@@ -90,4 +90,7 @@ slope gets an extra error as large as itself.
   F583W. This repository has no FGS3 science target validated against Gaia.
 - **The cross-filter model** (`products/fgs1r_crossfilter_wedge_v1.npz`) compares each star with
   itself and does not use Gaia.
-- **The lateral-color term** (`products/fgs1r_latcol.npz`) is small and not significant on its own.
+- **Colour and brightness** (`products/fgs1r_star_terms.json`): FGS1r measures red stars at larger x than blue ones,
+  0.79 ± 0.14 mas per magnitude of BP−RP, and faint stars at slightly smaller x. Both were measured on the reference
+  stars of all science fields and are removed from every star. Leaving them out would bias the parallax of a target
+  one magnitude redder than its references by about −0.8 mas (`spec/05`).
