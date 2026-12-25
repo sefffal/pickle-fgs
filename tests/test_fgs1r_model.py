@@ -27,7 +27,7 @@ def test_support_and_modes():
     # trend and LTSTAB interpolation agree to ~an epoch scatter (rho 0.25, kappa 1.2 mdeg)
     assert np.all(np.abs(tr - it)[:, 0] < 0.6e-3) and np.all(np.abs(tr - it)[:, 1] < 2.5e-3)
     assert set(np.asarray(np.load(MODEL)["proposals"]).astype(str)) == {
-        "8469", "8897", "10010", "10386", "10756", "11018", "11842"}
+        "8469", "8832", "8897", "9602", "10010", "10386", "10756", "11018", "11842"}
 
 
 @pytest.mark.skipif(not MODEL.is_file(), reason="model not built")
@@ -49,3 +49,19 @@ def test_smooth_mode():
     assert np.allclose(d, [np.polyval(np.polyder(c), hi - t0) for c in coef])
     with pytest.raises(ValueError):
         dataclasses.replace(m, sse_mode="smooth", sse_offsets_deg=None)
+
+
+def test_plate_shape_belongs_to_the_model(monkeypatch, tmp_path):
+    """The linear terms are a gauge of the polynomial fit: never mix files."""
+    import json
+
+    from picklefgs import fgs1r_select as fs
+    from picklefgs import jointplates as jp
+
+    ps = jp.PlateShape.load(fs.plate_shape_path())
+    assert ps.sd.max() < 0.5 and 0.3 < ps.rate_per_yr[0] < 0.6  # the scale drift is physical
+    other = tmp_path / "shape.json"
+    other.write_text(json.dumps(dict(json.loads(fs.PLATE_SHAPE.read_text()), model_sha256="0")))
+    monkeypatch.setattr(fs, "PLATE_SHAPE", other)
+    with pytest.raises(ValueError, match="another model"):
+        fs.plate_shape_path()

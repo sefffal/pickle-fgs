@@ -297,7 +297,7 @@ def test_export_rejects_wrong_format(tmp_path):
         ex.read_product(path)
 
 
-PRODUCT = REPO / "products/ru_peg_fgs1r_epoch_astrometry.fits"
+PRODUCT = REPO / "products/epoch_astrometry/ru_peg_fgs1r.fits"
 
 
 @pytest.mark.skipif(not PRODUCT.is_file(), reason="example product absent")

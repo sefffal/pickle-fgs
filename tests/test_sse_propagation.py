@@ -59,7 +59,7 @@ class _Bumped(sc.FrozenModel):
 
 
 def _load_harness():
-    spec = importlib.util.spec_from_file_location("vf", REPO / "scripts/validate_field.py")
+    spec = importlib.util.spec_from_file_location("rf", REPO / "scripts/reduce_field.py")
     vf = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(vf)
     return vf
@@ -70,13 +70,12 @@ def test_sse_design_matches_rereduction():
     vf = _load_harness()
     cfg = vf.load_config()
     entry = next(e for e in cfg["entries"] if e["field"] == "ru_peg")
-    raw = vf.raw_dir(entry)
+    raw = vf.raw_dir(entry["field"])
     if not raw.is_dir():
         pytest.skip("RU Peg raw data not present")
     warnings.simplefilter("ignore")
     gaia = load_gaia_catalog(REPO / "products/gaia_dr4_ru_peg.fits")
-    exps = vf.census(entry["field"], raw)
-    exps, _ = vf.assign_roles(exps, entry, cfg)
+    exps, _ = vf.assign_roles(vf.census(entry["field"]), entry)
     model = dataclasses.replace(sc.FrozenModel.load(MODEL), sse_mode="gp")
     kw = dict(drift=1, ruwe_max=2.5, clip_nsigma=None, star_offset_prior_mas=2.0)
     f0 = sc.reduce_field(exps, gaia, model, **kw)
@@ -127,8 +126,8 @@ def test_sse_design_matches_rereduction():
 @pytest.mark.skipif(not MODEL.is_file(), reason="model not built")
 def test_gp_grid_marginalization():
     """Length-scale-marginalized posterior (sse_gp_grid pinned in the model file):
-    weights normalized; mixture sd >= the ML-point sd in the 2002.3-2003.9
-    LTSTAB gap (hyperparameter uncertainty only adds), and the production
+    weights normalized; averaging over the length scale adds > 10% to the kappa
+    uncertainty between calibration orbits, and the production
     loader (fgs1r_select) uses the mixture with propagation on."""
     from picklefgs import fgs1r_select as fs
 
@@ -137,10 +136,10 @@ def test_gp_grid_marginalization():
     assert np.allclose(m.sse_gp_grid[:, :, 0].sum(axis=1), 1.0)
     mix = dataclasses.replace(m, sse_mode="gp")
     pt = dataclasses.replace(m, sse_mode="gp", sse_gp_grid=None)
-    tq = np.array([2002.8, 2003.3])
+    tq = np.array([2002.8, 2003.3, 2004.8])
     s_mix = np.sqrt(np.diagonal(mix.ss_cov(tq), axis1=1, axis2=2))
     s_pt = np.sqrt(np.diagonal(pt.ss_cov(tq), axis1=1, axis2=2))
-    assert np.all(s_mix >= 0.99 * s_pt) and s_mix[1].max() > 1.1 * s_pt[1].max()
+    assert np.all(s_mix[1] > 1.1 * s_pt[1])
     import os
 
     old = {k: os.environ.get(k) for k in ("PICKLEFGS_SSE_MODE",

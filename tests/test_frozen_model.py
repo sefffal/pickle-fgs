@@ -108,7 +108,7 @@ def test_shipped_model_loads():
     assert m.sse_mode == "trend" and m.n_ofad_era == 1
     assert np.array_equal(m.coeffs, coeffs) and m.rnorm == rnorm
     assert np.array_equal(m.coeffs_at(2003.5), coeffs)
-    assert m.sse_support_jyear == pytest.approx((2000.976, 2008.693), abs=0.01)
+    assert m.sse_support_jyear == pytest.approx((2000.652, 2008.693), abs=0.01)
     assert m.sse_support_jyear == (float(np.min(ep)), float(np.max(ep)))
     # trend math straight from the .npz arrays, on a grid across the span
     t = np.linspace(*m.sse_valid_jyear, 25)

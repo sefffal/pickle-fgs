@@ -185,7 +185,7 @@ def frozen():
 def test_shipped_model_still_loads_and_exposes_its_support(frozen):
     """No .npz format change: the span comes from the stored epoch table."""
     lo, hi = frozen.sse_support_jyear
-    assert (lo, hi) == pytest.approx((2000.976, 2008.69), abs=0.02)
+    assert (lo, hi) == pytest.approx((2000.652, 2008.69), abs=0.02)
     vlo, vhi = frozen.sse_valid_jyear
     assert vlo == pytest.approx(lo - sc.SS_EXTRAPOLATION_MARGIN_YEAR)
     assert vhi == pytest.approx(hi + sc.SS_EXTRAPOLATION_MARGIN_YEAR)

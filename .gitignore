@@ -22,7 +22,7 @@ htmlcov/
 !products/fgs1r_*.npz
 !products/fgs3_model.npz
 !products/gaia_dr4_*.fits
-!products/*_epoch_astrometry.fits
+!products/epoch_astrometry/ru_peg_fgs1r.fits
 products/cache/
 
 # Raw telemetry
@@ -34,3 +34,4 @@ data/*
 
 # Validation variants (non-default star-selector modes)
 validation/results_*/
+validation/reports/
