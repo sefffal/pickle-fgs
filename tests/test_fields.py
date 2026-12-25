@@ -1,7 +1,6 @@
 """The field registry (scripts/fields.py, fields/)."""
 
 import collections
-import json
 import sys
 from pathlib import Path
 
@@ -63,7 +62,24 @@ def test_target_under_a_reference_name_is_not_a_reference(reg):
     assert "NSV-14656" in names["gamma_cep"]
 
 
-def test_validation_stars_keep_their_gaia_source(reg):
-    known = json.loads((REPO / "validation/fields.json").read_text())["entries"]
-    ours = {t["source_id"] for t in reg["targets"]}
-    assert {e["gaia_source_id"] for e in known} <= ours
+def test_known_gaia_sources(reg):
+    ours = {t["slug"]: t["source_id"] for t in reg["targets"]}
+    assert ours["hd140283"] == 6268770373590148224  # moves 1.2 arcsec a year
+    assert ours["zeta_gem"] == 3366754155291545344
+    assert ours["p3179"] == 66471220274934272
+
+
+def test_pointing_errors_recover_offset_scale_and_rotation():
+    from types import SimpleNamespace as Rec
+
+    rng = np.random.default_rng(1)
+    rec = []
+    for orbit, shift in (("f00001", (4.0, -2.0)), ("f00002", (-1.0, 3.0))):
+        for x, y in rng.uniform(-400, 400, (12, 2)):
+            dx, dy = shift[0] + 0.003 * x - 0.002 * y, shift[1] + 0.002 * x + 0.003 * y
+            rec.append(Rec(median=Rec(rootname=orbit + "01m", x_arcsec=x, y_arcsec=y), dx_arcsec=dx, dy_arcsec=dy,
+                           matched_sep=0.1))
+    rec[3].dx_arcsec += 40.0  # one star matched to a neighbour
+    d = np.array([[r.dx_arcsec, r.dy_arcsec] for r in rec])
+    miss = np.hypot(*(fr.pointing_errors(rec) - d).T)
+    assert np.delete(miss, 3).max() < 0.2 and miss[3] > 35

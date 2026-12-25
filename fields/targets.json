@@ -959,7 +959,7 @@
       "brightness": false,
       "simbad_gaia_id": false
      },
-     "note": "double white dwarf; Gaia lists both components; also scanned in transfer mode"
+     "note": "double white dwarf; Gaia DR4 lists both components, 0.5-1\" apart, neither with a clean single-star solution; also scanned in transfer mode"
     },
     {
      "slug": "g107_69",
@@ -1813,7 +1813,7 @@
      "pi_pub_mas": 3.21,
      "sigma_pub_mas": 0.59,
      "bibcode": "2020PASP..132e4201V",
-     "note": "eclipsing binary; commanded position is 6.5\" from the star, so check which star was locked; the published FGS parallax (3.2 mas) is half of Gaia's (6.2 mas)"
+     "note": "eclipsing binary; commanded position is 6.5\" from the star, which is the only one brighter than G 18.5 within 15\"; the published FGS parallax (3.2 mas) is half of Gaia's (6.2 mas)"
     }
    ]
   },
@@ -3300,13 +3300,13 @@
      "rv_kms": 5.81,
      "rv_source": "Gaia DR4",
      "reference_solution": {
-      "ra": 57.98703614112,
-      "dec": 23.90173362557,
-      "parallax": 7.5654,
-      "pmra": 20.569,
-      "pmdec": -45.9344,
+      "ra": 57.98703633228109,
+      "dec": 23.901733616283412,
+      "parallax": 7.52805,
+      "pmra": 20.97197,
+      "pmdec": -45.95927,
       "epoch_jyear": 2017.5,
-      "source": "Gaia DR3, propagated to J2017.5"
+      "source": "Gaia DR4 acceleration solution"
      },
      "targnames": [
       "H3179",
@@ -3320,7 +3320,7 @@
      "pi_pub_mas": 7.45,
      "sigma_pub_mas": 0.16,
      "bibcode": "2005AJ....129.1616S",
-     "note": "no parallax in Gaia DR4 (DR3: 7.57 mas)"
+     "note": "Gaia DR4 gives an acceleration solution, so gaia_source has no parallax"
     },
     {
      "slug": "p3063",
@@ -3756,7 +3756,7 @@
      "pi_pub_mas": 3.77,
      "sigma_pub_mas": 0.13,
      "bibcode": "2011AJ....142..187B",
-     "note": "commanded position 4-6\" from the star"
+     "note": "commanded position 4-6\" from the star, by far the brightest within 15\""
     }
    ]
   },
@@ -4553,7 +4553,7 @@
      "pi_pub_mas": 24.11,
      "sigma_pub_mas": 0.3,
      "bibcode": "2011AJ....141..172M",
-     "note": "no parallax in Gaia DR4"
+     "note": "binary; Gaia DR4 gives an orbit without a parallax"
     },
     {
      "slug": "va627",
@@ -5146,13 +5146,13 @@
      "rv_kms": -168.74,
      "rv_source": "Gaia DR4",
      "reference_solution": {
-      "ra": 293.12285145826,
-      "dec": 56.38807506643,
-      "parallax": 1.5864,
-      "pmra": 85.0593,
-      "pmdec": -24.2258,
+      "ra": 293.12285144381684,
+      "dec": 56.388075188210394,
+      "parallax": 1.55214,
+      "pmra": 85.14962,
+      "pmdec": -24.07659,
       "epoch_jyear": 2017.5,
-      "source": "Gaia DR3, propagated to J2017.5"
+      "source": "Gaia DR4 acceleration solution"
      },
      "targnames": [
       "XZ-CYG"
@@ -5165,7 +5165,7 @@
      "pi_pub_mas": 1.67,
      "sigma_pub_mas": 0.17,
      "bibcode": "2011AJ....142..187B",
-     "note": "no parallax in Gaia DR4"
+     "note": "Gaia DR4 gives an acceleration solution, so gaia_source has no parallax"
     }
    ]
   },

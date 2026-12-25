@@ -438,7 +438,10 @@ def identify_references(refs: list, cat: dict) -> list[dict]:
 
 
 def summarize_field(job) -> tuple[str, dict, dict]:
-    """What a reduction has to work with, from the telemetry on disk."""
+    """What a reduction has to work with, from the telemetry on disk.
+
+    ``orbits_not_usable``: in the archive, but not on disk or never in fine lock (the header
+    keyword ACQRESLT is then not Y)."""
     import warnings
 
     from picklefgs import science as sc
@@ -451,7 +454,8 @@ def summarize_field(job) -> tuple[str, dict, dict]:
             if e.median.rootname.lower() in want and e.median.fgs == 1]
     own = {n for t in targets for n in t["targnames"]}
     refs = [e for e in exps if e.targname not in own and e.filter == "F583W"]
-    table = identify_references(refs, load_gaia_catalog(catalog(f["slug"])))
+    cat = load_gaia_catalog(catalog(f["slug"]))
+    table = identify_references(refs, cat)
     source = {r["name"]: r["source_id"] for r in table if r["usable"]}
     good, orbits = collections.defaultdict(set), collections.defaultdict(lambda: collections.defaultdict(list))
     for e in refs:
@@ -468,8 +472,12 @@ def summarize_field(job) -> tuple[str, dict, dict]:
         order = sorted(mine, key=lambda o: mine[o][0].median.time.jyear)
         jy = [float(mine[o][0].median.time.jyear) for o in order]
         roll = [float(mine[o][0].median.roll_v3_deg) for o in order]
+        row = np.flatnonzero(cat["source_id"] == t["source_id"])
+        asked = {r["obs_id"][:6] for r in position_exposures(f["slug"]) if r["target_name"] in t["targnames"]}
         out[t["slug"]] = dict(
-            n_orbits=len(order), n_orbits_after_realignment=sum(y > REALIGNED_JYEAR for y in jy),
+            gaia_solution=str(cat["astrometry_origin"][row[0]]).strip() if row.size else "not in the catalog",
+            gaia_parallax=bool(row.size and np.isfinite(cat["parallax"][row[0]])),
+            orbits_not_usable=sorted(asked - set(order)), n_orbits=len(order), n_orbits_after_realignment=sum(y > REALIGNED_JYEAR for y in jy),
             n_roll_families=len(set(roll_families(roll).tolist())) if order else 0,
             usable_reference_stars=len({s for o in order for s in good[o]}),
             median_references_per_orbit=float(np.median([len(good[o]) for o in order])) if order else 0.0,
