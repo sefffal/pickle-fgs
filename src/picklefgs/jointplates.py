@@ -619,6 +619,7 @@ def implausible_widths(jp: JointPlates) -> str:
 
 def solve_standard(field, *, wedge: str = "model", wedge_model=None, rv_kms: float = 0.0,
                    max_bad: int = 4, vetting=None, plate_shape: PlateShape | None = None,
+                   star_priors: dict | None = None, target_jitter_mas: float | None = None,
                    late_f5nd_sd_mas=(0.0, 0.0)):
     """The default FGS1r reduction: ``(field', JointPlates, info)``.
 
@@ -628,8 +629,11 @@ def solve_standard(field, *, wedge: str = "model", wedge_model=None, rv_kms: flo
     target's own detector-frame error, then :func:`with_target_jitter`.  ``field``:
     reduced *without* wrong-lock gates or clipping, close pairs kept
     (:func:`picklefgs.science.reduce_field`).  ``wedge``, ``wedge_model``, ``rv_kms``:
-    for the 5-parameter fit that measures the jitter.  ``late_f5nd_sd_mas``: see
-    :func:`with_late_f5nd_error`.  ``info``: provenance for product headers."""
+    for the 5-parameter fit that measures the jitter.  ``star_priors``: overrides for
+    single references, as in :func:`solve_joint_plates`.  ``target_jitter_mas``: use this
+    value instead of measuring it, for a binary whose own motion within a season would
+    be taken for jitter.  ``late_f5nd_sd_mas``: see :func:`with_late_f5nd_error`.
+    ``info``: provenance for product headers."""
     from . import duplicity, fgs1r_select
     from .science import fit_target_astrometry
 
@@ -647,16 +651,23 @@ def solve_standard(field, *, wedge: str = "model", wedge_model=None, rv_kms: flo
             if np.isfinite(w) and s in ids and int(s) not in loose}
     if unvetted:
         warnings.warn(f"references without a fringe check (scripts/vet_references.py): {unvetted}", stacklevel=2)
-    out, jp = solve_joint_plates(field, max_bad=max_bad, star_priors={**wide, **loose}, plate_shape=plate_shape,
+    out, jp = solve_joint_plates(field, max_bad=max_bad, star_priors={**wide, **loose, **(star_priors or {})}, plate_shape=plate_shape,
                                  target_static=True, thorough=True)
     if implausible_widths(jp):
         info["suspect"] = implausible_widths(jp)
         warnings.warn(f"a reference star does not repeat ({info['suspect']}): do not use this solve before "
                       "finding out which", stacklevel=2)
     out = with_late_f5nd_error(out, late_f5nd_sd_mas)
-    out = with_target_jitter(out, fit_target_astrometry(
-        out, wedge=wedge, wedge_model=wedge_model, rv_kms=rv_kms).res_mas)
+    if target_jitter_mas is None:
+        out = with_target_jitter(out, fit_target_astrometry(
+            out, wedge=wedge, wedge_model=wedge_model, rv_kms=rv_kms).res_mas)
+    else:
+        info["target_jitter_from"] = "fixed"
+        cov = out.joint.cov + (target_jitter_mas * MAS) ** 2 * np.eye(len(out.joint.cov))
+        out = dataclasses.replace(out, joint=dataclasses.replace(out.joint, cov=cov, target_jitter_mas=target_jitter_mas))
     info.update(target_jitter_mas=out.joint.target_jitter_mas, loose_refs=",".join(map(str, loose)) or "none")
+    if star_priors:
+        info["set_refs"] = ",".join(map(str, star_priors))
     if wide:
         info["wide_refs"] = ",".join(f"{s}:{w:.1f}" for s, w in wide.items())
     if unvetted:

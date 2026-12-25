@@ -9,6 +9,7 @@ which catalogue row belong to the target.
 from __future__ import annotations
 
 import collections
+import dataclasses
 import warnings
 from dataclasses import dataclass
 from pathlib import Path
@@ -66,20 +67,42 @@ def admit_needed_references(exposures, gaia: dict) -> tuple[dict, list[int]]:
     return admit_accelerating(gaia, table, add, epoch), add
 
 
+def one_target_filter_per_orbit(exposures) -> tuple[list, int]:
+    """Drop target exposures in an orbit's rarer filter: F5ND and F583W see different
+    offsets, so they cannot share a normal point.  Returns (exposures, number dropped)."""
+    count = collections.defaultdict(collections.Counter)
+    for e in exposures:
+        if e.role == "target":
+            count[e.median.rootname[:6].lower()][e.filter] += 1
+    main = {o: c.most_common(1)[0][0] for o, c in count.items()}
+    keep = [e for e in exposures if e.role != "target" or e.filter == main[e.median.rootname[:6].lower()]]
+    return keep, len(exposures) - len(keep)
+
+
 def reduce_target(exposures, gaia: dict, truth: dict, *, rv_kms: float = 0.0, bp_rp: float = np.nan,
-                  max_bad: int = 3, config: dict | None = None, model=None, vetting=None) -> Reduction:
+                  max_bad: int = 3, drop_refs=(), star_priors: dict | None = None,
+                  target_jitter_mas: float | None = None, config: dict | None = None, model=None,
+                  vetting=None) -> Reduction:
     """Reduce the exposures whose role is ``target`` against those with role ``ref``.
 
     ``truth``: the astrometric solution the offsets are written against (source_id, ra,
     dec, parallax, pmra, pmdec, epoch_jyear).  It is a numerical origin, not a prior.
     ``max_bad``: most single exposures the mis-lock search may remove from one orbit;
-    its cost grows steeply with the number of exposures per orbit."""
+    its cost grows steeply with the number of exposures per orbit.
+    ``drop_refs``, ``star_priors``, ``target_jitter_mas``: decisions about one field,
+    taken after looking at it (:func:`picklefgs.jointplates.solve_standard`)."""
     model = model or fgs1r_select.load()
+    exposures, n_mixed = one_target_filter_per_orbit(exposures)
     gaia, accelerating = admit_needed_references(exposures, gaia)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         field = science.reduce_field(exposures, gaia, model, drift=1, ruwe_max=RUWE_MAX, clip_nsigma=None,
                                      star_offset_prior_mas=OFFSET_PRIOR_MAS, keep_pairs=True)
+    if len(drop_refs):
+        gone = np.isin(field.ds.source_id, [int(s) for s in drop_refs]) & (field.role == "ref")
+        if not gone.any():
+            raise ValueError(f"drop_refs: none of {list(drop_refs)} is a reference of this field")
+        field = dataclasses.replace(field, ds=dataclasses.replace(field.ds, use=field.ds.use & ~gone))
     target = field.role == "target"
     if not target.any():
         raise ValueError("no target exposure survived the reduction")
@@ -89,7 +112,12 @@ def reduce_target(exposures, gaia: dict, truth: dict, *, rv_kms: float = 0.0, bp
     late = np.hypot(LATE_WEDGE_SD_MAS, LATE_SLOPE_SD_MAS_PER_MAG * (bp_rp - lateral.pivot_mag) if lateral else 0.0)
     field, joint, info = jointplates.solve_standard(
         field, wedge="model" if f5nd else "none", wedge_model=wedge, rv_kms=rv_kms, max_bad=max_bad, vetting=vetting,
+        star_priors={int(s): v for s, v in (star_priors or {}).items()}, target_jitter_mas=target_jitter_mas,
         late_f5nd_sd_mas=late)
+    if len(drop_refs):
+        info["excluded_refs"] = ",".join(map(str, drop_refs))
+    if n_mixed:
+        info["mixed_filter_dropped"] = n_mixed
     if accelerating:
         info["accelerating_refs"] = ",".join(map(str, accelerating))
     path = fgs1r_select.path()

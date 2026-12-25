@@ -10,7 +10,6 @@ import pytest
 
 from picklefgs import fgs1r_select as fs
 from picklefgs import jointplates as jp
-from picklefgs import science as sc
 from picklefgs import sse_gp
 
 REPO = Path(__file__).resolve().parents[1]
