@@ -13,16 +13,16 @@
   2005.85,
   2007.195
  ],
- "pi_mas": 57.75936811546551,
- "sigma_mas": 1.2900044127758237,
+ "pi_mas": 58.23708499190775,
+ "sigma_mas": 1.3048815286326954,
  "parallax_measured": true,
- "chi2red": 1.1282218549014322,
+ "chi2red": 1.1169757772911582,
  "gaia_plx": 55.819335038809925,
  "gaia_sig": 0.01067619863897562,
  "gaia_ruwe": NaN,
  "gaia_solution": "nss_two_body_orbit",
  "gaia_g": 6.416729927062988,
- "z_gaia": 1.5038449642436769,
+ "z_gaia": 1.8527881505025108,
  "pi_pub": 54.77,
  "sig_pub": 0.22,
  "bibcode": "2023AJ....166...27B",
@@ -38,14 +38,14 @@
   "plus": 0.221,
   "cross": 0.309,
   "curve": 0.784,
-  "static": 0.374,
+  "static": 0.377,
   "visit_x": 0.701,
   "visit_y": 0.178
  },
  "reference_offsets": {
   "1385293361469012736": {
    "offset_mas": [
-    -0.14,
+    -0.12,
     0.96
    ],
    "sigma_mas": [
@@ -55,8 +55,8 @@
   },
   "1385293739426146816": {
    "offset_mas": [
-    0.17,
-    -0.69
+    0.12,
+    -0.68
    ],
    "sigma_mas": [
     1.03,
@@ -75,8 +75,8 @@
   },
   "1385300130337495040": {
    "offset_mas": [
-    0.24,
-    0.85
+    0.31,
+    0.86
    ],
    "sigma_mas": [
     1.3,
@@ -85,8 +85,8 @@
   },
   "1385305937133270784": {
    "offset_mas": [
-    -0.9,
-    -0.42
+    -0.93,
+    -0.46
    ],
    "sigma_mas": [
     0.91,
@@ -95,8 +95,8 @@
   },
   "1385305971493011456": {
    "offset_mas": [
-    1.63,
-    -1.63
+    1.65,
+    -1.54
    ],
    "sigma_mas": [
     0.96,
@@ -105,8 +105,8 @@
   },
   "1385306418169608320": {
    "offset_mas": [
-    -2.47,
-    0.23
+    -2.53,
+    0.12
    ],
    "sigma_mas": [
     1.14,
@@ -115,8 +115,8 @@
   },
   "1385307311522806656": {
    "offset_mas": [
-    1.6,
-    0.22
+    1.63,
+    0.27
    ],
    "sigma_mas": [
     1.47,
@@ -130,8 +130,8 @@
   "plate_shape_file": "fgs1r_plate_shape.json",
   "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "e1125a977f87e8fce8d649e3bc4d7394320e1c46b1bc1763cb94b2b636cfe682",
-  "target_jitter_mas": 1.2011050782166421,
+  "star_terms_sha256": "35b95af2e65fff26a68709bf39d68be545842f6cf8a56a307a02608585dca4e8",
+  "target_jitter_mas": 1.2068491041463858,
   "loose_refs": "none"
  }
 }

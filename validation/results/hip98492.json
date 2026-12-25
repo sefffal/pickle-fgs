@@ -13,16 +13,16 @@
   2009.313,
   2011.816
  ],
- "pi_mas": 3.694065392931331,
- "sigma_mas": 1.4511672799215216,
+ "pi_mas": 3.7294788008081667,
+ "sigma_mas": 1.447191687464682,
  "parallax_measured": true,
- "chi2red": 0.9130488271418986,
+ "chi2red": 0.9135772244923878,
  "gaia_plx": 2.668864510806259,
  "gaia_sig": 0.007318766787648201,
  "gaia_ruwe": 0.9913496971130371,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 11.39104175567627,
- "z_gaia": 0.70645738661033,
+ "z_gaia": 0.7328681726076596,
  "pi_pub": 3.487,
  "sig_pub": 0.144,
  "bibcode": "2017ApJ...835..152C",
@@ -42,13 +42,13 @@
   "ref_x": 1.25,
   "ref_y": 1.634,
   "tgt_x": 1.036,
-  "tgt_y": 1.723,
+  "tgt_y": 1.724,
   "scale": 1.075,
   "plus": 0.753,
   "cross": 1.051,
   "curve": 0.791,
-  "static": 1.841,
-  "visit_x": 1.857,
+  "static": 1.832,
+  "visit_x": 1.856,
   "visit_y": 0.525
  },
  "reference_offsets": {
@@ -58,7 +58,7 @@
     -0.97
    ],
    "sigma_mas": [
-    1.39,
+    1.38,
     1.31
    ]
   },
@@ -75,7 +75,7 @@
   "4299976877136059392": {
    "offset_mas": [
     -0.1,
-    0.83
+    0.84
    ],
    "sigma_mas": [
     1.55,
@@ -95,7 +95,7 @@
   "4299977564329962624": {
    "offset_mas": [
     1.22,
-    -0.18
+    -0.17
    ],
    "sigma_mas": [
     1.5,
@@ -104,8 +104,8 @@
   },
   "4299980175670078720": {
    "offset_mas": [
-    -0.68,
-    1.02
+    -0.69,
+    1.03
    ],
    "sigma_mas": [
     1.56,
@@ -125,7 +125,7 @@
   "4299983306710720256": {
    "offset_mas": [
     0.83,
-    -0.21
+    -0.22
    ],
    "sigma_mas": [
     1.48,
@@ -139,7 +139,7 @@
   "plate_shape_file": "fgs1r_plate_shape.json",
   "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "e1125a977f87e8fce8d649e3bc4d7394320e1c46b1bc1763cb94b2b636cfe682",
+  "star_terms_sha256": "35b95af2e65fff26a68709bf39d68be545842f6cf8a56a307a02608585dca4e8",
   "target_jitter_mas": 0.0,
   "loose_refs": "none",
   "wide_refs": "4299976812720199680:4.0",

@@ -6,7 +6,7 @@ data/cross_filter/raw): proposal 10012 visit 02, the UPGREN69 alternation
 epochs (8946/8995 + the LATCOL-series visits 2000.9-2007.4), the LATCOL-REF10
 annual series, HD233877 and HD31975(-REF/-XFILTER) -- then fits the low-order
 field model w(x, y) and freezes it (with provenance and an intrinsic
-per-sample scatter floor) into products/fgs1r_crossfilter_wedge_v1.npz.
+per-sample scatter floor) into products/fgs1r_crossfilter_wedge.npz.
 
 Selection for the frozen fit:
 * near-solar-color stars only -- LATCOL-A/LATCOL-B are the deliberate
@@ -18,34 +18,31 @@ Selection for the frozen fit:
   mode, so the stability adjudication rests on the 8 in-span fiducial epochs
   (2000.89-2005.82, chi2 = 8.2/7 about a constant -- no trend).
 
+The calibration stars have G 8-9.6: through the attenuator they are as faint as G 13-15, where
+the brightness term of picklefgs.latcol.StarTerms is a few tenths of a mas.  It is taken out of
+every sample, so that the model is the filter's displacement alone and serves targets of any
+brightness.  Run scripts/measure_star_terms.py first.
+
 Usage:
     python scripts/build_crossfilter_wedge.py [raw_dir] [out_npz]
 """
 
+import dataclasses
 import sys
 from pathlib import Path
 
 import numpy as np
-from astropy.table import Table
 
-from picklefgs.crossfilter import fit_wedge_model, measure_wedge_blocks
+from picklefgs import fgs1r_select
+from picklefgs.crossfilter import F5ND_MAG, fit_wedge_model, measure_wedge_blocks
+from picklefgs.latcol import StarTerms
 from picklefgs.science import census_field
 
-WITNESS_TABLE = Path("products/f5nd_witness_candidates.fits")
-
-
-def _colors() -> dict:
-    """target name -> Gaia BP-RP from the committed witness census (may be nan)."""
-    if not WITNESS_TABLE.exists():
-        return {}
-    t = Table.read(WITNESS_TABLE)
-    return {
-        str(n): float(c) if c is not None and not getattr(c, "mask", False) else np.nan
-        for n, c in zip(t["target_name"], t["gaia_bp_rp"], strict=True)
-    }
-
-RAW = Path(sys.argv[1] if len(sys.argv) > 1 else "data/cross_filter/raw/mastDownload/HST")
-OUT = Path(sys.argv[2] if len(sys.argv) > 2 else "products/fgs1r_crossfilter_wedge_v1.npz")
+#: Gaia DR4 (G, BP-RP) of the calibration stars, by TARGNAME
+GAIA = {
+    "UPGREN69": (9.482, 0.643), "LATCOL-REF10": (9.111, 0.204), "HD233877": (9.183, 1.418), "SAO185689": (8.930, 1.873),
+    "M185": (8.091, 1.562), "XFILTER-1": (8.803, 0.179), "XFILTER-2": (8.595, 0.044),
+    "HD31975-XFILTER": (9.554, 0.526), "HD31975-REF": (9.554, 0.526)}
 
 #: spectral-color extremes (lateral-color program) -- never in the wedge fit
 COLOR_EXTREMES = {"LATCOL-A", "LATCOL-B"}
@@ -68,9 +65,19 @@ def _print(samples, title, colors=None):
               f"{s.sx_mas:5.2f} {s.sy_mas:5.2f} {c:6.2f}")
 
 
+def without_brightness(s):
+    """The sample less the shift that comes from the star being fainter through F5ND."""
+    g, c = GAIA[s.targname]
+    terms = StarTerms.load(fgs1r_select.STAR_TERMS)
+    d = terms.coef @ (terms.values(c, g + F5ND_MAG) - terms.values(c, g))[0]
+    return dataclasses.replace(s, wx_mas=s.wx_mas - d[0], wy_mas=s.wy_mas - d[1])
+
+
 def main() -> None:
-    exposures = census_field(RAW, target_names=set())
-    print(f"{len(exposures)} usable POSITION exposures under {RAW}")
+    raw = Path(sys.argv[1] if len(sys.argv) > 1 else "data/cross_filter/raw/mastDownload/HST")
+    out = Path(sys.argv[2] if len(sys.argv) > 2 else "products/fgs1r_crossfilter_wedge.npz")
+    exposures = census_field(raw, target_names=set())
+    print(f"{len(exposures)} usable POSITION exposures under {raw}")
     samples = measure_wedge_blocks(exposures, drift_deg=1)
 
     color = [s for s in samples if s.targname in COLOR_EXTREMES]
@@ -79,7 +86,8 @@ def main() -> None:
     fit_set = [s for s in samples if s.targname not in COLOR_EXTREMES
                and s.t_mjd_utc <= T_MAX_MJD]
 
-    colors = _colors()
+    colors = {n: c for n, (_, c) in GAIA.items()}
+    fit_set = [without_brightness(s) for s in fit_set]
     _print(fit_set, f"wedge-model fit set ({len(fit_set)} samples)", colors)
     if late:
         _print(late, f"post-era (excluded from freeze, {len(late)})", colors)
@@ -102,8 +110,8 @@ def main() -> None:
         print(f"  at ({x:7.1f}, {y:6.1f}) [{tag}]: "
               f"wx = {mu[0]:5.2f} +- {sig[0]:.2f}, wy = {mu[1]:5.2f} +- {sig[1]:.2f}")
 
-    model.save(OUT)
-    print(f"\nfrozen -> {OUT}")
+    model.save(out)
+    print(f"\nfrozen -> {out}")
 
 
 if __name__ == "__main__":

@@ -13,16 +13,16 @@
   2001.889,
   2006.888
  ],
- "pi_mas": 20.95506414688256,
- "sigma_mas": 1000.0,
- "parallax_measured": false,
- "chi2red": 2.645744484689025,
+ "pi_mas": -48.81377795152051,
+ "sigma_mas": 96.54480190418768,
+ "parallax_measured": true,
+ "chi2red": 2.6110855957861623,
  "gaia_plx": 20.95506414688256,
  "gaia_sig": 0.010249781422317028,
  "gaia_ruwe": 1.0215133428573608,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 9.242033004760742,
- "z_gaia": 0.0,
+ "z_gaia": -0.722657671144762,
  "pi_pub": null,
  "sig_pub": null,
  "bibcode": null,
@@ -34,19 +34,19 @@
   "ref_y": 1.614,
   "tgt_x": 0.743,
   "tgt_y": 1.561,
-  "scale": 1.071,
-  "plus": 0.422,
+  "scale": 1.073,
+  "plus": 0.421,
   "cross": 2.253,
   "curve": 0.825,
-  "static": 1.761,
+  "static": 1.759,
   "visit_x": 0.592,
-  "visit_y": 0.467
+  "visit_y": 0.468
  },
  "reference_offsets": {
   "43790803653414784": {
    "offset_mas": [
     0.12,
-    0.65
+    0.67
    ],
    "sigma_mas": [
     1.96,
@@ -55,8 +55,8 @@
   },
   "43790906732626816": {
    "offset_mas": [
-    -5.24,
-    2.22
+    -5.23,
+    2.31
    ],
    "sigma_mas": [
     2.49,
@@ -65,8 +65,8 @@
   },
   "43800252581449728": {
    "offset_mas": [
-    -0.76,
-    3.82
+    -0.89,
+    3.81
    ],
    "sigma_mas": [
     2.16,
@@ -75,18 +75,18 @@
   },
   "43801042855421824": {
    "offset_mas": [
-    7.31,
+    7.32,
     3.38
    ],
    "sigma_mas": [
     2.66,
-    2.77
+    2.76
    ]
   },
   "43801867489143936": {
    "offset_mas": [
-    -0.02,
-    -1.02
+    -0.01,
+    -1.04
    ],
    "sigma_mas": [
     1.96,
@@ -100,7 +100,7 @@
   "plate_shape_file": "fgs1r_plate_shape.json",
   "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "e1125a977f87e8fce8d649e3bc4d7394320e1c46b1bc1763cb94b2b636cfe682",
+  "star_terms_sha256": "35b95af2e65fff26a68709bf39d68be545842f6cf8a56a307a02608585dca4e8",
   "target_jitter_mas": 0.0,
   "loose_refs": "none",
   "wide_refs": "43800252581449728:8.4,43790906732626816:10.1,43801042855421824:14.2",

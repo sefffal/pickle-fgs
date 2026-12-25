@@ -42,6 +42,9 @@ from .science import MAS, FieldExposure
 #: -0.30 +/- 0.36 and -0.68 +/- 0.33: priced, not applied.  x is what matters, because
 #: the parallax of a target seen at two opposite rolls follows it one to one.
 LATE_WEDGE_SD_MAS = (0.4, 0.7)
+#: what the F5ND attenuator takes away, from the counts of nine stars seen through both
+#: filters (5.0 for red ones, 5.3 for blue)
+F5ND_MAG = 5.2
 
 
 @dataclass

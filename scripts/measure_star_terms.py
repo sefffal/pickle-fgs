@@ -106,7 +106,7 @@ def main() -> None:
     old = json.loads((REPO / "products/latcol.json").read_text())  # scripts/build_lateral_color.py
     fgs1r_select.STAR_TERMS.write_text(json.dumps(dict(
         coef=b.tolist(), cov=c.tolist(), pivot_mag=StarTerms.pivot_mag, sd_f5nd_mas_per_mag=old["sigma_f5nd_mas_per_mag"],
-        terms=["Gaia BP-RP minus pivot [mag]", "10^(0.4 (G - 14))"], axes=["x", "y"],
+        terms=["Gaia BP-RP minus pivot [mag]", "10^(0.4 (min(G, 15) - 14))"], axes=["x", "y"],
         convention="measured = true + coef @ terms, ideal frame, mas", by_era=out), indent=1) + "\n")
 
 

@@ -199,6 +199,10 @@ def propagate_astrometry(
     See spec/04 §4.
     """
     plx, pmra, pmdec, rv = _sanitize(parallax_mas, pmra_mas_yr, pmdec_mas_yr, rv_km_s)
+    # a negative parallax is a legitimate noisy measurement of a small one: the path is that
+    # of a distant star, and the parallax itself passes through unchanged
+    given = np.asarray(parallax_mas, dtype=np.float64)
+    negative = np.isfinite(given) & (given <= 0.0)
     pos, vel = _astro_to_cart(ra_deg, dec_deg, plx, pmra, pmdec, rv)
     dt = np.asarray(epoch_to, dtype=np.float64) - np.asarray(epoch_from, dtype=np.float64)
     pos = pos + vel * dt[..., None]
@@ -206,7 +210,7 @@ def propagate_astrometry(
     return {
         "ra_deg": ra1,
         "dec_deg": dec1,
-        "parallax_mas": plx1,
+        "parallax_mas": np.where(negative, parallax_mas, plx1),
         "pmra_mas_yr": pmra1,
         "pmdec_mas_yr": pmdec1,
         "rv_km_s": rv1,
@@ -375,9 +379,9 @@ def topocentric_direction(u_bary, parallax_mas, obs_pos_au):
     """
     u_bary = np.asarray(u_bary, dtype=np.float64)
     plx = np.asarray(parallax_mas, dtype=np.float64)
-    plx = np.where(np.isfinite(plx) & (plx > 0.0), plx, _PLX_FLOOR_MAS)
-    d_au = (1000.0 / plx) * PC_AU
-    vec = u_bary * d_au[..., None] - np.asarray(obs_pos_au, dtype=np.float64)
+    # in units of the star's distance: also right for a zero or negative (measured) parallax
+    per_au = np.where(np.isfinite(plx), plx, 0.0) / 1000.0 / PC_AU
+    vec = u_bary - per_au[..., None] * np.asarray(obs_pos_au, dtype=np.float64)
     return vec / np.linalg.norm(vec, axis=-1, keepdims=True)
 
 

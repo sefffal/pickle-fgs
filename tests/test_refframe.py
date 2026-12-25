@@ -389,3 +389,16 @@ def test_tangent_plane_covariance_position_block():
     cov5[1, 0] = 0.8
     cov2 = rf.tangent_plane_covariance(cov5, 92.2, 24.3, 1.15, obs, 92.2, 24.3)
     assert np.allclose(cov2, cov5[:2, :2], rtol=2e-3, atol=2e-3)
+
+
+def test_negative_parallax_is_kept_and_still_has_an_ellipse():
+    """A small parallax measured negative must neither vanish nor blow up the propagation."""
+    out = rf.propagate_astrometry(100.0, 10.0, -1.6, 5.0, -3.0, 20.0, 2017.5, 2003.0)
+    ref = rf.propagate_astrometry(100.0, 10.0, 0.01, 5.0, -3.0, 20.0, 2017.5, 2003.0)
+    assert float(np.ravel(out["parallax_mas"])[0]) == -1.6
+    assert float(np.ravel(out["ra_deg"])[0]) == pytest.approx(float(np.ravel(ref["ra_deg"])[0]), abs=1e-9)
+    assert float(np.ravel(out["pmra_mas_yr"])[0]) == pytest.approx(5.0, abs=1e-3)
+    u, obs = rf.unit_vectors(100.0, 10.0), np.array([0.6, -0.7, -0.3])
+    d = [rf.topocentric_direction(u, p, obs) - u for p in (-1.6, 1.6, np.nan)]
+    np.testing.assert_allclose(d[0], -d[1], atol=1e-15)
+    assert np.abs(d[1]).max() > 1e-9 and np.abs(d[2]).max() < 1e-15

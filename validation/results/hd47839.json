@@ -14,16 +14,16 @@
   2000.77,
   2011.182
  ],
- "pi_mas": 0.11058088458917112,
- "sigma_mas": 1.3558303651145542,
+ "pi_mas": 0.5257434977471493,
+ "sigma_mas": 1.368876182381109,
  "parallax_measured": true,
- "chi2red": 1.2447359156472608,
+ "chi2red": 1.2517010920878877,
  "gaia_plx": -1.6282153517918723,
  "gaia_sig": 0.4073028266429901,
  "gaia_ruwe": 4.411365509033203,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 4.586959362030029,
- "z_gaia": 1.2282343601996617,
+ "z_gaia": 1.5081772342921946,
  "pi_pub": null,
  "sig_pub": null,
  "bibcode": null,
@@ -63,10 +63,10 @@
   "tgt_x": 1.037,
   "tgt_y": 6.363,
   "scale": 0.201,
-  "plus": 0.342,
-  "cross": 0.614,
+  "plus": 0.341,
+  "cross": 0.613,
   "curve": 1.464,
-  "static": 1.647,
+  "static": 1.649,
   "visit_x": 1.457,
   "visit_y": 2.117
  },
@@ -97,13 +97,13 @@
     -2.52
    ],
    "sigma_mas": [
-    1.29,
+    1.3,
     1.51
    ]
   },
   "3326740109656733440": {
    "offset_mas": [
-    0.57,
+    0.58,
     0.95
    ],
    "sigma_mas": [
@@ -114,7 +114,7 @@
   "3326740693772293248": {
    "offset_mas": [
     -1.59,
-    8.6
+    8.59
    ],
    "sigma_mas": [
     1.24,
@@ -133,7 +133,7 @@
   },
   "3326741071729412992": {
    "offset_mas": [
-    0.19,
+    0.2,
     -0.55
    ],
    "sigma_mas": [
@@ -153,7 +153,7 @@
   },
   "3326741277887838080": {
    "offset_mas": [
-    0.87,
+    0.86,
     -1.42
    ],
    "sigma_mas": [
@@ -163,7 +163,7 @@
   },
   "3326905272623980288": {
    "offset_mas": [
-    0.15,
+    0.16,
     -0.2
    ],
    "sigma_mas": [
@@ -178,7 +178,7 @@
   "plate_shape_file": "fgs1r_plate_shape.json",
   "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "e1125a977f87e8fce8d649e3bc4d7394320e1c46b1bc1763cb94b2b636cfe682",
+  "star_terms_sha256": "35b95af2e65fff26a68709bf39d68be545842f6cf8a56a307a02608585dca4e8",
   "target_jitter_mas": 0.0,
   "loose_refs": "3326740006577519360",
   "wide_refs": "3326740693772293248:4.0",

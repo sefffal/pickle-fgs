@@ -14,16 +14,16 @@
   2001.29,
   2005.839
  ],
- "pi_mas": 189.62716856515513,
- "sigma_mas": 1.3002893526291357,
+ "pi_mas": 189.62933956393536,
+ "sigma_mas": 1.302975932301563,
  "parallax_measured": true,
- "chi2red": 831.2150727686592,
+ "chi2red": 830.7101517927161,
  "gaia_plx": 210.18378223474406,
  "gaia_sig": 2.286406993865967,
  "gaia_ruwe": 66.66278076171875,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 11.545588493347168,
- "z_gaia": -7.815350265857721,
+ "z_gaia": -7.8105779880377675,
  "pi_pub": 219.9,
  "sig_pub": 0.5,
  "bibcode": "2016AJ....152..141B",
@@ -31,23 +31,23 @@
  "mislocks": [],
  "rejected_orbits": [],
  "hyper": {
-  "ref_x": 1.198,
-  "ref_y": 1.142,
+  "ref_x": 1.199,
+  "ref_y": 1.141,
   "tgt_x": 0.838,
-  "tgt_y": 1.051,
+  "tgt_y": 1.05,
   "scale": 0.414,
   "plus": 0.182,
-  "cross": 0.86,
-  "curve": 2.09,
-  "static": 1.144,
+  "cross": 0.862,
+  "curve": 2.089,
+  "static": 1.146,
   "visit_x": 0.309,
-  "visit_y": 0.312
+  "visit_y": 0.311
  },
  "reference_offsets": {
   "2079073928612828416": {
    "offset_mas": [
     -0.19,
-    0.78
+    0.77
    ],
    "sigma_mas": [
     1.04,
@@ -66,8 +66,8 @@
   },
   "2079074718886730112": {
    "offset_mas": [
-    1.37,
-    0.71
+    1.38,
+    0.72
    ],
    "sigma_mas": [
     1.37,
@@ -76,7 +76,7 @@
   },
   "2079085645283866112": {
    "offset_mas": [
-    -2.12,
+    -2.11,
     -1.17
    ],
    "sigma_mas": [
@@ -86,7 +86,7 @@
   },
   "2079085847137823872": {
    "offset_mas": [
-    1.24,
+    1.25,
     0.27
    ],
    "sigma_mas": [
@@ -96,8 +96,8 @@
   },
   "2079086091960493952": {
    "offset_mas": [
-    -0.34,
-    0.93
+    -0.36,
+    0.94
    ],
    "sigma_mas": [
     1.2,
@@ -121,7 +121,7 @@
   "plate_shape_file": "fgs1r_plate_shape.json",
   "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "e1125a977f87e8fce8d649e3bc4d7394320e1c46b1bc1763cb94b2b636cfe682",
+  "star_terms_sha256": "35b95af2e65fff26a68709bf39d68be545842f6cf8a56a307a02608585dca4e8",
   "target_jitter_mas": 0.6,
   "loose_refs": "none",
   "thin_orbits": "fb9r98"

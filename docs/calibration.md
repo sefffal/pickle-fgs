@@ -88,9 +88,10 @@ slope gets an extra error as large as itself.
   that carry most of the data miss by about 7 mas in x.
 - **FGS3** has no cross-filter calibration, so it can only be used on series taken entirely in
   F583W. This repository has no FGS3 science target validated against Gaia.
-- **The cross-filter model** (`products/fgs1r_crossfilter_wedge_v1.npz`) compares each star with
+- **The cross-filter model** (`products/fgs1r_crossfilter_wedge.npz`) compares each star with
   itself and does not use Gaia.
 - **Colour and brightness** (`products/fgs1r_star_terms.json`): FGS1r measures red stars at larger x than blue ones,
-  0.79 ± 0.14 mas per magnitude of BP−RP, and faint stars at slightly smaller x. Both were measured on the reference
+  0.78 ± 0.14 mas per magnitude of BP−RP, and faint stars at slightly smaller x (−0.29 ± 0.06 mas at G 14). Both were measured on the reference
   stars of all science fields and are removed from every star. Leaving them out would bias the parallax of a target
-  one magnitude redder than its references by about −0.8 mas (`spec/05`).
+  one magnitude redder than its references by about −0.8 mas, and that of a bright star seen through F5ND by about
+  −0.6 mas (`spec/05`).

@@ -17,12 +17,12 @@ from pathlib import Path
 import numpy as np
 
 from . import export, fgs1r_select, jointplates, science
-from .crossfilter import LATE_WEDGE_SD_MAS, WedgeModel
+from .crossfilter import F5ND_MAG, LATE_WEDGE_SD_MAS, WedgeModel
 from .crossmatch import admit_accelerating, catalog_epoch, crossmatch_exposure
 from .latcol import StarTerms
 
 PRODUCTS = Path(__file__).resolve().parents[2] / "products"
-WEDGE = PRODUCTS / "fgs1r_crossfilter_wedge_v1.npz"
+WEDGE = PRODUCTS / "fgs1r_crossfilter_wedge.npz"
 ACCELERATION = PRODUCTS / "gaia_dr4_acceleration.fits"
 RUWE_MAX = 2.5
 OFFSET_PRIOR_MAS = 2.0
@@ -118,10 +118,11 @@ def reduce_target(exposures, gaia: dict, truth: dict, *, rv_kms: float = 0.0, bp
         raise ValueError("no target exposure survived the reduction")
     f5nd = bool((field.filter[target] == science.ATTENUATOR_FILTER).any())
     wedge = WedgeModel.load(WEDGE) if f5nd else None
-    # an F5ND target keeps its unattenuated magnitude: the cross-filter wedge, measured on
-    # bright stars seen through both filters, already contains the filter's five magnitudes
+    # the target's brightness as the detectors see it: through F5ND if it was used
     mine = np.isin(field.role, ("target", "target_rej"))[:, None]
-    field = dataclasses.replace(field, photometry=np.where(mine, [[bp_rp, g_mag]], field.photometry))
+    seen = g_mag + F5ND_MAG * (field.filter == science.ATTENUATOR_FILTER)
+    field = dataclasses.replace(field, photometry=np.where(
+        mine, np.stack([np.full(seen.size, bp_rp), seen], 1), field.photometry))
     terms = StarTerms.load(fgs1r_select.STAR_TERMS)
     color_excess = float(terms.values(bp_rp, g_mag)[0, 0])
     field, joint, info = jointplates.solve_standard(

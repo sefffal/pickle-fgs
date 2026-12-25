@@ -42,15 +42,20 @@ from pathlib import Path
 import numpy as np
 
 
+#: the brightness term stops growing here: the ln L of all reference exposures peaks at a limit of
+#: G 15 (48.0, against 43.3 at G 14 and 44.0 without a limit)
+FAINTEST_G = 15.0
+
+
 @dataclass(frozen=True)
 class StarTerms:
     """Where FGS measures a star depends slightly on its colour and brightness.
 
-    measured = true + coef[axis] @ (BP-RP - pivot, 10^(0.4 (G - 14))), ideal frame, mas.
+    measured = true + coef[axis] @ (BP-RP - pivot, 10^(0.4 (min(G, 15) - 14))), ideal frame, mas.
     Colour: the refractive elements bend red and blue light differently.  Brightness: the
     detectors' background, unequal between the two tubes of an axis, shifts the balance point
-    by an amount inverse to the star's counts.  The zero point is arbitrary: only differences
-    within a field matter."""
+    by an amount inverse to the star's counts.  Beyond G 15 the reference stars show no further
+    growth.  The zero point is arbitrary: only differences within a field matter."""
 
     coef: np.ndarray  # (2 axes, 2 terms)
     cov: np.ndarray  # (2 axes, 2, 2), common to all stars and epochs
@@ -68,7 +73,7 @@ class StarTerms:
     def values(self, bp_rp, g_mag) -> np.ndarray:
         """(n, 2) colour minus pivot, and relative faintness; unknown counts as average."""
         c = np.atleast_1d(np.asarray(bp_rp, float)) - self.pivot_mag
-        h = 10.0 ** (0.4 * (np.atleast_1d(np.asarray(g_mag, float)) - 14.0))
+        h = 10.0 ** (0.4 * (np.minimum(np.atleast_1d(np.asarray(g_mag, float)), FAINTEST_G) - 14.0))
         return np.stack([np.where(np.isfinite(c), c, 0.0), np.where(np.isfinite(h), h, 0.6)], 1)
 
 

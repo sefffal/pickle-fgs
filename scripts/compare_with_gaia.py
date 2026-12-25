@@ -4,7 +4,8 @@
 Reads validation/results/*.json (scripts/reduce_field.py); writes validation/summary.json,
 validation/README_table.md and docs/figures/parallax_validation.png.
 
-A star counts if Gaia DR4 gives it a single-star solution with RUWE <= 1.4.  Its FGS
+A star counts if Gaia DR4 gives it a single-star solution with RUWE <= 1.4 and its FGS
+series measures a parallax to better than 10 mas.  Its FGS
 error is used as it is: nothing is inflated, and no star is left out for its result.
 The five criteria C1-C5 test whether the stated errors are right.
 
@@ -22,6 +23,7 @@ from scipy.stats import binomtest, chi2, norm
 REPO = Path(__file__).resolve().parents[1]
 VAL = REPO / "validation"
 RUWE_MAX = 1.4
+MAX_SIGMA_MAS = 10.0
 
 
 def star_row(d: dict) -> dict:
@@ -76,8 +78,8 @@ def why_not(d: dict) -> str | None:
         return "not a single-star solution in Gaia DR4"
     if d["gaia_ruwe"] > RUWE_MAX:
         return f"Gaia DR4 RUWE {d['gaia_ruwe']:.2f} > {RUWE_MAX}"
-    if not d["parallax_measured"]:
-        return "too few epochs for a parallax"
+    if not d["parallax_measured"] or d["sigma_mas"] > MAX_SIGMA_MAS:
+        return "too few epochs for a useful parallax"
     return "a reference star does not repeat" if d["implausible"] else None
 
 

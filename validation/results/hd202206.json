@@ -13,16 +13,16 @@
   2007.505,
   2010.415
  ],
- "pi_mas": 22.115329083822076,
- "sigma_mas": 1.225728187296599,
+ "pi_mas": 22.126551745142173,
+ "sigma_mas": 1.224202564477406,
  "parallax_measured": true,
- "chi2red": 0.8328083026191966,
+ "chi2red": 0.8356109278062828,
  "gaia_plx": 21.85595082321039,
  "gaia_sig": 0.017018254846334457,
  "gaia_ruwe": NaN,
  "gaia_solution": "nss_multiple_orbits",
  "gaia_g": 7.938023090362549,
- "z_gaia": 0.21159117217852427,
+ "z_gaia": 0.2210212480506484,
  "pi_pub": 21.96,
  "sig_pub": 0.12,
  "bibcode": "2017AJ....153..258B",
@@ -32,7 +32,7 @@
    "exposure": "f9ym0405m",
    "star": "11210_10",
    "displacement_mas": [
-    -3.9,
+    -4.0,
     60.7
    ]
   }
@@ -41,23 +41,23 @@
   "fb1z15"
  ],
  "hyper": {
-  "ref_x": 1.901,
+  "ref_x": 1.9,
   "ref_y": 2.14,
   "tgt_x": 0.855,
   "tgt_y": 1.578,
-  "scale": 1.471,
-  "plus": 0.733,
-  "cross": 1.208,
+  "scale": 1.469,
+  "plus": 0.73,
+  "cross": 1.203,
   "curve": 0.473,
-  "static": 1.409,
-  "visit_x": 1.19,
-  "visit_y": 0.447
+  "static": 1.41,
+  "visit_x": 1.192,
+  "visit_y": 0.451
  },
  "reference_offsets": {
   "6832154943337292416": {
    "offset_mas": [
-    0.01,
-    -0.25
+    0.1,
+    -0.27
    ],
    "sigma_mas": [
     1.24,
@@ -66,8 +66,8 @@
   },
   "6832154977697160960": {
    "offset_mas": [
-    -0.24,
-    -1.58
+    -0.27,
+    -1.52
    ],
    "sigma_mas": [
     1.44,
@@ -76,7 +76,7 @@
   },
   "6832155905409978112": {
    "offset_mas": [
-    0.42,
+    0.41,
     0.88
    ],
    "sigma_mas": [
@@ -86,8 +86,8 @@
   },
   "6832156180287889152": {
    "offset_mas": [
-    0.08,
-    -0.02
+    0.02,
+    -0.05
    ],
    "sigma_mas": [
     1.27,
@@ -96,8 +96,8 @@
   },
   "6832156695683953152": {
    "offset_mas": [
-    -0.27,
-    0.98
+    -0.25,
+    0.96
    ],
    "sigma_mas": [
     1.17,
@@ -111,8 +111,8 @@
   "plate_shape_file": "fgs1r_plate_shape.json",
   "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "e1125a977f87e8fce8d649e3bc4d7394320e1c46b1bc1763cb94b2b636cfe682",
-  "target_jitter_mas": 1.9504528740071692,
+  "star_terms_sha256": "35b95af2e65fff26a68709bf39d68be545842f6cf8a56a307a02608585dca4e8",
+  "target_jitter_mas": 1.9500964284088695,
   "loose_refs": "none",
   "dropped_refs": "joint-solve mis-locks: 1 exposures",
   "target_orbits_rejected": "fb1z15",

@@ -299,26 +299,27 @@ lookup.
 `picklefgs.latcol.StarTerms`): a colour and a brightness term, removed from every star of a field, target and
 references alike:
 
-    measured = true + a (BP−RP − 0.9) + b 10^(0.4 (G − 14))      per axis, ideal frame
+    measured = true + a (BP−RP − 0.9) + b 10^(0.4 (min(G, 15) − 14))      per axis, ideal frame
 
 They are measured on the reference stars of all science fields: each field is solved with the four coefficients
 free, and the information of the fields is added. Errors come from resampling whole fields.
 
 | 15,647 reference exposures | a_x [mas/mag] | b_x [mas at G 14] | a_y | b_y |
 |---|---|---|---|---|
-| before January 2009 | +0.77 ± 0.15 | −0.148 ± 0.037 | +0.24 ± 0.12 | +0.070 ± 0.044 |
-| after | +0.82 ± 0.23 | −0.134 ± 0.082 | +0.28 ± 0.13 | +0.237 ± 0.091 |
-| **all (adopted)** | **+0.79 ± 0.14** | **−0.144 ± 0.035** | **+0.25 ± 0.09** | **+0.115 ± 0.044** |
+| before January 2009 | +0.77 ± 0.16 | −0.27 ± 0.07 | +0.24 ± 0.13 | +0.09 ± 0.07 |
+| after | +0.80 ± 0.24 | −0.37 ± 0.11 | +0.26 ± 0.14 | +0.28 ± 0.14 |
+| **all (adopted)** | **+0.78 ± 0.14** | **−0.29 ± 0.06** | **+0.25 ± 0.09** | **+0.13 ± 0.07** |
 
 - *Independent check.* Parallax responds to a shift of the target in x almost one to one (−1.0 mas/mas), because HST's roll
-  follows the season. No target entered the measurement, yet the parallaxes of 65 single stars move closer to Gaia DR4:
-  scatter of z 1.06 → 0.90, rms difference 1.50 → 1.25 mas.
+  follows the season. No target entered the measurement, yet the parallaxes of the clean single stars move closer to Gaia
+  DR4: scatter of z 1.06 → 0.88, and the mean z of the F5ND and F583W targets goes from −0.41 and +0.28 to −0.02 and 0.00.
 - *The colour term does not depend on field position*: slopes with x, y, x² and y² are all zero within 1.3 σ.
 - *Form of the brightness term.* The background counts of the two tubes of an axis differ, which shifts the balance point
-  in inverse proportion to the star's counts. A term linear in G describes the data almost as well (Δ ln L = 1); the two differ
-  by up to 0.5 mas for targets brighter than G 9.
-- *F5ND targets* keep their unattenuated magnitude: the cross-filter wedge was measured on bright stars through both
-  filters and already contains the filter's five magnitudes.
+  in inverse proportion to the star's counts. The reference exposures want this growth to stop near G 15: ln L gains 48.0
+  with the limit there, 46.0 at 14.5, 43.3 at G 14, 44.0 without a limit, and 43.2 for a term linear in G. Why it stops is not known.
+- *F5ND targets* enter with their magnitude behind the filter, G + 5.2. The stars that calibrate the cross-filter wedge
+  have G 8–9.6, so behind the filter they are as faint as G 13–15 and carry a brightness shift of −0.2 to −0.6 mas in x that
+  a G 4 target does not have. It is removed from the wedge samples before the wedge model is fitted.
 - The uncertainties are shared by all epochs of a target and are part of its covariance.
 
 **The dedicated calibration field** (`scripts/build_lateral_color.py`, frozen in `products/fgs1r_latcol.npz`): on the
@@ -371,7 +372,7 @@ and F5ND on one star.
 pos(t) = drift polynomial(t) + w·[F5ND], fitted to de-aberrated FineLock medians. No plate,
 catalog or prior enters, so the result does not depend on Gaia.
 
-**Frozen model** (`scripts/build_crossfilter_wedge.py` → `products/fgs1r_crossfilter_wedge_v1.npz`;
+**Frozen model** (`scripts/build_crossfilter_wedge.py` → `products/fgs1r_crossfilter_wedge.npz`;
 24 samples, 7 stars, 4 fields):
 
     wx(x) =  7.496 − 2.04e-3 x  mas   (scatter floor 0.60)

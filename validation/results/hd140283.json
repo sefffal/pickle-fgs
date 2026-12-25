@@ -13,16 +13,16 @@
   2003.605,
   2006.169
  ],
- "pi_mas": 16.126932979940214,
- "sigma_mas": 1.1489085563334187,
+ "pi_mas": 16.60301004355089,
+ "sigma_mas": 1.1457809894995132,
  "parallax_measured": true,
- "chi2red": 1.199789100803162,
+ "chi2red": 1.2657848198960768,
  "gaia_plx": 16.2221708188914,
  "gaia_sig": 0.010963364504277706,
  "gaia_ruwe": 1.0237470865249634,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 7.05171537399292,
- "z_gaia": -0.0828904116450295,
+ "z_gaia": 0.33236874706596403,
  "pi_pub": 17.18,
  "sig_pub": 0.26,
  "bibcode": "2014ApJ...792..110V",
@@ -31,42 +31,42 @@
  "rejected_orbits": [],
  "hyper": {
   "ref_x": 1.325,
-  "ref_y": 1.682,
+  "ref_y": 1.684,
   "tgt_x": 0.98,
   "tgt_y": 1.992,
   "scale": 0.125,
-  "plus": 0.363,
+  "plus": 0.365,
   "cross": 0.161,
   "curve": 0.461,
-  "static": 0.822,
-  "visit_x": 1.152,
-  "visit_y": 0.238
+  "static": 0.779,
+  "visit_x": 1.141,
+  "visit_y": 0.24
  },
  "reference_offsets": {
   "6268758553839959552": {
    "offset_mas": [
-    -0.68,
-    -0.06
+    -0.67,
+    -0.07
    ],
    "sigma_mas": [
     1.27,
-    1.44
+    1.43
    ]
   },
   "6268758588199699456": {
    "offset_mas": [
-    -0.12,
-    -0.03
+    -0.15,
+    -0.02
    ],
    "sigma_mas": [
-    1.24,
+    1.23,
     1.45
    ]
   },
   "6268770751547269248": {
    "offset_mas": [
-    0.32,
-    1.55
+    0.31,
+    1.56
    ],
    "sigma_mas": [
     1.25,
@@ -75,8 +75,8 @@
   },
   "6268770820261918464": {
    "offset_mas": [
-    0.48,
-    -1.46
+    0.51,
+    -1.47
    ],
    "sigma_mas": [
     1.26,
@@ -90,8 +90,8 @@
   "plate_shape_file": "fgs1r_plate_shape.json",
   "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "e1125a977f87e8fce8d649e3bc4d7394320e1c46b1bc1763cb94b2b636cfe682",
-  "target_jitter_mas": 0.34917960214443156,
+  "star_terms_sha256": "35b95af2e65fff26a68709bf39d68be545842f6cf8a56a307a02608585dca4e8",
+  "target_jitter_mas": 0.3531587720499374,
   "loose_refs": "none"
  }
 }

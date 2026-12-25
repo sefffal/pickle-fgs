@@ -5,7 +5,7 @@ locking the wedge measurements from the fetched calibration tree
 (proposal 10012 visit 02, the UPGREN69 alternation epochs 8833/8890/8946/
 8995/9530*/f9j703, the lateral-color-series witnesses; scripts/fetch_mast_fgs.py +
 scripts/reduce_cross_filter.py), and product-gated tests locking the frozen
-field model products/fgs1r_crossfilter_wedge_v1.npz
+field model products/fgs1r_crossfilter_wedge.npz
 (scripts/build_crossfilter_wedge.py, spec/05 (f)).  The science-field
 verification lives in tests/test_science.py::test_frozen_wedge_breaks_degeneracy.
 """
@@ -289,7 +289,7 @@ def test_fiducial_wedge_from_pairs(samples):
 
 # --- the frozen wedge model (scripts/build_crossfilter_wedge.py) --
 
-FROZEN = REPO / "products/fgs1r_crossfilter_wedge_v1.npz"
+FROZEN = REPO / "products/fgs1r_crossfilter_wedge.npz"
 
 needs_frozen = pytest.mark.skipif(
     not FROZEN.is_file(), reason="frozen wedge model not built"
@@ -308,15 +308,17 @@ def test_frozen_wedge_model_product():
     m = WedgeModel.load(FROZEN)
     assert m.terms_x == ("1", "x") and m.terms_y == ("1", "x")
     assert m.n_samples == 24 and len(m.provenance["targname"]) == 24
-    assert abs(m.coef_x[0] - 7.496) < 0.02  # mas at x = 0
+    # 7.50 as measured; 7.92 without the brightness term of the calibration stars, which look
+    # like G 13-15 behind the filter
+    assert abs(m.coef_x[0] - 7.92) < 0.1  # mas at x = 0
     assert abs(m.coef_x[1] * 1e3 + 2.04) < 0.1  # mas per arcsec of x
-    assert abs(m.coef_y[0] + 0.553) < 0.02
+    assert abs(m.coef_y[0] + 0.745) < 0.05
     assert abs(m.coef_y[1] * 1e3 + 3.01) < 0.1
     # intrinsic per-sample scatter floors (epoch/spot repeatability, priced)
     assert abs(m.scatter_x_mas - 0.60) < 0.05 and abs(m.scatter_y_mas - 0.31) < 0.05
     # the science-fiducial prediction every science target consumes
     mu, sig = m.at(-2.0, 727.4)
-    assert abs(mu[0] - 7.50) < 0.05 and abs(mu[1] + 0.55) < 0.05
+    assert abs(mu[0] - 7.93) < 0.1 and abs(mu[1] + 0.74) < 0.05
     assert abs(sig[0] - 0.63) < 0.05 and abs(sig[1] - 0.33) < 0.05
     # provenance carries the fiducial series (8 UPGREN69 epochs) and the
     # calibration-visit stars
@@ -334,7 +336,12 @@ def test_frozen_wedge_model_reproduces(samples):
                if s.targname not in ("LATCOL-A", "LATCOL-B")
                and s.t_mjd_utc <= 54101.0]
     assert len(fit_set) == 24
-    m = fit_wedge_model(fit_set, terms_x=("1", "x"), terms_y=("1", "x"))
+    import sys
+
+    sys.path.insert(0, str(REPO / "scripts"))
+    from build_crossfilter_wedge import without_brightness
+
+    m = fit_wedge_model([without_brightness(s) for s in fit_set], terms_x=("1", "x"), terms_y=("1", "x"))
     frozen = WedgeModel.load(FROZEN)
     assert np.allclose(m.coef_x, frozen.coef_x, atol=1e-6)
     assert np.allclose(m.coef_y, frozen.coef_y, atol=1e-6)

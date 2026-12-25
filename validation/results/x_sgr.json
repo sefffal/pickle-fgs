@@ -13,16 +13,16 @@
   2003.727,
   2005.216
  ],
- "pi_mas": 1.5358563194517338,
- "sigma_mas": 1.2810867164105955,
+ "pi_mas": 1.998161174059687,
+ "sigma_mas": 1.2929280323324437,
  "parallax_measured": true,
- "chi2red": 0.5271030952412633,
+ "chi2red": 0.5413089659301552,
  "gaia_plx": 2.774008135759574,
  "gaia_sig": 0.038075946271419525,
  "gaia_ruwe": 0.9111614227294922,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 4.311870574951172,
- "z_gaia": -0.9660589617179886,
+ "z_gaia": -0.5998096783706932,
  "pi_pub": 3.0,
  "sig_pub": 0.18,
  "bibcode": "2007AJ....133.1810B",
@@ -34,19 +34,19 @@
   "ref_y": 1.23,
   "tgt_x": 0.746,
   "tgt_y": 1.646,
-  "scale": 0.917,
-  "plus": 0.983,
+  "scale": 0.915,
+  "plus": 0.982,
   "cross": 1.021,
   "curve": 0.392,
-  "static": 1.244,
-  "visit_x": 1.024,
+  "static": 1.241,
+  "visit_x": 1.025,
   "visit_y": 0.454
  },
  "reference_offsets": {
   "4057701074814682112": {
    "offset_mas": [
     -0.44,
-    0.78
+    0.79
    ],
    "sigma_mas": [
     1.44,
@@ -55,8 +55,8 @@
   },
   "4057701104874880896": {
    "offset_mas": [
-    0.18,
-    -0.55
+    0.19,
+    -0.56
    ],
    "sigma_mas": [
     1.08,
@@ -80,13 +80,13 @@
    ],
    "sigma_mas": [
     1.21,
-    1.59
+    1.58
    ]
   },
   "4057702586643404672": {
    "offset_mas": [
     0.69,
-    -0.75
+    -0.76
    ],
    "sigma_mas": [
     1.19,
@@ -110,7 +110,7 @@
   "plate_shape_file": "fgs1r_plate_shape.json",
   "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "e1125a977f87e8fce8d649e3bc4d7394320e1c46b1bc1763cb94b2b636cfe682",
+  "star_terms_sha256": "35b95af2e65fff26a68709bf39d68be545842f6cf8a56a307a02608585dca4e8",
   "target_jitter_mas": 0.0,
   "loose_refs": "none"
  }

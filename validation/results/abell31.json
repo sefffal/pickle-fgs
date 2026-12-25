@@ -14,16 +14,16 @@
   2004.879,
   2008.866
  ],
- "pi_mas": 0.5181745570798209,
- "sigma_mas": 0.899395551401156,
+ "pi_mas": 0.5267929712237622,
+ "sigma_mas": 0.9178415391559015,
  "parallax_measured": true,
- "chi2red": 1.1055784433464866,
+ "chi2red": 1.1348912904548931,
  "gaia_plx": 1.6474436608544816,
  "gaia_sig": 0.028140628710389137,
  "gaia_ruwe": 0.9952248334884644,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 15.494675636291504,
- "z_gaia": -1.2549725772990994,
+ "z_gaia": -1.220389688007312,
  "pi_pub": 1.51,
  "sig_pub": 0.26,
  "bibcode": "2009AJ....138.1969B",
@@ -88,23 +88,23 @@
  ],
  "rejected_orbits": [],
  "hyper": {
-  "ref_x": 1.059,
-  "ref_y": 1.413,
+  "ref_x": 1.058,
+  "ref_y": 1.414,
   "tgt_x": 1.776,
-  "tgt_y": 2.903,
-  "scale": 0.398,
-  "plus": 0.15,
-  "cross": 0.609,
-  "curve": 0.491,
-  "static": 0.628,
-  "visit_x": 1.292,
-  "visit_y": 0.86
+  "tgt_y": 2.902,
+  "scale": 0.414,
+  "plus": 0.154,
+  "cross": 0.602,
+  "curve": 0.492,
+  "static": 0.667,
+  "visit_x": 1.296,
+  "visit_y": 0.849
  },
  "reference_offsets": {
   "597323233821784832": {
    "offset_mas": [
-    -0.58,
-    -0.83
+    -0.6,
+    -0.81
    ],
    "sigma_mas": [
     1.54,
@@ -113,8 +113,8 @@
   },
   "597323371260734208": {
    "offset_mas": [
-    0.96,
-    0.61
+    1.0,
+    0.59
    ],
    "sigma_mas": [
     1.42,
@@ -123,21 +123,21 @@
   },
   "597324127174977920": {
    "offset_mas": [
-    1.02,
-    -3.07
+    1.08,
+    -3.09
    ],
    "sigma_mas": [
-    1.62,
-    1.58
+    1.63,
+    1.59
    ]
   },
   "597371337455503744": {
    "offset_mas": [
-    -1.52,
-    0.88
+    -1.58,
+    0.86
    ],
    "sigma_mas": [
-    2.45,
+    2.46,
     3.3
    ]
   }
@@ -148,7 +148,7 @@
   "plate_shape_file": "fgs1r_plate_shape.json",
   "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "e1125a977f87e8fce8d649e3bc4d7394320e1c46b1bc1763cb94b2b636cfe682",
+  "star_terms_sha256": "35b95af2e65fff26a68709bf39d68be545842f6cf8a56a307a02608585dca4e8",
   "target_jitter_mas": 0.0,
   "loose_refs": "597324127174977920",
   "wide_refs": "597371337455503744:4.0",

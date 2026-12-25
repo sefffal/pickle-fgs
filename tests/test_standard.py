@@ -78,18 +78,18 @@ def test_settings_are_applied_and_recorded():
         rf.reduce_entry(dict(entry, settings=dict(drop_refs=[1])))
 
 
-@pytest.mark.skipif(not rf.raw_dir("ru_peg").is_dir(), reason="needs the raw RU Peg files")
+@pytest.mark.skipif(not rf.raw_dir("hp_lib").is_dir(), reason="needs the raw HP Lib files")
 def test_a_companions_orbit_does_not_inflate_the_errors(monkeypatch):
     """The target moves by 30 mas between seasons: a parallax-only fit fails, the errors stay."""
     from picklefgs import science
 
-    target = rf.load_targets()["ru_peg"]
+    target = rf.load_targets()["hp_lib"]
     base = rf.reduce_entry(target)[0].product
     real = science._dataset_from_medians
 
     def moved(exposures, apply_dva):
         ds = real(exposures, apply_dva)
-        ds.x += 0.03 * np.sin(2 * np.pi * (ds.time_mjd_utc - 52000.0) / 211.0)
+        ds.x += 0.03 * (np.abs(ds.time_mjd_utc - 52530.0) < 60.0)  # one of five seasons
         return ds
     monkeypatch.setattr(science, "_dataset_from_medians", moved)
     red = rf.reduce_entry(target)[0].product
