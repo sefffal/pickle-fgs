@@ -1,0 +1,95 @@
+{
+ "slug": "hip106924",
+ "name": "HIP 106924",
+ "field": "hip106924",
+ "targnames": [
+  "HIP-106924"
+ ],
+ "model": "fgs1r_model.npz",
+ "n_epochs": 11,
+ "n_ref_stars": 4,
+ "n_roll_families": 4,
+ "jyear": [
+  2008.966,
+  2011.552
+ ],
+ "pi_mas": 15.323175371185295,
+ "sigma_mas": 0.730566751087437,
+ "parallax_measured": true,
+ "chi2red": 1.1499333196556072,
+ "gaia_plx": 15.00241294989036,
+ "gaia_sig": 0.00573783740401268,
+ "gaia_ruwe": 0.9572014212608337,
+ "gaia_solution": "all_source_astrometry",
+ "gaia_g": 10.170816421508789,
+ "z_gaia": 0.43904616275824504,
+ "pi_pub": 14.474,
+ "sig_pub": 0.1,
+ "bibcode": "2017ApJ...835..152C",
+ "wedge": false,
+ "mislocks": [],
+ "rejected_orbits": [],
+ "hyper": {
+  "ref_x": 1.227,
+  "ref_y": 1.445,
+  "tgt_x": 1.287,
+  "tgt_y": 1.508,
+  "scale": 0.642,
+  "plus": 1.154,
+  "cross": 1.037,
+  "curve": 0.614,
+  "static": 0.79,
+  "visit_x": 0.776,
+  "visit_y": 0.467
+ },
+ "reference_offsets": {
+  "2203699860767423744": {
+   "offset_mas": [
+    0.99,
+    -0.89
+   ],
+   "sigma_mas": [
+    1.44,
+    1.23
+   ]
+  },
+  "2203700341803867136": {
+   "offset_mas": [
+    -0.24,
+    -0.93
+   ],
+   "sigma_mas": [
+    1.39,
+    1.74
+   ]
+  },
+  "2203746796171291648": {
+   "offset_mas": [
+    1.05,
+    0.9
+   ],
+   "sigma_mas": [
+    1.18,
+    1.41
+   ]
+  },
+  "2203746933610347520": {
+   "offset_mas": [
+    -1.8,
+    0.93
+   ],
+   "sigma_mas": [
+    1.17,
+    1.13
+   ]
+  }
+ },
+ "implausible": "",
+ "info": {
+  "recipe": "standard",
+  "plate_shape_file": "fgs1r_plate_shape.json",
+  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "target_jitter_mas": 0.7050916491243697,
+  "loose_refs": "none"
+ }
+}

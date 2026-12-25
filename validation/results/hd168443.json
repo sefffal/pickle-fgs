@@ -1,0 +1,95 @@
+{
+ "slug": "hd168443",
+ "name": "HD 168443",
+ "field": "hd168443",
+ "targnames": [
+  "HD168443"
+ ],
+ "model": "fgs1r_model.npz",
+ "n_epochs": 18,
+ "n_ref_stars": 4,
+ "n_roll_families": 4,
+ "jyear": [
+  2005.416,
+  2007.232
+ ],
+ "pi_mas": 23.578779865698188,
+ "sigma_mas": 2.81538009735287,
+ "parallax_measured": true,
+ "chi2red": 0.9254359694552545,
+ "gaia_plx": 25.486941206732368,
+ "gaia_sig": 0.015138114802539349,
+ "gaia_ruwe": NaN,
+ "gaia_solution": "nss_two_body_orbit",
+ "gaia_g": 6.764542579650879,
+ "z_gaia": -0.67775351526902,
+ "pi_pub": null,
+ "sig_pub": null,
+ "bibcode": null,
+ "wedge": true,
+ "mislocks": [],
+ "rejected_orbits": [],
+ "hyper": {
+  "ref_x": 1.0,
+  "ref_y": 1.225,
+  "tgt_x": 0.976,
+  "tgt_y": 1.849,
+  "scale": 0.13,
+  "plus": 0.461,
+  "cross": 0.338,
+  "curve": 0.755,
+  "static": 1.571,
+  "visit_x": 1.335,
+  "visit_y": 0.841
+ },
+ "reference_offsets": {
+  "4157583833505481984": {
+   "offset_mas": [
+    0.38,
+    -0.06
+   ],
+   "sigma_mas": [
+    1.48,
+    1.44
+   ]
+  },
+  "4157584318880375424": {
+   "offset_mas": [
+    -0.94,
+    -0.31
+   ],
+   "sigma_mas": [
+    1.33,
+    1.63
+   ]
+  },
+  "4157584967376845824": {
+   "offset_mas": [
+    -0.1,
+    0.06
+   ],
+   "sigma_mas": [
+    1.24,
+    1.42
+   ]
+  },
+  "4157585143514131968": {
+   "offset_mas": [
+    0.66,
+    0.31
+   ],
+   "sigma_mas": [
+    1.36,
+    1.31
+   ]
+  }
+ },
+ "implausible": "",
+ "info": {
+  "recipe": "standard",
+  "plate_shape_file": "fgs1r_plate_shape.json",
+  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "target_jitter_mas": 0.0,
+  "loose_refs": "none"
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "slug": "xz_cyg",
+ "name": "XZ Cyg",
+ "field": "xz_cyg",
+ "targnames": [
+  "XZ-CYG"
+ ],
+ "model": "fgs1r_model.npz",
+ "n_epochs": 15,
+ "n_ref_stars": 3,
+ "n_roll_families": 13,
+ "jyear": [
+  2007.523,
+  2010.395
+ ],
+ "pi_mas": 1.8577672098696596,
+ "sigma_mas": 0.791629491976038,
+ "parallax_measured": true,
+ "chi2red": 0.7907117306590108,
+ "gaia_plx": NaN,
+ "gaia_sig": NaN,
+ "gaia_ruwe": NaN,
+ "gaia_solution": "nss_acceleration_astro",
+ "gaia_g": 9.622709274291992,
+ "z_gaia": NaN,
+ "pi_pub": 1.67,
+ "sig_pub": 0.17,
+ "bibcode": "2011AJ....142..187B",
+ "wedge": false,
+ "mislocks": [],
+ "rejected_orbits": [],
+ "hyper": {
+  "ref_x": 1.252,
+  "ref_y": 1.625,
+  "tgt_x": 1.017,
+  "tgt_y": 1.167,
+  "scale": 0.215,
+  "plus": 0.302,
+  "cross": 0.317,
+  "curve": 0.359,
+  "static": 0.895,
+  "visit_x": 1.928,
+  "visit_y": 0.369
+ },
+ "reference_offsets": {
+  "2142052408454453504": {
+   "offset_mas": [
+    -0.08,
+    -0.65
+   ],
+   "sigma_mas": [
+    1.71,
+    1.24
+   ]
+  },
+  "2142052988271738368": {
+   "offset_mas": [
+    -0.1,
+    0.27
+   ],
+   "sigma_mas": [
+    1.87,
+    1.31
+   ]
+  },
+  "2142055397751695360": {
+   "offset_mas": [
+    0.18,
+    0.37
+   ],
+   "sigma_mas": [
+    1.24,
+    1.27
+   ]
+  }
+ },
+ "implausible": "",
+ "info": {
+  "recipe": "standard",
+  "plate_shape_file": "fgs1r_plate_shape.json",
+  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "target_jitter_mas": 0.6,
+  "loose_refs": "none"
+ }
+}

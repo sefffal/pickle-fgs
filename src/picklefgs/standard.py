@@ -39,7 +39,7 @@ class Reduction:
     info: dict  #: provenance and warnings, as written to the product header
 
 
-def admit_needed_references(exposures, gaia: dict) -> tuple[dict, list[int]]:
+def admit_needed_references(exposures, gaia: dict, identities: dict | None = None) -> tuple[dict, list[int]]:
     """Accept accelerating reference stars where most visits would otherwise have fewer
     than :data:`MIN_REF_STARS` (docs/calibration.md).  Returns (catalogue, their ids)."""
     seen, visits = set(), collections.defaultdict(set)
@@ -47,7 +47,7 @@ def admit_needed_references(exposures, gaia: dict) -> tuple[dict, list[int]]:
         visit = visits[e.median.rootname[:6].lower()]
         if e.role != "ref":
             continue
-        r = crossmatch_exposure(e.median, gaia)
+        r = crossmatch_exposure(e.median, gaia, source_id=(identities or {}).get(e.targname))
         if r.matched_sep is not None and r.matched_sep > 5.0:
             continue  # not in the catalogue; the reduction drops it too
         i = r.matched_index if r.matched_index is not None else r.nn_index
@@ -81,26 +81,27 @@ def one_target_filter_per_orbit(exposures) -> tuple[list, int]:
 
 
 def reduce_target(exposures, gaia: dict, truth: dict, *, rv_kms: float = 0.0, bp_rp: float = np.nan,
-                  max_bad: int = 3, drop_refs=(), star_priors: dict | None = None,
+                  identities: dict | None = None, max_bad: int = 3, drop_refs=(), star_priors: dict | None = None,
                   target_jitter_mas: float | None = None, config: dict | None = None, model=None,
                   vetting=None) -> Reduction:
     """Reduce the exposures whose role is ``target`` against those with role ``ref``.
 
     ``truth``: the astrometric solution the offsets are written against (source_id, ra,
     dec, parallax, pmra, pmdec, epoch_jyear).  It is a numerical origin, not a prior.
+    ``identities``: {TARGNAME: Gaia source_id} of the reference stars.
     ``max_bad``: most single exposures the mis-lock search may remove from one orbit;
     its cost grows steeply with the number of exposures per orbit.
     ``drop_refs``, ``star_priors``, ``target_jitter_mas``: decisions about one field,
     taken after looking at it (:func:`picklefgs.jointplates.solve_standard`)."""
     model = model or fgs1r_select.load()
     exposures, n_mixed = one_target_filter_per_orbit(exposures)
-    gaia, accelerating = admit_needed_references(exposures, gaia)
+    gaia, accelerating = admit_needed_references(exposures, gaia, identities)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         field = science.reduce_field(exposures, gaia, model, drift=1, ruwe_max=RUWE_MAX, clip_nsigma=None,
                                      star_offset_prior_mas=OFFSET_PRIOR_MAS, keep_pairs=True,
                                      sigma_gate_arcsec=SIGMA_GATE_ARCSEC,
-                                     drop_thin_orbits=True)
+                                     drop_thin_orbits=True, identities=identities)
     if len(drop_refs):
         gone = np.isin(field.ds.source_id, [int(s) for s in drop_refs]) & (field.role == "ref")
         if not gone.any():

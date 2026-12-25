@@ -1,0 +1,115 @@
+{
+ "slug": "su_dra",
+ "name": "SU Dra",
+ "field": "su_dra",
+ "targnames": [
+  "SU-DRA"
+ ],
+ "model": "fgs1r_model.npz",
+ "n_epochs": 15,
+ "n_ref_stars": 5,
+ "n_roll_families": 13,
+ "jyear": [
+  2007.73,
+  2010.329
+ ],
+ "pi_mas": 0.7090409887895663,
+ "sigma_mas": 0.4667828355161148,
+ "parallax_measured": true,
+ "chi2red": 0.9068168572250027,
+ "gaia_plx": 1.3317544836660344,
+ "gaia_sig": 0.008977980352938175,
+ "gaia_ruwe": 1.1498997211456299,
+ "gaia_solution": "all_source_astrometry",
+ "gaia_g": 9.68809986114502,
+ "z_gaia": -1.3338072806691048,
+ "pi_pub": 1.42,
+ "sig_pub": 0.16,
+ "bibcode": "2011AJ....142..187B",
+ "wedge": false,
+ "mislocks": [
+  {
+   "exposure": "f9yn3701m",
+   "star": "SU-DRA",
+   "displacement_mas": [
+    9.4,
+    3.7
+   ]
+  }
+ ],
+ "rejected_orbits": [],
+ "hyper": {
+  "ref_x": 1.55,
+  "ref_y": 1.848,
+  "tgt_x": 1.117,
+  "tgt_y": 1.71,
+  "scale": 0.488,
+  "plus": 0.973,
+  "cross": 0.704,
+  "curve": 0.61,
+  "static": 0.323,
+  "visit_x": 1.068,
+  "visit_y": 2.178
+ },
+ "reference_offsets": {
+  "1057878967883412992": {
+   "offset_mas": [
+    1.48,
+    -1.01
+   ],
+   "sigma_mas": [
+    1.26,
+    1.46
+   ]
+  },
+  "1058065300744859008": {
+   "offset_mas": [
+    -0.3,
+    -0.35
+   ],
+   "sigma_mas": [
+    1.28,
+    1.15
+   ]
+  },
+  "1058066262817951744": {
+   "offset_mas": [
+    -0.33,
+    0.5
+   ],
+   "sigma_mas": [
+    1.13,
+    1.14
+   ]
+  },
+  "1058066434616227072": {
+   "offset_mas": [
+    -0.42,
+    0.59
+   ],
+   "sigma_mas": [
+    1.09,
+    1.36
+   ]
+  },
+  "1058066503336122752": {
+   "offset_mas": [
+    -0.44,
+    0.27
+   ],
+   "sigma_mas": [
+    1.17,
+    1.05
+   ]
+  }
+ },
+ "implausible": "",
+ "info": {
+  "recipe": "standard",
+  "plate_shape_file": "fgs1r_plate_shape.json",
+  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "target_jitter_mas": 0.0,
+  "loose_refs": "none",
+  "dropped_refs": "joint-solve mis-locks: 1 exposures"
+ }
+}

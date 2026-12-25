@@ -1,0 +1,105 @@
+{
+ "slug": "gl234",
+ "name": "GJ 234",
+ "field": "gl234",
+ "targnames": [
+  "GL234"
+ ],
+ "model": "fgs1r_model.npz",
+ "n_epochs": 6,
+ "n_ref_stars": 5,
+ "n_roll_families": 2,
+ "jyear": [
+  2001.215,
+  2005.713
+ ],
+ "pi_mas": 254.576772587088,
+ "sigma_mas": 1.1794251954565844,
+ "parallax_measured": true,
+ "chi2red": 805.1405170744799,
+ "gaia_plx": 243.9092307779129,
+ "gaia_sig": 2.0234601497650146,
+ "gaia_ruwe": 90.45511627197266,
+ "gaia_solution": "all_source_astrometry",
+ "gaia_g": 9.687932968139648,
+ "z_gaia": 4.55469002819811,
+ "pi_pub": 240.98,
+ "sig_pub": 0.4,
+ "bibcode": "2016AJ....152..141B",
+ "wedge": false,
+ "mislocks": [],
+ "rejected_orbits": [],
+ "hyper": {
+  "ref_x": 1.284,
+  "ref_y": 1.093,
+  "tgt_x": 0.422,
+  "tgt_y": 1.146,
+  "scale": 0.215,
+  "plus": 0.215,
+  "cross": 0.867,
+  "curve": 1.828,
+  "static": 1.006,
+  "visit_x": 0.874,
+  "visit_y": 0.39
+ },
+ "reference_offsets": {
+  "3117120829164220160": {
+   "offset_mas": [
+    -0.31,
+    -0.42
+   ],
+   "sigma_mas": [
+    1.4,
+    1.51
+   ]
+  },
+  "3117120863523948416": {
+   "offset_mas": [
+    -2.06,
+    0.25
+   ],
+   "sigma_mas": [
+    1.23,
+    1.21
+   ]
+  },
+  "3117122130537856768": {
+   "offset_mas": [
+    1.28,
+    0.43
+   ],
+   "sigma_mas": [
+    1.24,
+    1.41
+   ]
+  },
+  "3117122134834257024": {
+   "offset_mas": [
+    0.72,
+    1.0
+   ],
+   "sigma_mas": [
+    1.19,
+    1.22
+   ]
+  },
+  "3117122444071354624": {
+   "offset_mas": [
+    0.38,
+    -1.26
+   ],
+   "sigma_mas": [
+    1.56,
+    1.17
+   ]
+  }
+ },
+ "implausible": "",
+ "info": {
+  "recipe": "standard",
+  "plate_shape_file": "fgs1r_plate_shape.json",
+  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "target_jitter_mas": 0.6,
+  "loose_refs": "none"
+ }
+}

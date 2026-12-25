@@ -38,7 +38,7 @@ sys.path[:0] = [str(REPO / "src"), str(REPO / "scripts")]
 from picklefgs import duplicity as du  # noqa: E402
 from picklefgs import fgs1r_select, io  # noqa: E402
 from picklefgs.walkdown import BACKGROUND_DEFAULTS, walkdown_mask  # noqa: E402
-from reduce_field import census, raw_dir  # noqa: E402
+from reduce_field import REGISTRY, census, raw_dir  # noqa: E402
 
 CACHE = REPO / "products/cache/fringe_profiles.pkl"
 RESULTS = REPO / "validation/results"
@@ -78,8 +78,9 @@ def exposures(field):
     return out
 
 
-def identify(field, names):
-    """Gaia row of the brightest source near each star's commanded position."""
+def identify(field, names, known):
+    """Gaia row of each star: as identified in the registry (from where FGS measured it),
+    otherwise the brightest source near its commanded position."""
     g = Table.read(REPO / f"products/gaia_dr4_{field}.fits")
 
     def col(k, fill=np.nan):
@@ -93,6 +94,9 @@ def identify(field, names):
         h, mag = np.hypot(x, y), col("phot_g_mean_mag", 99.0)
         near = np.flatnonzero(h < max(3.0, h.min() + 1.0))
         i = int(near[np.argmin(mag[near])])
+        if name in known:
+            i = int(np.flatnonzero(np.asarray(g["source_id"]) == known[name])[0])
+            h = np.zeros(h.size)
         sep = np.hypot(x - x[i], y - y[i])
         sep[i] = np.inf
         out[field, name] = dict(
@@ -119,7 +123,11 @@ def main() -> None:
         for e in exps:
             names[e[0]][e[2]].append(e[5:8])
         ident = {}
-        for d in pool.map(identify, names, [{k: tuple(np.median(v, axis=0)) for k, v in n.items()} for n in names.values()]):
+        reg = json.loads(REGISTRY.read_text())["fields"]
+        known = {f["slug"]: {r["name"]: r["source_id"] for r in f.get("summary", {}).get("references", []) if r["source_id"]}
+                 for f in reg}
+        for d in pool.map(identify, names, [{k: tuple(np.median(v, axis=0)) for k, v in n.items()} for n in names.values()],
+                          [known.get(f, {}) for f in names]):
             ident.update(d)
     lost = {k: v["match_arcsec"] for k, v in ident.items() if v["match_arcsec"] > 5.0}
     ident = {k: v for k, v in ident.items() if k not in lost}

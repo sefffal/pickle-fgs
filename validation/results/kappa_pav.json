@@ -1,0 +1,118 @@
+{
+ "slug": "kappa_pav",
+ "name": "kappa Pav",
+ "field": "kappa_pav",
+ "targnames": [
+  "KAPPA-PAV"
+ ],
+ "model": "fgs1r_model.npz",
+ "n_epochs": 13,
+ "n_ref_stars": 6,
+ "n_roll_families": 12,
+ "jyear": [
+  2007.492,
+  2009.868
+ ],
+ "pi_mas": 6.227327855978285,
+ "sigma_mas": 1.1788482763588897,
+ "parallax_measured": true,
+ "chi2red": 0.9971391608476446,
+ "gaia_plx": 5.605689712935604,
+ "gaia_sig": 0.03710465878248215,
+ "gaia_ruwe": 0.9278860092163086,
+ "gaia_solution": "all_source_astrometry",
+ "gaia_g": 4.186896800994873,
+ "z_gaia": 0.5270656592885044,
+ "pi_pub": 5.57,
+ "sig_pub": 0.28,
+ "bibcode": "2011AJ....142..187B",
+ "wedge": true,
+ "mislocks": [],
+ "rejected_orbits": [
+  "fb1x83"
+ ],
+ "hyper": {
+  "ref_x": 1.405,
+  "ref_y": 1.74,
+  "tgt_x": 1.237,
+  "tgt_y": 1.486,
+  "scale": 0.377,
+  "plus": 1.53,
+  "cross": 0.239,
+  "curve": 0.243,
+  "static": 0.525,
+  "visit_x": 2.347,
+  "visit_y": 1.178
+ },
+ "reference_offsets": {
+  "6433813562909922176": {
+   "offset_mas": [
+    0.25,
+    0.39
+   ],
+   "sigma_mas": [
+    1.5,
+    1.45
+   ]
+  },
+  "6434562948801003136": {
+   "offset_mas": [
+    -0.13,
+    0.57
+   ],
+   "sigma_mas": [
+    1.17,
+    1.12
+   ]
+  },
+  "6434564151391845120": {
+   "offset_mas": [
+    0.14,
+    -0.78
+   ],
+   "sigma_mas": [
+    1.4,
+    1.18
+   ]
+  },
+  "6434565315325671936": {
+   "offset_mas": [
+    -1.17,
+    -0.42
+   ],
+   "sigma_mas": [
+    1.13,
+    1.09
+   ]
+  },
+  "6434565388342895616": {
+   "offset_mas": [
+    0.65,
+    -0.97
+   ],
+   "sigma_mas": [
+    1.29,
+    1.23
+   ]
+  },
+  "6434565560141590272": {
+   "offset_mas": [
+    0.26,
+    1.23
+   ],
+   "sigma_mas": [
+    1.43,
+    1.24
+   ]
+  }
+ },
+ "implausible": "",
+ "info": {
+  "recipe": "standard",
+  "plate_shape_file": "fgs1r_plate_shape.json",
+  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "target_jitter_mas": 0.6,
+  "loose_refs": "none",
+  "target_orbits_rejected": "fb1x83"
+ }
+}

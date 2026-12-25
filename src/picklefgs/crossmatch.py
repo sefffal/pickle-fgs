@@ -364,10 +364,16 @@ class MatchRecord:
     dy_arcsec: float
 
 
+#: a star identified beforehand is accepted this far from its predicted place; the
+#: prediction ignores the instrument's scale and rotation, worth a few arcsec
+KNOWN_STAR_ARCSEC = 5.0
+
+
 def crossmatch_exposure(
     med: ExposureMedian,
     gaia: dict[str, np.ndarray],
     offset_xy: tuple[float, float] = (0.0, 0.0),
+    source_id: int | None = None,
 ) -> MatchRecord:
     """Identify the Gaia source observed in one exposure (module docstring).
 
@@ -377,6 +383,10 @@ def crossmatch_exposure(
     with the default, estimate :func:`alignment_offset`, and re-match with it
     (two-pass; see tests/test_crossmatch.py for measured agreement rates).
     ``dx/dy_arcsec`` in the result never include ``offset_xy``.
+
+    ``source_id``: the star is already known (fields/registry.json, from where FGS measured
+    it).  The commanded coordinates are then ignored: some are several arcsec wrong, and
+    some are nearer to another star.
     """
     ra_nat, dec_nat = natural_place(gaia, med.time, med.hst_pos_km, med.hst_vel_km_s)
 
@@ -390,7 +400,13 @@ def crossmatch_exposure(
     nn = int(order[0])
     nn_sep2 = float(d[order[1]]) if d.size > 1 else np.inf
 
-    if med.ra_targ_deg is not None:
+    known = np.flatnonzero(gaia["source_id"] == source_id) if source_id is not None else ()
+    if len(known):
+        ref = matched_index = int(known[0])
+        matched_source_id, matched_sep = int(source_id), 0.0
+        if d[ref] < KNOWN_STAR_ARCSEC:
+            nn = ref
+    elif med.ra_targ_deg is not None:
         mi, msep, _ = nearest_source(med.ra_targ_deg, med.dec_targ_deg, ra_nat, dec_nat)
         matched_index, matched_source_id, matched_sep = mi, int(gaia["source_id"][mi]), msep
         ref = mi

@@ -1,0 +1,6 @@
+{
+ "slug": "bp_tau",
+ "name": "BP Tau",
+ "field": "bp_tau",
+ "error": "ValueError: joint plate+offset solve rank-deficient"
+}

@@ -1232,6 +1232,7 @@ def reduce_field(
     color_prior: tuple | None = None,
     keep_pairs: bool = False,
     drop_thin_orbits: bool = False,
+    identities: dict | None = None,
 ) -> ScienceField:
     """Solve the science-field plates from the Gaia references (module docstring).
 
@@ -1241,6 +1242,9 @@ def reduce_field(
     science orbits carry ~10-13 reference rows for 3+drift per-axis plate
     parameters, so quadratic drift is a per-field choice to be justified by
     held-out checks, not a default.
+
+    ``identities``: {TARGNAME: Gaia source_id} of stars already identified
+    (:func:`picklefgs.crossmatch.crossmatch_exposure`).
 
     ``drop_thin_orbits``: leave out orbits whose usable references cannot fix a plate
     (two stars, say) instead of refusing the whole field; they are listed in
@@ -1342,7 +1346,8 @@ def reduce_field(
     def _match_ok(r: MatchRecord) -> bool:
         return r.matched_sep is None or r.matched_sep <= max_match_arcsec
 
-    pass1 = [crossmatch_exposure(e.median, gaia) for e in refs]
+    known = identities or {}
+    pass1 = [crossmatch_exposure(e.median, gaia, source_id=known.get(e.targname)) for e in refs]
     keep1 = [r for r in pass1 if _match_ok(r)]
     if not keep1:
         raise ValueError("no reference exposure matches the catalog within "
@@ -1352,7 +1357,7 @@ def reduce_field(
     for role_name, exps_r in (("ref", refs), ("wedge", wedge)):
         if not exps_r:
             continue
-        matched = [(e, crossmatch_exposure(e.median, gaia, off)) for e in exps_r]
+        matched = [(e, crossmatch_exposure(e.median, gaia, off, known.get(e.targname))) for e in exps_r]
         bad = sorted({e.targname for e, r in matched if not _match_ok(r)})
         if bad:
             dropped += bad

@@ -1,0 +1,126 @@
+{
+ "slug": "xo2n",
+ "name": "XO-2N",
+ "field": "xo2",
+ "targnames": [
+  "X0-2A"
+ ],
+ "model": "fgs1r_model.npz",
+ "n_epochs": 6,
+ "n_ref_stars": 7,
+ "n_roll_families": 3,
+ "jyear": [
+  2007.771,
+  2011.263
+ ],
+ "pi_mas": 6.185862178519966,
+ "sigma_mas": 1.4645450506454172,
+ "parallax_measured": true,
+ "chi2red": 0.7989580539738839,
+ "gaia_plx": 6.654415946372918,
+ "gaia_sig": 0.00788149144500494,
+ "gaia_ruwe": 0.9732578992843628,
+ "gaia_solution": "all_source_astrometry",
+ "gaia_g": 10.985499382019043,
+ "z_gaia": -0.31992664406976584,
+ "pi_pub": null,
+ "sig_pub": null,
+ "bibcode": null,
+ "wedge": false,
+ "mislocks": [],
+ "rejected_orbits": [],
+ "hyper": {
+  "ref_x": 1.326,
+  "ref_y": 1.565,
+  "tgt_x": 1.145,
+  "tgt_y": 1.681,
+  "scale": 0.126,
+  "plus": 0.363,
+  "cross": 1.019,
+  "curve": 0.498,
+  "static": 1.237,
+  "visit_x": 0.223,
+  "visit_y": 0.678
+ },
+ "reference_offsets": {
+  "934346019004729984": {
+   "offset_mas": [
+    -1.48,
+    -0.13
+   ],
+   "sigma_mas": [
+    1.4,
+    1.49
+   ]
+  },
+  "934346500041071488": {
+   "offset_mas": [
+    0.48,
+    0.67
+   ],
+   "sigma_mas": [
+    1.22,
+    1.19
+   ]
+  },
+  "934346981077403520": {
+   "offset_mas": [
+    -0.72,
+    0.01
+   ],
+   "sigma_mas": [
+    1.44,
+    1.39
+   ]
+  },
+  "982383922540122240": {
+   "offset_mas": [
+    -0.67,
+    0.08
+   ],
+   "sigma_mas": [
+    1.22,
+    1.33
+   ]
+  },
+  "982384678454366720": {
+   "offset_mas": [
+    -0.79,
+    -0.21
+   ],
+   "sigma_mas": [
+    1.28,
+    1.38
+   ]
+  },
+  "982385125130963712": {
+   "offset_mas": [
+    2.1,
+    -0.07
+   ],
+   "sigma_mas": [
+    1.16,
+    1.2
+   ]
+  },
+  "982385434368608768": {
+   "offset_mas": [
+    4.37,
+    -1.33
+   ],
+   "sigma_mas": [
+    1.53,
+    1.5
+   ]
+  }
+ },
+ "implausible": "",
+ "info": {
+  "recipe": "standard",
+  "plate_shape_file": "fgs1r_plate_shape.json",
+  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "target_jitter_mas": 0.0,
+  "loose_refs": "none",
+  "wide_refs": "982385434368608768:4.0"
+ }
+}

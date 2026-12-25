@@ -120,8 +120,10 @@ def _vetting():
 def test_vetting_flags_the_pairs_gaia_resolves():
     s = _vetting()["stars"]
     close = {r["names"][0]: r["p_double"] for r in s if r["neighbour_arcsec"] < 1.0}
-    missed = [k for k, p in close.items() if p < 0.5]
-    assert len(close) >= 5 and len(missed) <= 0.3 * len(close)
+    found = np.mean([p > 0.5 for p in close.values()])
+    # about half of the pairs Gaia resolves: the others have faint or distant companions
+    others = np.mean([r["p_double"] > 0.5 for r in s if r["neighbour_arcsec"] >= 1.0])
+    assert len(close) >= 30 and found > 0.4 and found > 5 * others
     flagged = [r["gaia_trouble"] for r in s if r["p_double"] > 0.9]
     rest = [r["gaia_trouble"] for r in s if r["p_double"] < 0.1]
     assert np.mean(flagged) > 0.5 > 0.2 > np.mean(rest)

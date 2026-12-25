@@ -1,0 +1,114 @@
+{
+ "slug": "hd136118",
+ "name": "HD 136118",
+ "field": "hd136118",
+ "targnames": [
+  "HD136118"
+ ],
+ "model": "fgs1r_model.npz",
+ "n_epochs": 18,
+ "n_ref_stars": 4,
+ "n_roll_families": 5,
+ "jyear": [
+  2005.454,
+  2007.267
+ ],
+ "pi_mas": 17.144032574620642,
+ "sigma_mas": 2.090020385373544,
+ "parallax_measured": true,
+ "chi2red": 1.0026289646133053,
+ "gaia_plx": 19.62924121013567,
+ "gaia_sig": 0.01897077076137066,
+ "gaia_ruwe": NaN,
+ "gaia_solution": "nss_two_body_orbit",
+ "gaia_g": 6.828544616699219,
+ "z_gaia": -1.189034462238322,
+ "pi_pub": 19.12,
+ "sig_pub": 0.23,
+ "bibcode": "2010ApJ...708..625M",
+ "wedge": true,
+ "mislocks": [
+  {
+   "exposure": "f9d2300am",
+   "star": "10610_17",
+   "displacement_mas": [
+    -2.4,
+    160.4
+   ]
+  },
+  {
+   "exposure": "f9nc140im",
+   "star": "10989_19",
+   "displacement_mas": [
+    2.8,
+    61.4
+   ]
+  }
+ ],
+ "rejected_orbits": [],
+ "hyper": {
+  "ref_x": 1.048,
+  "ref_y": 1.246,
+  "tgt_x": 0.978,
+  "tgt_y": 0.988,
+  "scale": 0.385,
+  "plus": 0.544,
+  "cross": 0.251,
+  "curve": 0.787,
+  "static": 1.361,
+  "visit_x": 1.031,
+  "visit_y": 0.607
+ },
+ "reference_offsets": {
+  "4415503770751733504": {
+   "offset_mas": [
+    0.3,
+    0.08
+   ],
+   "sigma_mas": [
+    1.76,
+    1.56
+   ]
+  },
+  "4415515620565928832": {
+   "offset_mas": [
+    -0.54,
+    1.35
+   ],
+   "sigma_mas": [
+    1.66,
+    2.25
+   ]
+  },
+  "4415515792364619520": {
+   "offset_mas": [
+    -0.17,
+    -0.42
+   ],
+   "sigma_mas": [
+    1.84,
+    1.44
+   ]
+  },
+  "4415515831020384768": {
+   "offset_mas": [
+    -100.53,
+    -135.48
+   ],
+   "sigma_mas": [
+    1.68,
+    2.97
+   ]
+  }
+ },
+ "implausible": "",
+ "info": {
+  "recipe": "standard",
+  "plate_shape_file": "fgs1r_plate_shape.json",
+  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "target_jitter_mas": 0.6232439338782569,
+  "loose_refs": "4415515831020384768",
+  "wide_refs": "4415515620565928832:4.0",
+  "dropped_refs": "joint-solve mis-locks: 2 exposures"
+ }
+}

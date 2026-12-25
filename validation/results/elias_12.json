@@ -1,0 +1,97 @@
+{
+ "slug": "elias_12",
+ "name": "V807 Tau",
+ "field": "elias_12",
+ "targnames": [
+  "ELIAS-12",
+  "ELIAS-12-REF0"
+ ],
+ "model": "fgs1r_model.npz",
+ "n_epochs": 3,
+ "n_ref_stars": 3,
+ "n_roll_families": 3,
+ "jyear": [
+  2000.677,
+  2001.171
+ ],
+ "pi_mas": 9.245438450593339,
+ "sigma_mas": 32.07201007007897,
+ "parallax_measured": true,
+ "chi2red": 0.2342094750549532,
+ "gaia_plx": 4.435989918549969,
+ "gaia_sig": 0.6526877284049988,
+ "gaia_ruwe": 27.845081329345703,
+ "gaia_solution": "all_source_astrometry",
+ "gaia_g": 10.776580810546875,
+ "z_gaia": 0.14992677141925395,
+ "pi_pub": null,
+ "sig_pub": null,
+ "bibcode": null,
+ "wedge": false,
+ "mislocks": [
+  {
+   "exposure": "f64a040am",
+   "star": "8783_20",
+   "displacement_mas": [
+    -7.0,
+    60.3
+   ]
+  }
+ ],
+ "rejected_orbits": [],
+ "hyper": {
+  "ref_x": 1.212,
+  "ref_y": 9.206,
+  "tgt_x": 0.721,
+  "tgt_y": 8.443,
+  "scale": 1.384,
+  "plus": 1.133,
+  "cross": 1.651,
+  "curve": 0.281,
+  "static": 1.041,
+  "visit_x": 2.088,
+  "visit_y": 1.666
+ },
+ "reference_offsets": {
+  "147778043561027456": {
+   "offset_mas": [
+    1.54,
+    0.82
+   ],
+   "sigma_mas": [
+    1.79,
+    1.95
+   ]
+  },
+  "147778558957101184": {
+   "offset_mas": [
+    -2.28,
+    -0.85
+   ],
+   "sigma_mas": [
+    1.66,
+    1.92
+   ]
+  },
+  "147783541119161728": {
+   "offset_mas": [
+    0.73,
+    0.03
+   ],
+   "sigma_mas": [
+    1.88,
+    1.99
+   ]
+  }
+ },
+ "implausible": "",
+ "info": {
+  "recipe": "standard",
+  "plate_shape_file": "fgs1r_plate_shape.json",
+  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "target_jitter_mas": 0.6,
+  "loose_refs": "none",
+  "dropped_refs": "joint-solve mis-locks: 1 exposures",
+  "thin_orbits": "f6gs06,f6gs07,f6gs08,f6mw02,f6mw03,f6mw08"
+ }
+}

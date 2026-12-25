@@ -101,13 +101,14 @@ def run(slug: str) -> list[dict]:
 
     tab, out = Table.read(rf.gaia_path(slug)), []
     vetting = json.loads(fgs1r_select.VETTING.read_text())
+    known = next(t["identities"] for t in rf.load_targets().values() if t["field"] == slug)
     for era, exps in fields_of(slug):
         if not exps:
             continue
         try:
             field = science.reduce_field(exps, gaia, fgs1r_select.load(), drift=1, ruwe_max=standard.RUWE_MAX,
                                          clip_nsigma=None, star_offset_prior_mas=standard.OFFSET_PRIOR_MAS, keep_pairs=True,
-                                         drop_thin_orbits=True)
+                                         drop_thin_orbits=True, identities=known)
             bad = solve(field)[1].bad_rows
         except Exception as exc:  # noqa: BLE001 -- a survey: record it and go on
             out.append(dict(field=slug, era=era, error=f"{type(exc).__name__}: {exc}"))

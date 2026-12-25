@@ -1,0 +1,86 @@
+{
+ "slug": "ngc7293",
+ "name": "NGC 7293 central star",
+ "field": "ngc7293",
+ "targnames": [
+  "NGC7293"
+ ],
+ "model": "fgs1r_model.npz",
+ "n_epochs": 11,
+ "n_ref_stars": 2,
+ "n_roll_families": 4,
+ "jyear": [
+  2004.89,
+  2006.73
+ ],
+ "pi_mas": 6.802467328316952,
+ "sigma_mas": 0.9228016538306296,
+ "parallax_measured": true,
+ "chi2red": 0.44356461273699804,
+ "gaia_plx": 4.937023155533044,
+ "gaia_sig": 0.01390928030014038,
+ "gaia_ruwe": 0.7590367197990417,
+ "gaia_solution": "all_source_astrometry",
+ "gaia_g": 13.477330207824707,
+ "z_gaia": 2.021271087197055,
+ "pi_pub": 4.67,
+ "sig_pub": 0.33,
+ "bibcode": "2009AJ....138.1969B",
+ "wedge": false,
+ "mislocks": [
+  {
+   "exposure": "f9d1060km",
+   "star": "NGC7293",
+   "displacement_mas": [
+    0.1,
+    71.2
+   ]
+  }
+ ],
+ "rejected_orbits": [],
+ "hyper": {
+  "ref_x": 0.81,
+  "ref_y": 1.185,
+  "tgt_x": 0.898,
+  "tgt_y": 1.647,
+  "scale": 0.11,
+  "plus": 0.156,
+  "cross": 0.141,
+  "curve": 0.705,
+  "static": 1.061,
+  "visit_x": 0.216,
+  "visit_y": 0.379
+ },
+ "reference_offsets": {
+  "6628875408232926336": {
+   "offset_mas": [
+    1.04,
+    0.32
+   ],
+   "sigma_mas": [
+    2.18,
+    3.9
+   ]
+  },
+  "6629061333071846144": {
+   "offset_mas": [
+    -0.26,
+    -0.08
+   ],
+   "sigma_mas": [
+    1.82,
+    1.99
+   ]
+  }
+ },
+ "implausible": "",
+ "info": {
+  "recipe": "standard",
+  "plate_shape_file": "fgs1r_plate_shape.json",
+  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "target_jitter_mas": 0.0,
+  "loose_refs": "none",
+  "wide_refs": "6628875408232926336:4.0",
+  "dropped_refs": "joint-solve mis-locks: 1 exposures"
+ }
+}

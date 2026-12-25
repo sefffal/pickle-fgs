@@ -1,0 +1,87 @@
+{
+ "slug": "gl54",
+ "name": "GJ 54",
+ "field": "gl54",
+ "targnames": [
+  "GJ0054AB",
+  "GL54",
+  "GJ-54"
+ ],
+ "model": "fgs1r_model.npz",
+ "n_epochs": 7,
+ "n_ref_stars": 3,
+ "n_roll_families": 5,
+ "jyear": [
+  2003.447,
+  2008.008
+ ],
+ "pi_mas": 85.77491866616222,
+ "sigma_mas": 1.232962357374102,
+ "parallax_measured": true,
+ "chi2red": 254.31407419500212,
+ "gaia_plx": 123.81132331989652,
+ "gaia_sig": 0.7227770090103149,
+ "gaia_ruwe": NaN,
+ "gaia_solution": "nss_multiple_orbits",
+ "gaia_g": 8.732939720153809,
+ "z_gaia": -26.613837435540848,
+ "pi_pub": null,
+ "sig_pub": null,
+ "bibcode": null,
+ "wedge": false,
+ "mislocks": [],
+ "rejected_orbits": [],
+ "hyper": {
+  "ref_x": 0.992,
+  "ref_y": 0.84,
+  "tgt_x": 0.702,
+  "tgt_y": 0.72,
+  "scale": 0.324,
+  "plus": 0.21,
+  "cross": 0.489,
+  "curve": 0.472,
+  "static": 1.798,
+  "visit_x": 0.423,
+  "visit_y": 0.931
+ },
+ "reference_offsets": {
+  "4704271808089855872": {
+   "offset_mas": [
+    -0.37,
+    -0.63
+   ],
+   "sigma_mas": [
+    1.57,
+    1.58
+   ]
+  },
+  "4704272735802787968": {
+   "offset_mas": [
+    0.92,
+    0.85
+   ],
+   "sigma_mas": [
+    1.38,
+    1.47
+   ]
+  },
+  "4704647737987489408": {
+   "offset_mas": [
+    -0.55,
+    -0.22
+   ],
+   "sigma_mas": [
+    1.66,
+    1.87
+   ]
+  }
+ },
+ "implausible": "",
+ "info": {
+  "recipe": "standard",
+  "plate_shape_file": "fgs1r_plate_shape.json",
+  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "target_jitter_mas": 0.6,
+  "loose_refs": "none"
+ }
+}

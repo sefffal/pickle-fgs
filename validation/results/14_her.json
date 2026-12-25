@@ -1,0 +1,135 @@
+{
+ "slug": "14_her",
+ "name": "14 Her",
+ "field": "14_her",
+ "targnames": [
+  "HD145675"
+ ],
+ "model": "fgs1r_model.npz",
+ "n_epochs": 18,
+ "n_ref_stars": 8,
+ "n_roll_families": 2,
+ "jyear": [
+  2005.85,
+  2007.195
+ ],
+ "pi_mas": 57.57026696326184,
+ "sigma_mas": 1.2889099636393664,
+ "parallax_measured": true,
+ "chi2red": 1.1312987405581185,
+ "gaia_plx": 55.819335038809925,
+ "gaia_sig": 0.01067619863897562,
+ "gaia_ruwe": NaN,
+ "gaia_solution": "nss_two_body_orbit",
+ "gaia_g": 6.416729927062988,
+ "z_gaia": 1.3584128535875006,
+ "pi_pub": 54.77,
+ "sig_pub": 0.22,
+ "bibcode": "2023AJ....166...27B",
+ "wedge": true,
+ "mislocks": [],
+ "rejected_orbits": [],
+ "hyper": {
+  "ref_x": 1.32,
+  "ref_y": 1.447,
+  "tgt_x": 1.23,
+  "tgt_y": 1.622,
+  "scale": 0.128,
+  "plus": 0.221,
+  "cross": 0.309,
+  "curve": 0.784,
+  "static": 0.362,
+  "visit_x": 0.701,
+  "visit_y": 0.179
+ },
+ "reference_offsets": {
+  "1385293361469012736": {
+   "offset_mas": [
+    -0.23,
+    0.88
+   ],
+   "sigma_mas": [
+    1.63,
+    1.78
+   ]
+  },
+  "1385293739426146816": {
+   "offset_mas": [
+    0.45,
+    -0.68
+   ],
+   "sigma_mas": [
+    1.03,
+    0.97
+   ]
+  },
+  "1385299408782987136": {
+   "offset_mas": [
+    -0.59,
+    0.24
+   ],
+   "sigma_mas": [
+    1.2,
+    1.25
+   ]
+  },
+  "1385300130337495040": {
+   "offset_mas": [
+    0.35,
+    0.95
+   ],
+   "sigma_mas": [
+    1.29,
+    1.38
+   ]
+  },
+  "1385305937133270784": {
+   "offset_mas": [
+    -0.76,
+    -0.37
+   ],
+   "sigma_mas": [
+    0.91,
+    0.92
+   ]
+  },
+  "1385305971493011456": {
+   "offset_mas": [
+    1.65,
+    -1.52
+   ],
+   "sigma_mas": [
+    0.96,
+    1.03
+   ]
+  },
+  "1385306418169608320": {
+   "offset_mas": [
+    -2.35,
+    0.12
+   ],
+   "sigma_mas": [
+    1.13,
+    1.11
+   ]
+  },
+  "1385307311522806656": {
+   "offset_mas": [
+    1.48,
+    0.38
+   ],
+   "sigma_mas": [
+    1.47,
+    1.41
+   ]
+  }
+ },
+ "implausible": "",
+ "info": {
+  "recipe": "standard",
+  "plate_shape_file": "fgs1r_plate_shape.json",
+  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "target_jitter_mas": 1.1971783947592485,
+  "loose_refs": "none"
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "slug": "cnc55",
+ "name": "55 Cnc",
+ "field": "cnc55",
+ "targnames": [
+  "55CNC"
+ ],
+ "model": "fgs1r_model.npz",
+ "n_epochs": 17,
+ "n_ref_stars": 6,
+ "n_roll_families": 2,
+ "jyear": [
+  2001.292,
+  2002.331
+ ],
+ "pi_mas": 78.72644309451564,
+ "sigma_mas": 1.3795862998268897,
+ "parallax_measured": true,
+ "chi2red": 1.156354787193488,
+ "gaia_plx": 79.43789699268832,
+ "gaia_sig": 0.02682458609342575,
+ "gaia_ruwe": 1.8720226287841797,
+ "gaia_solution": "all_source_astrometry",
+ "gaia_g": 5.757820129394531,
+ "z_gaia": -0.5156034442393991,
+ "pi_pub": 79.78,
+ "sig_pub": 0.3,
+ "bibcode": "2004ApJ...614L..81M",
+ "wedge": true,
+ "mislocks": [],
+ "rejected_orbits": [],
+ "hyper": {
+  "ref_x": 1.06,
+  "ref_y": 1.409,
+  "tgt_x": 0.937,
+  "tgt_y": 1.307,
+  "scale": 0.286,
+  "plus": 0.184,
+  "cross": 0.18,
+  "curve": 0.818,
+  "static": 0.931,
+  "visit_x": 0.924,
+  "visit_y": 0.179
+ },
+ "reference_offsets": {
+  "692979783367145088": {
+   "offset_mas": [
+    -1.1,
+    -0.41
+   ],
+   "sigma_mas": [
+    1.25,
+    1.5
+   ]
+  },
+  "704966036361007872": {
+   "offset_mas": [
+    0.33,
+    -0.27
+   ],
+   "sigma_mas": [
+    1.12,
+    1.1
+   ]
+  },
+  "704966075018271616": {
+   "offset_mas": [
+    0.03,
+    0.74
+   ],
+   "sigma_mas": [
+    1.08,
+    1.08
+   ]
+  },
+  "704966487335136896": {
+   "offset_mas": [
+    -0.38,
+    -0.71
+   ],
+   "sigma_mas": [
+    1.38,
+    1.72
+   ]
+  },
+  "704966762213039488": {
+   "offset_mas": [
+    0.54,
+    1.02
+   ],
+   "sigma_mas": [
+    1.13,
+    1.12
+   ]
+  },
+  "704989336561145984": {
+   "offset_mas": [
+    0.58,
+    -0.37
+   ],
+   "sigma_mas": [
+    1.12,
+    1.14
+   ]
+  }
+ },
+ "implausible": "",
+ "info": {
+  "recipe": "standard",
+  "plate_shape_file": "fgs1r_plate_shape.json",
+  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "target_jitter_mas": 0.6265110854837985,
+  "loose_refs": "none",
+  "lost_lock": "f6cg040dm,f6cg040km,f6cg040om"
+ }
+}

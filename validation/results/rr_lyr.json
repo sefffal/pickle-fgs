@@ -1,0 +1,6 @@
+{
+ "slug": "rr_lyr",
+ "name": "RR Lyr",
+ "field": "rr_lyr",
+ "error": "ValueError: RR Lyr: no usable exposure of the target; too far from its place: [('fb8z4301m', 6.2), ('fb8z4306m', 6.2), ('fb8z430bm', 6.2)]"
+}

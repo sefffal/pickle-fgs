@@ -1,0 +1,134 @@
+{
+ "slug": "rz_cep",
+ "name": "RZ Cep",
+ "field": "rz_cep",
+ "targnames": [
+  "RZ-CEP"
+ ],
+ "model": "fgs1r_model.npz",
+ "n_epochs": 15,
+ "n_ref_stars": 6,
+ "n_roll_families": 15,
+ "jyear": [
+  2007.51,
+  2010.473
+ ],
+ "pi_mas": 2.2929519589984304,
+ "sigma_mas": 0.643298483520303,
+ "parallax_measured": true,
+ "chi2red": 0.44283981521415766,
+ "gaia_plx": 2.3678714620082175,
+ "gaia_sig": 0.006570859346538782,
+ "gaia_ruwe": 1.0250802040100098,
+ "gaia_solution": "all_source_astrometry",
+ "gaia_g": 9.266219139099121,
+ "z_gaia": -0.11645541994603106,
+ "pi_pub": 2.12,
+ "sig_pub": 0.16,
+ "bibcode": "2011AJ....142..187B",
+ "wedge": false,
+ "mislocks": [
+  {
+   "exposure": "f9yn230pm",
+   "star": "11211_18",
+   "displacement_mas": [
+    5.3,
+    9.8
+   ]
+  },
+  {
+   "exposure": "fb1x9109m",
+   "star": "11789_19",
+   "displacement_mas": [
+    1.9,
+    12.6
+   ]
+  }
+ ],
+ "rejected_orbits": [],
+ "hyper": {
+  "ref_x": 1.425,
+  "ref_y": 1.583,
+  "tgt_x": 1.323,
+  "tgt_y": 1.716,
+  "scale": 0.319,
+  "plus": 0.804,
+  "cross": 0.819,
+  "curve": 0.395,
+  "static": 1.285,
+  "visit_x": 1.435,
+  "visit_y": 1.503
+ },
+ "reference_offsets": {
+  "2211628782708921344": {
+   "offset_mas": [
+    2.26,
+    -0.27
+   ],
+   "sigma_mas": [
+    1.13,
+    1.72
+   ]
+  },
+  "2211628920147820928": {
+   "offset_mas": [
+    -0.29,
+    -0.48
+   ],
+   "sigma_mas": [
+    1.28,
+    1.15
+   ]
+  },
+  "2211628954507550720": {
+   "offset_mas": [
+    -1.01,
+    0.3
+   ],
+   "sigma_mas": [
+    1.09,
+    1.32
+   ]
+  },
+  "2211629023227032576": {
+   "offset_mas": [
+    0.37,
+    0.91
+   ],
+   "sigma_mas": [
+    1.37,
+    1.38
+   ]
+  },
+  "2211629023227033472": {
+   "offset_mas": [
+    -0.46,
+    0.44
+   ],
+   "sigma_mas": [
+    1.18,
+    1.28
+   ]
+  },
+  "2211629744781528576": {
+   "offset_mas": [
+    -0.85,
+    0.34
+   ],
+   "sigma_mas": [
+    1.33,
+    1.14
+   ]
+  }
+ },
+ "implausible": "",
+ "info": {
+  "recipe": "standard",
+  "plate_shape_file": "fgs1r_plate_shape.json",
+  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "target_jitter_mas": 0.6,
+  "loose_refs": "2211629023227032576",
+  "wide_refs": "2211629023227033472:4.0",
+  "dropped_refs": "joint-solve mis-locks: 2 exposures"
+ }
+}

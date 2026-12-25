@@ -1,0 +1,119 @@
+{
+ "slug": "hd202206",
+ "name": "HD 202206",
+ "field": "hd202206",
+ "targnames": [
+  "HD202206"
+ ],
+ "model": "fgs1r_model.npz",
+ "n_epochs": 35,
+ "n_ref_stars": 5,
+ "n_roll_families": 10,
+ "jyear": [
+  2007.505,
+  2010.415
+ ],
+ "pi_mas": 21.60999114404397,
+ "sigma_mas": 1.2059883649262046,
+ "parallax_measured": true,
+ "chi2red": 0.8398915645763928,
+ "gaia_plx": 21.85595082321039,
+ "gaia_sig": 0.017018254846334457,
+ "gaia_ruwe": NaN,
+ "gaia_solution": "nss_multiple_orbits",
+ "gaia_g": 7.938023090362549,
+ "z_gaia": -0.20392833015566858,
+ "pi_pub": 21.96,
+ "sig_pub": 0.12,
+ "bibcode": "2017AJ....153..258B",
+ "wedge": false,
+ "mislocks": [
+  {
+   "exposure": "f9ym0405m",
+   "star": "11210_10",
+   "displacement_mas": [
+    -4.1,
+    60.7
+   ]
+  }
+ ],
+ "rejected_orbits": [
+  "fb1z15"
+ ],
+ "hyper": {
+  "ref_x": 1.9,
+  "ref_y": 2.14,
+  "tgt_x": 0.855,
+  "tgt_y": 1.579,
+  "scale": 1.467,
+  "plus": 0.73,
+  "cross": 1.199,
+  "curve": 0.473,
+  "static": 1.386,
+  "visit_x": 1.186,
+  "visit_y": 0.463
+ },
+ "reference_offsets": {
+  "6832154943337292416": {
+   "offset_mas": [
+    0.24,
+    -0.29
+   ],
+   "sigma_mas": [
+    1.24,
+    1.46
+   ]
+  },
+  "6832154977697160960": {
+   "offset_mas": [
+    -0.33,
+    -1.51
+   ],
+   "sigma_mas": [
+    1.44,
+    1.29
+   ]
+  },
+  "6832155905409978112": {
+   "offset_mas": [
+    0.36,
+    0.92
+   ],
+   "sigma_mas": [
+    1.1,
+    1.15
+   ]
+  },
+  "6832156180287889152": {
+   "offset_mas": [
+    -0.07,
+    -0.07
+   ],
+   "sigma_mas": [
+    1.27,
+    1.48
+   ]
+  },
+  "6832156695683953152": {
+   "offset_mas": [
+    -0.2,
+    0.94
+   ],
+   "sigma_mas": [
+    1.16,
+    1.26
+   ]
+  }
+ },
+ "implausible": "",
+ "info": {
+  "recipe": "standard",
+  "plate_shape_file": "fgs1r_plate_shape.json",
+  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "target_jitter_mas": 1.9456153914688912,
+  "loose_refs": "none",
+  "dropped_refs": "joint-solve mis-locks: 1 exposures",
+  "target_orbits_rejected": "fb1z15",
+  "thin_orbits": "fb1z11"
+ }
+}

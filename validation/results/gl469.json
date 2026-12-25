@@ -1,0 +1,119 @@
+{
+ "slug": "gl469",
+ "name": "GJ 469",
+ "field": "gl469",
+ "targnames": [
+  "GL469",
+  "GJ0469AB",
+  "GJ-469"
+ ],
+ "model": "fgs1r_model.npz",
+ "n_epochs": 8,
+ "n_ref_stars": 5,
+ "n_roll_families": 4,
+ "jyear": [
+  2001.369,
+  2007.902
+ ],
+ "pi_mas": 87.43216852757054,
+ "sigma_mas": 2.10604828100542,
+ "parallax_measured": true,
+ "chi2red": 510.876088071002,
+ "gaia_plx": 64.99205461862834,
+ "gaia_sig": 2.576650381088257,
+ "gaia_ruwe": 65.6576156616211,
+ "gaia_solution": "all_source_astrometry",
+ "gaia_g": 10.804252624511719,
+ "z_gaia": 6.743132422954832,
+ "pi_pub": 76.41,
+ "sig_pub": 0.46,
+ "bibcode": "2016AJ....152..141B",
+ "wedge": false,
+ "mislocks": [
+  {
+   "exposure": "f64u0303m",
+   "star": "8774_33",
+   "displacement_mas": [
+    4.7,
+    63.2
+   ]
+  }
+ ],
+ "rejected_orbits": [],
+ "hyper": {
+  "ref_x": 0.903,
+  "ref_y": 1.295,
+  "tgt_x": 0.715,
+  "tgt_y": 0.92,
+  "scale": 0.234,
+  "plus": 0.256,
+  "cross": 0.415,
+  "curve": 2.035,
+  "static": 2.143,
+  "visit_x": 1.645,
+  "visit_y": 0.259
+ },
+ "reference_offsets": {
+  "3902741506616352896": {
+   "offset_mas": [
+    -0.67,
+    -0.05
+   ],
+   "sigma_mas": [
+    1.68,
+    1.95
+   ]
+  },
+  "3902742228170858368": {
+   "offset_mas": [
+    0.2,
+    -0.29
+   ],
+   "sigma_mas": [
+    1.79,
+    1.78
+   ]
+  },
+  "3902745350612118016": {
+   "offset_mas": [
+    -0.35,
+    0.33
+   ],
+   "sigma_mas": [
+    1.41,
+    1.4
+   ]
+  },
+  "3902745698504433920": {
+   "offset_mas": [
+    -1.3,
+    1.75
+   ],
+   "sigma_mas": [
+    2.72,
+    2.71
+   ]
+  },
+  "3902746243965284736": {
+   "offset_mas": [
+    1.15,
+    -0.43
+   ],
+   "sigma_mas": [
+    1.5,
+    1.72
+   ]
+  }
+ },
+ "implausible": "",
+ "info": {
+  "recipe": "standard",
+  "plate_shape_file": "fgs1r_plate_shape.json",
+  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "target_jitter_mas": 0.6,
+  "loose_refs": "none",
+  "wide_refs": "3902745698504433920:4.0",
+  "dropped_refs": "joint-solve mis-locks: 1 exposures",
+  "thin_orbits": "fb9r65"
+ }
+}

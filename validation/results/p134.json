@@ -1,0 +1,162 @@
+{
+ "slug": "p134",
+ "name": "HII 134",
+ "field": "pleiades_b",
+ "targnames": [
+  "H134"
+ ],
+ "model": "fgs1r_model.npz",
+ "n_epochs": 2,
+ "n_ref_stars": 8,
+ "n_roll_families": 1,
+ "jyear": [
+  2000.619,
+  2000.656
+ ],
+ "pi_mas": 7.402846514010004,
+ "sigma_mas": 1000.0,
+ "parallax_measured": false,
+ "chi2red": 0.0,
+ "gaia_plx": 7.402846514010004,
+ "gaia_sig": 0.07951980829238892,
+ "gaia_ruwe": 5.100913047790527,
+ "gaia_solution": "all_source_astrometry",
+ "gaia_g": 14.216156959533691,
+ "z_gaia": 0.0,
+ "pi_pub": null,
+ "sig_pub": null,
+ "bibcode": null,
+ "wedge": false,
+ "mislocks": [
+  {
+   "exposure": "f657050qm",
+   "star": "8777_28",
+   "displacement_mas": [
+    0.1,
+    71.9
+   ]
+  },
+  {
+   "exposure": "f657060cm",
+   "star": "8777_28",
+   "displacement_mas": [
+    -1.9,
+    70.9
+   ]
+  },
+  {
+   "exposure": "f657060rm",
+   "star": "8777_29",
+   "displacement_mas": [
+    -0.3,
+    71.2
+   ]
+  }
+ ],
+ "rejected_orbits": [],
+ "hyper": {
+  "ref_x": 1.304,
+  "ref_y": 1.097,
+  "tgt_x": 3.002,
+  "tgt_y": 0.955,
+  "scale": 0.176,
+  "plus": 0.136,
+  "cross": 0.256,
+  "curve": 0.601,
+  "static": 2.588,
+  "visit_x": 0.947,
+  "visit_y": 0.883
+ },
+ "reference_offsets": {
+  "65266567845538048": {
+   "offset_mas": [
+    0.3,
+    -0.07
+   ],
+   "sigma_mas": [
+    1.57,
+    1.61
+   ]
+  },
+  "65266567845538432": {
+   "offset_mas": [
+    -0.8,
+    0.71
+   ],
+   "sigma_mas": [
+    1.65,
+    1.67
+   ]
+  },
+  "65266842723444480": {
+   "offset_mas": [
+    0.21,
+    -0.71
+   ],
+   "sigma_mas": [
+    1.61,
+    1.68
+   ]
+  },
+  "65286462134048512": {
+   "offset_mas": [
+    1.26,
+    1.59
+   ],
+   "sigma_mas": [
+    2.09,
+    2.2
+   ]
+  },
+  "65286595275655296": {
+   "offset_mas": [
+    0.12,
+    -0.31
+   ],
+   "sigma_mas": [
+    1.53,
+    1.55
+   ]
+  },
+  "65286737011954688": {
+   "offset_mas": [
+    1.31,
+    -0.72
+   ],
+   "sigma_mas": [
+    1.56,
+    1.6
+   ]
+  },
+  "65289142193643008": {
+   "offset_mas": [
+    0.38,
+    0.5
+   ],
+   "sigma_mas": [
+    1.52,
+    1.51
+   ]
+  },
+  "65289588870240384": {
+   "offset_mas": [
+    -1.83,
+    0.2
+   ],
+   "sigma_mas": [
+    1.56,
+    1.56
+   ]
+  }
+ },
+ "implausible": "",
+ "info": {
+  "recipe": "standard",
+  "plate_shape_file": "fgs1r_plate_shape.json",
+  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "target_jitter_mas": 0.0,
+  "loose_refs": "none",
+  "wide_refs": "65286462134048512:4.0",
+  "dropped_refs": "joint-solve mis-locks: 3 exposures"
+ }
+}

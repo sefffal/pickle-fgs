@@ -1,0 +1,6 @@
+{
+ "slug": "gu_boo",
+ "name": "GU Boo",
+ "field": "gu_boo",
+ "error": "ValueError: GU Boo: no usable exposure of the target; too far from its place: [('fa120803m', 6.5), ('fa120808m', 6.5), ('fa12080cm', 6.5)]"
+}

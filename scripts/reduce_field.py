@@ -48,9 +48,13 @@ TARGET_ID_ARCSEC = 6.0
 
 
 def load_targets() -> dict:
-    """{slug: target}, with the decisions taken for it (fields/decisions/<slug>.json)."""
-    out = {t["slug"]: t for t in json.loads(REGISTRY.read_text())["targets"]}
+    """{slug: target}, with the reference stars' identities and the decisions taken for it
+    (fields/decisions/<slug>.json)."""
+    reg = json.loads(REGISTRY.read_text())
+    stars = {f["slug"]: f.get("summary", {}).get("references", []) for f in reg["fields"]}
+    out = {t["slug"]: t for t in reg["targets"]}
     for s, t in out.items():
+        t["identities"] = {r["name"]: r["source_id"] for r in stars[t["field"]] if r["source_id"]}
         f = DECISIONS / f"{s}.json"
         t["settings"] = json.loads(f.read_text()).get("settings", {}) if f.is_file() else {}
     return out
@@ -139,7 +143,7 @@ def reduce_entry(target: dict, extra_drop=()):
         source = ref["source"]
     red = standard.reduce_target(
         exps, gaia, dict(truth, source_id=int(row["source_id"])), rv_kms=float(rv) if rv is not None else 0.0,
-        bp_rp=float(row["bp_rp"]), model=model, config=dict(
+        bp_rp=float(row["bp_rp"]), model=model, identities=target["identities"], config=dict(
             gaia_file=path.name, gaia_sha256=fgs1r_select.sha256(path), raw_dir=f"data/raw/{target['field']}",
             reference_solution=source, created_utc=Time.now().utc.isot), **kw)
     return red, row
