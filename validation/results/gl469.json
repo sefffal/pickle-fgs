@@ -15,17 +15,17 @@
   2001.369,
   2007.902
  ],
- "pi_mas": 89.0638989960624,
- "sigma_mas": 2.0615838553333843,
+ "pi_mas": 87.0737832600957,
+ "sigma_mas": 2.060181620692663,
  "parallax_measured": true,
- "chi2red": 502.53437612044036,
+ "chi2red": 439.9708037638624,
  "gaia_plx": 64.99205461862834,
  "gaia_sig": 2.576650381088257,
  "gaia_ruwe": 65.6576156616211,
  "gaia_solution": "all_source_astrometry",
  "companion": "M-dwarf binary with a 12-year orbit",
  "gaia_g": 10.804252624511719,
- "z_gaia": 7.294747762432432,
+ "z_gaia": 6.69343833507754,
  "pi_pub": 76.41,
  "sig_pub": 0.46,
  "bibcode": "2016AJ....152..141B",
@@ -43,16 +43,18 @@
  "rejected_orbits": [],
  "hyper": {
   "ref_x": 0.938,
-  "ref_y": 1.373,
+  "ref_y": 1.38,
   "tgt_x": 0.702,
-  "tgt_y": 0.93,
-  "scale": 0.257,
-  "plus": 0.284,
+  "tgt_y": 0.931,
+  "scale": 0.255,
+  "plus": 0.281,
   "cross": 0.419,
-  "curve": 2.005,
-  "static": 2.007,
-  "visit_x": 1.645,
-  "visit_y": 0.267
+  "curve": 2.002,
+  "static": 1.992,
+  "visit_x": 1.601,
+  "visit_y": 0.278,
+  "season": 0.373,
+  "season_shape": 0.052
  },
  "reference_offsets": {
   "3902741506616352896": {
@@ -78,27 +80,27 @@
   "3902745350612118016": {
    "offset_mas": [
     -0.58,
-    0.44
+    0.43
    ],
    "sigma_mas": [
-    1.4,
+    1.39,
     1.39
    ]
   },
   "3902745698504433920": {
    "offset_mas": [
     -1.08,
-    1.94
+    1.92
    ],
    "sigma_mas": [
-    2.68,
-    2.66
+    2.67,
+    2.67
    ]
   },
   "3902746243965284736": {
    "offset_mas": [
-    1.04,
-    -0.41
+    1.05,
+    -0.4
    ],
    "sigma_mas": [
     1.49,
@@ -114,6 +116,9 @@
   "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
   "star_terms_sha256": "2209957f0615862b03e77fa9933809c1a6129ea715e1f4815269934a2f87c11a",
+  "season_widths_file": "fgs1r_season_widths.json",
+  "season_widths_sha256": "f20450eafef06af9dad59886dbc098b30902cc3cb52f599e6907fc0191f7af8a",
+  "season_sigma_mas": 0.3725124228377507,
   "target_jitter_from": "typical value: too few epochs to measure it",
   "target_jitter_mas": 0.6,
   "loose_refs": "none",

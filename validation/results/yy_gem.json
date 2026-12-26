@@ -13,17 +13,17 @@
   2007.834,
   2008.951
  ],
- "pi_mas": 67.47345149427399,
- "sigma_mas": 1.1473515631549753,
+ "pi_mas": 67.43221058609744,
+ "sigma_mas": 1.1498769158684163,
  "parallax_measured": true,
- "chi2red": 1.0127707751743518,
+ "chi2red": 0.9974744391869326,
  "gaia_plx": 66.26818864899583,
  "gaia_sig": 0.011979766190052032,
  "gaia_ruwe": 1.0220255851745605,
  "gaia_solution": "all_source_astrometry",
  "companion": null,
  "gaia_g": 8.340129852294922,
- "z_gaia": 1.0504166210734158,
+ "z_gaia": 1.0122464014243162,
  "pi_pub": 67.4,
  "sig_pub": 0.47,
  "bibcode": "2020PASP..132e4201V",
@@ -41,22 +41,24 @@
  "rejected_orbits": [],
  "hyper": {
   "ref_x": 1.045,
-  "ref_y": 1.55,
+  "ref_y": 1.551,
   "tgt_x": 0.779,
   "tgt_y": 1.186,
-  "scale": 0.164,
-  "plus": 0.241,
-  "cross": 0.992,
+  "scale": 0.168,
+  "plus": 0.257,
+  "cross": 0.991,
   "curve": 0.689,
-  "static": 1.188,
-  "visit_x": 0.471,
-  "visit_y": 0.224
+  "static": 1.138,
+  "visit_x": 0.466,
+  "visit_y": 0.229,
+  "season": 0.36,
+  "season_shape": 0.052
  },
  "reference_offsets": {
   "892301793870145920": {
    "offset_mas": [
     1.06,
-    0.45
+    0.44
    ],
    "sigma_mas": [
     1.24,
@@ -66,7 +68,7 @@
   "892301823941440384": {
    "offset_mas": [
     -0.84,
-    -0.19
+    -0.18
    ],
    "sigma_mas": [
     1.36,
@@ -75,7 +77,7 @@
   },
   "892347045645587456": {
    "offset_mas": [
-    -0.5,
+    -0.49,
     0.19
    ],
    "sigma_mas": [
@@ -85,8 +87,8 @@
   },
   "892348420035116416": {
    "offset_mas": [
-    0.29,
-    -0.47
+    0.27,
+    -0.46
    ],
    "sigma_mas": [
     1.47,
@@ -95,7 +97,7 @@
   },
   "892348553182232320": {
    "offset_mas": [
-    -0.05,
+    -0.08,
     0.95
    ],
    "sigma_mas": [
@@ -112,6 +114,9 @@
   "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
   "star_terms_sha256": "2209957f0615862b03e77fa9933809c1a6129ea715e1f4815269934a2f87c11a",
+  "season_widths_file": "fgs1r_season_widths.json",
+  "season_widths_sha256": "f20450eafef06af9dad59886dbc098b30902cc3cb52f599e6907fc0191f7af8a",
+  "season_sigma_mas": 0.36001708593936804,
   "target_jitter_from": "measured",
   "target_jitter_mas": 0.0,
   "loose_refs": "892348553182232320",

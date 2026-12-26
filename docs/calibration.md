@@ -80,8 +80,12 @@ slope gets an extra error as large as itself.
   12727); 3 % and 9 % of the stars fall beyond their 90 % limit.
 - **Held-out reference stars of the target fields** (`scripts/held_out_stars.py`), each solved as if it were
   the target. Before 2009, 395 stars in 85 fields: off by 1.7 mas rms where 2.1 is stated, 6 % beyond their
-  90 % limit. After 2009, 138 stars in 31 fields: 2.1 mas where 2.6 is stated, 6 %. The stated errors could
+  90 % limit. After 2009, 138 stars in 31 fields: 2.1 mas where 2.6 is stated, 5 %. The stated errors could
   shrink by a tenth.
+- **Differences between epochs** of the same stars, which an orbit fit depends on. χ² per degree of freedom is 1.06
+  between seasons at one roll angle and 1.12 within seasons. Without the season-level errors (spec/06 §5.1) it was 1.31
+  and 0.97; in fields with three or more orbits per season 1.51 and 1.04, now 0.92 and 1.19. Within a season the stars
+  scatter by 1.96 mas. These solves leave out the scatter that the target alone shows (`TGTJIT`), which the files include.
 - **An independent field.** NGC 5617 was observed right before and right after the realignment (8 stars that can be
   scored). The two eras place each star at the same spot within their errors (χ² 11.5 for 16). Against Gaia the
   factor is 1.5 before and 1.2 after, from two stars that are 6–9 mas off by the same amount in both eras.

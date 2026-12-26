@@ -343,3 +343,35 @@ fields with many orbits the errors look too large: reduced χ² of 0.6 for HD 12
   (lines 465-480, 1015-1028), `ref/header.tmp` (lines 12-15).
 - FGS Instrument Handbook v28.0 (2021): Table 5.1 (pp.88-90), §5.1.1 (p.89), §7.3.3 (p.140).
 - FGS Data Handbook v4.0 (2002): Ch.5, pp.103-114.
+
+### 5.1 What the orbits of one season share
+
+**The effect.** Visits at one roll angle within a few weeks share part of their error, and it changes from one season to the next. A
+solve that knows only errors per roll family and per orbit assigns it to the orbits, where it averages down. With one or two orbits
+per season that is nearly harmless, because the per-orbit width grows to cover it; with six, the difference between two seasons looks
+1.5 times more certain than it is (synthetic fields: χ² per degree of freedom 0.6, 1.4 and 2.3 for 2, 4 and 6 orbits per season). A
+planet or binary shows in just that difference.
+
+**How it was found.** The epochs of υ And (three to six orbits per season) disagree with the orbit that Gaia DR4 and the radial
+velocities give: χ² 98 for 18 degrees of freedom between seasons, but only 45 for 80 within them. Its reference stars do the same.
+
+**The model.** Two terms per season, both fixed on the detector: an offset of every star, the target included (`season`), and a change of
+the field's scale and shear (`season_shape`). A field that never returns to a roll angle gets the same errors as without them.
+
+**The widths.** Only a field that revisits its roll angles can measure them. They have a log-normal prior over fields, fitted to the
+91 parts of fields that can say something (`scripts/season_widths.py`, `products/fgs1r_season_widths.json`):
+
+| Width | Median | Scatter from field to field |
+|---|---|---|
+| `season` [mas] | 0.44 | × / 1.9 |
+| `season_shape` [mas per 100″] | 0.05 | × / 3.9 |
+
+The ln evidence is +144, most of it from υ And (0.8 mas, 0.6 mas per 100″); the other fields alone gain about 25. The star width is
+the same before and after 2009 within its scatter.
+
+**What it changes.** Held-out reference stars: `docs/calibration.md`. The error of a season's mean relative to others grows by 8 % in the
+median star and by up to 55 % (RR Pic, υ And, DT Cyg). Parallax errors are the same in the median; they grow by 40 % for XO-2, whose
+parallax is the difference between two groups of orbits, and by 20 % for PG 0122 and CR Boo. No epoch moves by more than 0.5 σ.
+
+**Not known: the cause.** Guiding on one star instead of two (33 of the 54 orbits of υ And) does let the field turn during an orbit
+(ln L +5.3 for a rotation rate in those orbits, 0 in the others), but this moves the target by 0.1–0.5 mas only.

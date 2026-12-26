@@ -13,17 +13,17 @@
   2007.824,
   2008.968
  ],
- "pi_mas": 17.032652624442225,
- "sigma_mas": 1.3035370874932306,
+ "pi_mas": 17.034805492071087,
+ "sigma_mas": 1.3035418621232764,
  "parallax_measured": true,
- "chi2red": 0.6638958830332047,
+ "chi2red": 0.6642256041832555,
  "gaia_plx": 16.547437633065645,
  "gaia_sig": 0.006116438657045364,
  "gaia_ruwe": 1.2168601751327515,
  "gaia_solution": "all_source_astrometry",
  "companion": null,
  "gaia_g": 12.38029670715332,
- "z_gaia": 0.37222542781890033,
+ "z_gaia": 0.3738755986288465,
  "pi_pub": 15.34,
  "sig_pub": 0.61,
  "bibcode": "2020PASP..132e4201V",
@@ -44,18 +44,20 @@
   "ref_y": 2.039,
   "tgt_x": 0.849,
   "tgt_y": 1.501,
-  "scale": 0.393,
-  "plus": 0.412,
-  "cross": 0.685,
+  "scale": 0.391,
+  "plus": 0.414,
+  "cross": 0.684,
   "curve": 0.859,
-  "static": 1.505,
-  "visit_x": 1.659,
-  "visit_y": 1.693
+  "static": 1.469,
+  "visit_x": 1.632,
+  "visit_y": 1.667,
+  "season": 0.438,
+  "season_shape": 0.053
  },
  "reference_offsets": {
   "1715280955861122304": {
    "offset_mas": [
-    -0.51,
+    -0.5,
     0.33
    ],
    "sigma_mas": [
@@ -85,8 +87,8 @@
   },
   "1715287003175078528": {
    "offset_mas": [
-    -0.78,
-    -0.32
+    -0.79,
+    -0.33
    ],
    "sigma_mas": [
     1.26,
@@ -132,6 +134,9 @@
   "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
   "star_terms_sha256": "2209957f0615862b03e77fa9933809c1a6129ea715e1f4815269934a2f87c11a",
+  "season_widths_file": "fgs1r_season_widths.json",
+  "season_widths_sha256": "f20450eafef06af9dad59886dbc098b30902cc3cb52f599e6907fc0191f7af8a",
+  "season_sigma_mas": 0.4380503438237044,
   "target_jitter_from": "typical value: too few epochs to measure it",
   "target_jitter_mas": 0.6,
   "loose_refs": "none",

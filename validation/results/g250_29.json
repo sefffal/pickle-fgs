@@ -15,17 +15,17 @@
   2001.316,
   2007.692
  ],
- "pi_mas": 97.2993698607423,
- "sigma_mas": 2.0793935792608584,
+ "pi_mas": 97.26541434279781,
+ "sigma_mas": 2.0788801145953397,
  "parallax_measured": true,
- "chi2red": 67.38226675466989,
+ "chi2red": 66.88973557279317,
  "gaia_plx": 92.04671217512688,
  "gaia_sig": 0.21516963839530945,
  "gaia_ruwe": 10.456731796264648,
  "gaia_solution": "all_source_astrometry",
  "companion": "M-dwarf binary with a 13.5-year orbit",
  "gaia_g": 10.132442474365234,
- "z_gaia": 2.512636436872259,
+ "z_gaia": 2.4970036884153846,
  "pi_pub": 95.59,
  "sig_pub": 0.28,
  "bibcode": "2016AJ....152..141B",
@@ -34,16 +34,18 @@
  "rejected_orbits": [],
  "hyper": {
   "ref_x": 1.309,
-  "ref_y": 1.64,
+  "ref_y": 1.639,
   "tgt_x": 0.807,
   "tgt_y": 0.832,
-  "scale": 0.225,
-  "plus": 0.374,
+  "scale": 0.224,
+  "plus": 0.376,
   "cross": 0.261,
   "curve": 0.899,
-  "static": 2.068,
-  "visit_x": 1.196,
-  "visit_y": 0.965
+  "static": 2.066,
+  "visit_x": 1.117,
+  "visit_y": 0.874,
+  "season": 0.433,
+  "season_shape": 0.052
  },
  "reference_offsets": {
   "1003752239535248384": {
@@ -53,7 +55,7 @@
    ],
    "sigma_mas": [
     3.47,
-    3.51
+    3.52
    ]
   },
   "1003752484350261376": {
@@ -79,7 +81,7 @@
   "1003755301848811648": {
    "offset_mas": [
     -0.35,
-    -0.39
+    -0.38
    ],
    "sigma_mas": [
     1.59,
@@ -98,7 +100,7 @@
   },
   "1003775642813906304": {
    "offset_mas": [
-    0.71,
+    0.7,
     0.19
    ],
    "sigma_mas": [
@@ -125,6 +127,9 @@
   "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
   "star_terms_sha256": "2209957f0615862b03e77fa9933809c1a6129ea715e1f4815269934a2f87c11a",
+  "season_widths_file": "fgs1r_season_widths.json",
+  "season_widths_sha256": "f20450eafef06af9dad59886dbc098b30902cc3cb52f599e6907fc0191f7af8a",
+  "season_sigma_mas": 0.4325814309575289,
   "target_jitter_from": "typical value: too few epochs to measure it",
   "target_jitter_mas": 0.6,
   "loose_refs": "1003752239535248384",

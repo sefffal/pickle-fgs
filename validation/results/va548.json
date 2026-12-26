@@ -16,7 +16,7 @@
  "pi_mas": 21.78340020957204,
  "sigma_mas": 1000.0,
  "parallax_measured": false,
- "chi2red": 0.8393838041218384,
+ "chi2red": 0.8367545640824646,
  "gaia_plx": 21.78340020957204,
  "gaia_sig": 0.008906856179237366,
  "gaia_ruwe": 1.021864652633667,
@@ -34,74 +34,76 @@
   "ref_x": 0.973,
   "ref_y": 1.912,
   "tgt_x": 0.856,
-  "tgt_y": 2.586,
+  "tgt_y": 2.585,
   "scale": 0.167,
   "plus": 0.289,
   "cross": 0.149,
   "curve": 0.198,
-  "static": 0.418,
+  "static": 0.419,
   "visit_x": 1.462,
-  "visit_y": 0.572
+  "visit_y": 0.571,
+  "season": 0.409,
+  "season_shape": 0.053
  },
  "reference_offsets": {
   "3312854171150603904": {
    "offset_mas": [
-    0.97,
-    0.42
+    0.93,
+    0.41
    ],
    "sigma_mas": [
-    1.07,
-    1.07
+    1.12,
+    1.12
    ]
   },
   "3312854342949291776": {
    "offset_mas": [
-    -0.51,
-    -0.86
+    -0.49,
+    -0.83
    ],
    "sigma_mas": [
-    1.24,
-    1.25
+    1.28,
+    1.29
    ]
   },
   "3312854446028504960": {
    "offset_mas": [
-    0.48,
+    0.47,
     0.06
    ],
    "sigma_mas": [
-    1.37,
-    1.59
+    1.39,
+    1.61
    ]
   },
   "3312899526005255168": {
    "offset_mas": [
-    -0.73,
-    -2.21
+    -0.71,
+    -2.14
    ],
    "sigma_mas": [
-    1.3,
-    1.33
+    1.33,
+    1.36
    ]
   },
   "3312899865306756992": {
    "offset_mas": [
-    0.66,
-    0.73
+    0.63,
+    0.7
    ],
    "sigma_mas": [
-    1.15,
-    1.24
+    1.19,
+    1.28
    ]
   },
   "3312899903962373504": {
    "offset_mas": [
-    -0.86,
-    1.86
+    -0.83,
+    1.79
    ],
    "sigma_mas": [
-    1.19,
-    1.23
+    1.23,
+    1.26
    ]
   }
  },
@@ -113,6 +115,9 @@
   "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
   "star_terms_sha256": "2209957f0615862b03e77fa9933809c1a6129ea715e1f4815269934a2f87c11a",
+  "season_widths_file": "fgs1r_season_widths.json",
+  "season_widths_sha256": "f20450eafef06af9dad59886dbc098b30902cc3cb52f599e6907fc0191f7af8a",
+  "season_sigma_mas": 0.40924033679127136,
   "target_jitter_from": "measured",
   "target_jitter_mas": 0.0,
   "loose_refs": "none"

@@ -14,17 +14,17 @@
   2000.482,
   2004.428
  ],
- "pi_mas": 14.158714493922034,
- "sigma_mas": 13.891756278975908,
+ "pi_mas": 14.199931057050959,
+ "sigma_mas": 13.920141554293807,
  "parallax_measured": true,
- "chi2red": 1.10431514965924,
+ "chi2red": 1.1078052854465206,
  "gaia_plx": 7.636478307797344,
  "gaia_sig": 0.0185182373970747,
  "gaia_ruwe": NaN,
  "gaia_solution": "gaia_source_environment",
  "companion": "binary, 0.25-0.35 arcsec",
  "gaia_g": 12.228139877319336,
- "z_gaia": 0.46950365815365325,
+ "z_gaia": 0.47150719810033626,
  "pi_pub": null,
  "sig_pub": null,
  "bibcode": null,
@@ -32,32 +32,34 @@
  "mislocks": [],
  "rejected_orbits": [],
  "hyper": {
-  "ref_x": 1.01,
+  "ref_x": 1.003,
   "ref_y": 0.516,
-  "tgt_x": 1.619,
+  "tgt_x": 1.622,
   "tgt_y": 1.57,
-  "scale": 2.106,
-  "plus": 1.038,
-  "cross": 0.476,
+  "scale": 2.102,
+  "plus": 1.046,
+  "cross": 0.474,
   "curve": 0.712,
-  "static": 1.305,
-  "visit_x": 0.95,
-  "visit_y": 0.902
+  "static": 1.252,
+  "visit_x": 0.931,
+  "visit_y": 0.891,
+  "season": 0.437,
+  "season_shape": 0.054
  },
  "reference_offsets": {
   "6049102003489723520": {
    "offset_mas": [
     -5.67,
-    -1.83
+    -1.82
    ],
    "sigma_mas": [
-    3.15,
-    3.25
+    3.16,
+    3.26
    ]
   },
   "6049102278367633920": {
    "offset_mas": [
-    -1.09,
+    -1.08,
     0.14
    ],
    "sigma_mas": [
@@ -87,7 +89,7 @@
   },
   "6049103064345327744": {
    "offset_mas": [
-    1.26,
+    1.25,
     0.55
    ],
    "sigma_mas": [
@@ -104,6 +106,9 @@
   "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
   "star_terms_sha256": "2209957f0615862b03e77fa9933809c1a6129ea715e1f4815269934a2f87c11a",
+  "season_widths_file": "fgs1r_season_widths.json",
+  "season_widths_sha256": "f20450eafef06af9dad59886dbc098b30902cc3cb52f599e6907fc0191f7af8a",
+  "season_sigma_mas": 0.437090724129242,
   "target_jitter_from": "typical value: too few epochs to measure it",
   "target_jitter_mas": 0.6,
   "loose_refs": "6049102003489723520",

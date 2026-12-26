@@ -32,16 +32,18 @@
  "rejected_orbits": [],
  "hyper": {
   "ref_x": 1.233,
-  "ref_y": 0.973,
+  "ref_y": 0.972,
   "tgt_x": 0.906,
   "tgt_y": 0.586,
-  "scale": 0.226,
-  "plus": 0.275,
-  "cross": 0.522,
-  "curve": 0.705,
+  "scale": 0.231,
+  "plus": 0.28,
+  "cross": 0.524,
+  "curve": 0.706,
   "static": 0.396,
-  "visit_x": 1.859,
-  "visit_y": 0.985
+  "visit_x": 1.811,
+  "visit_y": 0.892,
+  "season": 0.434,
+  "season_shape": 0.052
  },
  "reference_offsets": {
   "5876943496501115136": {
@@ -67,7 +69,7 @@
   "5876945729884340096": {
    "offset_mas": [
     -0.57,
-    -0.2
+    -0.19
    ],
    "sigma_mas": [
     1.6,
@@ -91,13 +93,13 @@
    ],
    "sigma_mas": [
     1.38,
-    1.19
+    1.2
    ]
   },
   "5876957412195951360": {
    "offset_mas": [
     0.64,
-    -0.25
+    -0.24
    ],
    "sigma_mas": [
     1.71,
@@ -113,6 +115,9 @@
   "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
   "star_terms_sha256": "2209957f0615862b03e77fa9933809c1a6129ea715e1f4815269934a2f87c11a",
+  "season_widths_file": "fgs1r_season_widths.json",
+  "season_widths_sha256": "f20450eafef06af9dad59886dbc098b30902cc3cb52f599e6907fc0191f7af8a",
+  "season_sigma_mas": 0.43423942104353586,
   "target_jitter_from": "typical value: too few epochs to measure it",
   "target_jitter_mas": 0.6,
   "loose_refs": "none",

@@ -29,8 +29,9 @@ Gaia.** The reason is written down before the comparison is looked at
 (`python scripts/field_report.py <star> --compare`). Anything changed afterwards is recorded separately,
 under `after_comparison`, with its independent evidence.
 
-All stars were reduced once more after the last check, with the final calibration. Numbers quoted in the notes can differ from
-the files by a tenth of an error bar.
+All stars were reduced again after the last check, with the final calibration and with season-level errors (spec/06 §5.1).
+Numbers quoted in the notes can differ from the files, mostly by a tenth of an error bar and for a few stars by half of one;
+binaries fitted without their orbit can differ by a whole one.
 
 ## decisions/<star>.json
 

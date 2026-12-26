@@ -13,17 +13,17 @@
   2005.454,
   2007.267
  ],
- "pi_mas": 17.962480484431044,
- "sigma_mas": 1.9434125528305328,
+ "pi_mas": 17.95447776265385,
+ "sigma_mas": 1.9525110215634847,
  "parallax_measured": true,
- "chi2red": 1.0392654844544182,
+ "chi2red": 1.0408387187658237,
  "gaia_plx": 19.62924121013567,
  "gaia_sig": 0.01897077076137066,
  "gaia_ruwe": NaN,
  "gaia_solution": "nss_two_body_orbit",
  "companion": "brown-dwarf companion; Gaia DR4 solves an orbit",
  "gaia_g": 6.828544616699219,
- "z_gaia": -0.8576055132951318,
+ "z_gaia": -0.85770804044213,
  "pi_pub": 19.12,
  "sig_pub": 0.23,
  "bibcode": "2010ApJ...708..625M",
@@ -34,7 +34,7 @@
    "star": "10610_17",
    "displacement_mas": [
     -2.4,
-    160.4
+    160.5
    ]
   },
   {
@@ -42,7 +42,7 @@
    "star": "10989_19",
    "displacement_mas": [
     2.8,
-    61.4
+    61.5
    ]
   }
  ],
@@ -52,18 +52,20 @@
   "ref_y": 1.246,
   "tgt_x": 0.978,
   "tgt_y": 0.986,
-  "scale": 0.373,
-  "plus": 0.535,
-  "cross": 0.243,
+  "scale": 0.385,
+  "plus": 0.527,
+  "cross": 0.237,
   "curve": 0.788,
-  "static": 1.133,
-  "visit_x": 1.041,
-  "visit_y": 0.644
+  "static": 1.098,
+  "visit_x": 1.009,
+  "visit_y": 0.667,
+  "season": 0.325,
+  "season_shape": 0.051
  },
  "reference_offsets": {
   "4415503770751733504": {
    "offset_mas": [
-    0.18,
+    0.19,
     0.33
    ],
    "sigma_mas": [
@@ -73,8 +75,8 @@
   },
   "4415515620565928832": {
    "offset_mas": [
-    -0.46,
-    1.31
+    -0.47,
+    1.32
    ],
    "sigma_mas": [
     1.62,
@@ -93,8 +95,8 @@
   },
   "4415515831020384896": {
    "offset_mas": [
-    -0.88,
-    2.24
+    -0.9,
+    2.25
    ],
    "sigma_mas": [
     1.63,
@@ -110,8 +112,11 @@
   "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
   "star_terms_sha256": "2209957f0615862b03e77fa9933809c1a6129ea715e1f4815269934a2f87c11a",
+  "season_widths_file": "fgs1r_season_widths.json",
+  "season_widths_sha256": "f20450eafef06af9dad59886dbc098b30902cc3cb52f599e6907fc0191f7af8a",
+  "season_sigma_mas": 0.3250307402675901,
   "target_jitter_from": "measured",
-  "target_jitter_mas": 0.5636244041852478,
+  "target_jitter_mas": 0.5652782787910837,
   "loose_refs": "4415515831020384896",
   "wide_refs": "4415515620565928832:4.0",
   "dropped_refs": "joint-solve mis-locks: 2 exposures"

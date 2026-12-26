@@ -13,17 +13,17 @@
   2007.226,
   2008.24
  ],
- "pi_mas": 34.43749776385875,
- "sigma_mas": 0.8827837158348794,
+ "pi_mas": 34.43642491475245,
+ "sigma_mas": 0.8862756195346971,
  "parallax_measured": true,
- "chi2red": 0.3904995089251044,
+ "chi2red": 0.3954150074750106,
  "gaia_plx": 33.92824903215457,
  "gaia_sig": 0.012128941714763641,
  "gaia_ruwe": 0.9465312957763672,
  "gaia_solution": "all_source_astrometry",
  "companion": null,
  "gaia_g": 14.7711820602417,
- "z_gaia": 0.57681248925006,
+ "z_gaia": 0.5733298881855532,
  "pi_pub": 34.38,
  "sig_pub": 0.26,
  "bibcode": "2010A&A...524A..36K",
@@ -33,21 +33,23 @@
  "hyper": {
   "ref_x": 1.191,
   "ref_y": 1.354,
-  "tgt_x": 1.446,
-  "tgt_y": 1.726,
-  "scale": 0.133,
-  "plus": 0.323,
-  "cross": 0.186,
+  "tgt_x": 1.447,
+  "tgt_y": 1.727,
+  "scale": 0.127,
+  "plus": 0.318,
+  "cross": 0.192,
   "curve": 0.062,
-  "static": 0.802,
-  "visit_x": 0.703,
-  "visit_y": 0.38
+  "static": 0.759,
+  "visit_x": 0.656,
+  "visit_y": 0.383,
+  "season": 0.364,
+  "season_shape": 0.053
  },
  "reference_offsets": {
   "4613600062014262656": {
    "offset_mas": [
     0.79,
-    0.66
+    0.65
    ],
    "sigma_mas": [
     1.54,
@@ -66,8 +68,8 @@
   },
   "4613613363528672000": {
    "offset_mas": [
-    -1.61,
-    0.11
+    -1.6,
+    0.13
    ],
    "sigma_mas": [
     1.3,
@@ -76,18 +78,18 @@
   },
   "4613613397888410496": {
    "offset_mas": [
-    1.7,
-    0.56
+    1.69,
+    0.57
    ],
    "sigma_mas": [
-    1.21,
-    1.16
+    1.22,
+    1.17
    ]
   },
   "4613614085083379712": {
    "offset_mas": [
-    1.1,
-    -1.11
+    1.11,
+    -1.13
    ],
    "sigma_mas": [
     1.31,
@@ -103,6 +105,9 @@
   "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
   "star_terms_sha256": "2209957f0615862b03e77fa9933809c1a6129ea715e1f4815269934a2f87c11a",
+  "season_widths_file": "fgs1r_season_widths.json",
+  "season_widths_sha256": "f20450eafef06af9dad59886dbc098b30902cc3cb52f599e6907fc0191f7af8a",
+  "season_sigma_mas": 0.36352669883873373,
   "target_jitter_from": "measured",
   "target_jitter_mas": 0.0,
   "loose_refs": "none"

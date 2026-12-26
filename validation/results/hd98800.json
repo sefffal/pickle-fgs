@@ -42,16 +42,18 @@
  "rejected_orbits": [],
  "hyper": {
   "ref_x": 1.178,
-  "ref_y": 1.71,
+  "ref_y": 1.708,
   "tgt_x": 1.311,
   "tgt_y": 0.376,
-  "scale": 0.215,
+  "scale": 0.214,
   "plus": 0.259,
-  "cross": 0.308,
+  "cross": 0.309,
   "curve": 0.182,
-  "static": 0.96,
-  "visit_x": 0.948,
-  "visit_y": 0.568
+  "static": 0.87,
+  "visit_x": 0.945,
+  "visit_y": 0.56,
+  "season": 0.434,
+  "season_shape": 0.052
  },
  "reference_offsets": {
   "3534414216643230080": {
@@ -67,7 +69,7 @@
   "3534417549538260224": {
    "offset_mas": [
     0.36,
-    -0.52
+    -0.51
    ],
    "sigma_mas": [
     1.28,
@@ -93,6 +95,9 @@
   "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
   "star_terms_sha256": "2209957f0615862b03e77fa9933809c1a6129ea715e1f4815269934a2f87c11a",
+  "season_widths_file": "fgs1r_season_widths.json",
+  "season_widths_sha256": "f20450eafef06af9dad59886dbc098b30902cc3cb52f599e6907fc0191f7af8a",
+  "season_sigma_mas": 0.43412833089930686,
   "target_jitter_from": "typical value: too few epochs to measure it",
   "target_jitter_mas": 0.6,
   "loose_refs": "none",

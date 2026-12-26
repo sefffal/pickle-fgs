@@ -13,17 +13,17 @@
   2003.74,
   2005.226
  ],
- "pi_mas": 2.0870083031426416,
- "sigma_mas": 1.6096231084357109,
+ "pi_mas": 2.084938802707048,
+ "sigma_mas": 1.613174052032205,
  "parallax_measured": true,
- "chi2red": 0.6161813413024392,
+ "chi2red": 0.606172558425135,
  "gaia_plx": 2.044218144432203,
  "gaia_sig": 0.024481650441884995,
  "gaia_ruwe": 0.980880856513977,
  "gaia_solution": "all_source_astrometry",
  "companion": null,
  "gaia_g": 5.4138360023498535,
- "z_gaia": 0.02658088717122048,
+ "z_gaia": 0.025239663246353624,
  "pi_pub": 2.4,
  "sig_pub": 0.19,
  "bibcode": "2007AJ....133.1810B",
@@ -33,24 +33,26 @@
    "exposure": "f8zx1104m",
    "star": "10106_20",
    "displacement_mas": [
-    1.5,
-    78.3
+    1.6,
+    78.2
    ]
   }
  ],
  "rejected_orbits": [],
  "hyper": {
   "ref_x": 1.137,
-  "ref_y": 1.243,
-  "tgt_x": 1.103,
-  "tgt_y": 1.368,
-  "scale": 1.881,
-  "plus": 0.656,
-  "cross": 1.169,
-  "curve": 0.906,
-  "static": 1.79,
-  "visit_x": 0.454,
-  "visit_y": 0.363
+  "ref_y": 1.234,
+  "tgt_x": 1.104,
+  "tgt_y": 1.366,
+  "scale": 1.888,
+  "plus": 0.662,
+  "cross": 1.085,
+  "curve": 0.904,
+  "static": 1.768,
+  "visit_x": 0.421,
+  "visit_y": 0.28,
+  "season": 0.397,
+  "season_shape": 0.054
  },
  "reference_offsets": {
   "3435571660360954240": {
@@ -75,7 +77,7 @@
   },
   "3435571900879124224": {
    "offset_mas": [
-    -1.76,
+    -1.75,
     -0.43
    ],
    "sigma_mas": [
@@ -112,8 +114,11 @@
   "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
   "star_terms_sha256": "2209957f0615862b03e77fa9933809c1a6129ea715e1f4815269934a2f87c11a",
+  "season_widths_file": "fgs1r_season_widths.json",
+  "season_widths_sha256": "f20450eafef06af9dad59886dbc098b30902cc3cb52f599e6907fc0191f7af8a",
+  "season_sigma_mas": 0.39662822888917176,
   "target_jitter_from": "measured",
-  "target_jitter_mas": 0.7204534148149833,
+  "target_jitter_mas": 0.7594622309443366,
   "loose_refs": "none",
   "wide_refs": "3435572931671277824:4.0",
   "dropped_refs": "joint-solve mis-locks: 1 exposures"

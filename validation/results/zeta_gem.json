@@ -13,17 +13,17 @@
   2003.776,
   2005.256
  ],
- "pi_mas": 2.050389657043108,
- "sigma_mas": 1.124691411598987,
+ "pi_mas": 2.061967234863122,
+ "sigma_mas": 1.1161915783002454,
  "parallax_measured": true,
- "chi2red": 0.44109909524625424,
+ "chi2red": 0.43370896747792226,
  "gaia_plx": 2.6604810712860623,
  "gaia_sig": 0.051690321415662766,
  "gaia_ruwe": 1.0419896841049194,
  "gaia_solution": "all_source_astrometry",
  "companion": null,
  "gaia_g": 3.706714391708374,
- "z_gaia": -0.5418802745929885,
+ "z_gaia": -0.5356366236177428,
  "pi_pub": 2.78,
  "sig_pub": 0.18,
  "bibcode": "2007AJ....133.1810B",
@@ -36,19 +36,21 @@
   "ref_x": 1.049,
   "ref_y": 1.217,
   "tgt_x": 0.884,
-  "tgt_y": 1.59,
-  "scale": 1.382,
-  "plus": 0.521,
-  "cross": 0.321,
+  "tgt_y": 1.589,
+  "scale": 1.409,
+  "plus": 0.545,
+  "cross": 0.316,
   "curve": 0.557,
-  "static": 0.526,
-  "visit_x": 1.527,
-  "visit_y": 1.368
+  "static": 0.463,
+  "visit_x": 1.432,
+  "visit_y": 1.354,
+  "season": 0.44,
+  "season_shape": 0.054
  },
  "reference_offsets": {
   "3366753296297433984": {
    "offset_mas": [
-    -1.22,
+    -1.21,
     0.6
    ],
    "sigma_mas": [
@@ -58,7 +60,7 @@
   },
   "3366754086571429376": {
    "offset_mas": [
-    0.57,
+    0.56,
     -0.27
    ],
    "sigma_mas": [
@@ -69,11 +71,11 @@
   "3366754224008630528": {
    "offset_mas": [
     1.34,
-    1.75
+    1.73
    ],
    "sigma_mas": [
-    1.46,
-    1.38
+    1.45,
+    1.39
    ]
   },
   "3366754395807337600": {
@@ -95,6 +97,9 @@
   "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
   "star_terms_sha256": "2209957f0615862b03e77fa9933809c1a6129ea715e1f4815269934a2f87c11a",
+  "season_widths_file": "fgs1r_season_widths.json",
+  "season_widths_sha256": "f20450eafef06af9dad59886dbc098b30902cc3cb52f599e6907fc0191f7af8a",
+  "season_sigma_mas": 0.4397654504179039,
   "target_jitter_from": "measured",
   "target_jitter_mas": 0.0,
   "loose_refs": "3366754224008630528",

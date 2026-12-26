@@ -41,15 +41,15 @@
    "exposure": "f657060cm",
    "star": "8777_28",
    "displacement_mas": [
-    -2.0,
-    69.8
+    -1.9,
+    69.7
    ]
   },
   {
    "exposure": "f657060rm",
    "star": "8777_29",
    "displacement_mas": [
-    2.0,
+    1.9,
     68.8
    ]
   }
@@ -57,26 +57,28 @@
  "rejected_orbits": [],
  "hyper": {
   "ref_x": 1.323,
-  "ref_y": 1.139,
-  "tgt_x": 2.979,
-  "tgt_y": 0.59,
-  "scale": 0.347,
-  "plus": 0.161,
-  "cross": 0.318,
-  "curve": 0.692,
-  "static": 0.39,
-  "visit_x": 1.855,
-  "visit_y": 0.463
+  "ref_y": 1.134,
+  "tgt_x": 2.986,
+  "tgt_y": 0.565,
+  "scale": 0.306,
+  "plus": 0.153,
+  "cross": 0.313,
+  "curve": 0.695,
+  "static": 0.45,
+  "visit_x": 1.766,
+  "visit_y": 0.389,
+  "season": 0.413,
+  "season_shape": 0.051
  },
  "reference_offsets": {
   "65266567845538048": {
    "offset_mas": [
-    0.23,
-    -0.56
+    0.27,
+    -0.54
    ],
    "sigma_mas": [
     1.39,
-    1.24
+    1.26
    ]
   },
   "65266567845538432": {
@@ -86,67 +88,67 @@
    ],
    "sigma_mas": [
     1.56,
-    1.4
+    1.41
    ]
   },
   "65266842723444480": {
    "offset_mas": [
     0.12,
-    -1.0
+    -1.01
    ],
    "sigma_mas": [
     1.45,
-    1.4
+    1.41
    ]
   },
   "65286462134048512": {
    "offset_mas": [
-    1.3,
-    3.19
+    1.27,
+    3.18
    ],
    "sigma_mas": [
     1.53,
-    1.37
+    1.39
    ]
   },
   "65286595275655296": {
    "offset_mas": [
-    -0.45,
-    0.2
+    -0.43,
+    0.18
    ],
    "sigma_mas": [
     1.24,
-    1.07
+    1.09
    ]
   },
   "65286737011954688": {
    "offset_mas": [
-    0.73,
-    0.03
+    0.76,
+    0.06
    ],
    "sigma_mas": [
     1.32,
-    1.23
+    1.25
    ]
   },
   "65289142193643008": {
    "offset_mas": [
-    0.86,
-    1.92
+    0.83,
+    1.89
    ],
    "sigma_mas": [
     1.21,
-    0.98
+    1.01
    ]
   },
   "65289588870240384": {
    "offset_mas": [
-    -0.68,
-    -2.83
+    -0.73,
+    -2.82
    ],
    "sigma_mas": [
     1.33,
-    1.15
+    1.17
    ]
   }
  },
@@ -158,6 +160,9 @@
   "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
   "star_terms_sha256": "2209957f0615862b03e77fa9933809c1a6129ea715e1f4815269934a2f87c11a",
+  "season_widths_file": "fgs1r_season_widths.json",
+  "season_widths_sha256": "f20450eafef06af9dad59886dbc098b30902cc3cb52f599e6907fc0191f7af8a",
+  "season_sigma_mas": 0.4134995678569685,
   "target_jitter_from": "typical value: too few epochs to measure it",
   "target_jitter_mas": 0.6,
   "loose_refs": "none",

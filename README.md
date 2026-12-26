@@ -30,14 +30,14 @@ the same raw data.
 
 | | This pipeline, all 61 | This pipeline, the 48 | Published FGS, the 48 |
 |---|---|---|---|
-| Spread of z (1 means the stated errors are right) | **0.87** | **0.82** | 3.46 |
+| Spread of z (1 means the stated errors are right) | **0.82** | **0.80** | 3.46 |
 | Mean z (0 means no overall offset) | +0.09 | +0.05 | +0.43 |
-| RMS difference from Gaia DR4 (mas) | 1.00 | 0.88 | **0.89** |
-| Median difference (mas) | 0.75 | 0.75 | **0.37** |
+| RMS difference from Gaia DR4 (mas) | 1.00 | 0.87 | **0.89** |
+| Median difference (mas) | 0.76 | 0.74 | **0.37** |
 
 Here z is the difference from Gaia divided by the combined uncertainty.
 
-- **This pipeline's errors are realistic**, if anything slightly too large. **The published ones are too
+- **This pipeline's errors are realistic**, if anything somewhat too large. **The published ones are too
   small** by a factor of three to four. No error here was enlarged to get there, and no star was left out
   for its result.
 - **The published parallaxes are usually closer to Gaia** (30 of 48 stars), but some are far off, so the
@@ -45,7 +45,7 @@ Here z is the difference from Gaia divided by the combined uncertainty.
 - All five consistency criteria are met (`scripts/compare_with_gaia.py`). The criteria never changed, but this was not a
   blind test: the comparison was repeated during development, and two rules for which stars count were added later.
 - Seven more stars could be compared, but a companion moves them (eps Eri, gamma Cep, HD 93129A, HIP 54639,
-  ups And, W Sgr, zeta Cyg). With them the spread is 0.90 and the mean +0.02.
+  ups And, W Sgr, zeta Cyg). With them the spread is 0.86 and the mean +0.04.
 
 Every star is listed in [`validation/README_table.md`](validation/README_table.md), including those
 that cannot be tested and why: mostly binaries and planet hosts, whose motion is what the data are for.
@@ -58,8 +58,8 @@ the result rests on any single one of them (`fields/README.md`).
 
 | Grade | Stars | Meaning |
 |---|---|---|
-| A | 42 | Nothing wrong was found; use the errors as they are |
-| B | 37 | Usable, with the caveats listed |
+| A | 41 | Nothing wrong was found; use the errors as they are |
+| B | 38 | Usable, with the caveats listed |
 | C | 35 | Limited: few epochs, few reference stars, or a position that rests on one of them |
 
 **Read the summary and caveats of your star before you fit it.** They are in `index.json`, and the
@@ -67,7 +67,7 @@ grade and summary are also in the header of the file. `index.csv` is the same li
 
 - A star can be looked up under any of its names or its Gaia DR3 or DR4 number (`names` in `index.json`).
 - The errors include scatter, calibration and the reference frame. Use the full covariance matrix,
-  because epochs share much of their error. What the errors cannot include, such as the light of a
+  because epochs share much of their error, most of all those of one season. What the errors cannot include, such as the light of a
   close companion pulling the position, is in the caveats.
 - The positions are absolute, in the frame of Gaia DR4, and independent of Gaia's own measurement of the star.
 
@@ -125,7 +125,7 @@ python scripts/fields.py fetch ru_peg
 python scripts/reduce_field.py ru_peg
 ```
 
-It should report a parallax of 3.91 ± 0.92 mas; Gaia DR4 gives 3.666 ± 0.010 mas. The result is
+It should report a parallax of 3.94 ± 1.03 mas; Gaia DR4 gives 3.666 ± 0.010 mas. The result is
 written to `products/epoch_astrometry/ru_peg_fgs1r.fits`, and a copy is in this repository.
 
 `python scripts/fields.py show` lists every star. `python scripts/field_report.py ru_peg` prints what is
