@@ -1,8 +1,8 @@
-"""Are the stated errors right?  Every reference star of the science fields, solved as if it were the target.
+"""Are the errors right?  Every reference star of the science fields, solved as if it were the target.
 
-Left: offsets from Gaia DR4 in units of the stated error, both axes together, before and after the
-January 2009 realignment, against the unit normal.  Right: the actual offsets against the stated
-error, in bins of the stated error.  Data: validation/held_out_stars.json (scripts/held_out_stars.py).
+Left: offsets from Gaia DR4 in units of the expected error, both axes together, before and after the
+January 2009 realignment, against the unit normal.  Right: the actual offsets against the expected
+error, in bins of the expected error.  Data: validation/held_out_stars.json (scripts/held_out_stars.py).
 """
 
 import json
@@ -38,23 +38,23 @@ for era, colour, mark, name in ERAS:
         b.errorbar(x, y, yerr=e, fmt=mark, color=colour, ms=5, lw=1.2, zorder=3)
         print("   stated %.2f actual %.2f +- %.2f (%d)" % (x, y, e, i.size))
 
-a.set(xlim=(-5, 5), ylim=(0, 0.56), xlabel="Offset from Gaia, in units of the stated error", ylabel="Fraction of offsets per unit")
+a.set(xlim=(-5, 5), ylim=(0, 0.56), xlabel="Offset from Gaia, in units of the expected error", ylabel="Fraction of offsets per unit")
 note(a, "what correct errors\nwould give", (1.42, 0.146), (2.2, 0.27))
 n = {e[0]: sum(r["era"] == e[0] for r in stars) for e in ERAS}
 for k, (era, colour, mark, name) in enumerate(ERAS):
     a.plot([-4.8, -4.35], [0.52 - 0.05 * k] * 2, color=colour, lw=1.8)
     a.text(-4.2, 0.52 - 0.05 * k, f"{name}: {n[era]} stars", fontsize=7, va="center")
-a.set_title("(a) Offsets from Gaia are a little smaller than stated")
+a.set_title("(a) Offsets from Gaia are as large as expected")
 
 lim = np.array([1.0, 6.6])
 b.plot(lim, lim, color=INK2, lw=1)
 b.fill_between(lim, lim, 10, color=LIGHT["bad"], alpha=0.45, lw=0, zorder=0)
 b.text(1.12, 5.4, "errors too small", fontsize=7, color=INK2)
 b.text(3.3, 1.12, "errors too large", fontsize=7, color=INK2)
-b.set(xscale="log", yscale="log", xlim=lim, ylim=lim, xlabel="Stated error (mas)", ylabel="Actual rms offset from Gaia (mas)")
+b.set(xscale="log", yscale="log", xlim=lim, ylim=lim, xlabel="Expected error (mas)", ylabel="Actual rms offset from Gaia (mas)")
 b.set_xticks([1, 2, 3, 4, 6], ["1", "2", "3", "4", "6"])
 b.set_yticks([1, 2, 3, 4, 6], ["1", "2", "3", "4", "6"])
 b.minorticks_off()
 b.set_aspect("equal")
-b.set_title("(b) The largest errors are too large")
+b.set_title("(b) So they are at every size")
 save(fig, "held_out")

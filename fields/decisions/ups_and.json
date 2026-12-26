@@ -4,7 +4,7 @@
  "summary": "ups And on 52 orbits from 2002.0 to 2006.6 against nine well-observed reference stars. Good for its position, parallax and proper motion, but the field shifts from season to season by about as much as the planets move the star.",
  "caveats": [
   "Every star of the field, reference stars included, shifts from one season to the next by about 0.8 mas, and the cause is unknown. The errors include it, but only in the correlations between epochs: use the full covariance matrix. The season means still scatter somewhat more than stated (chi2 32 for 18 degrees of freedom about the orbit that Gaia DR4 and the radial velocities give).",
-  "Do not derive planet orbits from this file alone. If the shifts are ignored, planet d seems to be detected with 2.4 times the amplitude that its radial velocities allow; with the errors of this file no significant orbit remains (chi2 7.9 for 4 parameters).",
+  "Do not derive planet orbits from this file alone. If the shifts are ignored, planet d seems to be detected with 2.2 times the amplitude that its radial velocities allow; with the errors of this file no significant orbit remains (chi2 7.9 for 4 parameters).",
   "The reflex motion caused by the planets (about 0.6 mas for planet d) has not been removed."
  ],
  "settings": {

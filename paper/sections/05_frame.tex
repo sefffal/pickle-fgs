@@ -24,7 +24,7 @@ The change of roll tells an error fixed to the detector from one fixed to the sk
 \includegraphics[width=\textwidth]{field}
 \caption{FGS measures the stars of a field one after the other, and half a year later the field of view is turned around.
 (a, b) The field of DT~Cyg on the sky, to scale, in two orbits. Star symbol: the target. Filled circles: reference stars. Pale circles: reference
-stars whose catalog position is not trusted to 2~\mas\ (star~1 was found 8~\mas\ from its place, star~7 is a binary in \gaia\ DR4). Red: star~3, not used because \gaia\
+stars whose catalog position is not trusted (star~1 was found 8~\mas\ from its place, star~7 is a binary in \gaia\ DR4). Red: star~3, not used because \gaia\
 flags its surroundings as disturbed. The gray line joins the stars in the order of the visit. Arrows: the detector's $x$ axis
 and the direction of the Sun. (c) The 29 exposures of the orbit in panel (a) (rootnames f8rp10): solid, the part in FineLock;
 pale, slew and acquisition. Star~10 was tried twice and not tracked.
@@ -61,7 +61,7 @@ matched catalog entry. RUWE \citep{lindegren2021} does not flag such pairs, beca
 \tablecaption{Reference stars and the prior on their catalog places\label{tab:references}}
 \tablehead{\colhead{Star in \gaia\ DR4} & \colhead{Treatment} & \colhead{Prior (mas)} & \colhead{Stars}}
 \startdata
-Single, RUWE $\le2.5$ & used & 2 & 527 \\
+Single, RUWE $\le2.5$ & used & 0.74 & 527 \\
 Astrometric binary & mean motion of the system & 4 & 39 \\
 Another DR4 source within $1''$ & position left free & 500 & 15 \\
 Probable pair, from a shallow fringe & position left nearly free & 20 & 16 \\
@@ -105,20 +105,29 @@ compensates for this shift at a single position, called the alignment point. A s
 \citep[][\S2.4 and \S5.2.7]{dhb}. It has a simple form. If the telescope recedes from the field at
 velocity $v$, the field looks larger by the factor $1+v/c$, and stars move away from the alignment point (Figure~\ref{fig:aberration}).
 
-The handbooks give up to 30~\mas\ for this effect \citep[][\S5.1.1]{ihb}. In 179 orbits of ten fields we find up to 86~\mas\ at the edge of the
+The handbooks give up to 30~\mas\ for this effect \citep[][\S5.1.1]{ihb}. In 186 orbits of ten fields we find up to 86~\mas\ at the edge of the
 % src: figures/check_alignment_point.py
 pickle. More important, \hst's own motion around the Earth changes it during a visit, by typically
-24~\mas\ at the edge. One plate per orbit could not absorb that. We
-remove the effect from each exposure with the exact relativistic formula, the velocity of the Earth, and the velocity of \hst\ from
+23~\mas\ at the edge. One plate per orbit could not absorb that. We
+remove the effect from each exposure with the exact relativistic formula, the velocity of the Earth, and the velocity of \hst{} from
 the exposure's header. Appendix~\ref{app:calfgs} compares this with the original software.
 
-One detail can be improved: the released reduction computes the correction relative to the telescope's axis, not, as the original pipeline does
-\citep[][\S3.5.1]{dhb}, to the alignment point recorded in the header. At any instant the two differ by the same shift for all stars, but this shift
-changes by about 27~\mas\ along $y$ within an orbit. The drift terms of Section~\ref{sec:solution} absorb most of it. The telemetry
-confirms that the alignment point is the right choice: in 178 orbits with repeated stars, the median drift along $y$ falls from 8.1 to
-0.8~\mas\ per 10 minutes, and the scatter from 1.39 to 1.15~\mas. Along $x$, the axis that determines
-the parallax (Section~\ref{sec:roll}), the scatter stays the same. Nine stars reduced both ways have parallaxes that differ by at most 0.11~\mas.
-% src: figures/check_alignment_point.py, with and without --reduce
+The alignment point is recorded in the header of every \fgsr{} exposure. The original software reads it only from 2001 on \citep[see also][\S3.5.1]{dhb}. The telemetry
+can check it, because a wrong point makes the whole field drift while \hst{} moves along its orbit. If we use the axis of the telescope instead, which lies 12$'$ from the field,
+stars that are observed repeatedly seem to drift along $y$ by 8.0~\mas{} per 10 minutes in the median of 185 orbits. With the header's point 0.8~\mas{} remain, and the scatter falls from 1.38 to 1.16~\mas.
+% src: figures/check_alignment_point.py
+In 1247 orbits the point that fits best is $12\pm5''$ and $35\pm4''$ ($x$, $y$) from the header's. This holds in 2000 as well, when our main calibration was made. The only exception we find is program 11964, which
+observed NGC~5617 with the telescope held on its axis, except in visits 04 and 08.
+The original software knows about these visits, too.
+% src: spec/04 section 2.1
+We also move the velocity of \hst{} from the start of the exposure, for which the header gives it, to its middle.
+
+Until late in this work we used the axis, as if the difference did not matter: at any instant it shifts all stars alike, and the solution allows for drift. It mattered. On M35, held-out errors in $y$
+were 10 to 14~\mas{} without drift terms, and we took them for the thermal drift that the handbook describes. They are 3 to 4~\mas{} now. The brightness term of Section~\ref{sec:starterms} also had an anomaly
+in $y$ that has disappeared. Parallaxes hardly change, by at most 0.2~\mas{} in nine stars reduced both ways, because they depend on $x$ (Section~\ref{sec:roll}).
+% src: figures/check_alignment_point.py --reduce; tests/test_8897.py, tests/test_multiproposal.py
+Some headers from 2003 need care: 526 exposures have an offset that was cut off in the middle of its exponent, so that 98 reads as 9.8.
+% src: src/picklefgs/dva.py (header_offset_arcsec)
 
 \begin{figure}
 \centering
@@ -145,8 +154,8 @@ Section~\ref{sec:validation} a test, and allows the two to be combined in an orb
 \centering
 \includegraphics[width=\textwidth]{star_terms}
 \caption{FGS1r measures red stars at larger $x$ than blue ones, and faint stars at slightly smaller $x$. Points: shift of the reference stars in bins of
-color (a) and magnitude (b), all bins and both quantities fitted together to 15,803 exposures in 104 fields; bars are $1\sigma$ from resampling whole fields. Lines and bands: the
-adopted terms of Equation~(\ref{eq:starterms}) and their $1\sigma$ errors. The faintest bin in $y$ lies 0.5~\mas\ above the adopted term, for no known reason. Only differences between stars matter; the zero point is arbitrary.
+color (a) and magnitude (b), all bins and both quantities fitted together to 15,790 exposures in 104 fields; bars are $1\sigma$ from resampling whole fields. Lines and bands: the
+adopted terms of Equation~(\ref{eq:starterms}) and their $1\sigma$ errors. Only differences between stars matter; the zero point is arbitrary.
 \label{fig:star_terms}}
 \end{figure*}
 
@@ -157,7 +166,7 @@ on brightness, on the reference stars of all target fields at once:
 \delta = a\,(\bprp - 0.9) + b\,10^{0.4\,(\min(G,15)-14)}
 \end{equation}
 for each axis. Each field is solved with $a$ and $b$ free, and the information of all fields is added. Along $x$ we find
-$a=+0.76\pm0.14$~\mas\ per magnitude and $b=-0.31\pm0.06$~\mas; along $y$, $a=+0.22\pm0.10$ and $b=+0.08\pm0.07$ (Figure~\ref{fig:star_terms}). The values before and
+$a=+0.84\pm0.17$~\mas\ per magnitude and $b=-0.37\pm0.06$~\mas; along $y$, $a=+0.20\pm0.09$ and $b=-0.13\pm0.06$ (Figure~\ref{fig:star_terms}). The values before and
 after 2009 agree within two standard errors. The correction is applied to targets and references alike.
 % src: products/fgs1r_star_terms.json
 
@@ -168,8 +177,8 @@ counts. The data want this growth to stop near $G=15$. We do not know why.
 
 There is an independent check, because no target was used in the measurement. We reduced the 61 comparison stars of
 Section~\ref{sec:validation} with and without the two terms. With them, the rms difference from the \gaia\ parallaxes falls from 1.21 to
-1.00~\mas, and the scatter in units of the errors from 1.05 to 0.82. The mean difference, in the same units, changes from $-0.35$ to $+0.18$ for the 15 stars observed through
-\fnd\ and from $+0.28$ to $+0.06$ for the 46 others.
+1.07~\mas, and the scatter in units of the errors from 1.01 to 0.83. The mean difference, in the same units, changes from $-0.34$ to $+0.27$ for the 15 stars observed through
+\fnd\ and from $+0.22$ to $+0.04$ for the 46 others.
 % src: figures/check_star_terms.py; the values with the terms are also in validation/summary.json
 
 \subsection{The offset between the filters}\label{sec:crossfilter}
@@ -195,14 +204,14 @@ from before 2007, on eight stars, to follow the offset across the pickle (Figure
 not. We therefore remove that term from the samples first. The offset is then
 \begin{equation}\label{eq:crossfilter}
 \begin{aligned}
-w_x &= 7.94 - 0.201\,(x/100'')\ \mas,\\
-w_y &= -0.68 - 0.298\,(x/100'')\ \mas,
+w_x &= 8.03 - 0.225\,(x/100'')\ \mas,\\
+w_y &= -0.55 - 0.301\,(x/100'')\ \mas,
 \end{aligned}
 \end{equation}
-with a scatter beyond the measurement errors of 0.66 and 0.32~\mas.
+with a scatter beyond the measurement errors of 0.67 and 0.33~\mas.
 % src: products/fgs1r_crossfilter_wedge.npz
 At the place where most bright targets were observed the prediction is uncertain by 0.69~\mas\ in $x$ and 0.35~\mas\ in $y$.
-Six later sequences differ from the model by $-0.41\pm0.33$ and $-0.65\pm0.31$~\mas, about two standard errors at most.
+Six later sequences differ from the model by $-0.43\pm0.33$ and $-0.57\pm0.27$~\mas, about two standard errors at most.
 % src: figures/fig_crossfilter.py
 We do not subtract the offset. It stays a parameter of the solution, shared by all \fnd\ epochs of a star, with this model as its prior.
 Two further uncertainties go into the covariance of the epochs: a possible change of the offset in 2009, 0.4~\mas\ in $x$ and 0.7 in $y$ for the later epochs, and the color dependence of the

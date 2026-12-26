@@ -167,7 +167,7 @@ def one(slug):
         return slug, dict(error=f"{type(exc).__name__}: {exc}")
 
 
-def survey(slugs=None, jobs=2):
+def survey(slugs=None, jobs=4):
     slugs = slugs or sorted(p.name[:-len("_fgs1r.fits")] for p in (REPO / "products/epoch_astrometry").glob("*_fgs1r.fits"))
     with ProcessPoolExecutor(jobs) as pool:
         return dict(pool.map(one, slugs))
