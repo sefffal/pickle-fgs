@@ -79,8 +79,8 @@ S = (A - B) / (A + B)
 S0 = np.nanmedian(S[np.abs(x) > 120])  # unequal tubes
 print(f"{n_scan} scans; S from {np.nanmax(S):.2f} at {x[np.nanargmax(S)]:.0f} mas to {np.nanmin(S):.2f} at {x[np.nanargmin(S)]:.0f} mas")
 grid = np.linspace(-150, 150, 601)
-I = ideal(grid)
-print(f"ideal: {I.max():.2f} at {grid[I.argmax()]:.0f} mas; a tilt of 20 mas puts one edge of the pupil "
+curve = ideal(grid)
+print(f"ideal: {curve.max():.2f} at {grid[curve.argmax()]:.0f} mas; a tilt of 20 mas puts one edge of the pupil "
       f"{D * np.radians(20 / 3.6e6) * 1e6:.2f} um ahead of the other")
 
 fig = plt.figure(figsize=(WIDE, 3.95))
@@ -100,14 +100,14 @@ left.set(ylabel="counts in 25 ms", ylim=(0, None), title="(d) Real star: the two
 left.text(-33, np.nanmax(A), "tube A", ha="right", va="center", fontsize=8)
 left.text(33, np.nanmax(B), "tube B", ha="left", va="center", fontsize=8)
 right.axhline(0, color=AXIS, lw=0.7)
-right.plot(grid, I, color=MUTED, lw=1, ls=(0, (3, 2)))
+right.plot(grid, curve, color=MUTED, lw=1, ls=(0, (3, 2)))
 right.plot(x, S, color=XAX, lw=1.8)
 right.set(ylabel=r"$S_x=(A-B)/(A+B)$", ylim=(-0.85, 0.85), title="(e) Real star: the S-curve")
 for k, mas in enumerate(TILTS):
     v = np.interp(mas, x, S)
     right.plot(mas, v, "o", ms=11, mfc="white", mec=XAX, mew=1.1, zorder=5)
     right.text(mas, v - 0.005, "abc"[k], ha="center", va="center", fontsize=7.5, fontweight="bold", zorder=6)
-note(right, "perfect telescope\n(computed)", (-38, np.interp(-38, grid, I)), (-140, 0.55))
+note(right, "perfect telescope\n(computed)", (-38, np.interp(-38, grid, curve)), (-140, 0.55))
 note(right, "null: where FGS locks", (4, 0.0), (52, 0.42))
 for ax in (left, right):
     ax.set(xlim=(-150, 150), xlabel="offset of the field of view from the star, x [mas]")

@@ -13,7 +13,7 @@ SHADE = ["#9dc3ee", "#2a78d6", "#123f78"]  # one value per orbit, per roll famil
 
 def main():
     red, sy = reduce_star(SLUG)
-    ds, ns, nf, no = red.field.ds, sy.ns, sy.nf, sy.no
+    ns, nf, no = sy.ns, sy.nf, sy.no
     al = np.stack([sy.al[sy.o[i], 2 * sy.pos[i]] for i in range(sy.n)])  # x rows: (n, per-orbit columns)
     ag = np.stack([sy.ag[sy.o[i], 2 * sy.pos[i]] for i in range(sy.n)])
     roll = np.array([red.field.roll_v3[sy.rows[sy.o == k]][0] for k in range(no)])
