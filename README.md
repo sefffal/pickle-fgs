@@ -8,6 +8,8 @@ It reads raw telemetry, calibrates the instrument against **Gaia DR4**, and writ
 HST orbit with a full covariance matrix, ready for orbit fitting in
 [Octofitter.jl](https://github.com/sefffal/Octofitter.jl).
 
+**The paper** ([PDF](paper/main.pdf)) explains the instrument, the method and the results in figures.
+
 **If you only want the data:** every star FGS1r measured this way is already reduced. The files are
 attached to the [releases](https://github.com/sefffal/pickle-fgs/releases) of this repository; see
 [The data release](#the-data-release).
@@ -142,17 +144,22 @@ needed to judge a reduction.
 | `fields/` | Every star: coordinates, reference stars, and what was found when it was checked |
 | `spec/` | Data formats, instrument model, corrections, error budget, export format |
 | `docs/` | Calibration performance and findings about the original pipeline |
-| `paper/` | A paper that explains the instrument, the method and the results in figures |
+| `paper/` | A paper that explains the instrument, the method and the results in figures ([PDF](paper/main.pdf)) |
 | `products/` | Calibration models and Gaia DR4 catalogs of the fields |
 | `validation/` | Comparison with Gaia DR4 |
 | `tests/` | Test suite |
 
 ## The original pipeline
 
-<!-- ============================================================ -->
-<!-- TODO (William): calfgsA legacy blurb goes here before release -->
-<!-- ============================================================ -->
-_[Placeholder: the legacy of the calfgsA pipeline]_
+### Credit and Acknowledgement (HST CalFGS)
+
+This software implements and adapts algorithms originally developed by University of Texas (William Jefferys & Barbara McArthur), Lowell Observatory (Larry Wasserman & Otto Franz), and Space Telescope Science Institute to support the HST mission and its science with the FGS. The FGS science pipeline integrated these algorithms in two parts, CalFGSA by Ed Nelan at STScI and CalFGSB by Barbara McArthur at Univ of Texas Austin. CalFGSA served as the front end to process raw telemetry data (processing exposure level fits files retrieved from MAST) for both FGS TRANS mode and POS mode, resulting in products ready for detailed analysis by TRANS mode specific code, and for higher level processing by CalFGSB for POS mode science data. Source code of CalFGSB was ported and integrated into an operational tool by Ed Nelan and Anand Sivaramakrishnan (STScI), executed by IRAF scripts.
+
+With IRAF no longer supported, Ed Nelan integrated the CalFGSA and CalFGSB into a single package (CalFGS-2026) to streamline and simplify use of the FGS science calibration pipeline and provided key support to the authors of this code.
+
+The original calibrations were made a time when available astrometric and multiwavelength photometric data were either inaccurate or unavailable. This made it necessary for the Astrometry Science Team to employ self-consistent calibration techniques (e.g. deriving an astrometric catalog while simultaneously deriving the OFAD distrortion coefficients with out lateral color corrections). Today, with the availability of Gaia astrometry and PanSTAARS u,g,r,i,z photometry it is the intention of STScI to make use of these data to improve the quality of the FGS calibrations in a future release of the CalFGS package.
+
+### In this package
 
 This package builds on parts of calfgsA, released here with permission. The calfgsA source itself is
 not distributed.
