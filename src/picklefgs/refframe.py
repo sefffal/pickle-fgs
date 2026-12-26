@@ -351,6 +351,30 @@ def _xyz(rep, unit):
     return np.moveaxis(rep.xyz.to_value(unit), 0, -1)
 
 
+GM_EARTH_KM3_S2 = 398600.4418
+
+
+def move_state_vector(pos_km, vel_km_s, dt_s: float):
+    """HST's geocentric (position, velocity) ``dt_s`` seconds later, on a Kepler orbit.
+
+    Headers give them for the start of an exposure and its position is that of the middle, typically
+    75 s later: 5 degrees along the orbit, 0.6 km/s.  Neglects J2, 1 m/s after 100 s."""
+    r, v = np.asarray(pos_km, dtype=np.float64), np.asarray(vel_km_s, dtype=np.float64)
+    n = max(1, int(np.ceil(abs(dt_s) / 20.0)))
+    h = dt_s / n
+
+    def acc(x):
+        return -GM_EARTH_KM3_S2 * x / np.linalg.norm(x) ** 3
+
+    for _ in range(n):  # Runge-Kutta; 1e-7 km/s after ten minutes
+        v2 = v + 0.5 * h * acc(r)
+        v3 = v + 0.5 * h * acc(r + 0.5 * h * v)
+        v4 = v + h * acc(r + 0.5 * h * v2)
+        r, v = (r + h / 6 * (v + 2 * v2 + 2 * v3 + v4),
+                v + h / 6 * (acc(r) + 2 * acc(r + 0.5 * h * v) + 2 * acc(r + 0.5 * h * v2) + acc(r + h * v3)))
+    return r, v
+
+
 def observer_state(time, hst_pos_km=None, hst_vel_km_s=None):
     """Barycentric observer state at `time` (astropy Time, any scale).
 

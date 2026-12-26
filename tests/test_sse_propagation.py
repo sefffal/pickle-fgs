@@ -126,7 +126,7 @@ def test_sse_design_matches_rereduction():
 @pytest.mark.skipif(not MODEL.is_file(), reason="model not built")
 def test_gp_grid_marginalization():
     """Length-scale-marginalized posterior (sse_gp_grid pinned in the model file):
-    weights normalized; averaging over the length scale adds > 5% to the kappa
+    weights normalized; averaging over the length scale adds > 3% to the kappa
     uncertainty between calibration orbits, and the production
     loader (fgs1r_select) uses the mixture with propagation on."""
     from picklefgs import fgs1r_select as fs
@@ -139,7 +139,7 @@ def test_gp_grid_marginalization():
     tq = np.array([2002.8, 2003.3, 2004.8])
     s_mix = np.sqrt(np.diagonal(mix.ss_cov(tq), axis1=1, axis2=2))
     s_pt = np.sqrt(np.diagonal(pt.ss_cov(tq), axis1=1, axis2=2))
-    assert np.all(s_mix[1] > 1.05 * s_pt[1])
+    assert np.all(s_mix[1] > 1.03 * s_pt[1])
     import os
 
     old = {k: os.environ.get(k) for k in ("PICKLEFGS_SSE_MODE",

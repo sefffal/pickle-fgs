@@ -25,7 +25,7 @@ PRODUCTS = Path(__file__).resolve().parents[2] / "products"
 WEDGE = PRODUCTS / "fgs1r_crossfilter_wedge.npz"
 ACCELERATION = PRODUCTS / "gaia_dr4_acceleration.fits"
 RUWE_MAX = 2.5
-OFFSET_PRIOR_MAS = 2.0
+OFFSET_PRIOR_MAS = 2.0  #: in the plates that prepare the data; the joint solve has its own (NoiseWidths.catalogue_mas)
 SIGMA_GATE_ARCSEC = 1e-3  #: largest standard error of an exposure's median position
 MIN_REF_STARS = 3  #: reference stars that fix a linear plate
 

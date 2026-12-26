@@ -48,6 +48,37 @@ TARGET_ID_ARCSEC = 6.0
 SPLIT_TARGET_MAS = 100.0  #: target exposures of one orbit this far apart: two stars, or lost lock
 
 
+class Workers:
+    """Worker processes whose ``map`` repeats what is left when one of them dies: Apple's BLAS now and
+    then kills a worker, and no result is affected."""
+
+    def __init__(self, jobs: int, **kw):
+        self.make = lambda: ProcessPoolExecutor(jobs, **kw)
+        self.pool = self.make()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.pool.shutdown(cancel_futures=True)
+
+    def map(self, fn, items) -> list:
+        items, done, deaths = list(items), {}, 0
+        while len(done) < len(items):
+            before = len(done)
+            todo = {i: self.pool.submit(fn, x) for i, x in enumerate(items) if i not in done}
+            try:
+                for i, f in todo.items():
+                    done[i] = f.result()
+            except BrokenProcessPool:
+                deaths = deaths + 1 if len(done) == before else 0
+                if deaths > 3:
+                    raise
+                self.pool.shutdown(cancel_futures=True)
+                self.pool = self.make()
+        return [done[i] for i in range(len(items))]
+
+
 def load_targets() -> dict:
     """{slug: target}, with the reference stars' identities and the decisions taken for it
     (fields/decisions/<slug>.json)."""

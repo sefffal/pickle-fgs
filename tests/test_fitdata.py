@@ -8,6 +8,8 @@ Gaia-anchored plate+OFAD solve and locks its measured residual levels.
 
 from pathlib import Path
 
+import dataclasses
+
 import numpy as np
 import pytest
 
@@ -222,13 +224,13 @@ def test_build_fit_dataset_mini():
     assert ds.eta[0] == pytest.approx(med.y_arcsec - rec.dy_arcsec, abs=1e-12)
     assert ds.sigma_x[0] < 0.5e-3  # quiet lock: sub-mas scatter-based SE
 
-    # optional differential-DVA correction about V1 (not the 2000-era default;
-    # see fitdata module docstring): nonzero but bounded by the
-    # differential-aberration scale (|beta| * field radius ~ 0.1")
+    # differential aberration: bounded by |beta| * field radius ~ 0.1", and small here because
+    # this star is near the alignment point
     ds_dva = fd.build_fit_dataset([rec], gaia, apply_dva=True)
     assert ds_dva.dva_corrected and not ds.dva_corrected
     shift = np.hypot(ds_dva.x[0] - ds.x[0], ds_dva.y[0] - ds.y[0])
-    assert 1e-4 < shift < 0.15  # arcsec
+    assert 1e-6 < shift < 0.15  # arcsec
+    assert np.hypot(med.x_arcsec - med.align_xy[0], med.y_arcsec - med.align_xy[1]) < 60.0
 
 
 # --- proposal-8469 acceptance --------------------------------------------------
@@ -280,16 +282,18 @@ def test_8469_first_instrument_solve(match8469):
 
 
 @needs_ofad
-def test_8469_dva_correction_degrades_2000_era_fit(match8469):
-    """Empirical frame determination: V1 differential-DVA correction *adds*
-    signal on Dec-2000 data (y rms 9.1 -> 13.0 mas), so the era's onboard PCS
-    aberration compensation already tracked the full differential -- the
-    basis for the apply_dva=False default (fitdata module docstring)."""
+def test_8469_aberration_is_compensated_at_the_header_point(match8469):
+    """December 2000, a year in which calfgsA does not use FGSOFFV2/V3.  Corrected relative to the V1
+    axis, y seems to get worse by 4 mas unless drift is fitted; relative to the header's point it does
+    not, and x improves (spec/04 §2.1)."""
     gaia, pass2 = match8469
-    raw = fd.fit_instrument(fd.build_fit_dataset(pass2, gaia, apply_dva=False))
-    cor = fd.fit_instrument(fd.build_fit_dataset(pass2, gaia, apply_dva=True))
-    assert cor.rms_mas[1] > raw.rms_mas[1] + 2.0  # y degrades by ~4 mas
-    assert abs(cor.rms_mas[0] - raw.rms_mas[0]) < 1.0  # x barely moves
+    raw = fd.fit_instrument(fd.build_fit_dataset(pass2, gaia, apply_dva=False)).rms_mas
+    cor = fd.fit_instrument(fd.build_fit_dataset(pass2, gaia, apply_dva=True)).rms_mas
+    about_v1 = [dataclasses.replace(r, median=dataclasses.replace(r.median, align_xy=None)) for r in pass2]
+    v1 = fd.fit_instrument(fd.build_fit_dataset(about_v1, gaia, apply_dva=True)).rms_mas
+    assert v1[1] > raw[1] + 2.0
+    assert cor[1] < raw[1] + 0.3
+    assert cor[0] < raw[0] - 0.5
 
 
 # --- star-selector offsets + outlier clipping -----------------------

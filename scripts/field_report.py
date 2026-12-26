@@ -106,7 +106,7 @@ def solve_kw(ids, settings) -> dict:
     return dict(star_priors={s: v for s, v in loose.items() if s in ids}, target_static=True, thorough=True, max_bad=2,
                 star_terms=StarTerms.load(fgs1r_select.STAR_TERMS),
                 plate_shape=jointplates.PlateShape.load(fgs1r_select.plate_shape_path()),
-                season_widths=jointplates.SeasonWidths.load(fgs1r_select.SEASON_WIDTHS))
+                widths=jointplates.NoiseWidths.load(fgs1r_select.NOISE_WIDTHS))
 
 
 def reason(exc: Exception) -> str:

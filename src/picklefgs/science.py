@@ -60,6 +60,7 @@ from scipy.linalg import solve_triangular
 
 from . import dva, io, refframe
 from .crossmatch import (
+    deaberrated_xy,
     MIN_FINELOCK,
     ExposureMedian,
     MatchRecord,
@@ -1135,11 +1136,7 @@ def _dataset_from_medians(
         t_mjd[i] = m.time.utc.mjd
         xm, ym = m.x_arcsec, m.y_arcsec
         if apply_dva:
-            obs = refframe.observer_state(m.time, m.hst_pos_km, m.hst_vel_km_s)
-            q = dva.attitude_quaternion(m.ra_v1_deg, m.dec_v1_deg, m.roll_v3_deg, m.fgs)
-            xm, ym = dva.deaberrate_xy(
-                xm, ym, obs.vel_km_s, q, fgs=m.fgs, astfgs=m.fgs, v1_mode=True
-            )
+            xm, ym = deaberrated_xy(m)
         x[i], y[i] = xm, ym
         se = 1.4826 / np.sqrt(m.n_finelock)
         sx[i] = se * m.mad_x_arcsec

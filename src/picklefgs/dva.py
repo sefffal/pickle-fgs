@@ -34,6 +34,9 @@ V1 axis / roll in degrees; times as UTC Julian dates unless noted.
 
 from __future__ import annotations
 
+import re
+import warnings
+
 import numpy as np
 
 # --- calfgsA constants (csrc/filter.h, csrc/velab.c) -- keep bit-identical --
@@ -357,19 +360,16 @@ def alignment_point(
     * ``"grand_slew"`` era (1993-066..2000):
       raises, because the correct alignment point lives in the undelivered
       ``grand.slew`` file and the header keywords this function consumes do
-      not exist in those products.  This is *moot in production*: the science
-      path runs DVA in ``v1_mode`` (boresight compensation axis), where the
-      alignment point is not used at all and the residual offset is absorbed
-      by the per-orbit plate (spec/04 §2.2, fitdata module docstring).  Pass
+      not exist in the products of the 1990s.  FGS1r products of 2000 do have them,
+      and they are right (:func:`pcs_alignment_point`).  Pass
       ``allow_missing_grand_slew=True`` to get the post-2001 formula anyway
       for exploratory work — it is *not* the alignment point those data were
       taken with.
     * ``"v1"`` era (pre-1993-066): raises likewise; calfgsA uses V1 mode with
       no alignment point there, which is what ``v1_mode=True`` already does.
 
-    ``mjd_utc=None`` (default) skips the check: the caller asserts post-2001
-    data, which is implicit anyway in having FGSOFFV2/V3 header values to
-    pass — those keywords are absent from pre-2000 products.
+    ``mjd_utc=None`` (default) skips the check: having FGSOFFV2/V3 header values to
+    pass implies data of 2000 or later.
     """
     if mjd_utc is not None:
         era = alignment_point_era(mjd_utc)
@@ -382,10 +382,11 @@ def alignment_point(
             raise ValueError(
                 f"alignment_point: MJD {float(mjd_utc):.1f} is in the {era!r} era, which "
                 f"{why} (spec/04 §2.1, spec/08 §2).  The post-2001 FGSOFFV2/V3 formula "
-                "would return a wrong point.  Production reductions of these epochs run "
+                "need not return the right point.  Reductions of the 1990s run "
                 "DVA with v1_mode=True, where no alignment point is used; pass "
                 "allow_missing_grand_slew=True only for exploratory work."
             )
+    # calfgsA's rounded centers; the header's own FGSREFV2/V3 differ by 7-10", worth 0.2 mas
     v2 = _V2_CTR[astfgs] + fgsoffv2_asec
     v3 = _V3_CTR[astfgs] + fgsoffv3_asec
     if astfgs == 1:
@@ -395,6 +396,39 @@ def alignment_point(
     if astfgs == 3:
         return (+v3, -v2)
     raise ValueError(f"astfgs must be 1, 2 or 3, got {astfgs}")
+
+
+#: visits held on the V1 axis although their headers name an aperture: programme 11964
+#: (NGC 5617) but for visits 04 and 08.  Hardwired in get_pcs_alignment_pt.f:52-62; the drift of
+#: its repeated stars finds the same five visits, and no others (spec/04 §2.1).
+HELD_ON_V1 = re.compile(r"fb9p(?!04|08)", re.IGNORECASE)
+
+
+def header_offset_arcsec(header, key: str) -> float:
+    """``FGSOFFV2`` or ``FGSOFFV3`` [arcsec], as written.
+
+    Headers from February to August 2003 hold some of them cut off after 20 characters, in the
+    middle of the exponent: ``-7.500000000003411E+`` is no number, and ``9.800000000004729E+0``
+    reads as 9.8 but means 98.  They have an exponent only from 10" on, and no offset reaches
+    500", so what is missing is E+01 or E+02; it is E+01 wherever another visit of the same star has
+    the value in full (spec/04 §2.1)."""
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")  # astropy repairs the first kind, by making it a string
+        text = header.cards[key].image[10:].split("/")[0].strip(" '")
+    cut = re.fullmatch(r"([+-]?\d\.\d+)E\+0?", text)
+    return 10.0 * float(cut[1]) if cut else float(text)
+
+
+def pcs_alignment_point(header, astfgs: int, rootname: str = "") -> tuple[float, float] | None:
+    """The point the pointing system held still during an exposure (x, y arcsec, frame of the
+    astrometer), or None for the V1 axis.
+
+    From FGSOFFV2 and FGSOFFV3, which every FGS1r header since 2000 has.  calfgsA uses them from 2001
+    on; the telemetry says they hold in 2000 as well (spec/04 §2.1).  The products of the 1990s do
+    not have them, and the point is unknown: None, whose error the drift terms of the plate absorb."""
+    if HELD_ON_V1.match(rootname) or "FGSOFFV2" not in header or "FGSOFFV3" not in header:
+        return None
+    return alignment_point(astfgs, *(header_offset_arcsec(header, k) for k in ("FGSOFFV2", "FGSOFFV3")))
 
 
 # --- calfgsA legacy time chain (csrc/julian.c, transform_time.c, velab.c) ----

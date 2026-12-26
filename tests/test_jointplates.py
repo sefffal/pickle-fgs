@@ -343,7 +343,7 @@ def test_a_season_is_one_roll_angle_without_a_long_gap():
     assert lab[0] == lab[2] and lab[1] == lab[3] and np.unique(lab).size == 4
 
 
-WIDTHS = jp.SeasonWidths({"season": np.log(0.7), "season_shape": np.log(0.3)}, {"season": 0.7, "season_shape": 0.7})
+WIDTHS = jp.NoiseWidths({"season": np.log(0.7), "season_shape": np.log(0.3)}, {"season": 0.7, "season_shape": 0.7})
 
 
 def _labels(field, orbits=None):
@@ -391,7 +391,7 @@ def test_errors_common_to_a_season_do_not_average_down():
         moved = _displaced(2.0, seed)
         for k, w in (("without", None), ("with", WIDTHS)):
             # target_static off: its own share is not in these data
-            _, j = jp.solve_joint_plates(moved, star_offset_prior_mas=1.0, season_widths=w)
+            _, j = jp.solve_joint_plates(moved, star_offset_prior_mas=1.0, widths=w)
             e = m.T @ ((j.xi - base) / sc.MAS).ravel()
             chi2[k] += float(e @ np.linalg.pinv(m.T @ (j.cov / sc.MAS**2) @ m, rcond=1e-8) @ e) / (4 * 8)
         assert 1.0 < j.hyper["season"] < 3.0
@@ -403,7 +403,7 @@ def test_season_errors_cost_nothing_where_no_roll_angle_is_used_twice():
     """A season is then the same as a roll family: the two widths share what one had."""
     field = _displaced(2.0, 1, n_seasons=1)
     kw = dict(star_offset_prior_mas=1.0, target_static=True)
-    off, on = (jp.solve_joint_plates(field, **kw, season_widths=w)[1] for w in (None, WIDTHS))
+    off, on = (jp.solve_joint_plates(field, **kw, widths=w)[1] for w in (None, WIDTHS))
     np.testing.assert_allclose(on.xi, off.xi, atol=0.02 * sc.MAS)
     np.testing.assert_allclose(np.diag(on.cov), np.diag(off.cov), rtol=0.03)
 
@@ -411,12 +411,37 @@ def test_season_errors_cost_nothing_where_no_roll_angle_is_used_twice():
 def test_season_errors_of_the_target():
     """Common to its orbits of one season, and only added with its other detector-frame error."""
     field = _displaced(0.0, 0)
-    kw = dict(star_offset_prior_mas=1.0, season_widths=WIDTHS)
+    kw = dict(star_offset_prior_mas=1.0, widths=WIDTHS)
     a, b = (jp.solve_joint_plates(field, **kw, target_static=t)[1] for t in (False, True))
     fam, lab = _labels(field, b.orbit_index)
     want = sum(h**2 * np.kron(q[:, None] == q, np.eye(2)) for h, q in ((b.hyper["static"], fam), (b.hyper["season"], lab)))
     np.testing.assert_allclose((b.cov - a.cov) / sc.MAS**2, want, atol=1e-6)
     np.testing.assert_array_equal(a.xi, b.xi)
+
+
+def test_widths_keep_to_what_all_fields_show_unless_the_field_knows_better():
+    """The prior decides a width that the field cannot measure, and hardly touches one that it can."""
+    field = _synth()[0]
+    names = [k for k in jp.HYPER if not k.startswith("tgt")]
+    weak = jp.solve_joint_plates(field, star_offset_prior_mas=1.0)[1].hyper
+    prior = jp.NoiseWidths({k: 0.0 for k in names}, {k: 0.5 for k in names})  # 1 each
+    tied = jp.solve_joint_plates(field, star_offset_prior_mas=1.0, widths=prior)[1].hyper
+    assert "season" not in tied  # not part of the model unless the prior has it
+    # what one exposure scatters is measured well (one per star and orbit: only the sum of the two terms)
+    for a in "xy":
+        assert np.hypot(tied[f"ref_{a}"], tied[f"visit_{a}"]) == pytest.approx(np.hypot(weak[f"ref_{a}"], weak[f"visit_{a}"]), rel=0.15)
+    # these data have no field distortion, but two roll angles do not prove that
+    assert weak["static"] < 0.3 and 0.4 < tied["static"] < 1.0
+
+
+def test_catalogue_width_comes_with_the_noise_widths():
+    field = _synth()[0]
+    w = jp.NoiseWidths({}, {}, catalogue_mas=0.5)
+    a = jp.solve_joint_plates(field, widths=w)[1]
+    b = jp.solve_joint_plates(field, star_offset_prior_mas=0.5)[1]
+    c = jp.solve_joint_plates(field, star_offset_prior_mas=2.0)[1]
+    np.testing.assert_allclose(a.cov, b.cov)
+    assert np.trace(a.cov) < 0.9 * np.trace(c.cov)
 
 
 def _vetted(field, **pairs):

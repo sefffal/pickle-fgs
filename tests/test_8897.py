@@ -16,10 +16,8 @@ Measured verdicts locked below (bounds sit ~30% above measured values):
 * DVA is *present* in 8897 (all four epochs, including pre-Sept-2001 Aug
   2001): regressing the no-DVA drift=2 residuals on the model-orthogonal
   component of the predicted DVA shift gives slope -0.82 +/- 0.08 (x, ~-1 =
-  fully present) -- unlike Dec-2000 8469 where applying DVA degrades the
-  solve.  The onboard-compensation change therefore falls between Dec 2000
-  and Aug 2001, i.e. *earlier* than calfgsA's post-Sept-2001 rule
-  (spec/04 section 2.1); ``apply_dva=True`` is the 8897 default;
+  fully present), before calfgsA's rule for the alignment point begins to
+  apply it (spec/04 section 2.1);
 * solve (RUWE < 1.4 -> 119 exposures, zero 4-sigma outliers, drift=2,
   33 params/axis): fit rms 1.85/1.57 mas, leave-one-star-out CV
   3.67/3.67 mas, sigma_sys 2.16/1.84 mas;
@@ -31,8 +29,8 @@ Measured verdicts locked below (bounds sit ~30% above measured values):
   *anticorrelates in x* (-0.44) between the flipped epoch 4 and epochs 1-3
   -- odd-parity unmodeled field structure, not star-intrinsic effects
   (the spec/06 R6 correlated component, deferred to the joint fit);
-* intra-orbit drift terms are essential here: without them y CV is
-  13.1 mas (vs 3.67); drift=1 vs 2 is a wash (x 3.55/3.67, y 3.69/3.67);
+* intra-orbit drift is small: without drift terms y CV is 3.88 mas (vs 3.63).
+  (13.1 as long as aberration was corrected relative to the V1 axis.)
 * orbit jackknife: epoch 4 pulls the shared OFAD by 1.73/1.47 mas (others
   0.26-0.44) -- OFAD/geometry temporal evolution over the 8-month span;
 * the x-only Fourier term remains unidentifiable even with the 180-deg
@@ -174,7 +172,7 @@ def test_8897_solve_and_error_model(solve8897):
 
 
 def test_8897_model_variants(solve8897):
-    """Drift terms are essential; Fourier and per-epoch SSE offsets still lose."""
+    """Drift terms hardly matter; Fourier and per-epoch SSE offsets still lose."""
     gaia, pass2, ds, mask = solve8897
 
     cvx, cvy = fd.cross_validate_by_star(ds, drift=2)
@@ -183,7 +181,8 @@ def test_8897_model_variants(solve8897):
 
     cvx0, cvy0 = fd.cross_validate_by_star(ds)
     ok0 = np.isfinite(cvx0)
-    assert _rms(cvy0[ok0]) * 1e3 > 2.5 * cv[1]  # measured 13.08 vs 3.67
+    # 13.08 vs 3.67 when aberration was corrected relative to the V1 axis (spec/04 §2.1)
+    assert _rms(cvy0[ok0]) * 1e3 < 1.3 * cv[1]  # measured 3.88 vs 3.63
 
     cvxf, _ = fd.cross_validate_by_star(ds, drift=2, fourier=True)
     okf = np.isfinite(cvxf)

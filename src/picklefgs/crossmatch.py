@@ -186,9 +186,11 @@ class ExposureMedian:
     #: None only if the header carries neither pair.
     ra_targ_deg: float | None
     dec_targ_deg: float | None
-    hst_pos_km: np.ndarray
+    hst_pos_km: np.ndarray  # at ``time`` (FGS3: at the start of the exposure)
     hst_vel_km_s: np.ndarray
     n_clipped: int = 0  # samples removed by the quality clip (0 = no clip)
+    #: where the pointing system compensated aberration; None: the V1 axis (dva.pcs_alignment_point)
+    align_xy: tuple[float, float] | None = None
 
 
 #: MAD floor for the quality clip [arcsec]: one encoder LSB (~0.62 mas,
@@ -219,7 +221,7 @@ def _mad_clip(x: np.ndarray, y: np.ndarray, nsigma: float, max_iter: int = 10):
 SETTLED_ARCSEC = 0.015
 SETTLE_BLOCKS = 12
 #: raise when :func:`finelock_median` changes, so that no script reuses an older cache
-MEDIAN_VERSION = 4
+MEDIAN_VERSION = 5
 
 
 def settled(x: np.ndarray, y: np.ndarray) -> np.ndarray | None:
@@ -292,8 +294,10 @@ def finelock_median(
             n_clipped += int((~keep).sum())
             x, y, t_all = x[keep], y[keep], t_all[keep]
     xm, ym = float(np.median(x)), float(np.median(y))
-    pos, vel = f.state_vector()
-    h = f.header
+    h, time = f.header, Time(float(np.median(t_all)), format="mjd", scale="utc")
+    pos, vel = f.state_vector()  # at the start of the exposure
+    if f.fgs_no == 1:  # like ``settle``: the FGS3 model was built without
+        pos, vel = refframe.move_state_vector(pos, vel, (time - f.obs_start_time()).to_value("s"))
     # 1990s FGS3 products carry PRATGT/PDECTGT instead of RA_TARG/DEC_TARG
     # (ExposureMedian.ra_targ_deg); both name the *commanded* target place.
     ra_targ = h.get("RA_TARG", h.get("PRATGT"))
@@ -307,7 +311,7 @@ def finelock_median(
         mad_x_arcsec=float(np.median(np.abs(x - xm))),
         mad_y_arcsec=float(np.median(np.abs(y - ym))),
         n_finelock=int(x.size),
-        time=Time(float(np.median(t_all)), format="mjd", scale="utc"),
+        time=time,
         ra_v1_deg=float(h["PRAV1"]),
         dec_v1_deg=float(h["PDECV1"]),
         roll_v3_deg=float(h["PROLV3"]),
@@ -316,7 +320,16 @@ def finelock_median(
         hst_pos_km=pos,
         hst_vel_km_s=vel,
         n_clipped=n_clipped,
+        align_xy=dva.pcs_alignment_point(h, f.astrometer_fgs, f.rootname),
     )
+
+
+def deaberrated_xy(m: ExposureMedian) -> tuple[float, float]:
+    """The measured position without differential aberration [arcsec] (spec/04 §2.2)."""
+    obs = refframe.observer_state(m.time, m.hst_pos_km, m.hst_vel_km_s)
+    q = dva.attitude_quaternion(m.ra_v1_deg, m.dec_v1_deg, m.roll_v3_deg, m.fgs)
+    return dva.deaberrate_xy(m.x_arcsec, m.y_arcsec, obs.vel_km_s, q, m.align_xy,
+                             fgs=m.fgs, astfgs=m.fgs, v1_mode=m.align_xy is None)
 
 
 def natural_place_parts(
