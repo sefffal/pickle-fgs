@@ -37,7 +37,7 @@ the same raw data.
 
 Here z is the difference from Gaia divided by the combined uncertainty.
 
-- **This pipeline's errors are realistic.** For bright stars, which most of these are, they are about 10 % too large; for 425 reference stars
+- **This pipeline's errors are realistic.** For bright stars, which most of these are, they are 10–15 % too large; for 425 reference stars
   solved in the same way the spread is 1.01 ± 0.03 (`spec/06` §5.4). **The published ones are too
   small** by a factor of three to four. No error here was enlarged to get there, and no star was left out
   for its result.

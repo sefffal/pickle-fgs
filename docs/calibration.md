@@ -87,7 +87,7 @@ slope gets an extra error as large as itself.
 - **Their parallaxes.** 425 of these solutions measure a parallax. They scatter about Gaia by 1.01 ± 0.03 of their errors.
 - **Differences between epochs** of the same stars, which an orbit fit depends on. χ² per degree of freedom is 0.98
   between seasons at one roll angle and 1.05 within seasons. Within a season the stars scatter by 1.88 mas.
-- **Bright stars** do about 10 % better than stated (spec/06 §5.4).
+- **Bright stars** do 10–15 % better than stated (spec/06 §5.4).
 - **An independent field.** NGC 5617 was observed right before and right after the realignment (8 stars that can be
   scored). The two eras place each star at the same spot within their errors (χ² 11.2 for 16). Against Gaia the
   factor is 1.2 in both.

@@ -336,7 +336,7 @@ by about −20 mas in x and −28 mas in y per unit of (A−B)/(A+B) at lock. In
 reference stars from 1.5 to 1.0 mas in x and from 1.7 to 1.0 mas in y. It is in the stated errors as scatter. (b) Scattered light of a very bright target can make a reference look like a pair; it is then
 loose without need, which costs at most a few per cent. (c) The pair test averages the two axes, so a pair along one axis can escape it.
 (d) A reference is assumed to move as Gaia says; one that does not is found by its drift in `scripts/field_report.py`. (e) The errors of
-bright stars are about 10 % too large (§5.4). (f) Exposures of faint reference stars scatter more than those of bright ones (12 % per
+bright stars are 10–15 % too large (§5.4). (f) Exposures of faint reference stars scatter more than those of bright ones (12 % per
 magnitude, ln L +365), but all references of a field share one width.
 
 ## References
@@ -411,8 +411,8 @@ Before: the recipe until December 2026 with the same test.
 | Between seasons, χ² per degree of freedom | 1.06 | 0.98 |
 | Within seasons | 1.12 | 1.05 |
 
-**Bright stars do a little better than stated.** Their errors are about 10 % too large. The five-parameter fits of the 61 single targets have a χ² of
-0.81 ± 0.05 per degree of freedom: 0.7–0.8 for those seen brighter than G 14 and 1.0 for the fainter ones. The 34 reference stars
+**Bright stars do a little better than stated.** Their errors are 10–15 % too large. The five-parameter fits of the 61 single targets have a χ² of
+0.77 ± 0.04 per degree of freedom: 0.72–0.76 for those seen brighter than G 14 and 0.91 ± 0.11 for the fainter ones. The 34 reference stars
 brighter than G 11 agree (0.84 ± 0.07); all others are at 1.0. The parallaxes of the same targets scatter about Gaia by 0.83 of their errors.
 Not the reason: the place in the field of view, the number of exposures per orbit, or a scatter from orbit to orbit that depends
 on brightness; the reference stars exclude each of these as an explanation. Nothing is corrected for it.
