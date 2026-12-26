@@ -29,6 +29,7 @@ import concurrent.futures as cf
 import csv
 import gzip
 import json
+import shutil
 import subprocess
 import sys
 import time
@@ -53,12 +54,13 @@ REGISTRY = REPO / "fields/registry.json"
 EXPOSURES = REPO / "fields/exposures.csv.gz"
 HEADERS = REPO / "products/cache/fgs_headers.json"
 RAW = REPO / "data/raw"
-FIRST_JYEAR = 2000.6  # start of the FGS1r calibration
+FIRST_JYEAR = 2000.45  # FGS1r's first science visits; its calibration starts at 2000.65
 REALIGNED_JYEAR = 2009.0592  # 2009 January 22: FGS1r's articulating mirror was adjusted
 LINK_DEG = 0.25  # exposures closer than this belong to one pointing
 MIN_REFS = 3  # reference stars per orbit, below which no plate can be solved
 MIN_ORBITS = 2
 ROLL_GAP_DEG = 3.0
+SIGMA_GATE_ARCSEC = 1e-3  # as in picklefgs.standard
 CALIBRATION = ("CAL/AST", "CAL/OTA", "CAL/OS")
 ENGINEERING = ("ENG/FGS", "ENG/AST", "SM3/FGS", "SM4/FGS")
 UNKNOWN = dict(mode="?", unit=0, filter="?", size=0)
@@ -233,6 +235,8 @@ def build(args) -> None:
                          f"{info[i]['mode'].lower()} FGS{info[i]['unit']}" for i in v)),
                      n_position_orbits=len(orbits), n_orbits_with_3_references=len(good),
                      download_mb=round(sum(3 * info[i]["size"] for i in ok) / 1e6))
+        if "star_identities" in f:
+            entry["star_identities"] = {k: x for k, x in f["star_identities"].items() if k != "why"}
         if ("fields", f["slug"]) in kept:
             entry["summary"] = kept["fields", f["slug"]]
         fields.append(entry)
@@ -284,12 +288,26 @@ def chosen(reg: dict, names: list[str]) -> list[dict]:
 
 
 def position_exposures(field: str) -> list[dict]:
+    empty = set(json.loads(TARGETS.read_text())["no_data"])
     with gzip.open(EXPOSURES, "rt") as fh:
-        return [r for r in csv.DictReader(fh)
-                if r["field"] == field and r["mode"] == "POSITION" and r["fgs"] == "1"]
+        return [r for r in csv.DictReader(fh) if r["field"] == field and r["mode"] == "POSITION"
+                and r["fgs"] == "1" and r["obs_id"] not in empty]
 
 
 # ---------------------------------------------------------------- data
+
+def unlink_field(root: Path) -> None:
+    """Turn a field that is a link to another directory into a directory of links, one per
+    exposure, so that exposures can be added without writing to the other directory."""
+    theirs = root.resolve() / "mastDownload/HST"
+    new = root.with_name(f".{root.name}.new")
+    (new / "mastDownload/HST").mkdir(parents=True)
+    for d in sorted(theirs.iterdir()):
+        if d.is_dir() and not d.name.startswith("."):
+            (new / "mastDownload/HST" / d.name).symlink_to(d)
+    root.unlink()  # the link itself
+    new.rename(root)
+
 
 def fetch(args) -> None:
     for f in chosen(load_registry(), args.names):
@@ -297,19 +315,29 @@ def fetch(args) -> None:
         jobs = []
         for r in position_exposures(f["slug"]):
             d = root / "mastDownload/HST" / r["obs_id"]
+            if root.is_symlink() and d.exists() or d.is_symlink():
+                continue  # belongs to another directory: never written to
             for unit in ("a1f", "a2f", "a3f"):
                 p = d / f"{r['obs_id']}_{unit}.fits"
                 if not (p.exists() and p.stat().st_size > 5760):
                     jobs.append(p)
         if jobs and root.is_symlink():
-            print(f"{f['slug']}: {len({p.parent for p in jobs})} exposures incomplete, but "
-                  f"{root.relative_to(REPO)} is a link; not written to", flush=True)
-            continue
+            unlink_field(root)
         for p in jobs:
             p.parent.mkdir(parents=True, exist_ok=True)
         with cf.ThreadPoolExecutor(args.workers) as pool:
             done = list(pool.map(lambda p: fetch_file(p.name, p), jobs))
-        print(f"{f['slug']}: {sum(done)} files fetched, {len(done) - sum(done)} not in the archive", flush=True)
+        empty = [d for d in {p.parent for p in jobs} if _without_data(d)]
+        for d in empty:  # the exposure was planned but never taken; a reader would stop at it
+            shutil.rmtree(d)
+        print(f"{f['slug']}: {sum(done)} files fetched, {len(done) - sum(done)} not in the archive"
+              + (f"; no data in {sorted(d.name for d in empty)}: add to no_data in fields/targets.json" if empty else ""),
+              flush=True)
+
+
+def _without_data(d: Path) -> bool:
+    p = d / f"{d.name}_a1f.fits"
+    return p.exists() and fits.getheader(p)["NAXIS"] < 2
 
 
 def _opens(p: Path) -> str | None:
@@ -385,56 +413,91 @@ def pointing_errors(records: list) -> np.ndarray:
     return a @ fit
 
 
-def identify_references(refs: list, cat: dict) -> list[dict]:
-    """The Gaia source behind each reference TARGNAME, and whether it can anchor the frame.
+def locked(e) -> bool:
+    """Did FGS settle on the star?  The gate of the reduction: standard error of the median."""
+    m = e.median
+    return 1.4826 * max(m.mad_x_arcsec, m.mad_y_arcsec) / np.sqrt(m.n_finelock) < SIGMA_GATE_ARCSEC
 
-    ``source_id`` is the brightest source within 2.5" of the measured position, which is
-    itself good to a few tenths.  The reduction takes the source nearest to the commanded
-    coordinates; where that is another one, it is in ``commanded_source_id``.
-    A ``close pair`` still measures how the plate changes from orbit to orbit."""
+
+def identify_references(refs: list, cat: dict, given: dict | None = None) -> list[dict]:
+    """The Gaia source behind each reference TARGNAME, and what the reduction does with it.
+
+    ``source_id`` is the brightest source within 2.5" of the measured position, which is itself
+    good to a few tenths; only exposures in lock count.  A name that stands for another star in
+    one programme gets a second entry, with ``programme``: the first four characters of those
+    rootnames.  ``given``: {name or name@programme: source_id} settled by hand (targets.json).
+    Where the commanded coordinates are nearest to another source, that one is in
+    ``commanded_source_id``."""
     from picklefgs import crossmatch as cm
 
-    pointing = pointing_errors([cm.crossmatch_exposure(e.median, cat) for e in refs])
+    given = given or {}
+    ids = {int(s): i for i, s in enumerate(cat["source_id"])}
     pairs = cm.close_pairs(cat)
     wide = cm.wide_priors(cat)  # DR4 binary orbits, accepted on their mean motion
-    ids = {int(s): i for i, s in enumerate(cat["source_id"])}
-    stars = collections.defaultdict(list)
-    for e, off in zip(refs, pointing):
-        stars[e.targname].append((e, cm.crossmatch_exposure(e.median, cat, off)))
-    out = []
-    for name, rows in sorted(stars.items(), key=lambda z: -len(z[1])):
+    good = [e for e in refs if locked(e)]
+    exposures = collections.Counter(e.targname for e in refs)
+    stars = collections.defaultdict(lambda: collections.defaultdict(list))
+    if good:
+        pointing = pointing_errors([cm.crossmatch_exposure(e.median, cat) for e in good])
+        for e, off in zip(good, pointing):
+            stars[e.targname][e.median.rootname[:4].lower()].append((e, cm.crossmatch_exposure(e.median, cat, off)))
+
+    def source(name, programme, rows) -> tuple[int | None, float]:
+        """(catalogue row, distance of the measured position from the nearest source)."""
         far = float(np.median([r.nn_sep for _, r in rows]))
-        got = collections.Counter(r.nn_source_id for _, r in rows).most_common(1)[0][0]
-        i = ids[got] if far < 1.5 else None
-        if i is not None:
-            sep = np.hypot((cat["ra"] - cat["ra"][i]) * np.cos(np.radians(cat["dec"][i])), cat["dec"] - cat["dec"][i])
-            near = np.flatnonzero(sep < 2.5 / 3600.0)
-            i = int(near[np.argmin(cat["phot_g_mean_mag"][near])])
-        kind = str(cat["astrometry_origin"][i]).strip() if i is not None and "astrometry_origin" in cat else ""
-        if i is None:
-            why = "not in the catalog"
-        elif pairs[i]:
-            why = "close pair"
-        elif np.isfinite(wide[i]):
-            why = ""
-        elif kind and kind != "all_source_astrometry":
-            why = kind
-        else:
-            why = "" if cat["ruwe"][i] <= 2.5 else f"RUWE {cat['ruwe'][i]:.1f}"
-        values = {k: None if i is None or not np.isfinite(cat[c][i]) else round(float(cat[c][i]), 3)
-                  for k, c in (("g", "phot_g_mean_mag"), ("bp_rp", "bp_rp"), ("ruwe", "ruwe"))}
-        offs = [r.matched_sep for _, r in rows if r.matched_sep is not None]
-        asked = collections.Counter(r.matched_source_id for _, r in rows if r.matched_source_id).most_common(1)
-        other = i is not None and asked and asked[0][0] != int(cat["source_id"][i])
-        out.append(dict(
-            name=name, source_id=None if i is None else int(cat["source_id"][i]), **values, solution=kind,
-            n_exposures=len(rows), n_orbits=len({e.median.rootname[:6].lower() for e, _ in rows}),
-            commanded_offset_arcsec=round(float(np.median(offs)), 2) if offs else None,
-            measured_offset_arcsec=round(far, 2),
-            usable=not why, **({"problem": why} if why else {}),
-            **({"commanded_source_id": asked[0][0], "commanded_g": round(float(
-                cat["phot_g_mean_mag"][ids[asked[0][0]]]), 2)} if other else {})))
+        for key in (f"{name}@{programme}", name):
+            if key in given:
+                return ids[given[key]], far
+        if far >= 1.5:
+            return None, far
+        i = ids[collections.Counter(r.nn_source_id for _, r in rows).most_common(1)[0][0]]
+        sep = np.hypot((cat["ra"] - cat["ra"][i]) * np.cos(np.radians(cat["dec"][i])), cat["dec"] - cat["dec"][i])
+        near = np.flatnonzero(sep < 2.5 / 3600.0)
+        return int(near[np.argmin(cat["phot_g_mean_mag"][near])]), far
+
+    out = []
+    for name in sorted(exposures, key=lambda n: -exposures[n]):
+        by_star = collections.defaultdict(list)  # one star per programme, programmes merged by star
+        for programme, rows in stars[name].items():
+            by_star[source(name, programme, rows)[0]].append((programme, rows))
+        order = sorted(by_star, key=lambda i: (i is None, -sum(len(r) for _, r in by_star[i])))
+        for rank, i in enumerate(order or [None]):
+            parts = by_star.get(i, [])
+            for k, (programme, rows) in enumerate(parts if rank else [(None, sum((r for _, r in parts), []))]):
+                out.append(_reference(name, i, rows, cat, pairs, wide, ids, programme,
+                                      exposures[name] if not rank else len(rows)))
     return out
+
+
+def _reference(name, i, rows, cat, pairs, wide, ids, programme, n_exposures) -> dict:
+    kind = str(cat["astrometry_origin"][i]).strip() if i is not None and "astrometry_origin" in cat else ""
+    treatment, why = "", ""
+    if not rows:
+        why = "never in lock"
+    elif i is None:
+        why = "not in the catalog"
+    elif np.isfinite(wide[i]):
+        treatment = "wide position prior (Gaia binary orbit, mean motion)"
+    elif kind and kind != "all_source_astrometry":
+        why = kind
+    elif not cat["ruwe"][i] <= 2.5:
+        why = f"RUWE {cat['ruwe'][i]:.1f}"
+    if i is not None and pairs[i] and not why:
+        treatment = "loose position (close pair)"
+    values = {k: None if i is None or not np.isfinite(cat[c][i]) else round(float(cat[c][i]), 3)
+              for k, c in (("g", "phot_g_mean_mag"), ("bp_rp", "bp_rp"), ("ruwe", "ruwe"))}
+    offs = [r.matched_sep for _, r in rows if r.matched_sep is not None]
+    asked = collections.Counter(r.matched_source_id for _, r in rows if r.matched_source_id).most_common(1)
+    other = i is not None and asked and asked[0][0] != int(cat["source_id"][i])
+    return dict(
+        name=name, **({"programme": programme} if programme else {}),
+        source_id=None if i is None else int(cat["source_id"][i]), **values, solution=kind,
+        n_exposures=n_exposures, n_locked=len(rows), n_orbits=len({e.median.rootname[:6].lower() for e, _ in rows}),
+        commanded_offset_arcsec=round(float(np.median(offs)), 2) if offs else None,
+        measured_offset_arcsec=round(float(np.median([r.nn_sep for _, r in rows])), 2) if rows else None,
+        usable=not why, **({"problem": why} if why else {}), **({"treatment": treatment} if treatment else {}),
+        **({"commanded_source_id": asked[0][0], "commanded_g": round(float(
+            cat["phot_g_mean_mag"][ids[asked[0][0]]]), 2)} if other else {}))
 
 
 def summarize_field(job) -> tuple[str, dict, dict]:
@@ -455,12 +518,13 @@ def summarize_field(job) -> tuple[str, dict, dict]:
     own = {n for t in targets for n in t["targnames"]}
     refs = [e for e in exps if e.targname not in own and e.filter == "F583W"]
     cat = load_gaia_catalog(catalog(f["slug"]))
-    table = identify_references(refs, cat)
-    source = {r["name"]: r["source_id"] for r in table if r["usable"]}
+    table = identify_references(refs, cat, f.get("star_identities"))
+    source = {(r["name"], r.get("programme")): r["source_id"] if r["usable"] else None for r in table}
     good, orbits = collections.defaultdict(set), collections.defaultdict(lambda: collections.defaultdict(list))
-    for e in refs:
-        if e.targname in source:
-            good[e.median.rootname[:6].lower()].add(source[e.targname])
+    for e in filter(locked, refs):
+        star = source.get((e.targname, e.median.rootname[:4].lower()), source.get((e.targname, None)))
+        if star:
+            good[e.median.rootname[:6].lower()].add(star)
     for e in exps:
         orbits[e.targname][e.median.rootname[:6].lower()].append(e)
     out = {}
