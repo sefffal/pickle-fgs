@@ -6,7 +6,10 @@
   "No season was observed twice at the same roll angle, so the scatter of the star from orbit to orbit could not be measured. A typical value of 0.6 mas is included in the errors."
  ],
  "settings": {
-  "why": ""
+  "drop_exposures": [
+   "f9yn300fm"
+  ],
+  "why": "In f9yn300fm (RZ-REF4) the sensor was still sliding onto the star, by 16 mas in y, during the first half of the exposure. Its median is about 17 mas off. That is too little for the search for wrong locks to be sure of, so its verdict depended on details of the noise model."
  },
  "checks": "Six references, no lost orbit. Every reference, solved as if it were the target, falls on its Gaia place within 2.3 sigma per axis, and no single star moves the target by more than 1 mas or the parallax by more than 0.3 mas. Three exposures of the two faintest references (RZ-REF3 and RZ-REF4) were left out for jumps of 11 to 18 mas; in the worst of them the sensor was still sliding onto the star for more than half of the exposure. RZ-REF4 (G 16.3) has a somewhat shallow fringe and looks 0.3 mag too bright, so it may be a close pair. It agrees with Gaia to about 1 mas, and without it the parallax changes by 0.02 mas. RZ-164, the most observed reference, is a binary with a Gaia orbit; it is used on its mean motion with a wider position error.",
  "comparison": "The parallax from this file, 2.3 +/- 0.7 mas, agrees with Gaia DR4 (2.37 +/- 0.01 mas) and with the FGS parallax published from the same orbits (2011AJ....142..187B), 2.12 +/- 0.16 mas. The mean position agrees with Gaia DR4 carried back to the FGS epochs within its 1.1 mas error.",

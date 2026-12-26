@@ -4,14 +4,14 @@
  "summary": "14 Her on 18 orbits against eight reference stars, but in only three short seasons (2005.85, 2006.2 and 2007.2). No fault was found in the data, but the parallax and proper motion they give on their own are barely over-determined.",
  "caveats": [
   "The 18 orbits fall in three seasons at two roll angles. A fit of position, proper motion and parallax has almost no freedom left to reveal an error or a planet: combine the file with other data.",
-  "The two roll angles used different reference stars, with only one in common. Each angle therefore has its own frame error of about 1.3 mas, only partly shared with the other. It is included in the covariance.",
+  "The two roll angles used different reference stars, with only one in common. Each angle therefore has its own frame error of about 1.3 mas, only partly shared with the other. It is included in the covariance. About the same orbit the two angles still differ by 5.4 +/- 1.8 mas in declination (p = 0.01), within 0.3 years, which no planet can cause.",
   "The reflex motion caused by the planets (of order 1 mas) has not been removed. Gaia DR4 itself gives an orbital solution for this star.",
-  "The FGS positions disagree with Gaia: they lie -4.0 +/- 1.2 mas (RA) and 2.1 +/- 1.1 mas (Dec) from the place that the Gaia DR4 parallax, position and proper motion predict. No cause was found in the FGS data. The two planets may contribute a few mas."
+  "The FGS positions lie -3.9 +/- 1.2 mas (RA) and 2.2 +/- 1.2 mas (Dec) from the place that the Gaia DR4 parallax, position and proper motion predict. This is the long orbit of planet c, which the Gaia solution does not contain: about an orbit fitted to Gaia DR4, Hipparcos, radial velocities and imaging the offset is -0.6 +/- 1.3 and 1.0 +/- 1.2 mas."
  ],
  "settings": {
   "why": ""
  },
  "checks": "No lost guiding, no exposure on the wrong part of the fringe. All eight references match their Gaia brightness. Solved as if they were the target, seven fall on their Gaia places within 1.9 sigma per axis; the brightest, REF-HD14-151 (G 9.4), is 3.8 +/- 1.4 mas off in right ascension. Leaving that star out changes the parallax by 0.01 mas and the positions by 0.1 mas. Only one reference (REF-HD14-276) was observed at both roll angles, so it alone ties the two together; leaving it out raises the parallax error from 1.3 to 1.7 mas and changes the parallax by 0.8 mas. No other star changes it by more than 0.2 mas. REF-HD14-86 is not used because its RUWE is 14.6.",
- "comparison": "Parallax 58.38 +/- 1.31 mas; Gaia DR4 55.82 +/- 0.01 (2.0 sigma), published FGS value 54.77 +/- 0.22. The position is offset from the Gaia DR4 prediction by -4.0 +/- 1.2 mas in RA and 2.1 +/- 1.1 mas in Dec, a difference of more than 3 sigma. Leaving out any one reference star moves the position by at most 1.0 mas.",
- "after_comparison": ""
+ "comparison": "Parallax 58.25 +/- 1.37 mas; Gaia DR4 55.82 +/- 0.01 (1.8 sigma), published FGS value 54.77 +/- 0.22. The position is offset from the Gaia DR4 prediction by -4.0 +/- 1.2 mas in RA and 2.1 +/- 1.1 mas in Dec, a difference of more than 3 sigma. Leaving out any one reference star moves the position by at most 1.0 mas.",
+ "after_comparison": "The caveats on the offset from Gaia and on the two roll angles were rewritten after a joint fit with the other data. No setting was changed."
 }
