@@ -78,9 +78,10 @@ slope gets an extra error as large as itself.
   fields of six random references and one target star. The stated position errors should then grow by a factor
   0.78 before 2009 (59 fields; programs 9602, 11018) and 0.99 after (101 fields; 11871, 12382,
   12727); 3 % and 9 % of the stars fall beyond their 90 % limit.
-- **Held-out reference stars of the target fields** (`scripts/held_out_stars.py`): 106 stars in 23 fields
-  before 2009, off by 1.9 mas rms where 2.1 is stated, 7 % beyond their 90 % limit. After 2009, 24 stars in
-  the fields of HIP 54639, HIP 98492, HIP 106924, gamma Cep and AU Mic: 2.0 mas where 2.9 is stated, 4 %.
+- **Held-out reference stars of the target fields** (`scripts/held_out_stars.py`), each solved as if it were
+  the target. Before 2009, 395 stars in 85 fields: off by 1.7 mas rms where 2.1 is stated, 6 % beyond their
+  90 % limit. After 2009, 138 stars in 31 fields: 2.1 mas where 2.6 is stated, 6 %. The stated errors could
+  shrink by a tenth.
 - **An independent field.** NGC 5617 was observed right before and right after the realignment (8 stars that can be
   scored). The two eras place each star at the same spot within their errors (χ² 11.5 for 16). Against Gaia the
   factor is 1.5 before and 1.2 after, from two stars that are 6–9 mas off by the same amount in both eras.

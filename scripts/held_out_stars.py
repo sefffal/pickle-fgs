@@ -31,6 +31,7 @@ import json  # noqa: E402
 import sys  # noqa: E402
 import warnings  # noqa: E402
 from concurrent.futures import ProcessPoolExecutor  # noqa: E402
+from concurrent.futures.process import BrokenProcessPool  # noqa: E402
 from pathlib import Path  # noqa: E402
 
 import numpy as np  # noqa: E402
@@ -105,7 +106,7 @@ def run(slug: str) -> list[dict]:
 
     tab, out = Table.read(rf.gaia_path(slug)), []
     vetting = json.loads(fgs1r_select.VETTING.read_text())
-    known = next(t["identities"] for t in rf.load_targets().values() if t["field"] == slug)
+    known = next((t["identities"] for t in rf.load_targets().values() if t["field"] == slug), {})  # none: a calibration field
     for era, exps in fields_of(slug):
         if not exps:
             continue
@@ -158,8 +159,19 @@ def main() -> None:
     ap.add_argument("--out", type=Path, default=OUT)
     args = ap.parse_args()
     fields = args.field or sorted(p.name for p in (REPO / "data/raw").iterdir() if rf.gaia_path(p.name).is_file())
-    with ProcessPoolExecutor(args.jobs) as pool:
-        recs = [r for v in pool.map(run, fields) for r in v]
+    done = {}
+    for _ in range(4):  # Apple's BLAS now and then kills a worker; no result is affected
+        left = [f for f in fields if f not in done]
+        try:
+            with ProcessPoolExecutor(args.jobs) as pool:
+                for f, v in zip(left, pool.map(run, left)):
+                    done[f] = v
+            break
+        except BrokenProcessPool:
+            print(f"a worker process died; repeating what is left after {len(done)} fields", flush=True)
+    else:
+        raise SystemExit("workers keep dying; try --jobs 1")
+    recs = [r for f in fields for r in done[f]]
     out = dict(summary={era: summary([r for r in recs if r["era"] == era]) for era in ("before 2009", "after 2009")}, stars=recs)
     args.out.write_text(json.dumps(out, indent=1) + "\n")
     for era, s in out["summary"].items():

@@ -38,8 +38,10 @@ COLUMNS = ("name", "file", "grade", "gaia_dr4_source_id", "ra_deg", "dec_deg", "
            "filters", "n_reference_stars", "companion", "parallax_mas", "parallax_error_mas", "summary")
 
 
-#: an epoch beyond these is not a measurement of the star
-MAX_SIGMA_MAS, MAX_OFFSET_MAS = 50.0, 1000.0
+#: an epoch known worse than this, or this far from the epochs before and after it, is not a
+#: measurement of the star.  (Its distance from Gaia's straight line is no test: a binary such as
+#: GJ 1245 is 2 arcsec from it after 14 years.)
+MAX_SIGMA_MAS, MAX_JUMP_MAS = 50.0, 1000.0
 
 
 def sha256(p: Path) -> str:
@@ -70,9 +72,11 @@ def entry(t: dict) -> dict:
             raise ValueError(f"{slug}: the file does not carry its current decision; reduce it again")
         if head.get("PIPESHA", "-dirty").endswith("-dirty"):
             raise ValueError(f"{slug}: made with uncommitted code; commit, then reduce it again")
-        worst = max(ep["SIG_X_MAS"].max(), ep["SIG_Y_MAS"].max()), np.hypot(ep["DX_MAS"], ep["DY_MAS"]).max()
-        if worst[0] > MAX_SIGMA_MAS or worst[1] > MAX_OFFSET_MAS:
-            raise ValueError(f"{slug}: an epoch is {worst[1]:.0f} mas off, or known to {worst[0]:.0f} mas only")
+        step = np.r_[np.inf, np.hypot(*(np.diff(ep[c][np.argsort(ep["JYEAR_TDB"])]) for c in ("DX_MAS", "DY_MAS"))), np.inf]
+        jump = np.minimum(step[:-1], step[1:]).max() if len(ep) > 1 else 0.0
+        worst = max(ep["SIG_X_MAS"].max(), ep["SIG_Y_MAS"].max())
+        if worst > MAX_SIGMA_MAS or jump > MAX_JUMP_MAS:
+            raise ValueError(f"{slug}: an epoch is {jump:.0f} mas from its neighbours, or known to {worst:.0f} mas only")
         dates = float(ep["JYEAR_TDB"].min()), float(ep["JYEAR_TDB"].max())
         measured = bool(head["PLXOK"]) and not t.get("companion")
         out = dict(
