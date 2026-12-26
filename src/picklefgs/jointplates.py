@@ -7,7 +7,7 @@ axis from 7 rows, and a mis-locked reference can disappear into the plate: the
 reference residuals look normal and the *target* appears displaced.  Orbits that
 look like wrong locks of the target are often reference mis-locks of this kind.
 
-Four changes to the model:
+Five changes to the model:
 
 1. **The target constrains the drift.**  Target exposures enter the solve with
    one free position per orbit, so they carry no information about where the
@@ -23,6 +23,11 @@ Four changes to the model:
    by a random amount common to its exposures within one orbit.  Repeated
    exposures of the same reference measure the width; the target inherits it, so
    more exposures per orbit do not shrink its error below this floor.
+5. **Season-level errors.**  The plate's linear terms, and every star's place on the
+   detector, are displaced by amounts common to the orbits of one season (the visits at
+   one roll angle within a few weeks).  Without them the errors of a season's orbits
+   average down as if they were independent, and the difference between two seasons,
+   which is where an orbit shows, looks 2x better than it is (spec/06 §5).
 
 Everything is linear-Gaussian given the noise widths, which are set by marginal
 likelihood.  Mis-locks are found by enumerating exposure subsets orbit by orbit,
@@ -62,6 +67,9 @@ HYPER = {"ref_x": 3.0, "ref_y": 3.0, "tgt_x": 1.7, "tgt_y": 1.7,  # exposure noi
          "curve": 0.5,  # quadratic drift [mas/(10 min)^2]
          "static": 1.0,  # per-(star, roll family) offset [mas]
          "visit_x": 1.0, "visit_y": 1.0}  # per-(star, orbit) offset [mas], target included
+#: widths of the season-level errors and their starting values; solved only with SeasonWidths
+SEASON_HYPER = {"season": 0.7,  # per-(star, season) offset [mas], target included
+                "season_shape": 0.3}  # scale, plus and cross terms common to a season [mas/100"]
 
 
 def roll_families(roll_deg: np.ndarray, gap_deg: float = 3.0) -> np.ndarray:
@@ -134,6 +142,25 @@ class PlateShape:
         return out
 
 
+@dataclass(frozen=True)
+class SeasonWidths:
+    """What is known beforehand about the widths of the season-level errors.
+
+    Log-normal distribution over fields of each :data:`SEASON_HYPER` width.  Most fields
+    revisit a roll angle too rarely to measure their own: left to themselves they would
+    settle anywhere, often at zero, and claim more than they can know."""
+
+    ln_mean: dict  # {name: mean of ln(width)}
+    ln_sd: dict  # {name: scatter of ln(width) from field to field}
+
+    @classmethod
+    def load(cls, path) -> SeasonWidths:
+        """From ``products/fgs1r_season_widths.json`` (scripts/season_widths.py)."""
+        with open(path) as fh:
+            d = json.load(fh)["widths"]
+        return cls({k: float(d[k]["ln_mean"]) for k in SEASON_HYPER}, {k: float(d[k]["ln_sd"]) for k in SEASON_HYPER})
+
+
 @dataclass
 class JointPlates:
     """Result of :func:`solve_joint_plates` (module docstring).
@@ -183,7 +210,7 @@ class _System:
     """Linear system of the solve: per-orbit blocks bordered by global columns."""
 
     def __init__(self, field, family_gap_deg: float, motion_sd: float | None = None,
-                 plate_shape=None, star_terms=None):
+                 plate_shape=None, star_terms=None, season_widths: SeasonWidths | None = None):
         from . import science as sc
         from .fitdata import ss_jacobian
 
@@ -236,9 +263,19 @@ class _System:
             i = np.flatnonzero(self.o == k)
             self.pos[i] = np.arange(i.size)
         self.nr = int(self.pos.max()) + 1
+        # global columns: star offsets, family shape, (star, family) offsets | season shape,
+        # (star, season) offsets | star motions
+        t_orb = np.array([ds.time_mjd_utc[rows[self.o == k]].mean() for k in range(self.no)])
+        self.season = seasons(_jyear(t_orb), self.fam)
+        self.season_widths = season_widths
+        self.n_static = 2 * self.ns + 3 * self.nf + 2 * self.ns * self.nf
+        self.n_shape = self.n_star_season = 0
+        if season_widths is not None:
+            here = np.unique(np.stack([self.star, self.season[self.o]], 1)[~self.is_t], axis=0)  # the pairs observed
+            self.n_shape, self.n_star_season = 3 * (int(self.season.max()) + 1), 2 * len(here)
         self.motion_sd = motion_sd  # [mas/yr] per-star motion columns, last 2*ns
         self.nm = 2 * self.ns if motion_sd is not None else 0
-        self.ng = 2 * self.ns + 3 * self.nf + 2 * self.ns * self.nf + self.nm
+        self.ng = self.n_static + self.n_shape + self.n_star_season + self.nm
         self.nl = _NLOC + 2 * (self.ns + 1)  # star slots 0..ns-1, target = ns
         al = np.zeros((self.n, 2, self.nl))
         ag = np.zeros((self.n, 2, self.ng))
@@ -253,6 +290,8 @@ class _System:
                 al[r, a, 4 + j] = cols[a]
                 if j:  # rotation is free per orbit, so it needs no family mean
                     ag[r, a, 2 * self.ns + 3 * self.fam[self.o] + j - 1] = cols[a]
+                    if self.n_shape:
+                        ag[r, a, self.n_static + 3 * self.season[self.o] + j - 1] = cols[a]
             al[r[self.is_t], a, 8 + a] = -1.0
             al[r, a, _NLOC + 2 * np.where(self.is_t, self.ns, self.star) + a] = -1.0
         mask_r = np.zeros(len(ds), bool)
@@ -264,6 +303,11 @@ class _System:
             for b in (0, 1):
                 ag[q, a, 2 * self.star[q] + b] = -jac[:, a, b]
             ag[q, a, s0 + a] = -1.0
+        if self.n_star_season:
+            pair = {(int(k), int(v)): i for i, (k, v) in enumerate(here)}
+            s1 = self.n_static + self.n_shape + 2 * np.array([pair[k, v] for k, v in zip(self.star[q], self.season[self.o[q]])])
+            for a in (0, 1):
+                ag[q, a, s1 + a] = -1.0
         if self.nm:
             yr = ds.time_mjd_utc[rows] / 365.25
             dt = (yr - yr[q].mean())[q, None]
@@ -337,7 +381,10 @@ class _System:
         g[: 2 * self.ns] = star_prior
         if self.shape is not None:
             g[2 * self.ns: 2 * self.ns + 3 * self.nf] = self.shape_sd
-        g[2 * self.ns + 3 * self.nf: self.ng - self.nm] = h["static"]
+        g[2 * self.ns + 3 * self.nf: self.n_static] = h["static"]
+        if self.n_shape:
+            g[self.n_static: self.n_static + self.n_shape] = h["season_shape"]
+            g[self.n_static + self.n_shape: self.ng - self.nm] = h["season"]
         if self.nm:
             g[self.ng - self.nm:] = self.motion_sd
         return sig, loc, g
@@ -396,14 +443,24 @@ class _System:
                 d[:, 2 * j + a] = dl[:, 8:10].ravel()
         return dict(ml=ml, mg=mg, res=res, cov_t=ct, cov_tg=-kt @ si, cov_g=si, sse=d, terms=dt)
 
+    @property
+    def start(self) -> dict:
+        """The noise widths before any is fitted."""
+        return HYPER if self.season_widths is None else {**HYPER, **SEASON_HYPER}
+
     def fit(self, star_prior, good, start=None):
-        """Noise widths by marginal likelihood (weak log-normal regularization)."""
-        keys = list(HYPER)
-        x0 = np.log([(start or HYPER)[k] for k in keys])
+        """Noise widths by marginal likelihood (weak log-normal regularization; the season
+        widths have the prior of :class:`SeasonWidths`)."""
+        keys = list(self.start)
+        x0 = np.log([(start or self.start)[k] for k in keys])
+        mean, sd = np.full(len(keys), np.log(2.0)), np.full(len(keys), 3.0)
+        for i, k in enumerate(keys):
+            if k in SEASON_HYPER:
+                mean[i], sd[i] = self.season_widths.ln_mean[k], self.season_widths.ln_sd[k]
 
         def cost(x):
             h = dict(zip(keys, np.exp(x)))
-            return -self.loglike(h, star_prior, good) + 0.5 * np.sum(((x - np.log(2.0)) / 3.0) ** 2)
+            return -self.loglike(h, star_prior, good) + 0.5 * np.sum(((x - mean) / sd) ** 2)
 
         r = minimize(cost, x0, method="L-BFGS-B", bounds=[(-3.5, 5.0)] * len(keys),
                      options=dict(maxiter=60, ftol=1e-9))
@@ -514,7 +571,7 @@ def solve_joint_plates(field, *, star_offset_prior_mas: float = 2.0, family_gap_
                        reject_lnbf: float = 5.0, max_iter: int = 10,
                        star_motion_mas_yr: float | None = None, star_priors=None,
                        plate_shape: PlateShape | None = None, target_static: bool = False,
-                       thorough: bool = False, star_terms=None):
+                       thorough: bool = False, star_terms=None, season_widths: SeasonWidths | None = None):
     """Solve ``field`` jointly and return ``(field', JointPlates)``.
 
     ``field``: a reduced :class:`picklefgs.science.ScienceField` in which no
@@ -533,8 +590,9 @@ def solve_joint_plates(field, *, star_offset_prior_mas: float = 2.0, family_gap_
     M35 calibration orbits.  Default: each roll family measures its own.
     ``star_terms``: :class:`picklefgs.latcol.StarTerms`, removed from every star
     (``field.photometry``); its uncertainty is common to all positions of the target.
+    ``season_widths``: :class:`SeasonWidths`; adds the season-level errors (module docstring).
     ``target_static``: give the target the per-roll-family detector offset (width
-    ``static``) that every reference has.  Without it the target's error is too small
+    ``static``) that every reference has, and with ``season_widths`` the per-season one.  Without it the target's error is too small
     once ``plate_shape`` has removed most of the frame error (spec/06 §5).
     ``thorough``: two additions to the mis-lock search.  It starts at the widths of
     :data:`HYPER`, before any width is fitted; otherwise a few mis-locks can inflate
@@ -548,18 +606,18 @@ def solve_joint_plates(field, *, star_offset_prior_mas: float = 2.0, family_gap_
     from . import refframe
 
     cov_ss = field.model.ss_cov if getattr(field.model, "sse_propagate", False) else None
-    sy = _System(field, family_gap_deg, star_motion_mas_yr, plate_shape, star_terms)
+    sy = _System(field, family_gap_deg, star_motion_mas_yr, plate_shape, star_terms, season_widths)
     star_offset_prior_mas = sy.star_priors(star_offset_prior_mas, star_priors)
     ds = field.ds
     good = np.ones(sy.n, bool)
     lost = np.zeros(sy.n, bool)  # rows of stars mis-locked for a whole roll family
     for _ in range(8 if thorough else 0):
-        sol = sy.solve(HYPER, star_offset_prior_mas, good)
-        new, _, _ = sy.search(HYPER, star_offset_prior_mas, sol["mg"], mislock_rate, mislock_box_mas, max_bad, True,
+        sol = sy.solve(sy.start, star_offset_prior_mas, good)
+        new, _, _ = sy.search(sy.start, star_offset_prior_mas, sol["mg"], mislock_rate, mislock_box_mas, max_bad, True,
                            fringes=False)
         new &= ~lost
         if (new == good).all():
-            hit = sy.captured(HYPER, star_offset_prior_mas, good)
+            hit = sy.captured(sy.start, star_offset_prior_mas, good)
             if hit is None:
                 break
             lost |= hit
@@ -666,8 +724,9 @@ def solve_joint_plates(field, *, star_offset_prior_mas: float = 2.0, family_gap_
         for a in (0, 1):
             cov = cov + dt[:, a * nt:(a + 1) * nt] @ star_terms.cov[a] @ dt[:, a * nt:(a + 1) * nt].T
     if target_static:
-        same = (sy.fam[keep][:, None] == sy.fam[keep][None]).astype(float)
-        cov = cov + np.kron(same, np.eye(2)) * (hyper["static"] * MAS) ** 2
+        for label, width in ((sy.fam, hyper["static"]), (sy.season, hyper.get("season", 0.0))):
+            same = (label[keep][:, None] == label[keep][None]).astype(float)
+            cov = cov + np.kron(same, np.eye(2)) * (width * MAS) ** 2
     nd = 2 * sy.ns
     sdd = sol["cov_g"][:nd, :nd]
     design = np.linalg.solve(sdd, sol["cov_tg"][ii][:, :nd].T).T
@@ -703,14 +762,15 @@ def solve_joint_plates(field, *, star_offset_prior_mas: float = 2.0, family_gap_
 
 def implausible_widths(jp: JointPlates) -> str:
     """Star-level widths beyond :data:`PLAUSIBLE_MAS`, as text; empty if none."""
-    return ", ".join(f"{k} {jp.hyper[k]:.0f} mas" for k in ("ref_x", "ref_y", "static", "visit_x", "visit_y")
-                     if jp.hyper[k] > PLAUSIBLE_MAS)
+    return ", ".join(f"{k} {jp.hyper[k]:.0f} mas" for k in ("ref_x", "ref_y", "static", "visit_x", "visit_y", "season")
+                     if jp.hyper.get(k, 0.0) > PLAUSIBLE_MAS)
 
 
 def solve_standard(field, *, wedge: str = "model", wedge_model=None, rv_kms: float = 0.0,
                    max_bad: int = 4, vetting=None, plate_shape: PlateShape | None = None,
                    star_priors: dict | None = None, target_jitter_mas: float | None = None,
-                   f5nd_sd_mas=(0.0, 0.0), late_f5nd_sd_mas=(0.0, 0.0), star_terms=None):
+                   f5nd_sd_mas=(0.0, 0.0), late_f5nd_sd_mas=(0.0, 0.0), star_terms=None,
+                   season_widths: SeasonWidths | bool | None = None):
     """The default FGS1r reduction: ``(field', JointPlates, info)``.
 
     :func:`solve_joint_plates` with the M35 plate shape as prior, probable pairs among
@@ -724,7 +784,8 @@ def solve_standard(field, *, wedge: str = "model", wedge_model=None, rv_kms: flo
     value instead of measuring it, for a binary whose own motion within a season would
     be taken for jitter.  ``f5nd_sd_mas``,
     ``late_f5nd_sd_mas``: see :func:`with_f5nd_error`.  ``star_terms``: default from
-    products/fgs1r_star_terms.json; False switches them off.
+    products/fgs1r_star_terms.json; False switches them off.  ``season_widths``: the same,
+    from products/fgs1r_season_widths.json.
     ``info``: provenance for product headers."""
     from . import duplicity, fgs1r_select
     from .science import fit_target_astrometry
@@ -743,6 +804,11 @@ def solve_standard(field, *, wedge: str = "model", wedge_model=None, rv_kms: flo
         star_terms = StarTerms.load(path)
         info.update(star_terms_file=path.name, star_terms_sha256=fgs1r_select.sha256(path))
     star_terms = star_terms or None
+    if season_widths is None:
+        path = fgs1r_select.SEASON_WIDTHS
+        season_widths = SeasonWidths.load(path)
+        info.update(season_widths_file=path.name, season_widths_sha256=fgs1r_select.sha256(path))
+    season_widths = season_widths or None
     if vetting is None:
         vetting = json.loads(fgs1r_select.VETTING.read_text())
     ids = _System(field, 3.0).sid
@@ -753,7 +819,9 @@ def solve_standard(field, *, wedge: str = "model", wedge_model=None, rv_kms: flo
     if unvetted:
         warnings.warn(f"references without a fringe check (scripts/vet_references.py): {unvetted}", stacklevel=2)
     out, jp = solve_joint_plates(field, max_bad=max_bad, star_priors={**wide, **loose, **(star_priors or {})}, plate_shape=plate_shape,
-                                 target_static=True, thorough=True, star_terms=star_terms)
+                                 target_static=True, thorough=True, star_terms=star_terms, season_widths=season_widths)
+    if season_widths:
+        info["season_sigma_mas"] = jp.hyper["season"]
     if implausible_widths(jp):
         info["suspect"] = implausible_widths(jp)
         warnings.warn(f"a reference star does not repeat ({info['suspect']}): do not use this solve before "
@@ -820,11 +888,12 @@ def fit_plate_shape(jyear, value, sigma, epoch_jyear: float = 2004.0) -> PlateSh
 
 
 def seasons(jyear: np.ndarray, family: np.ndarray, gap_yr: float = 0.2) -> np.ndarray:
-    """Integer season label: a new one at every time gap > ``gap_yr`` or roll-family change."""
-    order = np.argsort(jyear, kind="stable")
-    t, f = np.asarray(jyear)[order], np.asarray(family)[order]
+    """Integer season label: the orbits of one roll family without a time gap > ``gap_yr``,
+    whether or not visits at another roll lie between them."""
+    t, f = np.asarray(jyear, float), np.asarray(family)
+    order = np.lexsort((t, f))
     lab = np.empty(t.size, int)
-    lab[order] = np.concatenate([[0], np.cumsum((np.diff(t) > gap_yr) | (np.diff(f) != 0))])
+    lab[order] = np.concatenate([[0], np.cumsum((np.diff(t[order]) > gap_yr) | (np.diff(f[order]) != 0))])
     return lab
 
 

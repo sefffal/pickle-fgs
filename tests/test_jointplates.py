@@ -22,14 +22,14 @@ ROLLS = [0.0] * 7 + [180.0] * 7
 LEVER = 0  # synthetic reference at x = -150", the far end of the field
 
 
-def _synth(noise_mas=1.0, seed=11, **kw):
+def _synth(noise_mas=1.0, seed=11, rolls=ROLLS, **kw):
     """test_science's synthetic field with the references moved around the target.
 
     The shared helper leaves the target ~800" from its references, which is
     harmless at its 0.1 mas noise but an extreme extrapolation at 1 mas."""
     from test_science import _synthetic_field
 
-    field, cat, wedge = _synthetic_field(ROLLS, seed=seed, noise_mas=noise_mas, witness=False,
+    field, cat, wedge = _synthetic_field(rolls, seed=seed, noise_mas=noise_mas, witness=False,
                                          star_offset_prior_mas=1.0, **kw)
     ds = field.ds
     for o in np.unique(ds.orbit):
@@ -333,6 +333,89 @@ def test_target_static_adds_one_offset_per_roll_family(clean):
     roll = np.array([field.roll_v3[field.ds.orbit == o][0] for o in a.orbit_index])  # not in ROLLS order
     same = (roll[:, None] == roll[None]).astype(float)
     np.testing.assert_allclose(d, np.kron(same, np.eye(2)), atol=1e-6)
+    np.testing.assert_array_equal(a.xi, b.xi)
+
+
+def test_a_season_is_one_roll_angle_without_a_long_gap():
+    t = np.array([2002.10, 2002.11, 2002.12, 2002.13, 2003.10, 2002.60])
+    fam = np.array([0, 1, 0, 1, 0, 0])  # the first four orbits alternate between two roll angles
+    lab = jp.seasons(t, fam)
+    assert lab[0] == lab[2] and lab[1] == lab[3] and np.unique(lab).size == 4
+
+
+WIDTHS = jp.SeasonWidths({"season": np.log(0.7), "season_shape": np.log(0.3)}, {"season": 0.7, "season_shape": 0.7})
+
+
+def _labels(field, orbits=None):
+    """(roll family, season) of each orbit."""
+    ds, fam = field.ds, jp.field_families(field)
+    orbits = np.unique(ds.orbit) if orbits is None else orbits
+    of = np.array([fam[ds.orbit == o][0] for o in orbits])
+    return of, jp.seasons(jp._jyear([ds.time_mjd_utc[ds.orbit == o].mean() for o in orbits]), of)
+
+
+def _displaced(sd_mas, seed, per_season=6, n_seasons=3):
+    """Two roll angles, each used in ``n_seasons`` seasons, and every reference displaced by its own
+    amount in each of them."""
+    n = per_season * n_seasons
+    field, _, _ = _synth(rolls=[0.0] * n + [180.0] * n)
+    ds, rng, orbits = field.ds, np.random.default_rng(seed), np.unique(field.ds.orbit)
+    fam, start = _labels(field)[0], ds.time_mjd_utc.min()
+    for q in np.unique(fam):
+        for k, o in enumerate(orbits[fam == q]):
+            i = ds.orbit == o
+            ds.time_mjd_utc[i] += start + 100.0 * q + 250.0 * (k // per_season) + 3.0 * (k % per_season) - ds.time_mjd_utc[i].mean()
+    lab = _labels(field)[1]
+    assert lab.max() + 1 == 2 * n_seasons
+    for k in np.unique(ds.source_id[field.role == "ref"]):
+        d = rng.normal(0, sd_mas * sc.MAS, (lab.max() + 1, 2))[lab]
+        for o, (dx, dy) in zip(orbits, d):
+            i = (ds.orbit == o) & (ds.source_id == k)
+            ds.x[i] += dx
+            ds.y[i] += dy
+    return field
+
+
+def test_errors_common_to_a_season_do_not_average_down():
+    """References displaced by 2 mas from season to season: the solve finds the width, and the season
+    means of the target, about their mean per roll angle, get the error that they have.  With one or
+    two orbits per season the visit-level term hides the difference; with six it cannot."""
+    chi2 = {"without": 0.0, "with": 0.0}
+    still = _displaced(0.0, 0)
+    fam, lab = _labels(still)
+    base = jp.solve_joint_plates(still, star_offset_prior_mas=1.0)[1].xi
+    m = np.kron((lab[:, None] == np.unique(lab)) / np.bincount(lab), np.eye(2))  # season means ...
+    of = np.array([fam[lab == k][0] for k in np.unique(lab)])
+    m = m @ (np.eye(12) - np.kron((of[:, None] == of) / np.bincount(of)[of], np.eye(2)))  # ... minus their roll angle's
+    for seed in range(4):
+        moved = _displaced(2.0, seed)
+        for k, w in (("without", None), ("with", WIDTHS)):
+            # target_static off: its own share is not in these data
+            _, j = jp.solve_joint_plates(moved, star_offset_prior_mas=1.0, season_widths=w)
+            e = m.T @ ((j.xi - base) / sc.MAS).ravel()
+            chi2[k] += float(e @ np.linalg.pinv(m.T @ (j.cov / sc.MAS**2) @ m, rcond=1e-8) @ e) / (4 * 8)
+        assert 1.0 < j.hyper["season"] < 3.0
+    # over eight such sets: 2.5 without, 1.3 with
+    assert chi2["with"] < 0.65 * chi2["without"] and 0.4 < chi2["with"] < 1.6
+
+
+def test_season_errors_cost_nothing_where_no_roll_angle_is_used_twice():
+    """A season is then the same as a roll family: the two widths share what one had."""
+    field = _displaced(2.0, 1, n_seasons=1)
+    kw = dict(star_offset_prior_mas=1.0, target_static=True)
+    off, on = (jp.solve_joint_plates(field, **kw, season_widths=w)[1] for w in (None, WIDTHS))
+    np.testing.assert_allclose(on.xi, off.xi, atol=0.02 * sc.MAS)
+    np.testing.assert_allclose(np.diag(on.cov), np.diag(off.cov), rtol=0.03)
+
+
+def test_season_errors_of_the_target():
+    """Common to its orbits of one season, and only added with its other detector-frame error."""
+    field = _displaced(0.0, 0)
+    kw = dict(star_offset_prior_mas=1.0, season_widths=WIDTHS)
+    a, b = (jp.solve_joint_plates(field, **kw, target_static=t)[1] for t in (False, True))
+    fam, lab = _labels(field, b.orbit_index)
+    want = sum(h**2 * np.kron(q[:, None] == q, np.eye(2)) for h, q in ((b.hyper["static"], fam), (b.hyper["season"], lab)))
+    np.testing.assert_allclose((b.cov - a.cov) / sc.MAS**2, want, atol=1e-6)
     np.testing.assert_array_equal(a.xi, b.xi)
 
 

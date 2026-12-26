@@ -23,6 +23,10 @@ covariance is propagated (§4). Settings changed for one star are listed, with t
 The dependence of measured positions on a star's color and brightness (spec/05) is removed from the
 target and the references before the solve; `STRMFIL`/`STRMSHA` name the coefficients.
 
+Part of every epoch's error is common to all orbits of its season (spec/06 §5.1). It is in `COV_MARG` and `COV_COND`; `SEASSIG` is
+its fitted width per star [mas], and `SEASFIL`/`SEASSHA` name the prior on it. The errors in `SIG_X_MAS` and `SIG_Y_MAS` alone do
+not show it: ten orbits of one season do not measure a position √10 times better than one.
+
 ## 2. Frames, epochs, observables
 
 - **Epoch** = one HST orbit's normal point (`science.target_normal_points`).

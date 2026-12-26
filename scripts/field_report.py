@@ -105,7 +105,8 @@ def solve_kw(ids, settings) -> dict:
     loose.update({int(s): v for k in ("admit_refs", "star_priors") for s, v in settings.get(k, {}).items()})
     return dict(star_priors={s: v for s, v in loose.items() if s in ids}, target_static=True, thorough=True, max_bad=2,
                 star_terms=StarTerms.load(fgs1r_select.STAR_TERMS),
-                plate_shape=jointplates.PlateShape.load(fgs1r_select.plate_shape_path()))
+                plate_shape=jointplates.PlateShape.load(fgs1r_select.plate_shape_path()),
+                season_widths=jointplates.SeasonWidths.load(fgs1r_select.SEASON_WIDTHS))
 
 
 def reason(exc: Exception) -> str:

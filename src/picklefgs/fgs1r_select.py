@@ -23,6 +23,7 @@ MODEL = Path(__file__).resolve().parents[2] / "products/fgs1r_model.npz"
 PLATE_SHAPE = MODEL.with_name("fgs1r_plate_shape.json")  #: scripts/plate_shape.py
 VETTING = MODEL.with_name("reference_vetting.json")  #: scripts/vet_references.py
 STAR_TERMS = MODEL.with_name("fgs1r_star_terms.json")  #: scripts/measure_star_terms.py
+SEASON_WIDTHS = MODEL.with_name("fgs1r_season_widths.json")  #: scripts/season_widths.py
 MODES = ("interp", "gp")
 DEFAULT_MODE = "gp"
 #: FGS1r's articulating mirror was adjusted on 2009 January 22, between 02:39 and 14:40 UTC

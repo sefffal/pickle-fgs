@@ -304,12 +304,13 @@ spans two HST orbits is split.
 1. Target exposures enter with one free position per orbit: they constrain the drift, not the target's place.
 2. Rotation is free in every orbit. Scale and shear share one value per roll family, with a fitted scatter from orbit to orbit, and a prior
    from the M35 calibration orbits (`products/fgs1r_plate_shape.json`), which follows their slow drift.
-3. Each star has an offset per roll family, fixed on the detector (residual field distortion), and one per orbit. The target gets
-   both as well.
-4. Color and brightness terms are removed from every star (spec/05 (e)).
-5. References whose position is not trusted (probable pairs, Gaia binaries) keep a loose position. They still measure how the plate
+3. Each star has an offset per roll family, fixed on the detector (residual field distortion), one per season and one per orbit.
+   The target gets all three as well. A season is the visits at one roll angle within a few weeks.
+4. The scale and shear also have a part common to a season (§5.1).
+5. Color and brightness terms are removed from every star (spec/05 (e)).
+6. References whose position is not trusted (probable pairs, Gaia binaries) keep a loose position. They still measure how the plate
    changes from orbit to orbit.
-6. What the target scatters within a season beyond all this is added to its errors (`TGTJIT`), typically 0–1.2 mas. Its cause is
+7. What the target scatters within a season beyond all this is added to its errors (`TGTJIT`), typically 0–1.2 mas. Its cause is
    unknown. A series with fewer than four degrees of freedom within its seasons gets the typical 0.6 mas.
 
 **Wrong locks.** FGS1r sometimes stops on the fringe next to the right one. Of 128 such exposures along one axis, 121 were

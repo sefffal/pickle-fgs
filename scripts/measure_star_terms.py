@@ -55,7 +55,7 @@ def information(slug: str) -> list[tuple]:
             f = science.reduce_field(exps, gaia, fgs1r_select.load(), drift=1, ruwe_max=standard.RUWE_MAX, clip_nsigma=None,
                                      star_offset_prior_mas=standard.OFFSET_PRIOR_MAS, keep_pairs=True, drop_thin_orbits=True,
                                      identities=known)
-            joint = hs.solve(f, star_terms=None)[1]
+            joint = hs.solve(f, star_terms=None, season_widths=False)[1]  # measured later, with these terms removed
         except (ValueError, RuntimeError, np.linalg.LinAlgError):
             continue
         sy = jp._System(f, 3.0, None, shape, unit)

@@ -8,12 +8,20 @@ January 2009 realignment.  Two numbers per sample:
 error scale   the factor by which the stated errors should grow (1 = right)
 beyond 90%    the fraction of stars outside their own 90% limit (should be 0.10)
 
+The epochs themselves are tested in two parts, because an orbit shows in the difference between
+seasons and the mean offset above hardly depends on it:
+
+between seasons   chi2 per degree of freedom of the season means at one roll angle, about their mean
+within seasons    the same of the epochs about their season mean; and by how much they really
+                  scatter there, next to the scatter that is stated
+
 A star's own mis-locked exposures are removed first, while it still is a reference: the
 mis-lock search never uses the target's position, so it could not find them afterwards.
 Not scored: probable pairs, stars with Gaia RUWE > 1.4 or no single-star solution, and
 offsets known to worse than 30 mas.
 
     python scripts/held_out_stars.py [field ...] [--jobs N]    # default: every field on disk
+    python scripts/held_out_stars.py --no-season-errors --out other.json    # what the season-level errors change
 
 Writes validation/held_out_stars.json.
 """
@@ -32,6 +40,7 @@ import sys  # noqa: E402
 import warnings  # noqa: E402
 from concurrent.futures import ProcessPoolExecutor  # noqa: E402
 from concurrent.futures.process import BrokenProcessPool  # noqa: E402
+from functools import partial  # noqa: E402
 from pathlib import Path  # noqa: E402
 
 import numpy as np  # noqa: E402
@@ -49,25 +58,44 @@ OUT = REPO / "validation/held_out_stars.json"
 MIN_EXPOSURES, MAX_SIGMA_MAS, RUWE_MAX = 5, 30.0, 1.4
 
 
-def solve(field, star_terms=False):
+def solve(field, star_terms=False, season_widths=None):
     """The standard recipe without the target's own jitter, which needs a science target.
-    ``star_terms``: False for the default calibration, None for no correction."""
+    ``star_terms``: False for the default calibration, None for no correction.
+    ``season_widths``: None for the default, False for no season-level errors."""
+    if season_widths is None:
+        season_widths = jp.SeasonWidths.load(fgs1r_select.SEASON_WIDTHS)
     if star_terms is False:
         star_terms = StarTerms.load(fgs1r_select.STAR_TERMS)
     vetting = json.loads(fgs1r_select.VETTING.read_text())
     loose, _ = duplicity.loose_priors(jp._System(field, 3.0).sid, vetting)
     return jp.solve_joint_plates(
         field, max_bad=3, star_priors=loose, plate_shape=jp.PlateShape.load(fgs1r_select.plate_shape_path()),
-        target_static=True, thorough=True, star_terms=star_terms)
+        target_static=True, thorough=True, star_terms=star_terms, season_widths=season_widths or None)
 
 
-def held_out(field, sid: int):
-    """Sky residuals [mas] of one reference from its Gaia place, their covariance, the solve."""
+def epochs(r: np.ndarray, c: np.ndarray, jyear: np.ndarray, family: np.ndarray) -> dict:
+    """How a star's epochs scatter within its seasons and between them, about one free place
+    per roll family; ``r``, ``c``: residuals and covariance in the detector frame [mas]."""
+    lab, m = jp.seasons(jyear, family), jyear.size
+    chi2_in, dof_in = jp.season_chi2(r, c, lab)
+    x = np.kron((family[:, None] == np.unique(family)).astype(float), np.eye(2))
+    ci = np.linalg.inv(c)
+    e = r - x @ np.linalg.solve(x.T @ ci @ x, x.T @ ci @ r)
+    chi2, dof = float(e @ ci @ e), 2 * m - x.shape[1]
+    out = dict(chi2_between=chi2 - chi2_in, dof_between=dof - dof_in, chi2_within=chi2_in, dof_within=dof_in)
+    p = np.eye(2 * m) - np.kron((lab[:, None] == lab) / np.bincount(lab)[lab], np.eye(2))  # minus the season mean
+    return dict(out, ss_within=float(np.sum((p @ r) ** 2)), ss_stated=float(np.trace(p @ c @ p.T)))
+
+
+def held_out(field, sid: int, season_widths=None):
+    """Sky residuals [mas] of one reference from its Gaia place, their covariance, the solve,
+    and :func:`epochs`."""
     ds, mas = field.ds, science.MAS
     star = (ds.source_id == sid) & (field.role == "ref") & ds.use
     truth = np.stack([ds.xi, ds.eta], 1) + science.frozen_field_terms(ds, field.model, np.ones(len(ds), bool))
     role = np.where(star, "target", np.where(field.role == "target", "ignored", field.role)).astype("<U16")
-    f, j = solve(dataclasses.replace(field, ds=dataclasses.replace(ds, use=ds.use & ~star), role=role))
+    f, j = solve(dataclasses.replace(field, ds=dataclasses.replace(ds, use=ds.use & ~star), role=role),
+                 season_widths=season_widths)
     m = j.orbit_index.size
     r, t = np.empty(2 * m), np.zeros((2 * m, 2 * m))
     for k, o in enumerate(j.orbit_index):
@@ -76,7 +104,9 @@ def held_out(field, sid: int):
         one = np.arange(len(ds)) == i[0]
         t[2 * k:2 * k + 2, 2 * k:2 * k + 2] = np.linalg.inv(
             science._sky_offset_jacobian(ds, one, field.ra_v1, field.dec_v1, field.roll_v3)[0])
-    return t @ r, t @ (j.cov / mas**2) @ t.T, j
+    year = jp._jyear([ds.time_mjd_utc[ds.orbit == o].mean() for o in j.orbit_index])
+    fam = np.array([j.family[ds.orbit == o][0] for o in j.orbit_index])
+    return t @ r, t @ (j.cov / mas**2) @ t.T, j, epochs(r, j.cov / mas**2, year, fam)
 
 
 def gaia_cov(row: dict, dt: np.ndarray) -> np.ndarray:
@@ -99,7 +129,7 @@ def fields_of(slug: str) -> list[tuple[str, list]]:
             for name, k in (("before 2009", False), ("after 2009", True))]
 
 
-def run(slug: str) -> list[dict]:
+def run(slug: str, season_widths=None) -> list[dict]:
     warnings.simplefilter("ignore")
     gaia = load_gaia_catalog(rf.gaia_path(slug))
     from astropy.table import Table
@@ -114,7 +144,7 @@ def run(slug: str) -> list[dict]:
             field = science.reduce_field(exps, gaia, fgs1r_select.load(), drift=1, ruwe_max=standard.RUWE_MAX,
                                          clip_nsigma=None, star_offset_prior_mas=standard.OFFSET_PRIOR_MAS, keep_pairs=True,
                                          drop_thin_orbits=True, identities=known)
-            bad = solve(field)[1].bad_rows
+            bad = solve(field, season_widths=season_widths)[1].bad_rows
         except Exception as exc:  # noqa: BLE001 -- a survey: record it and go on
             out.append(dict(field=slug, era=era, error=f"{type(exc).__name__}: {exc}"))
             continue
@@ -127,7 +157,7 @@ def run(slug: str) -> list[dict]:
             rec = dict(field=slug, era=era, source_id=str(sid), ruwe=float(gaia["ruwe"][i]),
                        double=bool(duplicity.loose_priors([sid], vetting)[0]))
             try:
-                r, c, j = held_out(field, sid)
+                r, c, j, scatter = held_out(field, sid, season_widths)
                 t = [field.ds.time_mjd_utc[field.ds.orbit == o].mean() for o in j.orbit_index]
                 row = {k: float(tab[k][i]) for k in ("ra_error", "dec_error", "pmra_error", "pmdec_error")}
                 ci = np.linalg.inv(c + gaia_cov(row, jp._jyear(t) - float(tab["ref_epoch"][i])))
@@ -135,7 +165,7 @@ def run(slug: str) -> list[dict]:
                 f = np.linalg.inv(d.T @ ci @ d)
                 mu = f @ d.T @ ci @ r
                 rec.update(offset_mas=mu.tolist(), sigma_mas=np.sqrt(np.diag(f)).tolist(), n_orbits=len(t),
-                           n_ref=int(j.offset_source_id.size), q=float(mu @ np.linalg.solve(f, mu)) / 2)
+                           n_ref=int(j.offset_source_id.size), q=float(mu @ np.linalg.solve(f, mu)) / 2, **scatter)
             except Exception as exc:  # noqa: BLE001
                 rec["error"] = f"{type(exc).__name__}: {exc}"
             out.append(rec)
@@ -147,9 +177,14 @@ def summary(recs: list[dict]) -> dict:
     if not s:
         return {}
     q, off, sig = (np.array([r[k] for r in s]) for k in ("q", "offset_mas", "sigma_mas"))
+    t = {k: sum(r[k] for r in s) for k in ("chi2_between", "dof_between", "chi2_within", "dof_within", "ss_within", "ss_stated")}
     return dict(n=len(s), n_fields=len({r["field"] for r in s}), stated_mas=float(np.sqrt(np.mean(sig**2))),
                 rms_miss_mas=float(np.sqrt(np.mean(off**2))), error_scale=float(np.sqrt(q.mean())),
-                beyond_90=float((q > np.log(10.0)).mean()), largest_sigma=float(np.sqrt(2 * q.max())))
+                beyond_90=float((q > np.log(10.0)).mean()), largest_sigma=float(np.sqrt(2 * q.max())),
+                between_seasons=t["chi2_between"] / t["dof_between"], dof_between=t["dof_between"],
+                within_seasons=t["chi2_within"] / t["dof_within"], dof_within=t["dof_within"],
+                scatter_within_mas=float(np.sqrt(t["ss_within"] / t["dof_within"])),
+                stated_within_mas=float(np.sqrt(t["ss_stated"] / t["dof_within"])))
 
 
 def main() -> None:
@@ -157,6 +192,7 @@ def main() -> None:
     ap.add_argument("field", nargs="*")
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--no-season-errors", action="store_true")
     args = ap.parse_args()
     fields = args.field or sorted(p.name for p in (REPO / "data/raw").iterdir() if rf.gaia_path(p.name).is_file())
     done = {}
@@ -164,7 +200,7 @@ def main() -> None:
         left = [f for f in fields if f not in done]
         try:
             with ProcessPoolExecutor(args.jobs) as pool:
-                for f, v in zip(left, pool.map(run, left)):
+                for f, v in zip(left, pool.map(partial(run, season_widths=False if args.no_season_errors else None), left)):
                     done[f] = v
             break
         except BrokenProcessPool:
