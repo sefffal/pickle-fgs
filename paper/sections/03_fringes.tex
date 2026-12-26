@@ -1,0 +1,211 @@
+\section{What the fringes tell: single stars, double stars and wrong locks}\label{sec:fringes}
+
+The position of a star is the median of its FineLock samples. The seconds before FineLock are usually thrown away, yet they hold the
+only direct evidence of what the sensor locked on. This section uses them to find double stars among the references, to tell which
+star of a pair was measured, and to explain why FGS sometimes locks 70~mas from the star.
+
+\subsection{A fringe scan in every exposure}\label{sec:scans}
+
+During the WalkDown the aperture steps toward the star along both axes. It starts typically 0.28~arcsec from the final position in $x$ and
+0.82~arcsec in $y$,
+% src: scratch survey of 250 random exposures (telemetry of fringe_data.py): medians 276 and 824 mas
+and the tubes count all the way. Every Position-mode exposure therefore contains a scan of the fringe. Earlier reductions
+used it to correct the zero point of the lock \citep[][\S5.2.3]{dhb} and at least once to look for a companion of the target \citep{bond2018}. We know of no systematic use. Dedicated scans of double stars need a mode of their own, Transfer mode
+\citep[][\S3.3]{ihb}.
+
+We sort the samples between the start of the WalkDown and FineLock into bins of 5~mas in the distance from the lock point, out to 250~mas, and add up the
+counts of each tube. Dark counts \citep[][Tables~2.1 and~4.4]{ihb} and the sky are subtracted, and the bins give $S$ (Equation~\ref{eq:s}).
+% src: src/picklefgs/duplicity.py (EDGES, curve), scripts/vet_references.py (sky)
+% The labels of Ay and Bx are interchanged in Table 4.4 (compare Table 2.1); the empty sky in f6cs070am gives Ax, Bx, Ay, By = 3.8, 1.7, 3.8, 6.3, the order the code uses.
+Far from the star $S$ is not zero, because the two tubes are not equally sensitive. We subtract its mean beyond 150~mas, as the electronics on board do with a level
+measured at the start of the WalkDown \citep[][Appendix~A]{ihb}. Scans of repeated exposures are added. We have usable scans from 21,812 exposures of 768 stars.
+% src: figures/fringe_data.py scans(); products/reference_vetting.json
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fringe_single}
+\caption{The fringe of a single star, and what the mirror adjustment of January 2009 did to it. (a, b)~Lines: HIP~106924 scanned back and forth in Transfer mode near the
+center of the pickle, in December 2008 (blue, fb7k8101m) and December 2010 (gray, fbkb8101m). Dots: approach scans of ordinary exposures, summed over single stars seen
+within 60~arcsec of $(0,745)$~arcsec, 882 exposures from 2005 to the adjustment (blue) and 771 after it (white). They cover only the side from which the sensor arrives.
+Between 20 and 50~mas in $x$ the summed scans rise closer to the star than the Transfer-mode scan; we do not know why, and compare scans only with scans. (c)~Depth
+of the approach-scan fringe on each axis, median over single stars in cells of 60~arcsec, from 11,516 exposures of 381 stars brighter than $G=14.5$.}
+% src: figures/fig_fringe_single.py
+\label{fig:fringe_single}
+\end{figure*}
+
+Figure~\ref{fig:fringe_single} shows the result for single stars. The sensor nearly always arrives from the positive side, so a scan shows one trough of the S-curve and what lies
+outside it. We call \emph{depth} the drop of $S$ from its far level to its mean between 12.5 and 32.5~mas. The depth depends strongly on the
+place in the pickle: along $x$ it grows from 0.29 at $x<-150$~arcsec to 0.45 at $x>150$~arcsec.
+% src: figures/fig_fringe_single.py (printed)
+
+On 2009 January 22 a mirror in \fgsr{} was adjusted to restore the fringes at the center of the field
+\citep[][\S2.5]{ihb}. The $x$ fringe hardly changed. In $y$ the peak on the far side of the star nearly doubled, from 0.36 to
+0.69, and a side crest outside the trough disappeared. The handbook shows this change at the center \citep[][Fig.~2.9]{ihb}; here we see it over
+the pickle. The crest will matter below. The trough changed less: in the approach scans it became shallower by about a tenth,
+but in the two Transfer-mode scans it became deeper, and we do not know why.
+% src: figures/fig_fringe_single.py (approach scans 0.45 to 0.40 at the center, 0.49 to 0.44 at x > 150; Transfer mode, same 12.5-32.5 mas, 0.41 to 0.48)
+
+\subsection{Two stars, two fringes}\label{sec:double}
+
+Light from two stars does not interfere. Each makes its own fringe, and the tubes see the sum \citep[][\S4.4.1]{ihb}. If the second star has $q$ times the light of the first and lies
+at $s$ along the axis, a fringe $S_1$ becomes
+\begin{equation}
+S(x)=\frac{S_1(x)+q\,S_1(x-s)}{1+q}.
+\label{eq:double}
+\end{equation}
+Two things follow (Figure~\ref{fig:fringe_double}a--c). The fringe of the first star is \emph{diluted} to $1/(1+q)$ of its depth, a loss of $q/(1+q)$
+\citep[][\S4.2.5]{ihb}. And a second dip appears where the second star is.
+
+The null moves too. When the stars are closer than about 25~mas along an axis the two fringes act as one, and FGS locks near the center of light, as \gaia{} does. When they are more than about 45~mas
+apart FGS locks on one star, while \gaia{} still reports the center of light of any pair it cannot split. The two then disagree by up to $q\,s/(1+q)$, always in the same direction on the sky.
+As a reference, such a star adds an error that does not average out.
+Position-mode data of binaries have been corrected for such effects before \citep{benedict2001,benedict2021}.
+% src: Equation (double) with the measured x fringe fb7k8101m and q = 0.35 and 0.7: null within 2 mas of the center of light up to 25 mas, within 5 mas of the star beyond 45
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fringe_double}
+\caption{A second star adds a second fringe. (a--c)~Schematic, built from the measured single-star fringe of Figure~\ref{fig:fringe_single}(a): the brighter star (blue), a displaced and
+fainter copy (orange), and their sum (black). Flux ratios are 0.7, 0.7 and 0.35. Dashed: a single star of the same total light. Circles mark where FGS locks, diamonds the center of light.
+(d--g)~Approach scans of the double white dwarf WD~1639+153 along $x$ at four epochs (points; three, three, one and three exposures; bins with errors above 0.3 not drawn). Black: the sum of
+two fringes for a flux ratio of 0.7, with the separations given by the orbit in the text. The orbit was fitted to all scans together, and nothing is adjusted panel by panel. Stars mark the two components; gray is the side the scan does not reach. The separation along $x$ changes with the 3.8-year orbit and with the roll of the telescope.}
+% src: figures/fig_fringe_double.py
+\label{fig:fringe_double}
+\end{figure*}
+
+The double white dwarf WD~1639+153 shows this in real data (Figure~\ref{fig:fringe_double}d--g). The pair is at most 0.14~arcsec wide, and \gaia{} DR4 lists it as one source with a RUWE of 9.0.
+% src: fields/decisions/wd1639_153.json; validation/results/wd1639_153.json
+FGS chose a star separately on each axis, and not always the same one, which the handbook warns of \citep[][p.~69]{ihb}. We compared the scan of each axis with
+Equation~(\ref{eq:double}) for all separations, allowing the lock to be on either star, and fitted one Kepler orbit to all of them. The scans alone give a period of 3.8~years. Together with the positions they
+give $3.81\pm0.04$~years, an eccentricity of $0.41\pm0.03$ and a semi-major axis of $96\pm7$~mas, and they settle which star each axis was on: the best orbit has $\chisq=109$, and every orbit that
+moves more than one of the 34 axes to the other star has at least 184.
+% src: fields/decisions/wd1639_153.json; reproduced with scripts/pair_orbit.py wd1639_153 --skip f9pe030am:y (108.5 and 183.5)
+
+The pair, also known as LHS~3236, has a published orbit. \citet{harris2013} resolved it twice with the Keck telescope and followed its center of light from the ground, and found a
+period of $4.03\pm0.02$~years but an eccentricity of $0.74\pm0.03$. Their two Keck positions agree with our scans: with both in the fit the period becomes 3.90~years and the eccentricity 0.42, \chisq{} rises
+from 108 to 120, and no axis changes its star. An eccentricity of 0.74 does not fit the scans; the best orbit we found with it has $\chisq=240$. The published eccentricity rests mostly on a motion of the center of light
+of 7~mas, seen with 3~mas of noise per observation.
+% src: figures/check_wd1639.py; Harris et al. 2013, Table 3 and p. 5
+
+\subsection{Pairs among the reference stars}\label{sec:pairs}
+
+Few reference stars show a clear second dip. Many show dilution. Because the depth depends on the place in the pickle, we
+divide the depth of each star by the median depth of the other stars seen within 90~arcsec of the same place, separately before and after January 2009.
+
+Single stars scatter by 5\% around a common value (Figure~\ref{fig:pair_locks}a). Below them lies a flat tail. We describe the sample as a mixture of single stars, normally distributed,
+and pairs, spread evenly between depths of 0.4 and 1, and fit the center and width of the first group and the share of the second by maximum likelihood. The share is 11\%, and each star receives a probability of being a pair. Of
+768 stars, 54 have a probability above 0.9. In 36 of them \gaia{} DR4 also shows trouble: a RUWE above 1.4 or missing, or another source within 1~arcsec. The other 18 look
+like ordinary single stars in the catalog.
+% src: products/reference_vetting.json; figures/fig_pair_locks.py
+
+One of the 18 matters most. Star 9167\_105 (\gaia{} DR4 5164708210779799168, $G=16.4$) is one of only five references of $\epsilon$~Eri. Its RUWE is 1.36, but its fringe has $0.66\pm0.01$ of the normal
+depth, as for a companion with half its light. FGS finds it 8~mas from its \gaia{} place.
+% src: products/reference_vetting.json; validation/results/eps_eri.json reference_offsets (6.8, 4.3)
+
+Pairs are not discarded. Their positions on the sky are left free, so they no longer anchor the frame but still measure how the plate changes from orbit to orbit
+(Section~\ref{sec:solution}). The test has limits. It misses companions closer than about 15~mas or fainter than about 15\% of the star, and scattered light of a very bright target
+can imitate a companion.
+% src: src/picklefgs/duplicity.py; spec/06 section 5
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{pair_locks}
+\caption{Pairs betray themselves by shallow fringes, and FGS measures one star of them. (a)~Fringe depth of 768 stars relative to other stars at the same place in the pickle. The count axis is linear below 1 and
+logarithmic above. Dark: the 54 stars with a probability above 0.9 of being a pair. Curves: the two fitted groups. Ticks at the top give the flux ratio that would cause such a depth. The arrow marks the bin of star 9167\_105 of the
+$\epsilon$~Eri field. (b)~Reference star ZG-3 of $\zeta$~Gem, which \gaia{} DR4 resolves into two stars. Dots with $1\sigma$ ellipses: where FGS locked in each of ten orbits, measured against the other reference stars, relative to the
+fainter star's DR4 place at that epoch.}
+% src: figures/fig_pair_locks.py
+\label{fig:pair_locks}
+\end{figure*}
+
+When \gaia{} does resolve a pair, the question is which star FGS took. The $\zeta$~Gem field has a pair with $G=11.47$ and 11.64, 0.36~arcsec apart when FGS observed it. FGS was on the fainter star
+(3366754224008630528) in all ten orbits, on average $(1.4, 1.8)$~mas from its catalog place (Figure~\ref{fig:pair_locks}b). Matched to the brighter star, the same exposures
+would have been 360~mas wrong. The approach explains part of the choice. Along $x$, the WalkDown began 0.20 to 0.35~arcsec from the fainter star, and the null of the brighter one lay
+behind the starting point or beyond the fainter star, so the sensor never crossed it.
+% src: figures/fig_pair_locks.py (printed)
+Along $y$ it crossed the brighter star's fringe in seven orbits and did not stop.
+
+\subsection{Wrong locks: a second null 70 mas from the star}\label{sec:wronglocks}
+
+Sometimes a star appears tens of mas from where it was minutes earlier, in an exposure that looks normal. Section~\ref{sec:solution:search} explains how such exposures are found.
+Here we ask what they are.
+
+Figure~\ref{fig:wrong_lock} dissects a clear case. A star of $G=11.2$ was observed three times in one orbit at the same place. In one exposure FGS stopped 68~mas short in $y$ and stayed there for 55~s, as quietly as on the star.
+The scans explain it. The $y$ fringe of that era has a side crest at 45--70~mas. Outside the crest $S$ falls through zero \emph{in the same direction as at the true null}, so the servo
+is pushed back from both sides. The second zero is a \emph{false null}, stable like the true one.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{wrong_lock}
+\caption{Anatomy of a wrong lock: the sensor stops at a second zero of the fringe. Reference star EXHYA-REF-177 on 2000 July 1, in one orbit at one place in the pickle. Green: exposure f63j0104m, locked on the star. Red: f63j010am, locked 68~mas away.
+Both use the zero point of the first. (a)~Each symbol is one 25~ms sample of the approach. The gray band is the mean approach scan of 51 single stars within 100~arcsec of this place in 2000--2003. Arrows at
+the bottom show which way the servo moves the aperture. They converge at both circles. (b)~The end of the approach; time is counted from the FineLock flag. (c)~The first 50~s in FineLock, each about its own median.}
+% src: figures/fig_wrong_lock.py
+\label{fig:wrong_lock}
+\end{figure*}
+
+The sensor meets the false null first, because it arrives from that side, as \citet{taff1992} described early in the mission. The WalkDown ends on an axis once $S$ exceeds a threshold in three consecutive steps
+\citep[][p.~149]{ihb}. The trough outside the false null is only 0.1 deep but about five steps wide. If noise or a low threshold lets three steps count, the servo takes over and slides into the false null. Thresholds are
+set lower for fainter stars \citep[][p.~69]{ihb}, so faint stars should suffer most, and they do.
+
+The search set aside 184 exposures in the fields of the 114 released stars. Of these, 106 are displaced along $y$ alone, by $+69\pm7$~mas (median and scatter), and none by $-69$ (Figure~\ref{fig:wrong_lock_stats}).
+Only five are displaced along $x$ alone by a similar amount, and four of these belong to two unresolved pairs, where the sensor may have been on the companion. In 45 the displacement exceeds 100~mas; in 34 of these the star has a
+neighbor within 1~arcsec. The remaining 28 are smaller than 40~mas. Five of them belong to one probable pair; the cause of the others is unknown.
+% src: figures/fig_wrong_lock_stats.py; validation/results/*.json, each exposure counted once
+Before 2009 the rate was 0.07\% of the exposures for $G<13$ and 2.4\% for $G>15$. For comparison, STScI counted false locks in 0.7\% of all guide-star acquisitions in 1995 \citep[][\S35.5.4]{hstdhb1997}.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{wrong_lock_stats}
+\caption{Wrong locks sit where the fringe has a false null. (a)~The $y$ fringe of Figure~\ref{fig:fringe_single}(b), enlarged. Circles: the null and, before 2009, the false null.
+(b)~Displacements along $y$ of the 106 exposures displaced along this axis alone. (c)~All 139 exposures set aside with displacements below 100~mas. Crosses: wrong locks. Open circles: stars whose fringes show them
+to be pairs. Dots: smaller displacements. The pink band is the median and scatter of (b) in all panels.}
+% src: figures/fig_wrong_lock_stats.py
+\label{fig:wrong_lock_stats}
+\end{figure}
+
+\begin{deluxetable}{rcccc}
+\tablecaption{The false null and the wrong locks across the pickle, before 2009\label{tab:wronglocks}}
+\tablehead{\colhead{$x$} & \colhead{Crest} & \colhead{False null} & \colhead{Wrong locks} & \colhead{Rate}\\
+\colhead{(arcsec)} & \colhead{of $S_y$} & \colhead{(mas)} & \colhead{(mas)} & \colhead{(\%)}}
+\startdata
+$<-150$ & 0.06 & 62.8 & 62.5 (4) & 0.2\\
+$-150$ to $-50$ & 0.11 & 66.7 & 72.3 (8) & 0.6\\
+$-50$ to 50 & 0.12 & 67.2 & 67.1 (29) & 1.1\\
+50 to 150 & 0.12 & 69.3 & 69.1 (19) & 1.4\\
+$>150$ & 0.18 & 71.4 & 71.1 (42) & 3.3\\
+\enddata
+\tablecomments{Crest and false null from the summed scans of single stars. Wrong locks: median displacement and number, for the 102 on stars with a vetted fringe. Rate: share of the exposures of stars fainter than $G=14$.}
+\end{deluxetable}
+% src: figures/fig_wrong_lock_stats.py (printed)
+
+Two tests support this explanation. First, the false null moves across the pickle, and the wrong locks move with it (Table~\ref{tab:wronglocks}). In four of five strips the two agree within 0.3~mas, better than the errors of the medians, 1 to 3~mas, would lead one to expect; in the
+fifth, with eight wrong locks, they differ by 6~mas, or $1.7\sigma$. The rate rises with the height of the crest. Second, the adjustment of 2009 removed the crest, and with it the wrong locks: we find 102 among 16,312 exposures before and
+none among 5,252 after.
+% src: figures/fig_wrong_lock_stats.py (printed)
+
+The crest does not explain everything. Wrong locks were far more common in the first 14 months of our data: 40 in 1404 exposures (2.8\%) until 2001 September, and 62 in 14,908 (0.4\%) from then until 2009, with a drop at every
+magnitude. The crest was not higher in those early exposures, but lower. The headers date the change. Until September 15 the on-board constants that control the lock differ between $x$ and $y$; from September 19 they are equal.
+The Data Handbook mentions new commands sent to \hst{} in that year \citep[][\S1.3.3]{dhb}. Which constant made the difference we cannot tell. At the lower, later rate, magnitude for magnitude and place for place, we would expect
+17 wrong locks after the realignment, still far from none.
+% src: figures/check_lock_threshold.py (K1X, K1Y, K3X, K3Y; last different 2001.708, first equal 2001.719); crest within 150 arcsec of x = 0: 0.08 in 2000-2001, 0.11, 0.12, 0.13 in 2002-3, 2004-5, 2006-8
+
+The mechanism itself was described early in the mission. \citet[][\S4.4 and Fig.~6]{taff1992} found such false nulls in measured fringes of FGS2, explained how a secondary peak can catch the WalkDown and hold the
+sensor, typically 50--100~mas from the star, and warned that this ruins astrometry. \citet{mcarthur2010} dropped a faint reference star that had either false locks or a companion. The handbook's S-curves show the
+crest of \fgsr{} in 2005 and 2008 but not in 1998 \citep[][Figs.~2.7--2.9]{ihb}. New here, to our knowledge, is the evidence from the science archive: which exposures are affected, that their displacement follows the measured
+false null across the pickle, and that they stop with the realignment. We have not tested the other two sensors.
+
+\subsection{Exposures that reach the star late}\label{sec:settling}
+
+The FineLock flag can be set while the sensor is still on its way. In Figure~\ref{fig:settling} it was set 200~mas from the star. The sensor slid to the false null, rested there for half a minute, and then fell
+onto the star. We found 29 exposures with such a pause, at a median of 62~mas, all but one before 2009; the one after is the double star WD~1639+153. We take the others for wrong locks that ended by themselves.
+% src: figures/fig_settling.py --survey; dates from the same survey
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{settling}
+\caption{A lock flag is not a lock on the star. Exposure f8q5150am, a reference star of $\epsilon$~Eri with $G=15.5$, February 2004. (a)~Position along $y$ of all samples flagged as FineLock. The sensor reached the star after
+50~s. The shaded part is cut. (b)~The same, enlarged. The median of all samples (dashed) is 6.4~mas off, although its formal error is 0.35~mas.}
+% src: figures/fig_settling.py
+\label{fig:settling}
+\end{figure}
+
+The pipeline divides the FineLock samples into 12 stretches and keeps those whose median lies within 15~mas of the level of the last third on both axes. If fewer than a third remain, the exposure counts as not locked.
+% src: src/picklefgs/crossmatch.py settled()
+Of 24,774 exposures, 416 lose a part and 183 are dropped. For 159 the median moves by more than 1~mas.
+% src: figures/fig_settling.py --survey
+A sensor that stays on the false null to the end passes this test. Only the other stars of the orbit can expose it.

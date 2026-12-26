@@ -1,0 +1,79 @@
+\section{The data files}\label{app:format}
+
+Each star has one FITS file. Table~\ref{tab:format} lists its extensions. An epoch is the normal point of one \hst{} orbit.
+% src: products/epoch_astrometry/eps_eri_fgs1r.fits (header); src/picklefgs/export.py
+
+\begin{deluxetable*}{p{0.17\textwidth}p{0.25\textwidth}p{0.48\textwidth}}
+\tabletypesize{\footnotesize}
+\tablecaption{Extensions of a released file\label{tab:format}}
+\tablehead{\colhead{Extension} & \colhead{Content} & \colhead{Main columns or keywords}}
+\startdata
+primary & summary and provenance & \texttt{TARGET}, \texttt{GRADE}, \texttt{SUMMARY}, \texttt{COMPANIO}, \texttt{PLXCHK}, \texttt{PLXCHKS}, \texttt{PLXOK} \\
+\texttt{EPOCHS} & time & \texttt{JYEAR\_TDB}, \texttt{TIME\_MJD\_UTC} \\
+~ & offset in right ascension ($\times\cos\delta$) and declination [\mas] & \texttt{DX\_MAS}, \texttt{DY\_MAS} \\
+~ & single errors, for display only & \texttt{SIG\_X\_MAS}, \texttt{SIG\_Y\_MAS} \\
+~ & parallax factors & \texttt{PLXFAC\_X}, \texttt{PLXFAC\_Y} \\
+~ & reference track, light time & \texttt{RA\_REF\_DEG}, \texttt{DEC\_REF\_DEG}, \texttt{ROEMER\_YR} \\
+~ & matrix detector to sky, filter & \texttt{M11}, \texttt{M12}, \texttt{M21}, \texttt{M22}, \texttt{IS\_F5ND} \\
+~ & orbit, roll, number of exposures & \texttt{ORBIT\_ID}, \texttt{ROLL\_V3\_DEG}, \texttt{N\_EXP} \\
+\texttt{REFSOL} & reference solution & \texttt{RA\_DEG}, \texttt{DEC\_DEG}, \texttt{PARALLAX\_MAS}, \texttt{PMRA\_MASYR}, \texttt{PMDEC\_MASYR}, \texttt{RV\_KMS}, \texttt{EPOCH\_JYEAR} \\
+\texttt{COV\_MARG} & covariance of all offsets [\mas$^2$] & image, in the order $x_1, y_1, x_2, y_2, \ldots$ \\
+\texttt{COV\_COND} & the same for known reference stars & image \\
+\texttt{OFFSET\_DESIGN} & effect of the reference stars & image \\
+\texttt{OFFSET\_COV} & covariance of their offsets [\mas$^2$] & image \\
+\texttt{OFFSET\_POST} & fitted offsets of the reference stars & \texttt{SOURCE\_ID}, \texttt{DRA\_MAS}, \texttt{DDEC\_MAS} \\
+\texttt{WEDGE} & offset of the filter \fnd{} and its error & keywords \texttt{WPRI\_X}, \texttt{WPRI\_Y}, \texttt{WSIG\_X}, \texttt{WSIG\_Y} \\
+\texttt{REFSTARS} & \gaia{} DR4 data of the reference stars & \texttt{SOURCE\_ID}, \texttt{RA}, \texttt{DEC}, \texttt{PARALLAX}, \texttt{PMRA}, \texttt{PMDEC}, \texttt{RUWE} \\
+\enddata
+\end{deluxetable*}
+
+\emph{What the offsets mean.} They are measured from a reference solution, normally the star's own row in \gaia{} DR4,
+moved to each epoch with its parallax. That solution only sets the zero point. It is not a prior,
+and any other solution would serve as well. To predict an offset, move the model's barycentric position to
+\texttt{JYEAR\_TDB}~+~\texttt{ROEMER\_YR}, subtract the reference track, and add the difference in parallax times the parallax factor.
+% src: spec/09 section 2; octofitter fgs-pickle.jl
+
+\emph{Orientation.} The matrix of \texttt{M11} to \texttt{M22} turns a displacement in the detector's $x$ and $y$ into right ascension and declination. \texttt{ROLL\_V3\_DEG} is the header keyword
+\texttt{PROLV3}. It increases from north through west: $360^\circ$ minus its value is the usual position angle of the telescope's V3 axis.
+% src: figures/fig_field.py (f8rp10: keyword 102.0, +x at PA 78.0; x = -V3, src/picklefgs/dva.py alignment_point)
+
+\emph{What must be in a fit.} Use the matrix \texttt{COV\_MARG}, not the single errors. For epochs with
+\texttt{IS\_F5ND} set, add the filter offset $\bm w$, multiplied by the matrix $\mathsf M$ of the epoch, as two free parameters with the prior in \texttt{WEDGE}. It is
+not subtracted from the data. If \texttt{COMPANIO} is present, a companion moves the star and belongs in the
+model. If \texttt{PLXOK} is false, the series is too short for a parallax and \texttt{PLXCHK} only repeats the reference value.
+
+\emph{Optional form of the covariance.} The reference frame can also be fitted. The matrices satisfy
+\begin{equation}
+\mathsf C_{\rm marg} = \mathsf C_{\rm cond} + \mathsf B\,\mathsf C_{\Delta}\,\mathsf B^{\mathsf T},
+\end{equation}
+where $\mathsf B$ is \texttt{OFFSET\_DESIGN} and $\mathsf C_\Delta$ is \texttt{OFFSET\_COV}. Fitting the offsets with the conditional
+matrix gives the same result as using \texttt{COV\_MARG}, and shows whether an orbit pulls on a reference star.
+
+A file can be fitted with Octofitter \citep{thompson2023} as follows. Companions, radial velocities and other data are added as
+usual, and the loader adds the filter offset by itself.
+
+{\footnotesize
+\begin{verbatim}
+using Octofitter, Distributions
+A = Body(name="A", variables=@variables begin
+    mass = 1.0
+end)
+fgs = FGSEpochAstromObs("ru_peg_fgs1r.fits";
+                        host=A)
+ref = fgs.refsol   # zero point, not a prior
+sys = System(name="ru_peg", bodies=[A],
+  observations=[fgs], variables=@variables begin
+    plx ~ Uniform(0.01, 100)
+    pmra ~ Normal(ref.pmra, 20)
+    pmdec ~ Normal(ref.pmdec, 20)
+    dra ~ Normal(0, 200)    # mas
+    ddec ~ Normal(0, 200)
+    ra = $(ref.ra) + dra/3.6e6/cosd($(ref.dec))
+    dec = $(ref.dec) + ddec/3.6e6
+    rv = $(ref.rv_kms * 1e3)     # m/s
+    ref_epoch = $(fgs.ref_epoch_mjd)
+end)
+chain = octofit(Octofitter.LogDensityModel(sys))
+\end{verbatim}
+}
+% src: README.md; checked against Octofitter branch feat/fgs-epoch-astrometry-v9 (src/likelihoods/fgs-pickle.jl)

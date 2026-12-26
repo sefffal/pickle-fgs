@@ -1,0 +1,174 @@
+\section{How the instrument measures a star}\label{sec:instrument}
+
+An FGS does not take a picture. It points a tiny aperture at one star, senses with an interferometer whether the star is centered, and
+moves the aperture until it is. The position is then read from the angles of the mechanism that points the aperture. This
+section follows the measurement from the focal plane to a pair of coordinates.
+Most of it is known from the handbooks \citep{ihb,dhb}; the equations of the star selectors are harder to find.
+
+\subsection{Three sensors and their pickles}
+
+\hst{} carries three Fine Guidance Sensors at the edge of its focal plane. Two of them hold the telescope on guide stars, which leaves the
+third free to measure \citep[][\S1.2.3]{dhb}. Since 1999 that has been \fgsr{} \citep[][\S1.6]{ihb}, and all positions in this paper
+come from it. Each sensor sees a quarter of a ring between 10 and 14~arcmin from the optical axis, 69~square arcmin in all
+\citep[][\S1.4.5]{ihb}. Its shape gave it the name \emph{pickle}.
+
+Light enters only through a square aperture of $5\times5$~arcsec, the instantaneous field of view
+(Figure~\ref{fig:focal_plane}). In one \hst{} orbit the telescope stays fixed while the
+aperture visits the target and its reference stars in turn and tracks each for typically 44~s.
+% src: figures/instrument_tools.py (median FineLock length of 24,342 exposures)
+We use the detector axes of \fgsr{}: $x$ runs along the pickle, $y$ away from the optical axis, and the origin is the axis itself.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{focal_plane}
+\caption{Four steps of scale lead from the focal plane to a single fringe. (a)~The three pickles around the optical axis of \hst, with
+radii and angles from \citet[][\S1.4.5 and \S2.6.1]{ihb}, drawn in the detector axes of \fgsr. This is a mirror image of the view projected on
+the sky in the handbook. The full Moon is drawn to the same scale. (b)~The pickle of \fgsr. Dots are the 4,813 places, counted to
+1~arcsec, where its 24,342 Position-mode exposures in the fields of this release found stars. The ring marks $(x,y)=(-2,727)$~arcsec, where bright targets are usually put:
+39\% of the exposures through the \fnd{} filter lie within 10~arcsec of it. (c)~The $5\times5$~arcsec aperture. The small square is 0.2~arcsec wide, the range of panel (d).
+(d)~The measured fringe of a star along $x$ (Figure~\ref{fig:interferometer}).}
+% src: figures/fig_focal_plane.py
+\label{fig:focal_plane}
+\end{figure*}
+
+\subsection{Two arms that reach every point}\label{sec:selectors}
+
+Two rotating optical assemblies, star selectors A and B, place the aperture. Each bends the beam by a fixed angle of nearly
+$7^\circ$, in a direction set by its rotation \citep[][\S2.1]{bradley1991}. On the sky, demagnified by the telescope's angular magnification $\Mag\approx57$, each acts like a rigid arm about 7.1~arcmin
+long \citep[][Fig.~1.3]{ihb}. Arm A turns about the optical axis, and arm B about the tip of arm A
+(Figure~\ref{fig:star_selector}a). Two rotations reach every point.
+
+An encoder reads each rotation as an integer count $N$ of 21 bits. The angles are
+\begin{equation}
+\thA=\frac{2\pi N_{\rm A}}{2^{21}-1}+\kapA,\qquad \thB=\frac{2\pi N_{\rm B}}{2^{21}-1}+\kapB ,
+\label{eq:encoder}
+\end{equation}
+where \kapA{} and \kapB{} are the zero points. The two bends add on a sphere, not in a plane. With \rhoA{} and
+\rhoB{} the angles by which the selectors bend the beam, the total bend $R'$ and its direction $\phi$ follow from the spherical law of cosines,
+\begin{align}
+\cos R' &= \cos\rhoA\cos\rhoB-\sin\rhoA\sin\rhoB\cos(\thB-\thA),\label{eq:arms}\\
+\phi &= \thA+\arccos\frac{\cos\rhoB-\cos\rhoA\cos R'}{\sin\rhoA\sin R'},\label{eq:armphi}
+\end{align}
+and the position on the sky, in radians, is
+\begin{equation}
+x=\sin(R'/\Mag)\cos\phi,\qquad y=\sin(R'/\Mag)\sin\phi .
+\label{eq:armxy}
+\end{equation}
+The formula holds for $0<\thB-\thA<\pi$, the side on which the sensor works.
+
+The handbooks and \citet{mcarthur2002} name the parameters but do not give the transform. It was published by \citet[][their Eqs.~1--4]{welter1994}, and
+we took it from the source code of \calfgsa, the original reduction program, which uses the same formulas. Its values for \fgsr, our starting point, are $\rhoA=6\fdg8165$, $\rhoB=6\fdg8048$, $\kapA=0\fdg8452$, $\kapB=0$ and $\Mag=57.399$, so the arms are
+427.5 and 426.8~arcsec long. Adding them as plane vectors is a good picture but misses the position by 1.1 to 2.4~arcsec.
+% src: src/picklefgs/geometry.py PMDB_MARCH_2000; figures/fig_star_selector.py
+One encoder count moves the tip of an arm by 1.28~mas.
+% src: figures/fig_star_selector.py
+
+Two of the constants drift, probably because the graphite-epoxy structure of the sensor loses water \citep[][p.~376]{mcarthur2002}. Figure~\ref{fig:star_selector}
+shows the effect. An error in \rhoA{} shifts every star by the same amount, 62.5~mas per \mdeg, but along arm A, whose direction differs from star to star. An
+error in \kapA{} shifts every star at right angles to arm A by 7.5~mas per \mdeg. A linear plate (offset, scale, rotation, shear) absorbs most of either. The
+rest, 8.9 and 1.1~mas rms over the pickle, looks like a distortion of the field. Between August 2000 and December 2008 \rhoA{} grew by 2.4~\mdeg{} and \kapA{} by 11~\mdeg, so
+% src: figures/calibration_tools.py (the curve used for the science fields, 2000.65 to 2008.96)
+both must be followed in time (Section~\ref{sec:calibration}).
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{star_selector}
+\caption{Two rotations place the aperture, so an error in one arm moves every star differently. (a)~The arms to scale for four exposures of one \hst{} orbit on
+the open cluster M35 (visit f6at01). Bold: f6at0101m, with $\thA=50\fdg0$ and $\thB=124\fdg1$. The arms are drawn as plane vectors. The dashed curves are the paths of the two tips when
+one selector turns alone. The upper right star was reached from nearly the same \thA{} by turning B alone.
+(b, d)~Shift of the derived position when \rhoA{} or \kapA{} is wrong by 1~\mdeg. (c, e)~What remains after the best linear plate over the
+whole pickle has been removed, with arrows enlarged 3 and 4 times relative to (b) and (d).}
+% src: figures/fig_star_selector.py
+\label{fig:star_selector}
+\end{figure*}
+
+\subsection{The interferometer}\label{sec:koesters}
+
+Behind the star selectors a beam splitter divides the light between two interferometers, one for $x$ and one for $y$. Each has
+a Koesters prism, a glass block split down the middle by a semi-transparent layer. Half of the light passes the layer and is delayed by a quarter wave, and
+the other half is reflected \citep[][\S2.1.2]{ihb}. The layer divides the telescope's pupil in two. Light from each point of one half interferes with light from the
+mirror-image point of the other.
+
+If the star is centered, its wavefront arrives flat on the prism and both exits are equally bright. If the wavefront is tilted, one exit gains what the other
+loses (Figure~\ref{fig:interferometer}a--c). Very little tilt is needed: at 20~mas, one edge of the 2.4~m aperture is 0.23~$\mu$m ahead of the
+% src: figures/fig_interferometer.py
+other, less than half a wavelength. Two photomultiplier tubes count the light of the two exits, $A$ and $B$. Their normalized difference is the
+fringe signal
+\begin{equation}
+\Sx=\frac{A-B}{A+B},
+\label{eq:s}
+\end{equation}
+and likewise \Sy. Plotted against the offset of the aperture from the star it gives the \emph{S-curve}: a peak and a trough about 40~mas apart, with a steep zero
+crossing between them, the \emph{null}. The null is the position of the star. Because the light is white, no regular train of fringes follows
+\citep[][\S2.4]{ihb}, but a weak second dip remains near $+75$~mas in Figure~\ref{fig:interferometer}(e). Along $y$ the curve can cross zero a second time just inside this dip, and there it can trap the sensor (Section~\ref{sec:fringes}).
+
+A perfect S-curve would reach $\pm0.7$ \citep[][\S2.4.1]{ihb}. The primary mirror of \hst{} is spherically aberrated, and nothing in \fgsr{} corrects this. A symmetric error
+would cancel, because it is the same at mirror-image points of the pupil. But if the beam is off center by only 0.25~mm on the prism, the fringe
+loses a quarter of its depth \citep[][\S2.3]{ihb}. The beam wanders over the prism as the star selectors turn \citep[][\S2.5]{ihb}, so the depth of the fringe depends on where in the
+pickle a star is seen. In the M35 calibration exposures of 2000--2008 the $x$ fringe is only half as deep at the $-x$ end of the pickle as at $x\approx+200$~arcsec.
+% src: figures/instrument_tools.py: 0.20 (azimuth < -30 deg) against 0.40 (+10 to +20 deg), mean |S| 12-33 mas from the null
+A fringe can be judged only against others seen at the same place (Section~\ref{sec:fringes}).
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{interferometer}
+\caption{A tilt of the star's wavefront becomes a difference between two photomultiplier tubes. (a--c)~Schematic of a Koesters prism for three positions of the star. The tilt is
+greatly exaggerated. One pair of rays from mirror-image points of the pupil is drawn. The shading of the exit beams and the fill of the tubes are computed for light of 583~nm. (d)~Counts
+of the two $x$ tubes while the aperture was swept across the single star Upgren~69 (Transfer-mode exposure f6b20102m, median of 12 scans, \fwide, dark counts removed). (e)~Their normalized difference, the S-curve,
+with the three cases marked. The dashed line is computed, not fitted: a perfect 2.4~m telescope with the central obscuration of \hst{} and the approximate color response of the tubes.}
+% src: figures/fig_interferometer.py
+\label{fig:interferometer}
+\end{figure*}
+
+\subsection{Two filters}
+
+Nine exposures in ten use the wide filter \fwide, centered at 583~nm and 234~nm wide \citep[][Table~2.4]{ihb}. Stars brighter than $V=8$ may not be observed through it. They need \fnd, a neutral
+filter that dims the light by 5~magnitudes and extends the range to $V=3$ \citep[][\S4.2.1]{ihb}. Reference stars are much fainter and
+are observed through \fwide. The two filters do not deflect light identically: at the usual spot a target seen through \fnd{} is displaced by about 8~mas in $x$.
+% src: products/fgs1r_crossfilter_wedge.npz, WedgeModel.at(-2, 727) = (7.9, -0.7) mas
+Section~\ref{sec:frame} measures this offset.
+
+\subsection{From slew to FineLock}
+
+An exposure passes through fixed stages \citep[][Appendix~A]{ihb}. Figure~\ref{fig:acquisition} shows them in real telemetry. The aperture \emph{slews} from the previous star
+to the predicted place of the next. A \emph{spiral search} looks for enough light. In \emph{CoarseTrack} the aperture runs in circles of 5~arcsec
+diameter around the star and centers them by comparing the counts of the tubes along the way. It then backs off, to 0.8~arcsec from the null here, and
+approaches in equal steps of about 6~mas on both axes. This is the \emph{WalkDown}. Once an axis shows the signal of the
+S-curve, a servo turns the star selectors to keep that signal at zero. When both axes are held, the sensor is in \emph{FineLock}.
+
+Two details matter later. The WalkDown nearly always comes from the $+x$, $+y$ side, so almost every exposure contains a scan across the same side of the fringe.
+% src: figures/instrument_tools.py approach_side
+And the sensor locks on the first signal strong enough, which need not be the right one.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{acquisition}
+\caption{How the sensor finds a star, in one real exposure: f6cs070am, a reference star with $G=12.3$ in the field of AM~CVn, 2001 November 9. Colors show the
+stage reported by the status flags. (a--c)~Path of the aperture relative to the final position, at three scales. (d)~Sum of the four tubes, dark counts included. (e)~The two fringe signals
+during the WalkDown, relative to their mean over its first 0.4~s; lines are running means of three samples. The $x$ fringe is met first, and $y$ only after another 0.5~arcsec.}
+% src: figures/fig_acquisition.py
+\label{fig:acquisition}
+\end{figure*}
+
+\subsection{The telemetry and the position}
+
+Forty times a second the telemetry records the counts of the four tubes and the two encoder readings,
+and 6.7~times a second the status flags that name the stage \citep[][\S2.1]{dhb}. The archive has one file per sensor and
+exposure, so the two guiding sensors are recorded as well. The oldest files have 17 channels and later ones the 7 that matter \citep[][\S2.1]{dhb}; the pipeline reads both. Headers
+give the filter, the planned pointing and the motion of \hst.
+
+We convert each FineLock sample to $(x,y)$ with Equations~(\ref{eq:encoder})--(\ref{eq:armxy}) and, like the original pipeline \citep[][\S5.1.1]{ihb}, take the median, once the sensor has settled
+(Section~\ref{sec:fringes}). The samples scatter by 3.4~mas in $x$ and 2.9~mas in $y$, the medians over 24,342 exposures.
+% src: figures/instrument_tools.py
+With more than a thousand samples, the formal error of the median, which takes them as independent, is about 0.1~mas.
+
+This is not the error of the position. Figure~\ref{fig:finelock} compares one exposure of GK~Per with its repeats. Within an orbit the repeats
+differ by 0.6~mas rms, and from orbit to orbit by 1.6~mas. Part of the first comes from the encoders. Near the middle of the pickle a
+step of either encoder changes $x$ by the same amount, 1.16~mas where this star was seen, so the median can only fall on a grid of that spacing, a rounding error of 0.33~mas rms. The rest must be learned from
+% src: figures/fig_finelock.py
+repeated measurements, which is the subject of Section~\ref{sec:solution}.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{finelock}
+\caption{The sensor is quiet inside an exposure, but that is not the error of the position. (a)~The 40~Hz $x$ positions of one FineLock exposure of GK~Per ($G=12.6$, f9rq220bm)
+and their median. The rows are steps of the encoders. (b)~On the same scale, the medians of all 50 exposures of the star in ten \hst{} orbits (dots) and the
+position of each orbit (bars), after the full reduction and relative to the path predicted by \gaia{} DR4.}
+% src: figures/fig_finelock.py
+\label{fig:finelock}
+\end{figure}

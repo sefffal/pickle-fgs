@@ -1,0 +1,238 @@
+% 05_frame
+\section{From the detector to the sky}\label{sec:frame}
+
+A calibrated position is still a position in the telescope. To turn it into a position on the sky we need stars
+of known place in the same field. This section describes how these reference stars are observed,
+chosen, and carried to the date of the observation, and what shifts a measured position by a milliarcsecond or more.
+
+\subsection{A visit}\label{sec:visit}
+
+FGS measures one star at a time. In the visit of Figure~\ref{fig:field} it went back and forth between DT~Cyg and ten
+other stars, with 29 exposures in 41 minutes, six of them on the target. The target is
+% src: figures/fig_field.py
+revisited because the whole field drifts slowly during the visit; stars seen more than once
+measure that drift \citep[][\S4.3.2]{ihb}. One visit, within one \hst\ orbit, gives one plate and in the end one epoch.
+The released stars have between 2 and 53 epochs, with a median of 10.
+% src: products/epoch_astrometry/*.fits (number of rows of EPOCHS)
+
+Programs that aim at a parallax return half a year later. By then \hst\ is usually turned by about $180^\circ$ \citep[][\S4.1]{benedict2017}, and the same
+stars fall on other parts of the detector (Figure~\ref{fig:field}b). Orbits at nearly the same roll form a roll family.
+The change of roll tells an error fixed to the detector from one fixed to the sky, but it also does harm, as Section~\ref{sec:roll} explains.
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{field}
+\caption{FGS measures the stars of a field one after the other, and half a year later the field of view is turned around.
+(a, b) The field of DT~Cyg on the sky, to scale, in two orbits. Star symbol: the target. Filled circles: reference stars. Pale circles: reference
+stars whose catalog position is not trusted to 2~\mas\ (star~1 was found 8~\mas\ from its place, star~7 is a binary in \gaia\ DR4). Red: star~3, not used because \gaia\
+flags its surroundings as disturbed. The gray line joins the stars in the order of the visit. Arrows: the detector's $x$ axis
+and the direction of the Sun. (c) The 29 exposures of the orbit in panel (a) (rootnames f8rp10): solid, the part in FineLock;
+pale, slew and acquisition. Star~10 was tried twice and not tracked.
+\label{fig:field}}
+\end{figure*}
+
+\subsection{Which star was it?}\label{sec:identify}
+
+A reference star is identified by where FGS measured it, not by the coordinates in the observing plan. Of the 802 star names in our fields, half have planned coordinates
+within $0\farcs43$ of the star that was observed, but 1\% are off by more than $3\farcs8$. For 12 of them another star of the
+\gaia\ catalog lies closer to the plan than the star observed.
+% src: fields/registry.json (commanded_offset_arcsec, commanded_source_id)
+The measured places, after removal of the common pointing error of each orbit, agree with \gaia\ to $0\farcs15$ in
+the median and to $0\farcs6$ for 99\% of the names.
+% src: fields/registry.json (measured_offset_arcsec)
+
+\subsection{Reference stars}\label{sec:references}
+
+All reference positions come from \gaia\ DR4 \citep{gaiadr4}. Until recently the parallax of each reference star
+had to be estimated from its spectral type and colors \citep{benedict2002, benedict2017}. Since 2020 some analyses have taken parallaxes and proper motions from \gaia\ instead
+\citep{vanbelle2020,benedict2021,benedict2022b}, and for 14~Her the positions as well \citep{benedict2023}. We do this for every field, and calibrate the instrument in the same frame. The result is in the
+frame of \gaia\ DR4, with no correction from relative to absolute parallax.
+
+The exceptions are stars that are not single. \gaia\ describes their motion around 2017.5, and FGS saw them up to 17 years
+earlier. Table~\ref{tab:references} lists how we treat them. Every reference star has an unknown constant offset
+from its catalog place, with a Gaussian prior; the table gives the width of that prior. A star with a wide prior does not
+help to fix the frame, but because it is the same star in every orbit, it still measures how the plate changes from one orbit to the next.
+The widths were chosen from 43 such stars in the calibration and target fields. The extreme case is a
+% src: docs/calibration.md
+$0\farcs35$ pair in the field of $\zeta$~Gem: FGS tracked the other star of the pair, 0\farcs36 from the
+matched catalog entry. RUWE \citep{lindegren2021} does not flag such pairs, because \gaia\ can fit both stars well.
+
+\begin{deluxetable*}{llcr}
+\tablecaption{Reference stars and the prior on their catalog places\label{tab:references}}
+\tablehead{\colhead{Star in \gaia\ DR4} & \colhead{Treatment} & \colhead{Prior (mas)} & \colhead{Stars}}
+\startdata
+Single, RUWE $\le2.5$ & used & 2 & 527 \\
+Astrometric binary & mean motion of the system & 4 & 39 \\
+Another DR4 source within $1''$ & position left free & 500 & 15 \\
+Probable pair, from a shallow fringe & position left nearly free & 20 & 16 \\
+Accelerating & only if most visits have fewer than three others & $\ge2$, grows with the acceleration & 4 \\
+Disturbed surroundings, RUWE $>2.5$ & rejected & \nodata & \nodata \\
+\enddata
+\tablecomments{Priors are per axis. The last column counts the 601 different reference stars of the released files. For six of them
+the prior was set by hand, for reasons given with the star. Calibration fields use RUWE $\le1.4$ and no pairs.}
+% src: products/epoch_astrometry/*.fits (REFSTARS), validation/results/*.json (info), src/picklefgs/{standard,crossmatch,duplicity}.py
+\end{deluxetable*}
+
+\subsection{Carrying the references to the date of the observation}\label{sec:propagation}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{reference_motion}
+\caption{Reference stars must be carried back one by one. Paths on the sky in the field of AU~Mic, from the \gaia\ DR4 solutions. (a) The target
+moved by 2.7 to $4.6''$ between the 17 FGS epochs (stars) and the epoch of \gaia\ (black dot). (b) Its seven reference stars, all drawn from one origin: they
+moved by 20 to 250~\mas\ on average, each in its own direction. One of them is itself a nearby star, with a parallax of 29~\mas.
+\label{fig:reference_motion}}
+\end{figure*}
+
+Between the FGS epochs and 2017.5 the stars moved, by tens to thousands of times the precision we want
+(Figure~\ref{fig:reference_motion}). For each star and each exposure we compute the place from which its light arrived,
+\begin{equation}\label{eq:place}
+\hat{\bm u}(t) \;\propto\; \hat{\bm r}(t) - \frac{\plx}{A}\,\bm b(t),
+\end{equation}
+where $\hat{\bm r}(t)$ is the direction of the star from the barycenter of the solar system, $\plx$ its parallax in radians,
+$\bm b(t)$ the position of \hst\ relative to the barycenter, and $A$ one astronomical unit. The first term follows the star's uniform motion in space
+\citep{butkevich2014}, including the light travel time across the Earth's orbit. The second term is the star's own parallax.
+Without it, a foreground star among distant ones would distort the plate with the seasons.
+
+The light deflection by the Sun is left out. It moves the stars of a field by up to 8.5~\mas, but all in nearly the same way: the
+difference across the field of view is at most 0.04~\mas, and a plate absorbs it.
+% src: figures/check_alignment_point.py
+
+\subsection{Differential aberration}\label{sec:aberration}
+
+\hst\ moves at about 30~km\,s$^{-1}$, and so every star appears shifted toward the direction of motion, by up to $20''$. The pointing system
+compensates for this shift at a single position, called the alignment point. A star anywhere else keeps a small part of it
+\citep[][\S2.4 and \S5.2.7]{dhb}. It has a simple form. If the telescope recedes from the field at
+velocity $v$, the field looks larger by the factor $1+v/c$, and stars move away from the alignment point (Figure~\ref{fig:aberration}).
+
+The handbooks give up to 30~\mas\ for this effect \citep[][\S5.1.1]{ihb}. In 179 orbits of ten fields we find up to 86~\mas\ at the edge of the
+% src: figures/check_alignment_point.py
+pickle. More important, \hst's own motion around the Earth changes it during a visit, by typically
+24~\mas\ at the edge. One plate per orbit could not absorb that. We
+remove the effect from each exposure with the exact relativistic formula, the velocity of the Earth, and the velocity of \hst\ from
+the exposure's header. Appendix~\ref{app:calfgs} compares this with the original software.
+
+One detail can be improved: the released reduction computes the correction relative to the telescope's axis, not, as the original pipeline does
+\citep[][\S3.5.1]{dhb}, to the alignment point recorded in the header. At any instant the two differ by the same shift for all stars, but this shift
+changes by about 27~\mas\ along $y$ within an orbit. The drift terms of Section~\ref{sec:solution} absorb most of it. The telemetry
+confirms that the alignment point is the right choice: in 178 orbits with repeated stars, the median drift along $y$ falls from 8.1 to
+0.8~\mas\ per 10 minutes, and the scatter from 1.39 to 1.15~\mas. Along $x$, the axis that determines
+the parallax (Section~\ref{sec:roll}), the scatter stays the same. Nine stars reduced both ways have parallaxes that differ by at most 0.11~\mas.
+% src: figures/check_alignment_point.py, with and without --reduce
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{aberration}
+\caption{The motion of \hst\ stretches the field of view, and by a different amount from minute to minute. Arrows: displacement of a star, relative to the
+alignment point (circle), computed for two exposures of DT~Cyg. (a) At the start of the visit of Figure~\ref{fig:field}(c), exposure f8rp1001m.
+(b) What was added by the last exposure, f8rp100tm. The arrows are drawn 4500 times larger than the scale of the axes; the black arrow gives their scale.
+\label{fig:aberration}}
+\end{figure}
+
+\subsection{The target's own Gaia solution is only an origin}\label{sec:origin}
+
+FGS results are written as offsets from a predicted path, and for the prediction we use the target's \gaia\ solution.
+It enters nowhere else. The target is never a reference star, no prior ties it to \gaia, and the offsets are measured from
+whatever path is chosen. When we replaced the path of RU~Peg by one with a parallax larger by 20~\mas\ and a proper motion different by
+10~\masyr\ per axis, the fitted parallax changed by less than 0.0001~\mas.
+% src: figures/check_star_terms.py --origin ru_peg
+The result therefore depends on what \gaia\ measured for the reference stars, but not for the target. This is what makes the comparison in
+Section~\ref{sec:validation} a test, and allows the two to be combined in an orbit fit.
+
+\subsection{Color and brightness}\label{sec:starterms}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{star_terms}
+\caption{FGS1r measures red stars at larger $x$ than blue ones, and faint stars at slightly smaller $x$. Points: shift of the reference stars in bins of
+color (a) and magnitude (b), all bins and both quantities fitted together to 15,804 exposures in 104 fields; bars are $1\sigma$ from resampling whole fields. Lines and bands: the
+adopted terms of Equation~(\ref{eq:starterms}) and their $1\sigma$ errors. The faintest bin in $y$ lies 0.5~\mas\ above the adopted term, for no known reason. Only differences between stars matter; the zero point is arbitrary.
+\label{fig:star_terms}}
+\end{figure*}
+
+The optics of FGS bend red and blue light slightly differently. The Data Handbook expects about 1~\mas\ for color differences above one magnitude,
+with a size and sign that were not well known then \citep[][\S5.2.5]{dhb}. Dedicated calibrations followed \citep[][\S5.1.1]{ihb}. We measure the effect, together with one that depends
+on brightness, on the reference stars of all target fields at once:
+\begin{equation}\label{eq:starterms}
+\delta = a\,(\bprp - 0.9) + b\,10^{0.4\,(\min(G,15)-14)}
+\end{equation}
+for each axis. Each field is solved with $a$ and $b$ free, and the information of all fields is added. Along $x$ we find
+$a=+0.76\pm0.14$~\mas\ per magnitude and $b=-0.31\pm0.06$~\mas; along $y$, $a=+0.22\pm0.10$ and $b=+0.08\pm0.07$ (Figure~\ref{fig:star_terms}). The values before and
+after 2009 agree within two standard errors. The correction is applied to targets and references alike.
+% src: products/fgs1r_star_terms.json
+
+The color term along $x$ has the sign and about the size of the lateral color correction of
+\citet[][\S4.1.1]{benedict2017}, $1.1\pm0.2$~\mas\ per magnitude of $B-V$. Along $y$ theirs is larger than ours, $0.7\pm0.1$~\mas. The form of the brightness term is what the background light would
+cause: if the two detectors of an axis receive unequal background, the balance point moves in inverse proportion to the star's
+counts. The data want this growth to stop near $G=15$. We do not know why.
+
+There is an independent check, because no target was used in the measurement. We reduced the 61 comparison stars of
+Section~\ref{sec:validation} with and without the two terms. With them, the rms difference from the \gaia\ parallaxes falls from 1.22 to
+1.00~\mas, and the scatter in units of the errors from 1.08 to 0.87. The mean difference, in the same units, changes from $-0.36$ to $+0.18$ for the 15 stars observed through
+\fnd\ and from $+0.28$ to $+0.06$ for the 46 others.
+% src: figures/check_star_terms.py; the values with the terms are also in validation/summary.json
+
+\subsection{The offset between the filters}\label{sec:crossfilter}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{crossfilter}
+\caption{Moving the attenuator into the beam shifts a star by 7 to 8~\mas\ along $x$. (a) Measured $x$ of the star Upgren~69 in an orbit in which the filters
+alternate (rootnames f9j703, 2005 October). Lines: a common linear drift and a constant offset. (b) The offset in each of the 24 calibration
+sequences (dots, with $1\sigma$ errors), the adopted model, and its $1\sigma$ prediction error (band). Open circles: six sequences taken after the realignment of 2009, not used in the fit.
+The brightness term is removed in (b) but not in (a).
+\label{fig:crossfilter}}
+\end{figure*}
+
+Stars brighter than about $V=8$ are observed through \fnd, which dims them by five magnitudes \citep[][\S4.2.1]{ihb}. The faint reference stars are observed
+through \fwide. The faces of a filter are not exactly parallel \citep{benedict2002}, so the target is displaced relative to its references, by up to 7~\mas\ \citep[][\S5.2.6]{dhb}.
+This concerns 33 of our 114 targets.
+% src: validation/results/*.json (wedge)
+
+The offset can be measured without any catalog, by observing one star through both filters in turn, as
+\citet{benedict2002} did for FGS3 and later for FGS1r \citep[][\S4.1.1]{benedict2017}. STScI calibrated the center of the field in this way \citep[][\S4.3.3]{ihb}. We use all 24 such sequences in the \hst\ archive
+from before 2007, on eight stars, to follow the offset across the pickle (Figure~\ref{fig:crossfilter}). Through \fnd\ these stars are as faint as $G=13$--15, where the brightness term matters; a target of $G=4$ is
+not. We therefore remove that term from the samples first. The offset is then
+\begin{equation}\label{eq:crossfilter}
+\begin{aligned}
+w_x &= 7.94 - 0.201\,(x/100'')\ \mas,\\
+w_y &= -0.68 - 0.298\,(x/100'')\ \mas,
+\end{aligned}
+\end{equation}
+with a scatter beyond the measurement errors of 0.66 and 0.32~\mas.
+% src: products/fgs1r_crossfilter_wedge.npz
+At the place where most bright targets were observed the prediction is uncertain by 0.69~\mas\ in $x$ and 0.35~\mas\ in $y$.
+Six later sequences differ from the model by $-0.41\pm0.33$ and $-0.65\pm0.31$~\mas, about two standard errors at most.
+% src: figures/fig_crossfilter.py
+We do not subtract the offset. It stays a parameter of the solution, shared by all \fnd\ epochs of a star, with this model as its prior.
+Two further uncertainties go into the covariance of the epochs: a possible change of the offset in 2009, 0.4~\mas\ in $x$ and 0.7 in $y$ for the later epochs, and the color dependence of the
+filter itself, which is not measured, 0.6~\mas\ per magnitude of \bprp\ away from 0.9.
+% src: src/picklefgs/crossfilter.py (LATE_WEDGE_SD_MAS), products/fgs1r_star_terms.json (sd_f5nd_mas_per_mag), src/picklefgs/jointplates.py (with_f5nd_error)
+
+\subsection{Why a constant offset looks like a parallax}\label{sec:roll}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{roll_parallax}
+\caption{An error that is constant on the detector looks like a parallax, because \hst\ turns with the Sun. (a) Schematic. In both seasons the same side of the telescope (yellow) faces the Sun, and the
+detector's $x$ axis points away from it. (b) Schematic, not to scale: the field of view in the two seasons. Parallax shifts the star toward the Sun; an error of $+1$~\mas\ in $x$ shifts it back, both times.
+(c) Parallax factor (shift per unit of parallax) in detector axes for all 1245 epochs of the 114 released stars. The cross marks no shift, the dashed circle a shift of one parallax.
+(d) Change of the fitted parallax when 1~\mas\ is added to $x$ or to $y$ at all epochs, for the 95 stars whose parallax error is below 3~\mas\ (filter offset held fixed).
+\label{fig:roll_parallax}}
+\end{figure*}
+
+An offset that never changes sounds harmless. It is not, because of the way \hst\ is oriented (Figure~\ref{fig:roll_parallax}).
+
+The solar panels must face the Sun, so the same side of the telescope always points toward it, normally within about $30^\circ$
+\citep[][\S5.1.1]{ihb}. For FGS1r this fixes the detector: its $x$ axis points away from the Sun on the sky. Parallax, on the other hand, always shifts a star toward the Sun. Seen from the detector, parallax is therefore not a yearly ellipse at all. It is a nearly constant shift along $-x$.
+
+The released data show this directly. In all 1245 epochs the parallax shift lies within $27^\circ$ of $-x$, and in two thirds of them within $6^\circ$.
+% src: figures/fig_roll_parallax.py
+An error of $+1$~\mas\ along $x$, the same at all epochs, changes the fitted parallax by $-1.01$~\mas\ in the median. Along $y$ the change is only $+0.02$~\mas.
+% src: figures/fig_roll_parallax.py
+
+Both handbooks warn that an uncorrected filter or color offset looks like motion or parallax \citep[][\S5.1.2]{ihb}\citep[][\S5.2.5, \S5.4]{dhb}. Here we see its size: one to one. More epochs do not
+help, if they are taken at the same two rolls. The offset must be known, and its error belongs in the
+result. For a star observed through \fnd, the 0.69~\mas\ of the filter model go directly into the parallax error. The same
+holds for the color term. A target one magnitude redder than its references would come out with a parallax too small
+by 0.8~\mas\ if the term were ignored. This is why the released files carry the errors of these terms as common to all epochs of a star.

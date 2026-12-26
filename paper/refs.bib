@@ -1,0 +1,599 @@
+% References of the pickle-fgs paper.  ADS form; long author lists end in "and others".
+% Checked 2026-12-25: title, authors, volume, page and DOI of every journal article against Crossref; handbooks and the
+% McArthur et al. papers against their own title or citation pages; Gaia DR4 against arXiv and the ESA citation instructions.
+% An entry that could not be checked at its primary source has a note that begins with CHECK.
+
+% ---------------------------------------------------------------- handbooks
+% ihb: authors, year and place as the handbook itself asks (p. 3-4); its page numbers are the printed ones, one less than the PDF page.
+@TECHREPORT{ihb,
+       author = {{Nelan}, E. and others},
+        title = "{Fine Guidance Sensor Instrument Handbook}",
+  institution = {Space Telescope Science Institute},
+         type = {Version 28.0},
+      address = {Baltimore, MD},
+         year = 2021,
+          url = {https://hst-docs.stsci.edu/fgsihb}
+}
+
+% dhb: as the handbook itself asks (p. ii).  Its printed page numbers start again in Chapters 4 and 5: cite sections.
+@TECHREPORT{dhb,
+       author = {{Nelan}, E. and {Makidon}, R.},
+        title = "{FGS Data Handbook}",
+  institution = {Space Telescope Science Institute},
+         type = {Version 4.0},
+      address = {Baltimore, MD},
+         year = 2002,
+          url = {https://hst-docs.stsci.edu/fgsdhb}
+}
+
+% ---------------------------------------------------------------- the instrument and its calibration
+@INPROCEEDINGS{mcarthur2002,
+       author = {{McArthur}, B. and {Benedict}, G.~F. and {Jefferys}, W.~H. and {Nelan}, E.},
+        title = "{The Optical Field Angle Distortion Calibration of HST Fine Guidance Sensors 1R and 3}",
+    booktitle = {The 2002 HST Calibration Workshop: Hubble after the Installation of the ACS and the NICMOS Cooling System},
+       editor = {{Arribas}, S. and {Koekemoer}, A. and {Whitmore}, B.},
+    publisher = {STScI},
+      address = {Baltimore, MD},
+         year = 2002,
+        pages = {373}
+}
+
+@INPROCEEDINGS{mcarthur2006,
+       author = {{McArthur}, B. and {Benedict}, G.~F. and {Jefferys}, W.~H. and {Nelan}, E.},
+        title = "{The Optical Field Angle Distortion Calibration of HST Fine Guidance Sensors 1R and 3}",
+    booktitle = {The 2005 HST Calibration Workshop: Hubble After the Transition to Two-Gyro Mode},
+       editor = {{Koekemoer}, A.~M. and {Goudfrooij}, P. and {Dressel}, L.~L.},
+    publisher = {STScI},
+      address = {Baltimore, MD},
+         year = 2006,
+        pages = {396}
+}
+
+@ARTICLE{taff1992,
+       author = {{Taff}, L.~G.},
+        title = "{An Analysis of the Hubble Space Telescope Fine Guidance Sensor Fine Lock Mode}",
+      journal = {\pasp},
+         year = 1992,
+        month = jun,
+       volume = {104},
+        pages = {452},
+          doi = {10.1086/133017}
+}
+
+@ARTICLE{bradley1991,
+       author = {{Bradley}, A. and {Abramowicz-Reed}, L. and {Story}, D. and {Benedict}, G. and {Jefferys}, W.},
+        title = "{The Flight Hardware and Ground System for Hubble Space Telescope Astrometry}",
+      journal = {\pasp},
+         year = 1991,
+        month = mar,
+       volume = {103},
+        pages = {317},
+          doi = {10.1086/132824}
+}
+
+% NTRS 19940031108.  Page numbers read on the scan: 111-122; the star-selector equations are on p. 113.
+@INPROCEEDINGS{welter1994,
+       author = {{Welter}, G.~L. and {Abramowicz-Reed}, L. and {Guha}, A. and {Hallock}, L. and {Kimmer}, E.},
+        title = "{The In-Flight Calibration of the Hubble Space Telescope Fine Guidance Sensors, II (A Success Story)}",
+    booktitle = {Flight Mechanics/Estimation Theory Symposium 1994},
+       series = {NASA Conference Publication},
+       volume = {3265},
+    publisher = {NASA Goddard Space Flight Center},
+         year = 1994,
+        pages = {111},
+          url = {https://ntrs.nasa.gov/citations/19940031108}
+}
+
+% as cited by Benedict et al. (2017) and Welter et al. (1994); the paper itself was not seen
+@INPROCEEDINGS{jefferys1994,
+       author = {{Jefferys}, W. and {Whipple}, A. and {Wang}, Q. and {McArthur}, B. and {Benedict}, G.~F. and {Nelan}, E. and {Story}, D. and {Abramowicz-Reed}, L.},
+        title = "{Optical Field Angle Distortion Calibration of FGS3}",
+    booktitle = {Calibrating Hubble Space Telescope},
+       editor = {{Blades}, J.~C. and {Osmer}, S.~J.},
+    publisher = {STScI},
+      address = {Baltimore, MD},
+         year = 1994,
+        pages = {353},
+         note = {CHECK: taken from the reference lists of two other papers}
+}
+
+% Crossref dates the issue 1987 March; the authors and the literature cite 1988
+@ARTICLE{jefferys1988,
+       author = {{Jefferys}, W.~H. and {Fitzpatrick}, M.~J. and {McArthur}, B.~E.},
+        title = "{GaussFit---A System for Least Squares and Robust Estimation}",
+      journal = {Celestial Mechanics},
+         year = 1988,
+       volume = {41},
+        pages = {39},
+          doi = {10.1007/BF01238750}
+}
+
+% Sect. 35.5.4 "False Fine Lock", https://www.stsci.edu/documents/dhb/webvol2/c10_ghrsdata.fm5.html
+@TECHREPORT{hstdhb1997,
+       editor = {{Keyes}, T.},
+       author = {{Keyes}, T.},
+        title = "{HST Data Handbook, Volume II}",
+  institution = {Space Telescope Science Institute},
+         type = {Version 3.0},
+      address = {Baltimore, MD},
+         year = 1997,
+         note = {CHECK: the section was read on the web, but editor and version come from the revision history of the FGS Data Handbook}
+}
+
+% ---------------------------------------------------------------- results from FGS
+@ARTICLE{benedict2001,
+       author = {{Benedict}, G.~F. and {McArthur}, B.~E. and {Franz}, O.~G. and {Wasserman}, L.~H. and {Henry}, T.~J. and {Takato}, T. and {Strateva}, I.~V. and {Crawford}, J.~L. and {Ianna}, P.~A. and {McCarthy}, D.~W. and others},
+        title = "{Precise Masses for Wolf 1062 AB from Hubble Space Telescope Interferometric Astrometry and McDonald Observatory Radial Velocities}",
+      journal = {\aj},
+         year = 2001,
+        month = mar,
+       volume = {121},
+        pages = {1607-1613},
+          doi = {10.1086/319399}
+}
+
+@ARTICLE{benedict2002,
+       author = {{Benedict}, G. Fritz and {McArthur}, B.~E. and {Fredrick}, L.~W. and {Harrison}, T.~E. and {Lee}, J. and {Slesnick}, C.~L. and {Rhee}, J. and {Patterson}, R.~J. and {Nelan}, E. and {Jefferys}, W.~H. and others},
+        title = "{Astrometry with the Hubble Space Telescope: A Parallax of the Fundamental Distance Calibrator RR Lyrae}",
+      journal = {\aj},
+         year = 2002,
+        month = jan,
+       volume = {123},
+        pages = {473-484},
+          doi = {10.1086/338087}
+}
+
+@ARTICLE{beuermann2003,
+       author = {{Beuermann}, K. and {Harrison}, Th.~E. and {McArthur}, B.~E. and {Benedict}, G.~F. and {G{\"a}nsicke}, B.~T.},
+        title = "{A precise HST parallax of the cataclysmic variable EX Hydrae, its system parameters, and accretion rate}",
+      journal = {\aap},
+         year = 2003,
+        month = dec,
+       volume = {412},
+        pages = {821-827},
+          doi = {10.1051/0004-6361:20031498}
+}
+
+@ARTICLE{beuermann2004,
+       author = {{Beuermann}, K. and {Harrison}, Th.~E. and {McArthur}, B.~E. and {Benedict}, G.~F. and {G{\"a}nsicke}, B.~T.},
+        title = "{An HST parallax of the distant cataclysmic variable V1223 Sgr, its system parameters, and accretion rate}",
+      journal = {\aap},
+         year = 2004,
+        month = may,
+       volume = {419},
+        pages = {291-299},
+          doi = {10.1051/0004-6361:20034424}
+}
+
+@ARTICLE{harrison2004,
+       author = {{Harrison}, Thomas E. and {Johnson}, Joni J. and {McArthur}, B.~E. and {Benedict}, G.~F. and {Szkody}, Paula and {Howell}, Steve B. and {Gelino}, Dawn M.},
+        title = "{An Astrometric Calibration of the M$_{V}$-P$_{orb}$ Relationship for Cataclysmic Variables based on Hubble Space Telescope Fine Guidance Sensor Parallaxes}",
+      journal = {\aj},
+         year = 2004,
+        month = jan,
+       volume = {127},
+        pages = {460-468},
+          doi = {10.1086/380228}
+}
+
+@ARTICLE{soderblom2005,
+       author = {{Soderblom}, David R. and {Nelan}, Ed and {Benedict}, G. Fritz and {McArthur}, Barbara and {Ramirez}, Ivan and {Spiesman}, William and {Jones}, Burton F.},
+        title = "{Confirmation of Errors in Hipparcos Parallaxes from Hubble Space Telescope Fine Guidance Sensor Astrometry of the Pleiades}",
+      journal = {\aj},
+         year = 2005,
+        month = mar,
+       volume = {129},
+        pages = {1616-1624},
+          doi = {10.1086/427860}
+}
+
+@ARTICLE{benedict2007,
+       author = {{Benedict}, G. Fritz and {McArthur}, Barbara E. and {Feast}, Michael W. and {Barnes}, Thomas G. and {Harrison}, Thomas E. and {Patterson}, Richard J. and {Menzies}, John W. and {Bean}, Jacob L. and {Freedman}, Wendy L.},
+        title = "{Hubble Space Telescope Fine Guidance Sensor Parallaxes of Galactic Cepheid Variable Stars: Period-Luminosity Relations}",
+      journal = {\aj},
+         year = 2007,
+        month = apr,
+       volume = {133},
+        pages = {1810-1827},
+          doi = {10.1086/511980}
+}
+
+@ARTICLE{roelofs2007,
+       author = {{Roelofs}, G.~H.~A. and {Groot}, P.~J. and {Benedict}, G.~F. and {McArthur}, B.~E. and {Steeghs}, D. and {Morales-Rueda}, L. and {Marsh}, T.~R. and {Nelemans}, G.},
+        title = "{Hubble Space Telescope Parallaxes of AM CVn Stars and Astrophysical Consequences}",
+      journal = {\apj},
+         year = 2007,
+        month = sep,
+       volume = {666},
+        pages = {1174-1188},
+          doi = {10.1086/520491}
+}
+
+@ARTICLE{benedict2009,
+       author = {{Benedict}, G. Fritz and {McArthur}, Barbara E. and {Napiwotzki}, Ralf and {Harrison}, Thomas E. and {Harris}, Hugh C. and {Nelan}, Edmund and {Bond}, Howard E. and {Patterson}, Richard J. and {Ciardullo}, Robin},
+        title = "{Astrometry with the Hubble Space Telescope: Trigonometric Parallaxes of Planetary Nebula Nuclei NGC 6853, NGC 7293, Abell 31, and DeHt 5}",
+      journal = {\aj},
+         year = 2009,
+        month = dec,
+       volume = {138},
+        pages = {1969-1984},
+          doi = {10.1088/0004-6256/138/6/1969}
+}
+
+@ARTICLE{mcarthur2010,
+       author = {{McArthur}, Barbara E. and {Benedict}, G. Fritz. and {Barnes}, Rory and {Martioli}, Eder and {Korzennik}, Sylvain and {Nelan}, Ed and {Butler}, R. Paul},
+        title = "{New Observational Constraints on the {\ensuremath{\upsilon}} Andromedae System with Data from the Hubble Space Telescope and Hobby-Eberly Telescope}",
+      journal = {\apj},
+         year = 2010,
+        month = jun,
+       volume = {715},
+        pages = {1203-1220},
+          doi = {10.1088/0004-637X/715/2/1203}
+}
+
+@ARTICLE{kulebi2010,
+       author = {{K{\"u}lebi}, B. and {Jordan}, S. and {Nelan}, E. and {Bastian}, U. and {Altmann}, M.},
+        title = "{Constraints on the origin of the massive, hot, and rapidly rotating magnetic white dwarf RE J 0317-853 from an HST parallax measurement}",
+      journal = {\aap},
+         year = 2010,
+        month = dec,
+       volume = {524},
+          eid = {A36},
+        pages = {A36},
+          doi = {10.1051/0004-6361/201015237}
+}
+
+@ARTICLE{benedict2011,
+       author = {{Benedict}, G. Fritz and {McArthur}, Barbara E. and {Feast}, Michael W. and {Barnes}, Thomas G. and {Harrison}, Thomas E. and {Bean}, Jacob L. and {Menzies}, John W. and {Chaboyer}, Brian and {Fossati}, Luca and {Nesvacil}, Nicole and others},
+        title = "{Distance Scale Zero Points from Galactic RR Lyrae Star Parallaxes}",
+      journal = {\aj},
+         year = 2011,
+        month = dec,
+       volume = {142},
+          eid = {187},
+        pages = {187},
+          doi = {10.1088/0004-6256/142/6/187}
+}
+
+@ARTICLE{harrison2013,
+       author = {{Harrison}, Thomas E. and {Bornak}, Jillian and {McArthur}, Barbara E. and {Benedict}, G. Fritz},
+        title = "{Hubble Space Telescope Fine Guidance Sensor Parallaxes for Four Classical Novae}",
+      journal = {\apj},
+         year = 2013,
+       volume = {767},
+          eid = {7},
+        pages = {7},
+          doi = {10.1088/0004-637X/767/1/7}
+}
+
+@ARTICLE{vandenberg2014,
+       author = {{VandenBerg}, Don A. and {Bond}, Howard E. and {Nelan}, Edmund P. and {Nissen}, P.~E. and {Schaefer}, Gail H. and {Harmer}, Dianne},
+        title = "{Three Ancient Halo Subgiants: Precise Parallaxes, Compositions, Ages, and Implications for Globular Clusters}",
+      journal = {\apj},
+         year = 2014,
+       volume = {792},
+          eid = {110},
+        pages = {110},
+          doi = {10.1088/0004-637X/792/2/110}
+}
+
+@ARTICLE{benedict2017,
+       author = {{Benedict}, G. Fritz and {McArthur}, Barbara E. and {Nelan}, Edmund P. and {Harrison}, Thomas E.},
+        title = "{Astrometry with Hubble Space Telescope Fine Guidance Sensors---A Review}",
+      journal = {\pasp},
+         year = 2017,
+        month = jan,
+       volume = {129},
+       number = {971},
+        pages = {012001},
+          doi = {10.1088/1538-3873/129/971/012001},
+archivePrefix = {arXiv},
+       eprint = {1610.05176},
+ primaryClass = {astro-ph.SR}
+}
+
+@ARTICLE{chaboyer2017,
+       author = {{Chaboyer}, B. and {McArthur}, B.~E. and {O'Malley}, E. and {Benedict}, G.~F. and {Feiden}, G.~A. and {Harrison}, T.~E. and {McWilliam}, A. and {Nelan}, E.~P. and {Patterson}, R.~J. and {Sarajedini}, A.},
+        title = "{Testing Metal-poor Stellar Models and Isochrones with HST Parallaxes of Metal-poor Stars}",
+      journal = {\apj},
+         year = 2017,
+        month = feb,
+       volume = {835},
+          eid = {152},
+        pages = {152},
+          doi = {10.3847/1538-4357/835/2/152}
+}
+
+@ARTICLE{bond2018,
+       author = {{Bond}, Howard E. and {Nelan}, Edmund P. and {Evans}, Nancy Remage and {Schaefer}, Gail H. and {Harmer}, Dianne},
+        title = "{Hubble Space Telescope Trigonometric Parallax of Polaris B, Companion of the Nearest Cepheid}",
+      journal = {\apj},
+         year = 2018,
+        month = jan,
+       volume = {853},
+          eid = {55},
+        pages = {55},
+          doi = {10.3847/1538-4357/aaa3f9},
+archivePrefix = {arXiv},
+       eprint = {1712.08139},
+ primaryClass = {astro-ph.SR}
+}
+
+@ARTICLE{vanbelle2020,
+       author = {{van Belle}, Gerard T. and {Schaefer}, Gail H. and {von Braun}, Kaspar and {Nelan}, Edmund P. and {Hartman}, Zachary and {Boyajian}, Tabetha S. and {Lopez-Morales}, Mercedes and {Ciardi}, David R.},
+        title = "{HST/FGS Trigonometric Parallaxes of M-dwarf Eclipsing Binaries}",
+      journal = {\pasp},
+         year = 2020,
+        month = may,
+       volume = {132},
+       number = {1011},
+        pages = {054201},
+          doi = {10.1088/1538-3873/ab7b91},
+archivePrefix = {arXiv},
+       eprint = {2004.07768},
+ primaryClass = {astro-ph.SR}
+}
+
+@ARTICLE{benedict2021,
+       author = {{Benedict}, G. Fritz and {Franz}, Otto G. and {Horch}, Elliott P. and {Prato}, L. and {Torres}, Guillermo and {McArthur}, Barbara E. and {Wasserman}, Lawrence H. and {Latham}, David W. and {Stefanik}, Robert P. and {Latham}, Christian and {Skiff}, Brian A.},
+        title = "{Dissecting the Quadruple Binary Hyad vA 351---Masses for Three M Dwarfs and a White Dwarf}",
+      journal = {\aj},
+         year = 2021,
+        month = jun,
+       volume = {161},
+          eid = {285},
+        pages = {285},
+          doi = {10.3847/1538-3881/abf5dc},
+archivePrefix = {arXiv},
+       eprint = {2104.02747},
+ primaryClass = {astro-ph.SR}
+}
+
+% epsilon Eridani with Gaia EDR3 priors
+@ARTICLE{benedict2022a,
+       author = {{Benedict}, G. Fritz},
+        title = "{Revisiting HST/FGS Astrometry of {\ensuremath{\epsilon}} Eridani}",
+      journal = {Research Notes of the American Astronomical Society},
+         year = 2022,
+        month = mar,
+       volume = {6},
+       number = {3},
+          eid = {45},
+        pages = {45},
+          doi = {10.3847/2515-5172/ac5b6b}
+}
+
+% mu Arae with Gaia EDR3 priors on the reference stars
+@ARTICLE{benedict2022b,
+       author = {{Benedict}, G.~F. and {McArthur}, B.~E. and {Nelan}, E.~P. and {Wittenmyer}, R. and {Barnes}, R. and {Smotherman}, H. and {Horner}, J.},
+        title = "{The {\ensuremath{\mu}} Arae Planetary System: Radial Velocities and Astrometry}",
+      journal = {\aj},
+         year = 2022,
+        month = jun,
+       volume = {163},
+          eid = {295},
+        pages = {295},
+          doi = {10.3847/1538-3881/ac6ac8}
+}
+
+% eta Aquilae (and zeta Gem) with Gaia EDR3 priors
+@ARTICLE{benedict2022c,
+       author = {{Benedict}, G. Fritz and {Barnes}, Thomas G. and {Evans}, Nancy R. and {Cochran}, William D. and {Anderson}, Richard I. and {McArthur}, Barbara E. and {Harrison}, Thomas E.},
+        title = "{The {\ensuremath{\eta}} Aquilae System: Radial Velocities and Astrometry in Search of {\ensuremath{\eta}} Aql B}",
+      journal = {\aj},
+         year = 2022,
+        month = jun,
+       volume = {163},
+          eid = {282},
+        pages = {282},
+          doi = {10.3847/1538-3881/ac68ed},
+archivePrefix = {arXiv},
+       eprint = {2204.09759},
+ primaryClass = {astro-ph.SR}
+}
+
+% 14 Her with the Gaia DR3 catalog as constraint plate
+@ARTICLE{benedict2023,
+       author = {{Benedict}, G.~F. and {McArthur}, B.~E. and {Nelan}, E.~P. and {Bean}, J.~L.},
+        title = "{The 14 Her Planetary System: Companion Masses and Architecture from Radial Velocities and Astrometry}",
+      journal = {\aj},
+         year = 2023,
+        month = jul,
+       volume = {166},
+          eid = {27},
+        pages = {27},
+          doi = {10.3847/1538-3881/acd93a},
+archivePrefix = {arXiv},
+       eprint = {2305.11753}
+}
+
+@ARTICLE{thompson2025,
+       author = {{Thompson}, William and {Nielsen}, Eric L. and {Ruffio}, Jean-Baptiste and {Blunt}, Sarah and {Marois}, Christian},
+        title = "{Revised Mass and Orbit of {\ensuremath{\varepsilon}} Eridani b: A 1 M$_{Jup}$ Planet on a Near-circular Orbit}",
+      journal = {\aj},
+         year = 2025,
+        month = dec,
+       volume = {170},
+          eid = {301},
+        pages = {301},
+          doi = {10.3847/1538-3881/ae0cbd},
+archivePrefix = {arXiv},
+       eprint = {2502.20561},
+ primaryClass = {astro-ph.EP}
+}
+
+% ---------------------------------------------------------------- single stars discussed in the text
+% WD 1639+153 = LHS 3236: orbit from USNO astrometry and Keck images
+@ARTICLE{harris2013,
+       author = {{Harris}, Hugh C. and {Dahn}, Conard C. and {Dupuy}, Trent J. and {Canzian}, Blaise and {Guetter}, Harry H. and {Hartkopf}, William I. and {Ireland}, Michael J. and {Leggett}, S.~K. and {Levine}, Stephen E. and {Liu}, Michael C. and others},
+        title = "{The Binary White Dwarf LHS 3236}",
+      journal = {\apj},
+         year = 2013,
+        month = dec,
+       volume = {779},
+          eid = {21},
+        pages = {21},
+          doi = {10.1088/0004-637X/779/1/21},
+archivePrefix = {arXiv},
+       eprint = {1309.1173},
+ primaryClass = {astro-ph.SR}
+}
+
+% G 107-70: orbit of 18.84 years from FGS
+@INPROCEEDINGS{nelan2015,
+       author = {{Nelan}, E.~P. and {Bond}, H.~E. and {Schaefer}, G.},
+        title = "{Dynamical Masses of Cool White Dwarfs in Double Degenerate Binary Systems}",
+    booktitle = {19th European Workshop on White Dwarfs},
+       series = {Astronomical Society of the Pacific Conference Series},
+       volume = {493},
+         year = 2015,
+        pages = {501},
+         note = {CHECK: volume, page and authors from the reference lists of other works; title not seen at the source}
+}
+
+% gamma Cep: companion orbit of 66-67 years
+@ARTICLE{neuhauser2007,
+       author = {{Neuh{\"a}user}, R. and {Mugrauer}, M. and {Fukagawa}, M. and {Torres}, G. and {Schmidt}, T.},
+        title = "{Direct detection of exoplanet host star companion {\ensuremath{\gamma}} Cep B and revised masses for both stars and the sub-stellar object}",
+      journal = {\aap},
+         year = 2007,
+        month = feb,
+       volume = {462},
+        pages = {777-780},
+          doi = {10.1051/0004-6361:20066581},
+archivePrefix = {arXiv},
+       eprint = {astro-ph/0611427}
+}
+
+% ---------------------------------------------------------------- Gaia
+@ARTICLE{gaiamission,
+       author = {{Gaia Collaboration} and {Prusti}, T. and {de Bruijne}, J.~H.~J. and {Brown}, A.~G.~A. and {Vallenari}, A. and {Babusiaux}, C. and {Bailer-Jones}, C.~A.~L. and {Bastian}, U. and {Biermann}, M. and {Evans}, D.~W. and others},
+        title = "{The Gaia mission}",
+      journal = {\aap},
+         year = 2016,
+        month = nov,
+       volume = {595},
+          eid = {A1},
+        pages = {A1},
+          doi = {10.1051/0004-6361/201629272}
+}
+
+% The release paper that ESA asks users of DR4 to cite, together with gaiamission.  Accepted by A&A; no volume on 2026-12-25:
+% replace pages by the article number when it appears.  Data: 2014 July 25 to 2020 January 20, reference epoch J2017.5.
+@ARTICLE{gaiadr4,
+       author = {{Gaia Collaboration} and {Brown}, A.~G.~A. and {Vallenari}, A. and {Sahlmann}, J. and {de Bruijne}, J.~H.~J. and {Prusti}, T. and {Arenou}, F. and {Babusiaux}, C. and {Bakker}, J. and {Barbier}, A. and others},
+        title = "{Gaia Data Release 4. Content and Properties}",
+      journal = {\aap},
+         year = 2026,
+        month = dec,
+        pages = {in press},
+          doi = {10.48550/arXiv.2612.06191},
+archivePrefix = {arXiv},
+       eprint = {2612.06191},
+ primaryClass = {astro-ph.IM}
+}
+
+@ARTICLE{hernandez2026,
+       author = {{Hern{\'a}ndez}, J. and {Lindegren}, L. and {Klioner}, S. and {Bastian}, U. and {Bombrun}, A. and {Crowley}, C. and {Gerlach}, E. and {Ramos-Lerate}, M. and {Steidelm{\"u}ller}, H. and {Casta{\~n}eda}, J. and others},
+        title = "{Gaia Data Release 4: The astrometric solution}",
+      journal = {\aap},
+         year = 2026,
+        month = dec,
+        pages = {in press},
+          doi = {10.48550/arXiv.2612.03167},
+archivePrefix = {arXiv},
+       eprint = {2612.03167}
+}
+
+@ARTICLE{lindegren2021,
+       author = {{Lindegren}, L. and {Klioner}, S.~A. and {Hern{\'a}ndez}, J. and {Bombrun}, A. and {Ramos-Lerate}, M. and {Steidelm{\"u}ller}, H. and {Bastian}, U. and {Biermann}, M. and {de Torres}, A. and {Gerlach}, E. and others},
+        title = "{Gaia Early Data Release 3. The astrometric solution}",
+      journal = {\aap},
+         year = 2021,
+        month = may,
+       volume = {649},
+          eid = {A2},
+        pages = {A2},
+          doi = {10.1051/0004-6361/202039709}
+}
+
+@ARTICLE{butkevich2014,
+       author = {{Butkevich}, A.~G. and {Lindegren}, L.},
+        title = "{Rigorous treatment of barycentric stellar motion. Perspective and light-time effects in astrometric and radial velocity data}",
+      journal = {\aap},
+         year = 2014,
+        month = oct,
+       volume = {570},
+          eid = {A62},
+        pages = {A62},
+          doi = {10.1051/0004-6361/201424483}
+}
+
+% ---------------------------------------------------------------- software
+@ARTICLE{thompson2023,
+       author = {{Thompson}, William and {Lawrence}, Jensen and {Blakely}, Dori and {Marois}, Christian and {Wang}, Jason and {Giordano}, Mos{\'e} and {Brandt}, Timothy and {Johnstone}, Doug and {Ruffio}, Jean-Baptiste and {Ammons}, S. Mark and others},
+        title = "{Octofitter: Fast, Flexible, and Accurate Orbit Modeling to Detect Exoplanets}",
+      journal = {\aj},
+         year = 2023,
+        month = oct,
+       volume = {166},
+          eid = {164},
+        pages = {164},
+          doi = {10.3847/1538-3881/acf5cc}
+}
+
+@ARTICLE{astropy,
+       author = {{Astropy Collaboration} and {Price-Whelan}, Adrian M. and {Lim}, Pey Lian and {Earl}, Nicholas and {Starkman}, Nathaniel and {Bradley}, Larry and {Shupe}, David L. and {Patil}, Aarya A. and {Corrales}, Lia and {Brasseur}, C.~E. and others},
+        title = "{The Astropy Project: Sustaining and Growing a Community-oriented Open-source Project and the Latest Major Release (v5.0) of the Core Package}",
+      journal = {\apj},
+         year = 2022,
+        month = aug,
+       volume = {935},
+          eid = {167},
+        pages = {167},
+          doi = {10.3847/1538-4357/ac7c74}
+}
+
+@ARTICLE{numpy,
+       author = {{Harris}, Charles R. and {Millman}, K. Jarrod and {van der Walt}, St{\'e}fan J. and {Gommers}, Ralf and {Virtanen}, Pauli and {Cournapeau}, David and {Wieser}, Eric and {Taylor}, Julian and {Berg}, Sebastian and {Smith}, Nathaniel J. and others},
+        title = "{Array programming with NumPy}",
+      journal = {\nat},
+         year = 2020,
+        month = sep,
+       volume = {585},
+        pages = {357-362},
+          doi = {10.1038/s41586-020-2649-2}
+}
+
+@ARTICLE{scipy,
+       author = {{Virtanen}, Pauli and {Gommers}, Ralf and {Oliphant}, Travis E. and {Haberland}, Matt and {Reddy}, Tyler and {Cournapeau}, David and {Burovski}, Evgeni and {Peterson}, Pearu and {Weckesser}, Warren and {Bright}, Jonathan and others},
+        title = "{SciPy 1.0: fundamental algorithms for scientific computing in Python}",
+      journal = {Nature Methods},
+         year = 2020,
+        month = mar,
+       volume = {17},
+        pages = {261-272},
+          doi = {10.1038/s41592-019-0686-2}
+}
+
+@ARTICLE{matplotlib,
+       author = {{Hunter}, John D.},
+        title = "{Matplotlib: A 2D Graphics Environment}",
+      journal = {Computing in Science and Engineering},
+         year = 2007,
+       volume = {9},
+       number = {3},
+        pages = {90-95},
+          doi = {10.1109/MCSE.2007.55}
+}
+
+% PyERFA, the Python interface to ERFA; the version used here
+@MISC{erfa,
+       author = {{van Kerkwijk}, Marten and {Valentino}, Antonio and {Tollerud}, Erik and {Robitaille}, Thomas and {Woillez}, Julien and {Bray}, E.~M. and {Robert}, Cl{\'e}ment and {Sip{\H{o}}cz}, Brigitta and {Droettboom}, Michael and {Lim}, P.~L. and others},
+        title = "{liberfa/pyerfa: v2.0.1.5}",
+         year = 2024,
+        month = nov,
+      version = {v2.0.1.5},
+    publisher = {Zenodo},
+          doi = {10.5281/zenodo.14072435}
+}

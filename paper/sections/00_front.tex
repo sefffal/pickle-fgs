@@ -1,0 +1,25 @@
+\title{Pickle-FGS: Absolute Astrometry of 114 Stars from the Hubble Fine Guidance Sensor in the Frame of Gaia DR4}
+
+% TODO(William): authors, ORCID, affiliations, corresponding author
+\author{William Thompson}
+\affiliation{NRC Herzberg Astronomy and Astrophysics, 5071 West Saanich Road, Victoria, BC, V9E 2E7, Canada}
+
+\begin{abstract}
+Fine Guidance Sensor 1r of the \textit{Hubble Space Telescope} measured star positions from 2000 to 2017, starting 14 years before
+\textit{Gaia}. For long orbits such data are valuable, but only as absolute positions with realistic errors, which the published results do not provide.
+We present \texttt{pickle-fgs}, an open-source pipeline from raw telemetry to one position per \textit{Hubble} orbit in the frame of \textit{Gaia} DR4, with the full
+covariance between epochs, and explain the instrument in pictures.
+Distortion and drifting star selectors are calibrated on the cluster M35 with the stars held at their \textit{Gaia} places.
+The interference fringe that the sensor crosses before every exposure reveals double stars among the references. It also explains the wrong locks, exposures
+that look perfect but are 70~mas off: before 2009 the fringe had a second null there.
+We find them by comparing complete explanations of a field, in one solution of all its orbits.
+Because \textit{Hubble}'s roll follows the Sun, a constant error along one detector axis becomes a parallax error of the same size, so we also calibrate color, brightness and filter effects.
+We release 1245 epochs of 114 stars, 17 of them planet hosts. The median error is 2.4~mas per axis at any brightness.
+For 61 single stars the parallaxes scatter about \textit{Gaia}'s by 0.87 times the stated errors, without a significant offset. Published FGS parallaxes are often closer to \textit{Gaia}, but their
+errors are too small by a factor of 3.5.
+For a typical star, the epochs fix the mean motion over the 12 years before 2017.5 to 0.13~mas~yr$^{-1}$.
+\end{abstract}
+% src: the numbers are those of Sections 3, 7 and 8
+
+\keywords{Astrometry (80) --- Space astrometry (1541) --- Astronomical instrumentation (799) --- Trigonometric parallax (1713) --- Binary stars (154) --- Astronomy data reduction (1861)}
+% TODO(William): check the concept numbers of the Unified Astronomy Thesaurus on submission

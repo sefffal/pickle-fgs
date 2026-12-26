@@ -1,0 +1,227 @@
+\section{Calibrating the instrument against Gaia}\label{sec:calibration}
+
+The shaft angles say where a star is on the detector. Three things stand between that and a direction on the sky:
+the optics distort the field, the star selectors slowly change, and every orbit has its own pointing, roll and scale.
+
+\subsection{M35, the same stars all over the pickle}
+
+The open cluster M35 has been the calibration field of the FGS since 1992 \citep{mcarthur2002,mcarthur2006}. \hst{} is moved and rolled so that
+the same star is measured in many places of the detector (Fig.~\ref{fig:m35}). Any change in the distances between stars then comes from the instrument \citep[][\S5.2.4]{dhb}. In December the cluster is
+opposite the Sun and \hst{} can take any roll \citep[][p.~90]{ihb}.
+
+We use 19 \fgsr{} programs on M35, from August 2000 to August 2017: 101 orbits and 2583 exposures of 62 stars.
+% src: figures/fig_m35.py; figures/calibration_tools.py (1776 + 807 exposures, 69 + 32 orbits)
+Four are distortion calibrations with 6 to 18 pointings within days, in December 2000, December 2008, March 2010 and December
+2010.
+% src: products/fgs1r_model.npz (proposals), scripts/build_fgs1r_model.py (ONE_EPOCH); orbits per program from the raw headers
+The others watch for changes, one orbit at a time.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{m35}
+\caption{One star is measured all over the detector, so the detector, not the star, must explain any disagreement.
+(a) The pickle on the sky in the twelve orbits of the calibration of December 2000 (proposal 8469). Green dots are the 62 stars of M35 used
+in the calibration. (b) Where the star marked in black fell on the detector in the eleven orbits that measured it; the three large
+symbols belong to the pointings of the same color. (c) The 2583 positions that enter the calibration, 2000 to 2017. The distortion
+calibrations are proposals 8469, 11870, 12098 and 12383; the monitoring programs are 8832, 8897, 9602, 10010, 10386, 10756, 11018, 11842, 11871, 12382, 12727, 13174, 13607, 14032 and 14354.}
+\label{fig:m35}
+\end{figure*}
+
+\subsection{Fixing the stars}
+
+When the FGS were first calibrated, the best positions of the M35 stars were good to 23~mas. They
+had to be solved for together with the distortion \citep[][p.~374]{mcarthur2002}. This works, but not for
+every kind of distortion. If the detector is stretched, a catalog stretched by the same factor explains the data just as well, at any roll.
+Other patterns are partly hidden, depending on the rolls. The authors knew this. They combined the calibrations of
+three years into a new star catalog, so that errors tied to one set of rolls would not stay in it \citep[][p.~377]{mcarthur2002}.
+
+We can now see how much is hidden. We repeated our fit of two programs with every star free to move and the scale held.
+For December 2000, when the rolls spanned 270\degr, the distortion changed by 0.9~\mas{} rms, no more than noise allows. That
+calibration was well designed. For December 2008, when they spanned 27\degr, it changed by 2.4~\mas{} rms and up to
+6.7~\mas, about twice what noise allows: part of the distortion probably moved into the stars. Nothing in the fit warns of this. The residuals fell from 2.1 to 1.9~\mas,
+as they would from the added unknowns alone.
+% src: figures/calibration_tools.py, self_calibration(): 0.85 (max 3.14), expected from noise sqrt(1.42^2-1.11^2)=0.89; 2.41 (max 6.74), expected sqrt(1.67^2-1.05^2)=1.30; rms 2.08 -> 1.88, expected from 114 more free unknowns 1.91. Rolls from raw headers: 42-315, 250-277
+
+\gaia{} DR4 removes the ambiguity. We hold each star at its cataloged place, propagated to the exposure
+with its proper motion and parallax. Only stars with a clean single-star solution (RUWE at most 1.4) or a binary orbit are used.
+The scale of the detector is then measured too.
+Early engineering calibrations also held the stars fixed, but at ground-based places good to only about 25~mas \citep[][\S3.1]{welter1994}.
+% src: scripts/build_fgs1r_model.py prep_proposal; picklefgs.fitdata.reference_ok
+
+\subsection{The model}
+
+The distortion is described by the polynomial that Perkin-Elmer, the builder of the FGS, developed before launch
+\citep[][their Eq.~1]{mcarthur2002}:
+% src: checked against the printed page 374; the stray opening parentheses in the printed b12 and b32 terms are typing errors
+\begin{equation}\label{eq:ofad}
+\begin{split}
+x' ={}& a_{00} + a_{10}x + a_{01}y + a_{20}x^2 + a_{02}y^2 + a_{11}xy \\
+ &+ a_{30}\,x r^2 + a_{21}\,x d - a_{12}\,y d + a_{03}\,y r^2 \\
+ &+ a_{50}\,x r^4 + a_{41}\,y r^4 + a_{32}\,x r^2 d \\
+ &- a_{23}\,y r^2 d + a_{14}\,x d^2 + a_{05}\,y d^2 ,
+\end{split}
+\end{equation}
+with $r^2=x^2+y^2$ and $d=x^2-y^2$, and the same 16 terms with coefficients $b_{ij}$ for $y'$. The constant and the two
+linear terms do the same as a shift, turn, stretch and shear of the plate, so 13 terms per axis remain.
+
+The model of exposure $i$ in orbit $o$ and epoch $e$ is
+\begin{equation}\label{eq:calmodel}
+\begin{split}
+\bm{\xi}_i ={}& \mathsf{P}_o(\bm{x}_i) + \bm{D}(\bm{x}_i) + \mathsf{J}(\bm{x}_i)\,(\drho, \dkap)^{\mathsf T}_e \\
+ &+ \bm{c}_o t_i + \bm{q}_o t_i^2 + \bm{\epsilon}_i .
+\end{split}
+\end{equation}
+Here $\bm{\xi}$ is the place predicted from \gaia, $\bm{x}$ the measured place,
+$\mathsf{P}_o$ a linear plate with six numbers, and $\bm{D}$ the distortion. $\mathsf{J}$ is the shift
+caused by a small change of the deviation angle \rhoA{} and the zero point \kapA{} of selector A
+(Fig.~\ref{fig:star_selector}); the changes are shared by all orbits of one epoch. The last terms let the
+field drift within an orbit. The problem is linear, with 798 parameters for 1776 exposures before 2009, and 390 for 807 after.
+% src: figures/calibration_tools.py; parameters = 10 per orbit + 26 + 2 per epoch (41 and 22 epochs)
+Table~\ref{tab:ablation} shows what each part buys on stars left out of the fit. After 2009, following the star selectors in time
+helps only in $y$.
+
+\begin{deluxetable}{lcc}
+\tablecaption{Error of the calibration on held-out stars\label{tab:ablation}}
+\tablehead{\colhead{Model} & \colhead{2000--2009} & \colhead{2009--2017}}
+\startdata
+Full model & 2.52 / 2.68 & 3.24 / 3.23 \\
+\quad without drift & 3.93 / 11.14 & 4.05 / 11.83 \\
+\quad with linear drift only & 2.63 / 2.90 & 3.16 / 3.70 \\
+\quad star selectors fixed in time & 6.12 / 6.29 & 3.16 / 3.55 \\
+\quad one distortion for both eras & 2.65 / 2.80 & 3.70 / 3.57 \\
+\quad with a Fourier term in $x$ & 2.43 / 2.68 & 3.27 / 3.47 \\
+\quad with orbital breathing & 2.52 / 2.63 & 3.24 / 3.22 \\
+\enddata
+\tablecomments{Rms per exposure in $x$ / $y$ [mas]. Each star is left out in turn and predicted from the others.}
+\end{deluxetable}
+% src: figures/calibration_tools.py --ablation; first line also products/fgs1r_model.npz cv_rms_mas
+
+Without its linear part, the distortion is 0.40~arcsec rms over the calibrated field and passes 1~arcsec at the ends
+(Fig.~\ref{fig:distortion}), in line with the handbook \citep[][p.~90]{ihb}. The calibration leaves 1.8~\mas{} rms per
+axis before 2009 and 1.9 after, no more near the ends than in the middle.
+% src: figures/fig_distortion.py; figures/calibration_tools.py (rms 1.76/1.86 and 1.88/1.90)
+Most of this is noise of the single exposure, but averages over small patches of the field are still 1.1~\mas{} long, where noise would leave 0.5.
+% src: figures/fig_distortion.py panel (d)
+About 1~\mas{} thus remains, a finer pattern of the field or offsets of single stars; we cannot tell which. Two error
+terms per program account for what is left, one for each exposure and one for each star.
+% src: products/fgs1r_model.npz sigma_sys_arcsec, sigma_star_arcsec
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{distortion}
+\caption{The calibration removes a distortion of half an arcsecond down to a few milliarcseconds. All panels show the pickle, and
+the scale arrow has the same length in each. (a) The distortion of 2000--2009 without its linear part. (b) How the distortion
+changed on 2009 January 22, again without the linear part. The arrows of (a) and (b) are what the calibration adds to a measured position. (c) \gaia{} minus modeled position of the 293 exposures of
+December 2000. (d) The same for all 1776 exposures of 2000--2008, averaged over patches of about $45\times75$~arcsec with
+at least 10 exposures.}
+\label{fig:distortion}
+\end{figure*}
+
+\subsection{The star selectors keep drifting}
+
+Several optics sit on graphite epoxy, which loses water in space and shifts their alignment. The scale of the field changes with it \citep[][\S5.2.8]{dhb}.
+Since 1995 this has been described by letting \rhoA{} and \kapA{} change with time \citep[][p.~376]{mcarthur2002}, and changes of both were seen in the original FGS1 as well
+\citep[][\S5.1.2]{welter1994}. The recipe is empirical, since neither constant is known to be the part that moves. It works here too. From 2000 to 2009 \rhoA{} grew by 2.4~\mdeg{} and
+\kapA{} by 11~\mdeg{} (Fig.~\ref{fig:selector_drift}). This moves the stars by 68~\mas{} rms relative to each other, of which
+a linear plate leaves 20.
+% src: figures/calibration_tools.py ("drift 2000.65-2008.96")
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{selector_drift}
+\caption{The star selectors never stop changing, and every science orbit needs their state on its own date. (a), (b) The two offsets of
+selector A in the 63 epochs on M35. The measurement errors, 0.07 and 0.6~\mdeg, are no larger than the symbols.
+Curve and band are the values and 1$\sigma$ errors that the pipeline uses. The two eras have different distortion polynomials, so the
+step between them has no meaning. (c) The 1195 orbits of the 114 released stars.}
+% src: figures/fig_selector_drift.py
+\label{fig:selector_drift}
+\end{figure*}
+
+A science orbit falls between two M35 orbits. The original pipeline draws a straight line between them
+\citep[][p.~379]{mcarthur2002}. But one M35 orbit measures the offsets only to 0.07 and 0.6~\mdeg. Each of these errors leaves about 0.5~\mas{} in the
+field after a linear plate. The line passes them on without saying so, and
+all science orbits between the same two M35 orbits share them.
+% src: figures/calibration_tools.py: 1 mdeg leaves 7.3 (rho) and 0.9 (kappa) mas; epoch noise 0.069 / 0.573 mdeg
+
+We describe each offset as a smooth random function of time, a Gaussian process:
+\begin{equation}\label{eq:gp}
+\begin{split}
+&f(t) = \beta_0 + \beta_1 t + \beta_2 t^2 + g(t), \\
+&\langle g(t)\,g(t')\rangle = A^2 e^{-(t-t')^2/2\ell^2} ,
+\end{split}
+\end{equation}
+observed with a noise $w$ per epoch. We average over correlation times $\ell$ from 0.3 to 5~yr, weighted by how well each
+fits, with $A$ and $w$ fitted for each.
+% src: src/picklefgs/sse_gp.py fit_grid, posterior_mixture
+This gives a value for every date and the covariance between any two dates, which we carry through
+the plate solution into the errors of the epochs and the correlations between them (Section~\ref{sec:solution}).
+
+As a test we left out one M35 epoch at a time. Before 2009 the curve predicts it to 0.12 and 0.69~\mdeg, hardly better than a straight
+line between its neighbors (0.13 and 0.72). What the curve adds is a believable error: the misses are
+1.1 and 1.0 times as large as stated.
+% src: figures/calibration_tools.py selector_numbers()
+
+\subsection{The realignment of 2009 January 22}
+
+On this day the articulating mirror of \fgsr{} was adjusted to restore its fringes \citep[][p.~36]{ihb}. The open cluster
+NGC~5617 was observed for four orbits just before and four just after. We compare the
+detector positions of 16 of its stars at the same commanded pointing, without any catalog (Fig.~\ref{fig:realignment}). The whole field
+moved by 5~arcsec. Without this shift and a small turn, the stars moved by 10~\mas{} rms in $x$ and 5 in $y$. A linear
+plate, mostly a change of scale by 4 to 5~\mas{} per 100~arcsec, explains much of it but leaves 2.9 and 3.5~\mas, against 1.3 between orbits on the same side.
+% src: figures/fig_realignment.py
+The two calibrations on M35, which know nothing of this field, predict the same pattern (correlation 0.94 in $x$, 0.77 in $y$).
+% src: figures/fig_realignment.py
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{realignment}
+\caption{The distortion changed overnight. Arrows show how far 16 stars of NGC~5617 (proposal 11964) moved on the
+detector, with shift and rotation removed; no star catalog is used. (a) Control: from the first orbit to the next two, all before the
+realignment. (b) From the three orbits before to three orbits after, about a day apart. (c) What remains of (b) after a
+linear plate, and the difference between the two M35 calibrations at the same places (yellow). A pair of stars 0.2~arcsec apart is left out.}
+\label{fig:realignment}
+\end{figure}
+
+We therefore calibrate two eras that share nothing but the stars. A common distortion
+is worse for both (Table~\ref{tab:ablation}).
+
+In the later era the offsets scatter from orbit to orbit about a slow curve, by 0.24~\mdeg{} in \rhoA{} and
+0.8~\mdeg{} in \kapA{} beyond their measurement errors. The scatter is forgotten within weeks, so an M35 orbit says little about a science
+orbit. For \rhoA{} the data mildly prefer a memory of up to about a month. We ignore
+it, so orbits taken days apart may share a little more error than the files say. We do not know the cause of the scatter. We keep only the quadratic of Eq.~(\ref{eq:gp}) and give every science orbit the full scatter as its error.
+% src: figures/calibration_tools.py (likelihood of the correlation time after 2009): rho -23.9, -21.0, -21.6, -29.1, -56.7 for 0, 0.03, 0.1, 0.3, 1 yr; kappa flat to 0.3 yr
+For \rhoA{} this error grows from 0.08 to 0.28~\mdeg{}
+across the realignment, one reason why later epochs are less precise.
+% src: products/fgs1r_model.npz sse_gp_hyp[1]; figures/calibration_tools.py (selector error at 2009.0, 2009.1)
+
+\subsection{The shape of the plate}
+
+The six numbers of a plate are a shift (two), a rotation, a scale and two shears. Pointing changes the first three.
+The last three describe the shape of the detector and are nearly constant (Fig.~\ref{fig:plate_shape}). They
+scatter from orbit to orbit by 0.3 to 0.4~\mas{} per 100~arcsec about a slow trend before 2009, and by 0.5 to 1.3 since.
+% src: products/fgs1r_plate_shape.json sd
+A science orbit has five usable reference stars in the median. Alone it would measure the scale to 0.8~\mas{} per
+100~arcsec at best, and an orbit with three stars only to 2.
+% src: figures/calibration_tools.py --science (1265 orbits, 2 mas noise per exposure)
+We therefore give each science field the M35 trend as a prior, with the scatter as its width (Section~\ref{sec:solution}). After 2009 it helps mainly
+the sparsest orbits. The trend belongs to one distortion polynomial and must not be used with another.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{plate_shape}
+\caption{The shape of the plate is nearly the same in every orbit, so a field with few stars can borrow it. Points: scale and the two shears
+of each of the 101 orbits on M35, each solved on its own. Lines and bands: the trend and the scatter between orbits, which are the prior of
+every science field. The mean of each era is subtracted.}
+\label{fig:plate_shape}
+\end{figure}
+
+\subsection{What did not help}
+
+We tried four more corrections and apply none. A Fourier series in the position angle within the field
+\citep[][p.~377]{mcarthur2002} improves held-out stars by 0.1~\mas{} in $x$ before 2009 and makes them worse after. Harmonics of
+\hst's orbital phase, for the breathing of the telescope, change nothing (Table~\ref{tab:ablation}). In the program of December 2000,
+subtracting the motion of the guide stars sample by sample changes held-out stars by at most 0.1~\mas, and correcting for the change of
+the fringe signal between WalkDown and FineLock makes them slightly worse.
+% src: tests/test_dejitter.py::test_8469_sample_level_dejitter (4.19/2.26 -> 4.09/2.22), tests/test_walkdown.py::test_8469_walkdown_shift_verdict (3.96/2.20 -> 4.08/2.22), run 2026-12-25
+
+\subsection{FGS3}
+
+The same method calibrates FGS3, the astrometer of the 1990s, with 1709 exposures of M35 in 85 orbits between 1993 and 2000. It also has two eras, split at the
+end of 1995, and residuals of 1.8 to 2.9~\mas{} per axis.
+% src: products/fgs3_model.npz n_exposures, n_orbits, fit_rms_mas, ofad_era_bounds_jyear
+Its filters are not calibrated and no FGS3 target has been checked against \gaia, so this release contains none.

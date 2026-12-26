@@ -1,0 +1,29 @@
+% pickle-fgs: the pipeline paper.  Build with  make  in this directory.
+\documentclass[twocolumn]{aastex631}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs}
+\graphicspath{{figures/pdf/}}
+\input{macros}
+
+\shorttitle{The pickle-FGS pipeline}
+\shortauthors{Thompson}
+
+\begin{document}
+\input{sections/00_front}
+\input{sections/01_introduction}
+\input{sections/02_instrument}
+\input{sections/03_fringes}
+\input{sections/04_calibration}
+\input{sections/05_frame}
+\input{sections/06_solution}
+\input{sections/07_validation}
+\input{sections/08_results}
+\input{sections/09_discussion}
+\input{sections/10_back}
+\appendix
+\input{sections/A1_calfgs}
+\input{sections/A2_format}
+\input{sections/A3_table}
+\bibliography{refs}
+\bibliographystyle{aasjournal}
+\end{document}

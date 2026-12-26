@@ -1,0 +1,63 @@
+\section{Discussion}\label{sec:discussion}
+
+\subsection{What the external catalog changes}
+
+The telemetry is the same as in the original analyses; the reference is new. Most of what we could add follows from one
+fact: we know where the reference stars were. An error of the instrument, a double star and a wrong lock each leave a different mark once the
+true places are given. Without them, all three are partly absorbed by the unknown positions, motions and parallaxes of the
+references, and what is absorbed cannot be seen.
+
+This also explains the pattern of Section~\ref{sec:val-pub}. The published parallaxes are good, often better than ours. What could not be known at the time was
+how good. A solution that solves for its own reference frame has no independent check of that frame, and its formal errors describe how well the
+data agree with each other.
+
+Our errors are larger for a reason that a user should know. More than half of the variance of an epoch is shared with other epochs. An orbit
+fit that treats the epochs as independent will be too confident, however careful the single errors are. This is why the covariance matrix is
+part of every file.
+
+\subsection{What the data can and cannot do}
+
+FGS1r measured bright and faint stars equally well. For bright stars it therefore offers an independent position from a time when
+no other absolute measurement of similar quality exists. The gain is greatest for motions slower than \gaia's own span: binaries and planets
+with periods of ten years and more, and accelerations that connect \gaia{} with radial velocities or with images.
+
+It is not a second \gaia. A single epoch of 2.4~\mas{} is much worse than a \gaia{} position, and parallaxes of about 1~\mas{} are of use only where \gaia{} has none or
+is in doubt. Offsets of a few \mas, such as that of $\epsilon$~Eri, must be judged against the size of the frame error, which is common to all epochs
+of a star.
+
+\subsection{What could be better}
+
+Five improvements are within reach.
+\begin{enumerate}
+\item \emph{The alignment point.} Differential aberration should be referred to it (Section~\ref{sec:aberration}). This would lower the scatter along $y$ and needs a new
+calibration.
+\item \emph{The zero point of faint stars.} The balance of the two tubes wanders during a lock, and the counts record it. In tests, removing this lowered the scatter
+of reference stars with $G=14.5$ to 15.5 from 1.5 to 1.0~\mas{} in $x$ and from 1.7 to 1.0~\mas{} in $y$.
+% src: spec/06 section 5, "Not corrected, known" (a); not recomputed for the paper
+\item \emph{Blended fringes.} The scans contain the separation of a close pair along each axis. They could be used to correct the
+position, not only to warn of it. WD~1639+153 shows that the information is there.
+\item \emph{The search for wrong locks} could use the scan of each exposure, and a rate that depends on the date.
+\item \emph{FGS3} observed for most of the 1990s. Its distortion is calibrated, but its filters are not (Section~\ref{sec:calibration}). It would extend the baseline by up to
+eight years.
+% src: products/fgs3_model.npz spans 1993-2000
+\end{enumerate}
+
+Some things we do not understand. The scatter of about 1~\mas{} from orbit to orbit, common to all exposures of a star in the orbit, is one of the largest terms of the
+budget, and we do not know its cause. The star selectors became erratic after the realignment, for no known reason. And the offset of $\epsilon$~Eri remains.
+
+\section{Conclusions}\label{sec:conclusions}
+
+We have rebuilt the reduction of \hst{} FGS astrometry on the foundation of \gaia{} DR4.
+\begin{enumerate}
+\item FGS1r positions can be placed in \gaia's frame with a median error of 2.4~\mas{} per axis and epoch. Photons do not set this limit. The places of the
+reference stars, leftover distortion and an unexplained scatter from orbit to orbit contribute about 1~\mas{} each.
+\item Every Position-mode exposure contains a scan of the star's fringe. It shows double stars that the catalog does not flag, and which star of a pair was measured.
+\item Wrong locks sit at a second null of the fringe, 63 to 71~\mas{} from the star. They were most common before 2001 September and vanished with the realignment of 2009
+January. In a sparse field they can hide in the plate and displace the target instead.
+\item Solving all orbits of a field together, with the shape of the plate shared and tied to M35, exposes them.
+\item Parallax is a nearly constant shift along one detector axis. Any constant error along this axis, whether from a filter or from color, is a parallax error of the same size.
+\item The stated errors pass three tests against \gaia, and are if anything slightly too large.
+\item 114 stars are released with 1245 epochs, full covariances, grades and caveats. Their first epochs precede \gaia's data by 10.8 years in the median.
+\end{enumerate}
+The code, the calibration and the data are public, and every step from the photon counts to the released position can be repeated.
+

@@ -1,0 +1,50 @@
+\section{Notes on the original pipeline}\label{app:calfgs}
+
+The standard reduction of FGS data runs in two stages, \calfgsa{} for single exposures and a second one for whole visits
+\citep[][Ch.~3]{dhb}. The positions then go into a least-squares program that solves for the plates and the stars.
+STScI kindly provided us with the source of \calfgsa. We used it as the reference for the star-selector geometry and
+for differential velocity aberration, where \pfgs{} reproduces its results. The source is not ours to redistribute, and none of it is
+in this release.
+% src: docs/calfgs-findings.md; tests/test_dva.py, tests/test_geometry.py
+
+While comparing the two we noted some details that a user of older results may want to know.
+Table~\ref{tab:calfgs} lists those that we could confirm in the source, with their size where we measured it. Most are
+small. None is a criticism of results that were never meant to be compared with an external catalog at this level.
+
+\begin{deluxetable*}{p{0.40\textwidth}p{0.22\textwidth}p{0.29\textwidth}}
+\tablecaption{Confirmed properties of \calfgsa\label{tab:calfgs}}
+\tablehead{\colhead{What the program does} & \colhead{Size} & \colhead{Consequence}}
+\startdata
+The quoted uncertainty of a position is the standard deviation of the 40~Hz samples within the exposure. The columns for corrected positions repeat the same number. &
+3.1~\mas{} (median of our targets) & No calibration or reference error is included; see Section~\ref{sec:solution:budget} \\
+The aberration correction uses the velocity of the Earth 12~hours after the exposure. &
+about 0.5~\mas{} at the edge of the field & A change of scale; a plate with its own scale absorbs all but $0.001$~\mas \\
+Aberration is corrected once per exposure, for one instant. & changes by up to 0.3~\mas{} per minute & Acts like a small drift in long exposures; the same holds for \pfgs \\
+For data taken before 2001 the aberration correction needs an extra input file; without it none is made. The handbook puts this limit at 2001 September \citep[][\S2.4]{dhb}. &
+about 2~\mas{} rms, after plate and drift terms (M35, 2001--2002) & Affects older data reduced without that file \\
+Fine errors of the encoders are tabulated for FGS3 only. & about 1~\mas{} & Uncorrected for \fgsr; the same holds for \pfgs \\
+Constants of the star selectors are stored in single precision. & up to 0.04~\mas & Absorbed by the calibration \\
+The time scale of the ephemeris is UTC. & 0.001~\mas & None \\
+Detector dead time corrects the magnitude but not the position. & below 0.04~\mas{} at $G=3.5$ & None \\
+Some errors while reading data do not stop the program. & \nodata & A damaged file can go unnoticed \\
+\enddata
+% src: docs/calfgs-findings.md nos. 1, 2, 4-6, 9, 11-14, F11; limit of 2001: src/picklefgs/dva.py (ALIGNMENT_HEADER_ERA_START_MJD), against no. 14, which says September; 2 mas: spec/04 sec. 6.1 (2.15 in x); 12 h effect after the plate recomputed with picklefgs.dva; 3.1 mas: figures/data/solver_survey.json
+\end{deluxetable*}
+
+\emph{What the published analyses did about it.} Every orbit had its own plate constants, which absorb the errors of scale.
+Calibrations and catalog values entered as observations with errors, not as fixed numbers. Residuals were
+inspected against position, magnitude, color and time \citep{benedict2002,mcarthur2010}. The scatter within an
+exposure was known to be an imperfect error: the Data Handbook says that it does not measure accuracy \citep[][\S5.2.2]{dhb}, and
+\citet{mcarthur2010} found $\chi^2=360$ for 1624 degrees of freedom, concluded that their input errors
+were too large, and kept them. This agrees with our finding that the scatter of the samples exceeds the scatter of a star from exposure to exposure
+(Table~\ref{tab:terms}). What such an error cannot express is the part that is common to many exposures.
+% src: McArthur et al. 2010, p. 1213
+
+\emph{Why wrong locks were hard to see.} A wrong lock is as quiet as a good one, so nothing in the output of the first
+stage marks it. In the plate solution the positions of the reference stars were unknowns, and their motions had loose priors. A
+star that is displaced at one roll only then looks like a star with a slightly different motion or parallax, because roll follows the
+season. The danger itself was known. \citet{taff1992} described false nulls 50--100~\mas{} from the
+true one, and \citet[][\S3.4.1]{mcarthur2010}
+dropped a reference star of magnitude 15.8 because it had false locks or was double. The Data Handbook warns of a different and smaller error of faint stars, up to about 5~\mas, when the
+on-board balance of the two tubes is poorly measured \citep[][\S5.2.3]{dhb}. What was missing was
+a catalog accurate enough to say where the stars really are.

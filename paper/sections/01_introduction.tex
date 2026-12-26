@@ -1,0 +1,46 @@
+\section{Introduction}\label{sec:intro}
+
+The Fine Guidance Sensors (FGS) of the \textit{Hubble Space Telescope} (\hst) were built to hold the telescope still. They are also
+astrometers. From the 1990s to the 2010s one of the three sensors was regularly released from guiding to measure the position of a
+star against its neighbors with a precision of about a milliarcsecond \citep[][\S3.2]{ihb}. These data gave parallaxes of
+Cepheids, cataclysmic variables, metal-poor stars and nearby dwarfs, the masses of M-dwarf binaries, and orbits of planets
+\citep[see the review by][]{benedict2017}.
+
+The data have gained value since. \gaia{} \citep{gaiamission,gaiadr4} measures positions far more precisely, but only
+since 2014. A long orbit needs a long baseline, and FGS epochs lie up to 14 years before the first \gaia{} observation. Many of the FGS
+targets are also bright, where \gaia's errors are dominated by systematics. Combining the two requires FGS positions that are
+\emph{absolute}, in \gaia's frame, one per epoch, with errors that can be believed.
+% src: release/v1.0/index.csv first_epoch 2000.48
+
+The published FGS results were not made for this purpose. The usual products are a parallax, a proper motion or an orbit, not positions on
+the sky at each epoch. The parallaxes are relative to a handful of reference stars whose own distances were estimated from spectra
+and colors, until \gaia{} replaced these estimates in the most recent analyses \citep{vanbelle2020,benedict2022b,benedict2023}. The original pipeline, \calfgs, is not public, and the error it assigns to a position is the scatter within one
+exposure, which leaves out the errors of the calibration and of the reference frame (Appendix~\ref{app:calfgs}). In our own work on $\epsilon$~Eridani we had to read the FGS residuals
+off a published figure \citep[][\S2.2]{thompson2025}.
+
+\gaia{} itself now offers a way out. Its catalog gives the positions, motions and parallaxes of the faint reference stars, which most
+FGS analyses had to solve for. It also does so for the calibration field, so that the distortion of the sensor no longer has to be found
+together with the positions of the stars that reveal it.
+
+This paper describes \pfgs, an open-source pipeline that goes from the raw telemetry to absolute epoch astrometry, and its first data
+release: every star that \fgsr{} observed in Position mode against enough reference stars, 114 in all. It is named for the
+pickle shape of the sensor's field of view.
+We assume no knowledge of the instrument. Section~\ref{sec:instrument} explains how the sensor measures one star.
+Section~\ref{sec:fringes} shows what the interference fringes look like for single stars and for double stars, and what happens when the
+sensor locks in the wrong place. Section~\ref{sec:calibration} calibrates the instrument against \gaia{} DR4,
+Section~\ref{sec:frame} connects the detector to the sky, and Section~\ref{sec:solution} solves all orbits of a field together.
+Section~\ref{sec:validation} tests the resulting errors and Section~\ref{sec:results} presents the catalog.
+These steps differ most from earlier reductions:
+\begin{enumerate}
+\item The distortion and the star selectors are calibrated against an external catalog of sub-milliarcsecond quality, and the uncertainty of the
+calibration is carried into every position (Section~\ref{sec:calibration}).
+\item The fringe scan that precedes every exposure is used systematically: to find double stars among the references, and to
+show that wrong locks sit at a second zero of the fringe (Section~\ref{sec:fringes}).
+\item Wrong locks are found by comparing explanations of the whole field, not by their
+residuals (Sections~\ref{sec:fringes} and \ref{sec:solution}).
+\item All orbits of a field are solved at once, so that a sparse field borrows its plate shape from the calibration field and
+from its other orbits (Section~\ref{sec:solution}).
+\item The dependence of position on a star's color and brightness, and the offset between the two filters, are measured and
+removed (Section~\ref{sec:frame}).
+\item The product is one position per \hst{} orbit with the full covariance between epochs (Section~\ref{sec:results}).
+\end{enumerate}
