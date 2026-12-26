@@ -3,7 +3,7 @@
  "grade": "A",
  "summary": "Ten HST orbits over two years (2003.9 to 2005.9), tied to six reference stars that all agree with Gaia. Nothing wrong was found.",
  "caveats": [
-  "The two seasons were observed at opposite telescope orientations, so errors of the reference frame that are fixed to the instrument look like parallax. The covariance matrix in the file includes this. With its diagonal alone the parallax error would come out as 0.7 mas instead of 0.9 mas.",
+  "The two seasons were observed at opposite telescope orientations, so errors of the reference frame that are fixed to the instrument look like parallax. The covariance matrix in the file includes this. With its diagonal alone the parallax error would come out as 0.7 mas instead of 1.2 mas.",
   "In the first orbit (2003.855) the six reference stars show a slightly different field distortion from that of the other orbits (2 mas per 100 arcsec). It is within what the instrument does from orbit to orbit; without this orbit the parallax changes by less than 0.1 mas."
  ],
  "settings": {

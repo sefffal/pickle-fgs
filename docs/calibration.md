@@ -7,7 +7,7 @@ All reference positions come from Gaia DR4.
 | Gaia DR4 solution | Treatment | Why |
 |---|---|---|
 | Single star, RUWE ≤ 1.4 (calibration) or ≤ 2.5 (targets) | Used | |
-| Binary orbit | Used on the system's average motion; position error 4 mas instead of 2 in target fields | FGS finds these stars 1–8 mas from that motion, mostly 1–4, about the same as single stars |
+| Binary orbit | Used on the system's average motion; position error 4 mas instead of 0.7 in target fields | FGS finds these stars 1–8 mas from that motion, mostly 1–4, about the same as single stars |
 | Accelerating | Rejected, except where most visits would have fewer than three reference stars | Off by up to 40 mas at the FGS epochs. When used, the star follows its straight-line motion with an error that grows with its acceleration; extrapolating the curve does worse |
 | Any star with another DR4 source within 1″ | Used, with its position unknown to 500 mas | FGS may lock on either star of the pair, and RUWE does not flag them. On zeta Gem, FGS sat on the *other* star of a 0.35″ pair, 360 mas from the catalog position. Such a star still shows how the plate changes from orbit to orbit |
 | Probable unresolved pair (shallow fringe, `scripts/vet_references.py`) | Used, with its position unknown to 20 mas | FGS locks on the brighter star, Gaia reports the blended light |
@@ -67,38 +67,42 @@ slope gets an extra error as large as itself.
 
 | Model | Exposures used | Held-out error x / y (mas) | Held-out χ²red x / y |
 |---|---|---|---|
-| FGS1r, 2000.65–2009.06 | 1727 of 2406 | 2.53 / 2.66 | 1.24 / 1.24 |
-| FGS1r, 2009.06–2017.62 | 807 of 1055 | 3.22 / 3.23 | 1.37 / 1.29 |
+| FGS1r, 2000.65–2009.06 | 1775 of 2373 | 2.49 / 2.55 | 1.22 / 1.28 |
+| FGS1r, 2009.06–2017.62 | 806 of 1053 | 3.25 / 3.05 | 1.38 / 1.35 |
 | FGS3, 1993.0–1995.9 | 932 | 3.96 / 3.60 | 1.37 / 1.50 |
 | FGS3, 1995.9–2000.0 | 777 | 5.03 / 3.04 | 1.71 / 1.44 |
 
 - **The stated errors are too small by about 10–30 %** (√χ²red) on held-out stars, mostly near the
   edge of the field of view.
-- **Held-out programs.** Whole M35 programs were left out of the calibration and cut into sparse
-  fields of six random references and one target star. The stated position errors should then grow by a factor
-  0.78 before 2009 (59 fields; programs 9602, 11018) and 0.99 after (101 fields; 11871, 12382,
-  12727); 3 % and 9 % of the stars fall beyond their 90 % limit.
+- **Drift.** Before December 2026 aberration was corrected relative to the telescope axis, and the held-out error in y was 10–14 mas for
+  a program fitted without drift terms. Relative to the point that the pointing system held still (spec/04 §2.1) it is 3–4 mas. Nearly all of what
+  looked like drift within an orbit came from the correction.
+- **Held-out programs.** Five M35 programs were left out of the calibration and cut into sparse
+  fields of six random references and one target star (`paper/figures/held_out_m35.py`). The expected errors should then change by a factor
+  0.79 ± 0.06 before 2009 (200 fields) and 0.85 ± 0.04 after (300 fields); 3 % and 5 % of the stars fall beyond their 90 % limit.
 - **Held-out reference stars of the target fields** (`scripts/held_out_stars.py`), each solved as if it were
-  the target. Before 2009, 395 stars in 85 fields: off by 1.7 mas rms where 2.1 is stated, 6 % beyond their
-  90 % limit. After 2009, 138 stars in 31 fields: 2.1 mas where 2.6 is stated, 5 %. The stated errors could
-  shrink by a tenth.
-- **Differences between epochs** of the same stars, which an orbit fit depends on. χ² per degree of freedom is 1.06
-  between seasons at one roll angle and 1.12 within seasons. Without the season-level errors (spec/06 §5.1) it was 1.31
-  and 0.97; in fields with three or more orbits per season 1.51 and 1.04, now 0.92 and 1.19. Within a season the stars
-  scatter by 1.96 mas. These solves leave out the scatter that the target alone shows (`TGTJIT`), which the files include.
+  the target. Before 2009, 394 stars in 85 fields: off by 1.65 mas rms where 1.79 is expected, 8 % beyond their
+  90 % limit. After 2009, 137 stars in 31 fields: 2.05 mas where 2.15 is expected, 9 %. The errors are right within 2–4 %. (Expected: the stated
+  error, Gaia's, and the 0.74 mas by which stars are off their Gaia places; spec/06 §5.2.)
+- **Their parallaxes.** 425 of these solutions measure a parallax. They scatter about Gaia by 1.01 ± 0.03 of their errors.
+- **Differences between epochs** of the same stars, which an orbit fit depends on. χ² per degree of freedom is 0.98
+  between seasons at one roll angle and 1.05 within seasons. Within a season the stars scatter by 1.88 mas.
+- **Bright stars** do about 10 % better than stated (spec/06 §5.4).
 - **An independent field.** NGC 5617 was observed right before and right after the realignment (8 stars that can be
-  scored). The two eras place each star at the same spot within their errors (χ² 11.5 for 16). Against Gaia the
-  factor is 1.5 before and 1.2 after, from two stars that are 6–9 mas off by the same amount in both eras.
+  scored). The two eras place each star at the same spot within their errors (χ² 11.2 for 16). Against Gaia the
+  factor is 1.2 in both.
 - **Files:** `products/fgs1r_model.npz` and `products/fgs3_model.npz`; details of the FGS3 fit are in
   `fgs3_model.md`. Rebuild with `scripts/build_fgs1r_model.py` and `scripts/build_fgs3_model.py`.
 - **Binary orbit stars** improve FGS1r on both axes. For FGS3 they help y but not x: after 1996 the two
   that carry most of the data miss by about 7 mas in x.
+- **The FGS3 model** uses HST's velocity at the start of each exposure, not at its middle as FGS1r does; both fit equally well. Rebuilding it
+  that way flips a tie between two pairs of exposures in orbit f3fv02, so it was left as it is.
 - **FGS3** has no cross-filter calibration, so it can only be used on series taken entirely in
   F583W. This repository has no FGS3 science target validated against Gaia.
 - **The cross-filter model** (`products/fgs1r_crossfilter_wedge.npz`) compares each star with
   itself and does not use Gaia.
 - **Colour and brightness** (`products/fgs1r_star_terms.json`): FGS1r measures red stars at larger x than blue ones,
-  0.76 ± 0.14 mas per magnitude of BP−RP, and faint stars at slightly smaller x (−0.31 ± 0.06 mas at G 14). Both were measured on the reference
+  0.84 ± 0.17 mas per magnitude of BP−RP, and faint stars at slightly smaller x (−0.37 ± 0.06 mas at G 14). Both were measured on the reference
   stars of all science fields and are removed from every star. Leaving them out would bias the parallax of a target
   one magnitude redder than its references by about −0.8 mas, and that of a bright star seen through F5ND by about
   −0.6 mas (`spec/05`).

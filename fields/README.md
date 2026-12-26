@@ -29,9 +29,9 @@ Gaia.** The reason is written down before the comparison is looked at
 (`python scripts/field_report.py <star> --compare`). Anything changed afterwards is recorded separately,
 under `after_comparison`, with its independent evidence.
 
-All stars were reduced again after the last check, with the final calibration and with season-level errors (spec/06 §5.1).
-Numbers quoted in the notes can differ from the files, mostly by a tenth of an error bar and for a few stars by half of one;
-binaries fitted without their orbit can differ by a whole one.
+All stars were reduced again after the last check, with the final calibration and error model (spec/04 §2.1, spec/06 §5). The summaries and caveats
+were brought up to date. Numbers in `checks` and `comparison` are those of the check; the files differ from them, mostly by a fraction of an
+error bar. Numbers that needed the orbit of a binary (GJ 54, GJ 1245, LHS 224) are from the check, too.
 
 ## decisions/<star>.json
 

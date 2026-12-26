@@ -3,7 +3,7 @@
  "grade": "B",
  "summary": "Fifteen epochs from 2004.9 to 2008.9 against three reference stars. The parallax does not depend strongly on any one of them, but with so few the reference frame has little redundancy.",
  "caveats": [
-  "Only three reference stars are used. One is a binary in Gaia DR4 and gets a larger position error (4 mas instead of 2), and one has a RUWE of 1.8. The absolute position could not be checked beyond a few mas.",
+  "Only three reference stars are used. One is a binary in Gaia DR4 and gets a larger position error (4 mas instead of 0.7), and one has a RUWE of 1.8. The absolute position could not be checked beyond a few mas.",
   "Eleven of the fifteen epochs were taken in October or November at the same roll angle, so errors common to them do not average out."
  ],
  "settings": {

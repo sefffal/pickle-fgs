@@ -5,7 +5,7 @@
  "caveats": [
   "The epochs 2008.223 and 2009.868 rest on two reference stars, and 2008.368, 2008.527 and 2008.803 on three. Their larger errors are in the file. Leaving out the two weakest epochs changes the parallax by 0.2 mas.",
   "In 2009.42 the reference stars do not fit together the way they do in the other orbits: scale and shear are off by about 6 mas per 100 arcsec, four times the usual scatter after January 2009. The orbit is kept, and the errors of all orbits allow for such changes. Without it the parallax would be 0.3 mas larger. The orbit of 2008.28 is missing: the instrument recorded no light on any star.",
-  "No season was observed twice at the same roll angle, so the scatter of the star from orbit to orbit could not be measured. A typical value of 0.6 mas is included."
+  "No season was observed twice at the same roll angle, so the scatter of the star from orbit to orbit could not be measured. None is included in the errors."
  ],
  "settings": {
   "why": ""

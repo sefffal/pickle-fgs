@@ -1,12 +1,12 @@
 {
  "slug": "pg0122",
  "grade": "B",
- "summary": "Ten visits on five dates in 2003-2005 at two spacecraft rolls, tied to four reference stars; the star is faint (G 16.8) and the parallax error, 1.1 mas, is nearly as large as the parallax.",
+ "summary": "Ten visits on five dates in 2003-2005 at two spacecraft rolls, tied to four reference stars; the star is faint (G 16.8) and the parallax error, 1.4 mas, is as large as the parallax.",
  "caveats": [
   "Each visit has only three exposures of the target. In three visits one of them locked on the wrong part of the fringe (56-83 mas off along y) and is not used, so those positions rest on two exposures.",
-  "The positions scatter by 1.6 mas more than the reference stars explain; this is included in the errors. Most of it comes from the two visits of 2005.53, 1.3 days apart, which differ by 9 mas in declination for no reason that could be found.",
+  "The positions scatter by 1.8 mas more than the reference stars explain; this is included in the errors. Most of it comes from the two visits of 2005.53, 1.3 days apart, which differ by 9 mas in declination for no reason that could be found.",
   "Four reference stars: the mean position depends on each of them at the level of 1 mas. The stated errors include this.",
-  "The visits of one season share one spacecraft roll, and the other season has the opposite roll, so a small instrumental offset that depends on roll would look like parallax. The stated errors allow for 0.9 mas of it.",
+  "The visits of one season share one spacecraft roll, and the other season has the opposite roll, so a small instrumental offset that depends on roll would look like parallax. The stated errors allow for 1.0 mas of it.",
   "The star is about 1.5 mag bluer in BP-RP than its reference stars and 1.6 to 3 mag fainter, so the correction of its positions for colour and brightness is large: it lowers the parallax by 1.7 mas, more than its error (1.3 mas from colour, 0.4 mas from brightness). The uncertainty of the correction is part of the stated errors."
  ],
  "settings": {

@@ -5,7 +5,7 @@
  "caveats": [
   "Only four reference stars could be used, so the mean position depends on each of them at the level of 1 mas. The stated errors include this.",
   "The first three visits were made just before the January 2009 adjustment of the instrument, the others after it. The two sets use separate calibrations and are tied together only by the reference stars.",
-  "The visits of one season share one spacecraft roll, and the other season has the opposite roll, so a small instrumental offset that depends on roll would look like parallax. The stated errors allow for 0.7 mas of it."
+  "The visits of one season share one spacecraft roll, and the other season has the opposite roll, so a small instrumental offset that depends on roll would look like parallax. The stated errors allow for 0.9 mas of it."
  ],
  "settings": {
   "why": ""

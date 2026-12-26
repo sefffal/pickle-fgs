@@ -59,8 +59,9 @@ _FREE = 1e5  # conditioning width of the unconstrained parameters
 #: star-level widths above this [mas] mean that a star does not repeat: fields without
 #: such a star give 0.2-3.  Which width takes it depends on the pattern of the hops.
 PLAUSIBLE_MAS = 10.0
-#: a target gets scatter of its own only if its epochs would scatter as much with less probability
-JITTER_P = 0.01
+#: a target gets scatter of its own only if chance would make its epochs scatter as much with less
+#: probability.  Nine of 88 series have p < 0.02, and the next has 0.08.
+JITTER_P = 0.05
 MIN_JITTER_DOF = 4  #: with fewer degrees of freedom a series can hardly show it
 #: hyperparameters and their starting values
 HYPER = {"ref_x": 3.0, "ref_y": 3.0, "tgt_x": 1.7, "tgt_y": 1.7,  # exposure noise [mas]

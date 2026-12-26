@@ -3,9 +3,9 @@
  "grade": "B",
  "summary": "XZ Cyg on 15 orbits from 2007.5 to 2010.4 at many roll angles, against only three reference stars. The three agree with Gaia, but every one of them is needed.",
  "caveats": [
-  "Three reference stars are the minimum for this kind of measurement, and the orbit of 2009.337 has two. Without XZ-359 the parallax changes by 1.1 mas and its error grows from 0.7 to 1.2 mas.",
+  "Three reference stars are the minimum for this kind of measurement, and the orbit of 2009.337 has two. Without XZ-359 the parallax changes by 1.0 mas and its error grows from 0.7 to 1.0 mas.",
   "Gaia DR4 finds XZ Cyg accelerating and gives no single-star solution. The positions in the file are written against the straight-line part of the Gaia acceleration solution (epoch 2017.5), which is a numerical origin only. Carried back to 2008.6, the Gaia acceleration amounts to 3.5 mas in RA and 4.4 mas in Dec, and so long an extrapolation is not reliable. Do not assume a constant proper motion between FGS and Gaia.",
-  "No season was observed twice at the same roll angle, so the scatter of the star from orbit to orbit could not be measured. A typical value of 0.6 mas is included in the errors."
+  "No season was observed twice at the same roll angle, so the scatter of the star from orbit to orbit could not be measured. None is included in the errors."
  ],
  "settings": {
   "why": ""

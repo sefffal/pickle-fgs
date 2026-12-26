@@ -3,7 +3,7 @@
  "grade": "A",
  "summary": "Ten visits from 2001.6 to 2003.1 with four reference stars that all agree with Gaia. Nothing wrong was found.",
  "caveats": [
-  "The visits of one half-year were made at spacecraft rolls of 74-80 degrees and those of the other at 256 degrees, so a small instrumental offset that depends on roll would look like parallax. The stated errors allow for 0.6 mas of it."
+  "The visits of one half-year were made at spacecraft rolls of 74-80 degrees and those of the other at 256 degrees, so a small instrumental offset that depends on roll would look like parallax. The stated errors allow for 0.9 mas of it."
  ],
  "settings": {
   "why": ""

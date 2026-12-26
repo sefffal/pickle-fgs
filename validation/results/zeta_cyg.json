@@ -13,17 +13,17 @@
   2001.856,
   2003.854
  ],
- "pi_mas": 21.551283066858986,
- "sigma_mas": 1.1486772400239462,
+ "pi_mas": 21.717958127611674,
+ "sigma_mas": 1.231367332454349,
  "parallax_measured": true,
- "chi2red": 3.471767991601236,
+ "chi2red": 3.4861752471172665,
  "gaia_plx": 22.19750209084951,
  "gaia_sig": 0.08704874664545059,
  "gaia_ruwe": 1.2586555480957031,
  "gaia_solution": "all_source_astrometry",
  "companion": "white-dwarf companion on a 17.8-year orbit",
  "gaia_g": 2.985705852508545,
- "z_gaia": -0.560968198628945,
+ "z_gaia": -0.3884707438733744,
  "pi_pub": null,
  "sig_pub": null,
  "bibcode": null,
@@ -33,119 +33,119 @@
   "f8if05"
  ],
  "hyper": {
-  "ref_x": 1.255,
-  "ref_y": 1.987,
-  "tgt_x": 1.182,
-  "tgt_y": 1.352,
-  "scale": 0.151,
-  "plus": 0.415,
-  "cross": 0.169,
-  "curve": 0.39,
-  "static": 0.8,
-  "visit_x": 0.772,
-  "visit_y": 0.289,
-  "season": 0.374,
-  "season_shape": 0.049
+  "ref_x": 1.21,
+  "ref_y": 1.528,
+  "tgt_x": 1.168,
+  "tgt_y": 0.833,
+  "scale": 0.149,
+  "plus": 0.253,
+  "cross": 0.273,
+  "curve": 0.434,
+  "static": 0.977,
+  "visit_x": 0.907,
+  "visit_y": 0.618,
+  "season": 0.538,
+  "season_shape": 0.115
  },
  "reference_offsets": {
   "1851924378315040896": {
    "offset_mas": [
-    1.09,
-    0.47
+    0.33,
+    0.31
    ],
    "sigma_mas": [
-    1.09,
-    1.09
+    0.63,
+    0.62
    ]
   },
   "1851924550113730688": {
    "offset_mas": [
-    0.03,
-    1.62
+    -0.46,
+    1.93
    ],
    "sigma_mas": [
-    1.2,
-    1.2
+    1.11,
+    1.07
    ]
   },
   "1851924721912420992": {
    "offset_mas": [
-    0.97,
-    -0.59
+    0.41,
+    -0.26
    ],
    "sigma_mas": [
-    1.02,
-    1.07
+    0.61,
+    0.61
    ]
   },
   "1851924928066490240": {
    "offset_mas": [
-    0.57,
-    0.32
+    0.35,
+    0.17
    ],
    "sigma_mas": [
-    1.04,
-    1.02
+    0.61,
+    0.6
    ]
   },
   "1851927328955399168": {
    "offset_mas": [
-    -0.42,
-    0.15
+    -0.23,
+    0.17
    ],
    "sigma_mas": [
-    1.13,
-    1.25
+    0.63,
+    0.63
    ]
   },
   "1851927333252551936": {
    "offset_mas": [
-    -0.48,
-    1.97
+    -0.14,
+    0.57
    ],
    "sigma_mas": [
-    1.4,
-    1.49
+    0.69,
+    0.69
    ]
   },
   "1851927436331767680": {
    "offset_mas": [
-    0.3,
-    -1.71
+    0.15,
+    -0.66
    ],
    "sigma_mas": [
-    1.11,
-    1.22
+    0.63,
+    0.63
    ]
   },
   "1851927878711223936": {
    "offset_mas": [
-    -1.4,
-    -0.92
+    -0.48,
+    -0.37
    ],
    "sigma_mas": [
-    1.08,
-    1.11
+    0.63,
+    0.62
    ]
   },
   "1851947330620982400": {
    "offset_mas": [
-    0.68,
-    0.72
+    0.19,
+    0.31
    ],
    "sigma_mas": [
-    1.17,
-    1.3
+    0.64,
+    0.64
    ]
   },
   "1851947536779414272": {
    "offset_mas": [
-    -1.31,
-    -0.81
+    -0.56,
+    -0.31
    ],
    "sigma_mas": [
-    1.28,
-    1.42
+    0.65,
+    0.65
    ]
   }
  },
@@ -154,14 +154,15 @@
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
-  "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
+  "plate_shape_sha256": "908d3ab4be338a7bd765a2eab351294dc75e03bc0836a3b1d93e828e88b53029",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "2209957f0615862b03e77fa9933809c1a6129ea715e1f4815269934a2f87c11a",
-  "season_widths_file": "fgs1r_season_widths.json",
-  "season_widths_sha256": "f20450eafef06af9dad59886dbc098b30902cc3cb52f599e6907fc0191f7af8a",
-  "season_sigma_mas": 0.3737606491798527,
-  "target_jitter_from": "typical value: too few epochs to measure it",
-  "target_jitter_mas": 0.6,
+  "star_terms_sha256": "053fd14b8a2c7bbccbe580bf827b2887d429cd59694d8a66f3c206989404bd03",
+  "noise_widths_file": "fgs1r_noise_widths.json",
+  "noise_widths_sha256": "1c37828c19a17bbb319e7e8f34c4e04ea488c95dd52f47b7488625e6c54c0518",
+  "star_offset_prior_mas": 0.739,
+  "season_sigma_mas": 0.5381938130356662,
+  "target_jitter_from": "none added: too few epochs to tell",
+  "target_jitter_mas": 0.0,
   "loose_refs": "none",
   "wide_refs": "1851924550113730688:4.0",
   "target_orbits_rejected": "f8if05"

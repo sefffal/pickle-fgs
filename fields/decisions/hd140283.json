@@ -3,9 +3,9 @@
  "grade": "B",
  "summary": "Ten HST orbits from 2003.6 to 2006.2 and an eleventh in 2011.18, tied to four reference stars that all agree with Gaia. The last orbit is weaker than the others.",
  "caveats": [
-  "The orbit of 2011.18 (proposal 12441, taken during a test of the spacecraft software) sets most of the proper motion, whose error it halves. It rests on two exposures of the target, one of them only 4 seconds long, and one of each reference star. The telescope pointing wandered by several mas within these exposures, and the lock was lost for the rest of the orbit. It is also the only orbit after the realignment of the instrument in January 2009. Its stated error of 2.4 mas may be too small: it relies on both exposures of the target, and with only one of them it would be 5 to 9 mas. Compare fits with and without this orbit.",
+  "The orbit of 2011.18 (proposal 12441, taken during a test of the spacecraft software) sets most of the proper motion, whose error it halves. It rests on two exposures of the target, one of them only 4 seconds long, and one of each reference star. The telescope pointing wandered by several mas within these exposures, and the lock was lost for the rest of the orbit. It is also the only orbit after the realignment of the instrument in January 2009. Its stated error of 2.1 mas may be too small: it relies on both exposures of the target, and with only one of them it would be 5 to 9 mas. Compare fits with and without this orbit.",
   "Only four reference stars are used. Two others that were observed are left out because Gaia sees them accelerate.",
-  "The two seasons were observed at opposite telescope orientations, so errors of the reference frame that are fixed to the instrument look like parallax. The covariance matrix in the file includes this. With its diagonal alone the parallax error would come out as 0.8 mas instead of 1.1 mas."
+  "The two seasons were observed at opposite telescope orientations, so errors of the reference frame that are fixed to the instrument look like parallax. The covariance matrix in the file includes this. With its diagonal alone the parallax error would come out as 1.0 mas instead of 1.2 mas."
  ],
  "settings": {
   "max_offset_arcsec": 15.0,

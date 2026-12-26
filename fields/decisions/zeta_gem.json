@@ -3,7 +3,7 @@
  "grade": "B",
  "summary": "zeta Gem on 10 orbits from 2003.8 to 2005.3. Only three reference stars fix the frame, and the absolute position leans on one of them.",
  "caveats": [
-  "Three reference stars fix the frame. Without ZG-11 the error of the absolute position would grow from 1.5 to 2.9 mas and the parallax would shift by 1.1 mas, as much as its error.",
+  "Three reference stars fix the frame. Without ZG-11 the error of the absolute position would grow from 1.1 to 1.7 mas and the parallax would shift by 1.0 mas, less than its error.",
   "The first orbit (2003.760) is not in the file: the reference stars do not fit together there, with ZG-11 off by 17 mas in both of its exposures. An orbit six days later at the same roll angle was kept; without it the parallax would shift by 0.8 mas."
  ],
  "settings": {

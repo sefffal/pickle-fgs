@@ -4,9 +4,9 @@
  "summary": "14 Her on 18 orbits against eight reference stars, but in only three short seasons (2005.85, 2006.2 and 2007.2). No fault was found in the data, but the parallax and proper motion they give on their own are barely over-determined.",
  "caveats": [
   "The 18 orbits fall in three seasons at two roll angles. A fit of position, proper motion and parallax has almost no freedom left to reveal an error or a planet: combine the file with other data.",
-  "The two roll angles used different reference stars, with only one in common. Each angle therefore has its own frame error of about 1.3 mas, only partly shared with the other. It is included in the covariance. About the same orbit the two angles still differ by 5.4 +/- 1.8 mas in declination (p = 0.01), within 0.3 years, which no planet can cause.",
+  "The two roll angles used different reference stars, with only one in common. Each angle therefore has its own frame error of about 1.3 mas, only partly shared with the other. It is included in the covariance. About the same orbit the two angles differ by 4.7 +/- 2.3 mas in declination (p = 0.10), within 0.3 years, which no planet can cause.",
   "The reflex motion caused by the planets (of order 1 mas) has not been removed. Gaia DR4 itself gives an orbital solution for this star.",
-  "The FGS positions lie -3.9 +/- 1.2 mas (RA) and 2.2 +/- 1.2 mas (Dec) from the place that the Gaia DR4 parallax, position and proper motion predict. This is the long orbit of planet c, which the Gaia solution does not contain: about an orbit fitted to Gaia DR4, Hipparcos, radial velocities and imaging the offset is -0.6 +/- 1.3 and 1.0 +/- 1.2 mas."
+  "The FGS positions lie -3.9 +/- 1.1 mas (RA) and 2.3 +/- 1.1 mas (Dec) from the place that the Gaia DR4 parallax, position and proper motion predict. This is the long orbit of planet c, which the Gaia solution does not contain: about an orbit fitted to Gaia DR4, Hipparcos, radial velocities and imaging the offset is -0.6 +/- 1.2 and 1.1 +/- 1.2 mas."
  ],
  "settings": {
   "why": ""

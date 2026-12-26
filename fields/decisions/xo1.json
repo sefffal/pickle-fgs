@@ -3,7 +3,7 @@
  "grade": "C",
  "summary": "XO-1 on six orbits at three dates (2007.05, 2007.45 and 2008.05) against five reference stars that all agree with Gaia. The data are sound, but three dates barely separate parallax from proper motion.",
  "caveats": [
-  "Two orbits a few days apart at each of three dates: six independent coordinates for the five unknowns of position, proper motion and parallax. The parallax error is 2.6 mas, about 40 percent of the parallax. The file is most useful together with other astrometry.",
+  "Two orbits a few days apart at each of three dates: six independent coordinates for the five unknowns of position, proper motion and parallax. The parallax error is 1.8 mas, about 30 percent of the parallax. The file is most useful together with other astrometry.",
   "The January orbits and the June orbits were made at almost opposite telescope orientations, so errors of the frame that are fixed to the instrument look like parallax. The errors in the file include this."
  ],
  "settings": {

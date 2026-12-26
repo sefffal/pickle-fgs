@@ -30,20 +30,22 @@ the same raw data.
 
 | | This pipeline, all 61 | This pipeline, the 48 | Published FGS, the 48 |
 |---|---|---|---|
-| Spread of z (1 means the stated errors are right) | **0.82** | **0.80** | 3.46 |
-| Mean z (0 means no overall offset) | +0.09 | +0.05 | +0.43 |
-| RMS difference from Gaia DR4 (mas) | 1.00 | 0.87 | **0.89** |
-| Median difference (mas) | 0.76 | 0.74 | **0.37** |
+| Spread of z (1 means the stated errors are right) | **0.83** | **0.79** | 3.46 |
+| Mean z (0 means no overall offset) | +0.10 | +0.04 | +0.43 |
+| RMS difference from Gaia DR4 (mas) | 1.07 | **0.89** | **0.89** |
+| Median difference (mas) | 0.63 | 0.54 | **0.37** |
 
 Here z is the difference from Gaia divided by the combined uncertainty.
 
-- **This pipeline's errors are realistic**, if anything somewhat too large. **The published ones are too
+- **This pipeline's errors are realistic.** For bright stars, which most of these are, they are about 10 % too large; for 425 reference stars
+  solved in the same way the spread is 1.01 ± 0.03 (`spec/06` §5.4). **The published ones are too
   small** by a factor of three to four. No error here was enlarged to get there, and no star was left out
   for its result.
-- **The published parallaxes are usually closer to Gaia** (30 of 48 stars), but some are far off, so the
+- **The published parallaxes are somewhat closer to Gaia** in the median (26 of 48 stars are), but some are far off, so the
   RMS difference is the same.
 - All five consistency criteria are met (`scripts/compare_with_gaia.py`). The criteria never changed, but this was not a
-  blind test: the comparison was repeated during development, and two rules for which stars count were added later.
+  blind test: the comparison was repeated during development, and two rules for which stars count were added later,
+  and the last change to the error model was looked for because of it (`spec/06` §5.3).
 - Seven more stars could be compared, but a companion moves them (eps Eri, gamma Cep, HD 93129A, HIP 54639,
   ups And, W Sgr, zeta Cyg). With them the spread is 0.86 and the mean +0.04.
 
@@ -125,7 +127,7 @@ python scripts/fields.py fetch ru_peg
 python scripts/reduce_field.py ru_peg
 ```
 
-It should report a parallax of 3.94 ± 1.03 mas; Gaia DR4 gives 3.666 ± 0.010 mas. The result is
+It should report a parallax of 4.10 ± 1.28 mas; Gaia DR4 gives 3.666 ± 0.010 mas. The result is
 written to `products/epoch_astrometry/ru_peg_fgs1r.fits`, and a copy is in this repository.
 
 `python scripts/fields.py show` lists every star. `python scripts/field_report.py ru_peg` prints what is

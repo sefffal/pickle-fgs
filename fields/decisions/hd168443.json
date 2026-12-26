@@ -1,7 +1,7 @@
 {
  "slug": "hd168443",
  "grade": "A",
- "summary": "HD 168443 on 18 orbits from 2005.42 to 2007.23 against four reference stars that all agree with Gaia. Nothing wrong was found, but the parallax is only good to 2.8 mas.",
+ "summary": "HD 168443 on 18 orbits from 2005.42 to 2007.23 against four reference stars that all agree with Gaia. Nothing wrong was found, but the parallax is only good to 2.6 mas.",
  "caveats": [
   "HD 168443 has a massive outer companion with a period of about 1750 days. Its signal has not been removed, and a fit of parallax and proper motion alone will absorb much of it: the observations cover little more than a third of a period.",
   "The orbits fall in two parts of the year only, late February to March and June, so parallax is poorly separated from the errors of the frame. The errors in the file include this."

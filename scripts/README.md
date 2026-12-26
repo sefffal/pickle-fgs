@@ -25,7 +25,7 @@ In this order; each step reads the ones before it. The raw files are listed in `
 | `plate_shape.py` | Scale and shear of the field, from the same orbits |
 | `vet_references.py` | Which reference stars are unresolved pairs, from their fringes |
 | `measure_star_terms.py` | How measured positions depend on a star's color and brightness |
-| `season_widths.py` | How much of a star's error is common to all orbits of a season |
+| `noise_widths.py` | How large each kind of error is from field to field; reads its own last result for a first guess |
 | `build_crossfilter_wedge.py` | The offset between the F5ND and F583W filters |
 | `reduce_field.py --all`, then `vet_references.py` and `reduce_field.py --all` again | The second vetting leaves out the exposures found mis-locked |
 

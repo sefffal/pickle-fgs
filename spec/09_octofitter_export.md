@@ -15,7 +15,7 @@ Tests: `tests/test_export.py`.
 
 The exported reduction is `picklefgs.standard.reduce_target` (`RECIPE = 'standard'`): the plates of
 all orbits of a field are solved together (`jointplates.solve_standard`), with the frozen
-cross-filter wedge model as prior. Constant per-star sky offsets (2.0 mas prior; wider for stars
+cross-filter wedge model as prior. Constant per-star sky offsets (0.74 mas prior, `OFFPRIOR`; wider for stars
 Gaia cannot place well) carry the reference-frame uncertainty, and the star-selector calibration
 covariance is propagated (§4). Settings changed for one star are listed, with the reason, in
 `fields/decisions/<star>.json`.
@@ -24,7 +24,7 @@ The dependence of measured positions on a star's color and brightness (spec/05) 
 target and the references before the solve; `STRMFIL`/`STRMSHA` name the coefficients.
 
 Part of every epoch's error is common to all orbits of its season (spec/06 §5.1). It is in `COV_MARG` and `COV_COND`; `SEASSIG` is
-its fitted width per star [mas], and `SEASFIL`/`SEASSHA` name the prior on it. The errors in `SIG_X_MAS` and `SIG_Y_MAS` alone do
+its fitted width per star [mas]. `NOISFIL`/`NOISSHA` name the prior on this and all other noise widths (spec/06 §5.2). The errors in `SIG_X_MAS` and `SIG_Y_MAS` alone do
 not show it: ten orbits of one season do not measure a position √10 times better than one.
 
 ## 2. Frames, epochs, observables
@@ -198,7 +198,8 @@ A product that fails the gate ships **flagged, not silently**.
 reference value with an error of 1000 mas. The epochs are still usable.
 
 **No inflation in the standard recipe** (`RECIPE = 'standard'`, `INFLCHI2 = 1`). The per-epoch errors
-include the target's scatter within a season (`TGTJIT`; `TGTJFROM = 'fixed'` when it was set by hand).
+include the target's own scatter within a season where it shows (`TGTJIT`, otherwise 0; `TGTJFROM` says why, and is `'fixed'`
+when it was set by hand; spec/06 §5.3).
 A large `CHI2R5P` means the star does more than parallax and proper motion, such as follow an orbit,
 or that something is wrong; the errors are not enlarged for it either way.
 

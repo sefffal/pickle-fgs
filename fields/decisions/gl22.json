@@ -4,7 +4,7 @@
  "summary": "Seven epochs (2000.82-2006.88) of GJ 22 A, whose faint companion C has a 16-year orbit. The parallax is poorly constrained because all epochs fall between late October and mid December.",
  "caveats": [
   "The star is a binary, so a fit of position, proper motion and parallax alone fails. Include the orbit in the fit.",
-  "All epochs fall between late October and mid December, so the parallax is known to only 4.5 mas from this file.",
+  "All epochs fall between late October and mid December, so the parallax is known to only 4.0 mas from this file.",
   "The positions are those of component A. C is 3.1 mag fainter and 0.3-0.5 arcsec away at these epochs, too far to disturb them. The wide companion GJ 22 B is not used as a reference.",
   "The epoch 2005.95 has three reference stars instead of four, was taken at a different spacecraft roll, and has the largest residuals from the published orbit (5-6 mas per axis, about 1.5 sigma).",
   "The offsets are written relative to a Gaia DR4 solution that treats the star as single. It is only a numerical origin; do not use its parallax or proper motion as a constraint."

@@ -107,3 +107,11 @@ def test_two_epochs_give_positions_but_no_parallax():
     p = rf.reduce_entry(dict(target, settings=dict(drop_exposures=late)))[0].product
     assert len(p.orbit_id) == 2 and not p.meta["plx_measured"] and p.meta["plx_check_sigma"] == 1000.0
     assert np.isfinite(p.dxy_mas).all() and np.sqrt(np.diag(p.cov_marg)).max() < 10.0
+
+
+@pytest.mark.skipif(not rf.raw_dir("ff_tau").is_dir(), reason="needs the raw FF Tau files")
+def test_an_epoch_on_three_reference_exposures_is_kept():
+    """FF Tau has two epochs, one of them on three exposures of three reference stars: too few for a
+    plate with drift, but the target's own exposures measure the drift."""
+    p = rf.reduce_entry(rf.load_targets()["ff_tau"])[0].product
+    assert [str(o) for o in p.orbit_id] == ["f64z07", "f64z08"]

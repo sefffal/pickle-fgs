@@ -109,13 +109,16 @@ def reduce_target(exposures, gaia: dict, truth: dict, *, rv_kms: float = 0.0, bp
         warnings.simplefilter("ignore")
         kw = dict(ruwe_max=RUWE_MAX, clip_nsigma=None, star_offset_prior_mas=OFFSET_PRIOR_MAS, keep_pairs=True,
                   sigma_gate_arcsec=SIGMA_GATE_ARCSEC, drop_thin_orbits=True, identities=identities)
-        # these plates only prepare the data for the joint solve, which has a prior on the
-        # drift and so can use orbits with one exposure less
+        # these plates only prepare the data for the joint solve, in which the target's exposures
+        # measure the drift too: it can use orbits with one reference exposure less, and a series
+        # that would otherwise keep a single epoch needs them
+        field = None
         try:
             field = science.reduce_field(exposures, gaia, model, drift=1, **kw)
         except ValueError as err:
             if "rank-deficient" not in str(err) and "enough reference" not in str(err):
                 raise
+        if field is None or np.unique(field.ds.orbit[field.role == "target"]).size < 2:
             field = science.reduce_field(exposures, gaia, model, drift=0, **kw)
     if len(drop_refs):
         gone = np.isin(field.ds.source_id, [int(s) for s in drop_refs]) & (field.role == "ref")

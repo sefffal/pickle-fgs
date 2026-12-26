@@ -3,7 +3,7 @@
  "grade": "A",
  "summary": "SU Dra on 15 orbits from 2007.7 to 2010.3 at many roll angles, against five reference stars. Nothing wrong was found.",
  "caveats": [
-  "The proper motion in right ascension differs from Gaia DR4 by -1.7 +- 0.6 mas/yr (2.7 sigma). No cause was found."
+  "The proper motion in right ascension differs from Gaia DR4 by -1.2 +- 0.7 mas/yr (1.7 sigma). No cause was found."
  ],
  "settings": {
   "why": ""
