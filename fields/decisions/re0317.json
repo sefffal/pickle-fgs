@@ -1,15 +1,15 @@
 {
  "slug": "re0317",
  "grade": "C",
- "summary": "Six visits on only three dates (2007.23, 2007.74, 2008.24), tied to four good reference stars: usable positions, but too few dates to check the errors from the data themselves.",
+ "summary": "Six visits on only three dates (2007.23, 2007.74, 2008.24), tied to five reference stars: usable positions, but too few dates to check the errors from the data themselves.",
  "caveats": [
-  "A fit of position, proper motion and parallax uses up five of the six coordinates that the three dates provide. The parallax is the difference between the middle date, at one spacecraft roll, and the other two, at the opposite roll, so an error that depends on the roll would look like parallax. The stated errors allow for about 1.2 mas of this.",
+  "A fit of position, proper motion and parallax uses up five of the six coordinates that the three dates provide. The parallax is the difference between the middle date, at one spacecraft roll, and the other two, at the opposite roll, so an error that depends on the roll would look like parallax. The stated errors allow for about 0.8 mas of this.",
   "LB 9802, 7 arcsec away, was observed in the same visits against the same reference stars. The errors of the two files are therefore strongly correlated: do not average them as if they were independent."
  ],
  "settings": {
   "why": ""
  },
- "checks": "The position and brightness are those of RE J0317-853 and not of its neighbour LB 9802, which is outside the 5 arcsec aperture. Each reference, solved as if it were the target, falls on its Gaia place within 1.8 sigma. No wrong locks. Leaving out one reference at a time moves the position by up to 2.3 mas (REF9) and the parallax by at most 0.5 mas. The brightest star of the field (REF1, G 9.4) is not used: it has a companion 1 arcsec away and no reliable Gaia solution.",
- "comparison": "Parallax 35.85 +/- 1.15 mas, against 33.928 +/- 0.012 in Gaia DR4 (1.7 sigma). The positions agree with the Gaia DR4 solution to 1.4 +/- 1.6 mas. The parallax is 1.2 +/- 1.4 mas larger than that of its companion LB 9802 from the same visits (error without the part common to both), so the two agree, as they should for a wide pair. The published FGS parallax is 34.38 +/- 0.26 mas (Külebi et al. 2010).",
+ "checks": "The position and brightness are those of RE J0317-853 and not of its neighbour LB 9802, which is outside the 5 arcsec aperture. Each reference, solved as if it were the target, falls on its Gaia place within 2.0 sigma. No wrong locks. REF2 has a neighbour of G 13.5 at 2.8 arcsec. The two are well resolved, and the neighbour only adds light: the counts are 0.31 mag too high and the fringes 15 % shallower. Its place agrees with Gaia (4.2 mas off, 1.9 sigma), so it is used like the others; with a free position instead, the target would move by 0.8 mas and the parallax by 0.1 mas. It did not lock on the middle date, which has the other four stars. Leaving out one reference at a time moves the position by at most 1.0 mas (REF9) and the parallax by at most 0.3 mas. The brightest star of the field (REF1, G 9.4) is not used: it has a companion 1 arcsec away and no reliable Gaia solution.",
+ "comparison": "Parallax 34.40 +/- 0.88 mas, against 33.928 +/- 0.012 in Gaia DR4 (0.5 sigma). The positions are -0.8 +/- 1.2 mas (right ascension) and -0.4 +/- 1.2 mas (declination) from the Gaia DR4 solution. The parallax is 0.7 +/- 1.0 mas larger than that of its companion LB 9802 from the same visits (error without the part common to both), so the two agree, as they should for a wide pair. The published FGS parallax is 34.38 +/- 0.26 mas (Külebi et al. 2010).",
  "after_comparison": ""
 }

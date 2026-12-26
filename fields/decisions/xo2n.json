@@ -5,13 +5,13 @@
  "caveats": [
   "Six orbits at four dates: two in October 2007 and two in September 2008 at one telescope orientation, and one each in April 2010 and April 2011 at the opposite one. The parallax is the difference between the two groups, so it depends directly on how well they are tied together.",
   "The two groups also lie on either side of the realignment of the instrument in January 2009 and use separate calibrations, tied together only by the reference stars. The errors in the file include this.",
-  "XO-2S, 31 arcsec away, was observed in the same orbits against the same reference stars, so the two files are not independent: they share about two thirds of the variance of the mean position and less than half of that of the parallax. Neither star was used as a reference for the other.",
-  "The pair is also a test of the errors. Both stars are at the same distance, but their files give parallaxes that differ by 3.9 +/- 1.7 mas (error without the part common to both). At 2.3 sigma this may be chance, but the parallax error may also be somewhat too small.",
-  "The parallax depends most on X0-2REF8: without it, it changes by 1.5 mas (one sigma).",
-  "The errors of different epochs are correlated, because they share the reference stars. Use the full covariance matrix in the file, not only its diagonal."
+  "XO-2S, 31 arcsec away, was observed in the same orbits against the same reference stars, so the two files are not independent: they share about 60 percent of the variance of the mean position and about 40 percent of that of the parallax. Neither star was used as a reference for the other.",
+  "Both stars of the pair are at the same distance, but their two files give parallaxes that differ by 3.8 +/- 1.6 mas (error without the part common to both), XO-2S being the larger. At 2.4 sigma this may be chance, but the parallax error may also be somewhat too small."
  ],
- "settings": {},
- "checks": "X0-2A in the archive is XO-2N, confirmed by position and brightness. No exposure locked on a wrong fringe and no orbit was lost. Six of the seven reference stars, solved as if they were the target, fall on their Gaia places within 2 sigma per axis. The seventh, X0-2REF5, is a binary in Gaia DR4 and is off by 5 mas in right ascension (2.9 sigma); it already has a wider position error, and leaving it out changes the position by 0.2 mas. X0-2REF1 is not used because Gaia finds it accelerating and gives no parallax or proper motion. X0-2REF5 is missing from the 2010 orbit for a technical reason (a fainter neighbour was mistaken for it); with it the parallax would change by 0.1 mas. A second check left all settings alone; it corrected the caveat on the errors shared with XO-2S and added the one on the difference between the two parallaxes.",
- "comparison": "Position, proper motion and parallax were fitted to this file alone. The parallax is 6.2 +/- 1.5 mas; Gaia DR4 has 6.654 +/- 0.008 (0.3 sigma). On average the positions agree with Gaia DR4 within 1 sigma, (+0.8, +1.0) +/- (1.4, 1.4) mas. The companion XO-2S, reduced in the same way, comes out at 10.1 +/- 1.6 mas although both stars are at the same distance.",
+ "settings": {
+  "why": ""
+ },
+ "checks": "X0-2A in the archive is XO-2N, confirmed by position and brightness. No exposure locked on a wrong fringe and no orbit was lost. Each of the seven reference stars, solved as if it were the target, falls on its Gaia place within 1.9 sigma per axis. One of them, X0-2REF5, is a binary in Gaia DR4 and has a wider position error; it lies 4 mas from its Gaia place. X0-2REF1 is not used because Gaia finds it accelerating and gives no parallax or proper motion. The parallax depends most on X0-2REF8: without it, it changes by 0.9 mas (0.6 sigma).",
+ "comparison": "Position, proper motion and parallax were fitted to this file alone. The parallax is 6.5 +/- 1.4 mas; Gaia DR4 has 6.654 +/- 0.008 (0.1 sigma). On average the positions agree with Gaia DR4 within 1 sigma, (+0.7, +0.9) +/- (1.3, 1.3) mas. The companion XO-2S, reduced in the same way, comes out at 10.3 +/- 1.6 mas although both stars are at the same distance.",
  "after_comparison": ""
 }

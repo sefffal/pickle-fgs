@@ -4,11 +4,12 @@
  "summary": "Eleven visits in 2009-2011 at two spacecraft rolls, tied to eight reference stars; use the errors as they are.",
  "caveats": [
   "All visits were made after the January 2009 adjustment of the instrument, when its calibration is less well known; the stated errors include this.",
-  "One exposure of the target in the first visit (2009.31) is not used. It is 9 mas from the other four, too little for a wrong fringe lock; guiding was less steady than usual in that visit.",
-  "The visits of one season share one spacecraft roll, and the other season has the opposite roll, so a small instrumental offset that depends on roll would look like parallax. The stated errors allow for 1.9 mas of it."
+  "The visits of one season share one spacecraft roll, and the other season has the opposite roll, so a small instrumental offset that depends on roll would look like parallax. The stated errors allow for 1.8 mas of it."
  ],
- "settings": {},
- "checks": "The target and all references have the brightness Gaia gives them (within 0.04 mag) and their fringes show no close pairs. Each reference, solved as if it were the target, falls on its Gaia place within 1.2 sigma, including REF8, an astrometric binary in Gaia DR4 that is used on its mean motion with a wider error. Leaving out one reference at a time moves the position by at most 0.5 mas and the parallax by at most 0.5 mas. One observed star, HIP-98492-REF5, is not used because Gaia DR4 finds its motion accelerated.",
- "comparison": "Parallax 3.73 +/- 1.47 mas, against 2.669 +/- 0.007 in Gaia DR4 (0.7 sigma). The positions agree with the Gaia DR4 solution to 0.5 +/- 1.8 mas. The published FGS parallax from the same data is 3.49 +/- 0.14 mas (Chaboyer et al. 2017), further from Gaia than its error allows.",
+ "settings": {
+  "why": ""
+ },
+ "checks": "The target and all references have the brightness Gaia gives them (within 0.04 mag) and their fringes show no close pairs. Each reference, solved as if it were the target, falls on its Gaia place within 1.2 sigma, including REF8, a binary in Gaia DR4 that is used on its mean motion with a wider error. No wrong locks were found. In the first visit (2009.31) one of the five exposures of the target (fb7k6108m) lies 9 mas from the place given by the other four. That is too little for a wrong lock, and the exposure is used; without it this epoch would move by 0.7 mas in right ascension and 1.7 mas in declination (errors 3.1 and 2.5) and the parallax by 0.15 mas. Leaving out one reference at a time moves the position by at most 0.6 mas and the parallax by at most 0.8 mas (REF1). One observed star, HIP-98492-REF5, is not used because Gaia DR4 finds its motion accelerated.",
+ "comparison": "Parallax 3.89 +/- 1.46 mas, against 2.669 +/- 0.007 in Gaia DR4 (0.8 sigma). The positions are -0.3 +/- 1.8 mas (right ascension) and -0.7 +/- 1.6 mas (declination) from the Gaia DR4 solution. The published FGS parallax from the same data is 3.49 +/- 0.14 mas (Chaboyer et al. 2017), further from Gaia than its error allows.",
  "after_comparison": ""
 }

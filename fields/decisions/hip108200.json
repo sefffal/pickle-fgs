@@ -4,10 +4,12 @@
  "summary": "Eleven visits in 2009-2011 at two spacecraft rolls, tied to six well-behaved reference stars; use the errors as they are.",
  "caveats": [
   "All visits were made after the January 2009 adjustment of the instrument, when its calibration is less well known; the stated errors include this.",
-  "The visits of one season share one spacecraft roll, and the other season has the opposite roll, so a small instrumental offset that depends on roll would look like parallax. The stated errors allow for 1.4 mas of it."
+  "The visits of one season share one spacecraft roll, and the other season has the opposite roll, so a small instrumental offset that depends on roll would look like parallax. The stated errors allow for 1.3 mas of it."
  ],
- "settings": {},
- "checks": "The target and six references have the brightness Gaia gives them (within 0.04 mag) and their fringes show no close pairs. Each of the six, solved as if it were the target, falls on its Gaia place within 1.1 sigma. All four wrong locks in this field belong to a seventh star, REF5, which is two stars of equal brightness 0.46 arcsec apart: half of its exposures never locked, one locked on the other star, and three locked on one star along x and on the other along y. It carries no weight in the position, and leaving it out changes nothing (0.04 mas in parallax). The target itself has no wrong locks. Leaving out one of the other references moves the position by at most 0.6 mas and the parallax by at most 0.6 mas, except REF6: 1.5 mas, where the error rises from 1.3 to 1.9 mas.",
- "comparison": "Parallax 12.61 +/- 1.28 mas, against 12.324 +/- 0.007 in Gaia DR4 (0.2 sigma). The positions are 2.1 +/- 1.7 mas (right ascension) and 2.1 +/- 1.5 mas (declination) from the Gaia DR4 solution. The published FGS parallax from the same data is 12.40 +/- 0.09 mas (Chaboyer et al. 2017).",
+ "settings": {
+  "why": ""
+ },
+ "checks": "The target and six references have the brightness Gaia gives them (within 0.04 mag) and their fringes show no close pairs. Each of the six, solved as if it were the target, falls on its Gaia place within 1.1 sigma. All four wrong locks in this field belong to a seventh star, REF5, which is two stars of equal brightness 0.46 arcsec apart: 13 of its 22 exposures never locked, one locked on the other star, and three locked on one star along x and on the other along y. It carries no weight in the position, and leaving it out changes nothing (0.04 mas in parallax). The target itself has no wrong locks. Leaving out one of the other references moves the position by at most 0.6 mas and the parallax by at most 0.5 mas, except REF6: 1.6 mas, where the error rises from 1.2 to 1.8 mas.",
+ "comparison": "Parallax 12.47 +/- 1.22 mas, against 12.324 +/- 0.007 in Gaia DR4 (0.1 sigma). The positions are 2.0 +/- 1.6 mas (right ascension) and 2.1 +/- 1.4 mas (declination) from the Gaia DR4 solution. The published FGS parallax from the same data is 12.40 +/- 0.09 mas (Chaboyer et al. 2017).",
  "after_comparison": ""
 }

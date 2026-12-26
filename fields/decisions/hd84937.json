@@ -1,12 +1,15 @@
 {
  "slug": "hd84937",
  "grade": "A",
- "summary": "Ten HST orbits over two years, tied to six reference stars that all agree with Gaia. Nothing unusual was found.",
+ "summary": "Nine HST orbits over two years (2003.9 to 2005.9), tied to six reference stars that all agree with Gaia. Nothing wrong was found in them; a tenth orbit is left out.",
  "caveats": [
-  "Observations at the two seasons were made at opposite telescope orientations, so errors of the reference frame that are fixed to the instrument look like parallax. The covariance matrix in the file includes this; use it in full, not only its diagonal."
+  "The two seasons were observed at opposite telescope orientations, so errors of the reference frame that are fixed to the instrument look like parallax. The covariance matrix in the file includes this. With its diagonal alone the parallax error would come out as 0.7 mas instead of 1.2 mas.",
+  "The first orbit (2003.855) is not in the file. Its six reference stars show a small distortion of the field that the other orbits do not have (2.1 +- 0.7 mas per 100 arcsec), which put it just beyond the limit for leaving an orbit out. This is a borderline case: with that orbit the parallax would be 0.6 mas smaller and its error 0.9 mas instead of 1.2 mas."
  ],
- "settings": {},
- "checks": "The star is at the commanded place and has the expected brightness. All six reference stars have the right brightness, and each one, when left out and predicted from the others, falls within 1.3 sigma of its Gaia position on both axes. Leaving out any one of them moves the parallax by at most 0.75 mas (0.8 sigma). No exposure locked on a wrong fringe. A seventh star (HD84937-REF7) is not used because Gaia sees it accelerate. The first orbit (2003.85) has a slightly unusual image scale, which stays below the limit for leaving an orbit out; without it the parallax changes by 0.4 mas.",
- "comparison": "Parallax 12.50 ± 0.96 mas; Gaia DR4 gives 13.457 ± 0.014 (1.0 sigma higher) and the published HST value is 12.24 ± 0.20. The mean position agrees with Gaia within 1 mas (0.6 sigma).",
+ "settings": {
+  "why": ""
+ },
+ "checks": "The star is at the commanded place and has the expected brightness. All six reference stars have the brightness Gaia gives them (five to 0.1 mag, HD84937-REF3 to 0.3 mag), and each one, when left out and predicted from the others, falls within 1.5 sigma of its Gaia position on both axes. Leaving out any one of them moves the parallax by at most 0.5 mas (0.4 sigma). No exposure locked on a wrong fringe. A seventh star (HD84937-REF7) is not used because Gaia sees it accelerate. The case against the orbit that is left out (2003.855) is thin: without HD84937-REF1, REF3 or REF4 in it, it would pass.",
+ "comparison": "Parallax 12.9 ± 1.2 mas; Gaia DR4 gives 13.457 ± 0.014 (0.5 sigma higher) and the published HST value is 12.24 ± 0.20. The mean position agrees with Gaia within 1 mas (0.5 sigma).",
  "after_comparison": ""
 }

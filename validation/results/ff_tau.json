@@ -7,7 +7,7 @@
   "FF-TAU-REF0"
  ],
  "model": "fgs1r_model.npz",
- "n_epochs": 3,
+ "n_epochs": 2,
  "n_ref_stars": 3,
  "n_roll_families": 2,
  "jyear": [
@@ -17,7 +17,7 @@
  "pi_mas": 6.137898892368425,
  "sigma_mas": 1000.0,
  "parallax_measured": false,
- "chi2red": 5.28125220652958e-05,
+ "chi2red": 0.0,
  "gaia_plx": 6.137898892368425,
  "gaia_sig": 0.024602239951491356,
  "gaia_ruwe": 2.4946393966674805,
@@ -29,66 +29,49 @@
  "sig_pub": null,
  "bibcode": null,
  "wedge": false,
- "mislocks": [
-  {
-   "exposure": "f64z080im",
-   "star": "8616_71",
-   "displacement_mas": [
-    146.0,
-    401.1
-   ]
-  },
-  {
-   "exposure": "f64z080cm",
-   "star": "FF-TAU",
-   "displacement_mas": [
-    15.8,
-    -639.6
-   ]
-  }
- ],
+ "mislocks": [],
  "rejected_orbits": [],
  "hyper": {
-  "ref_x": 3.0,
-  "ref_y": 3.0,
-  "tgt_x": 1.7,
-  "tgt_y": 1.7,
-  "scale": 3.0,
-  "plus": 3.0,
-  "cross": 2.0,
-  "curve": 0.5,
-  "static": 1.0,
-  "visit_x": 1.0,
-  "visit_y": 1.0
+  "ref_x": 0.233,
+  "ref_y": 1.97,
+  "tgt_x": 0.251,
+  "tgt_y": 1.404,
+  "scale": 0.762,
+  "plus": 1.387,
+  "cross": 1.615,
+  "curve": 0.37,
+  "static": 0.504,
+  "visit_x": 0.503,
+  "visit_y": 3.194
  },
  "reference_offsets": {
   "145213329610117632": {
    "offset_mas": [
-    -0.43,
-    0.64
+    -0.71,
+    0.57
    ],
    "sigma_mas": [
-    1.88,
+    1.67,
     1.91
    ]
   },
   "145213810646455424": {
    "offset_mas": [
-    0.82,
-    -0.95
+    1.68,
+    -0.73
    ],
    "sigma_mas": [
-    1.72,
-    1.72
+    1.33,
+    1.74
    ]
   },
   "145213948085413504": {
    "offset_mas": [
-    -0.39,
-    0.31
+    -0.98,
+    0.16
    ],
    "sigma_mas": [
-    1.91,
+    1.68,
     1.95
    ]
   }
@@ -103,7 +86,6 @@
   "target_jitter_from": "typical value: too few epochs to measure it",
   "target_jitter_mas": 0.6,
   "loose_refs": "none",
-  "dropped_refs": "joint-solve mis-locks: 2 exposures",
-  "thin_orbits": "f64z07b"
+  "thin_orbits": "f64z07b,f64z08b"
  }
 }

@@ -3,13 +3,12 @@
  "grade": "A",
  "summary": "XO-3 on 11 orbits from 2009.11 to 2011.68 against six reference stars that all agree with Gaia. Nothing wrong was found.",
  "caveats": [
-  "All orbits are from after the realignment of the instrument in January 2009, when the calibration is less well known. The errors in the file include this.",
-  "Two of the six reference stars, XO-REF-34 and XO-REF-243, are binaries in Gaia DR4 and were given a position error of 4 mas instead of 2.",
-  "Three orbits (2009.58, 2010.00 and 2011.10) have only four reference stars.",
-  "The errors of different epochs are correlated, because they share the reference stars. Use the full covariance matrix in the file, not only its diagonal."
+  "All orbits are from after the realignment of the instrument in January 2009, when the calibration is less well known. The errors in the file include this."
  ],
- "settings": {},
- "checks": "The star was confirmed by position and brightness. The reference stars have the right brightness and a clean fringe, and each one, solved as if it were the target, falls on its Gaia place within 2.2 sigma per axis. Leaving out any one changes the parallax by 0.7 mas or less (0.5 sigma). No exposure locked on a wrong fringe and no orbit was lost. In the orbit of 2011.10 the reference stars fit the image scale of the others least well, just inside the limit for rejection; without it the parallax changes by 0.5 sigma, and it was kept. XO-REF-291 is not used because Gaia marks it as disturbed by its surroundings.",
- "comparison": "Position, proper motion and parallax were fitted to this file alone. The parallax is 7.7 +/- 1.3 mas; Gaia DR4 has 4.853 +/- 0.009 (2.1 sigma lower) and a published FGS analysis 5.67 +/- 0.14. On average the positions agree with Gaia DR4 within 1.2 sigma, (-1.8, +0.3) +/- (1.6, 1.4) mas. No cause for the parallax difference was found and nothing was changed.",
+ "settings": {
+  "why": ""
+ },
+ "checks": "The star was confirmed by position and brightness. The reference stars have the right brightness and a clean fringe, and each one, solved as if it were the target, falls on its Gaia place within 1.6 sigma per axis. Two of them, XO-REF-34 and XO-REF-243, are binaries in Gaia DR4 and were given a position error of 4 mas instead of 2. Leaving out any one star changes the parallax by 0.7 mas or less (0.5 sigma). No exposure locked on a wrong fringe and no orbit was lost. Three orbits (2009.58, 2010.00 and 2011.10) have only four reference stars. In the orbit of 2011.10 the reference stars fit the image scale of the others least well, just inside the limit for rejection; without it the parallax changes by 0.5 sigma, and it was kept. XO-REF-291 is not used because Gaia marks it as disturbed by its surroundings.",
+ "comparison": "Position, proper motion and parallax were fitted to this file alone. The parallax is 6.9 +/- 1.3 mas; Gaia DR4 has 4.853 +/- 0.009 (1.6 sigma lower) and a published FGS analysis 5.67 +/- 0.14. On average the positions agree with Gaia DR4 within 1.2 sigma, (-1.7, +0.4) +/- (1.5, 1.3) mas.",
  "after_comparison": ""
 }

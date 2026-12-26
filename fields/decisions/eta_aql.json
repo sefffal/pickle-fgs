@@ -1,13 +1,14 @@
 {
  "slug": "eta_aql",
  "grade": "B",
- "summary": "eta Aql on 11 orbits from 2003.6 to 2005.3 against five reference stars. The Cepheid has a hot companion on an unknown orbit, so orbital motion may be present in the positions.",
+ "summary": "eta Aql on 11 orbits from 2003.6 to 2005.3 against five reference stars, one of them measured only once. The Cepheid has a hot companion on an unknown orbit, so orbital motion may be present in the positions.",
  "caveats": [
-  "eta Aql has two companions: a hot star (B9.8 V) that has not been resolved and whose orbit is unknown, and an F star 0.66 arcsec away. Both are fainter than the Cepheid by several magnitudes and FGS measured the Cepheid. Orbital motion has not been removed.",
-  "The star was observed through the neutral filter F5ND and the reference stars through F583W; the small offset between the two filters is a free parameter with a prior, supplied in the file, and must be fitted with it."
+  "eta Aql has two companions: a hot star (B9.8 V) that has not been resolved and whose orbit is unknown, and an F star 0.66 arcsec away. Both are fainter than the Cepheid by several magnitudes and FGS measured the Cepheid. Orbital motion has not been removed. A published search in radial velocities and in these same FGS data (2022AJ....163..282B) could not determine the orbit."
  ],
- "settings": {},
- "checks": "Four mis-locked reference exposures were found and removed; all are displaced by 62-73 mas along one axis, as expected. EA-55 (G 16.6) was observed twice: guiding was lost in one of the two exposures, which is not used, and the other puts the star 11 mas from its Gaia place in declination (2.9 sigma). Leaving this star out would change the parallax by 0.1 sigma and the declination by 1.3 mas, so it was kept. The other four references fall on their Gaia places within 2.2 sigma per axis. The scatter within a season, 0.6 mas, is typical of single stars.",
- "comparison": "The parallax from this file, 4.1 +/- 1.6 mas, agrees with Gaia DR4 (3.51 +/- 0.07 mas; 0.4 sigma). The mean position is 1.5 sigma from Gaia DR4 carried back to the FGS epochs. An earlier analysis of the same FGS data (2022AJ....163..282B) found parallaxes of 6.1 to 6.6 mas with an error of 0.2 mas, in conflict with Gaia, and suspected orbital motion; this reduction shows no such conflict, but its error is larger.",
+ "settings": {
+  "why": ""
+ },
+ "checks": "Four roll angles, no lost orbit. Four mis-locked reference exposures were found and removed; all are displaced by 63 to 73 mas along the detector's y axis, the usual size and direction. EA-55 (G 16.6) was tried on ten orbits, but FGS held it only once; that exposure puts the star 11 mas from its Gaia place in declination (2.7 sigma). Leaving this star out would change the parallax by 0.1 sigma and the declination by 1.2 mas (0.7 sigma), so it was kept. The other four references fall on their Gaia places within 2.1 sigma per axis, and no single star changes the parallax by more than 0.15 sigma. The scatter of the target within a season, 0.6 mas, is typical of single stars.",
+ "comparison": "The parallax from this file, 4.5 +/- 1.7 mas, agrees with Gaia DR4 (3.51 +/- 0.07 mas; 0.6 sigma). The mean position is 1.5 sigma in right ascension from Gaia DR4 carried back to the FGS epochs. A published analysis of the same FGS data (2022AJ....163..282B) found 6.6 +/- 0.3 and 6.1 +/- 0.2 mas without Gaia's parallax as a prior, in conflict with Gaia, and suspected orbital motion. This file shows no such conflict, but its larger error also allows those values.",
  "after_comparison": ""
 }

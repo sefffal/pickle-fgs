@@ -1,13 +1,16 @@
 {
  "slug": "yy_gem",
- "grade": "A",
- "summary": "The eclipsing binary YY Gem (Castor C) on six orbits from 2007.8 to 2009.0 against five reference stars. Nothing wrong was found.",
+ "grade": "B",
+ "summary": "The eclipsing binary YY Gem (Castor C) on six orbits from 2007.8 to 2009.0. The frame rests on three reference stars, and the parallax on one orbit taken at a different time of year.",
  "caveats": [
-  "Two of the six orbits fall in or near an eclipse (2008.706 and 2008.951, brightness falling by 13 and 32 percent). The two stars are only about 1 mas apart, so the shift of the light centre is well below the errors.",
-  "All orbits but one (2008.10) were taken between September and December at nearly the same roll angle, so the parallax depends strongly on that one orbit: without it the parallax error doubles."
+  "All orbits but one (2008.10) were taken between September and December at nearly the same roll angle, so the parallax depends strongly on that one orbit: without it the parallax error grows from 1.1 to 2.0 mas.",
+  "Three reference stars fix the absolute position, to about 2 mas per epoch. The parallax depends most on the brightest, REF3 (Gaia DR4 892347045645587456): without it, it changes by 1.5 mas (1.3 sigma).",
+  "The mean position lies 3.6 +/- 1.4 mas east of the place that Gaia DR4 predicts (2.5 sigma). No cause was found."
  ],
- "settings": {},
- "checks": "One target exposure of 2008.84 lies 12 mas from the other eight of its orbit and was removed; this is not a normal mis-lock (those are 45-90 mas), and with eight exposures left it does not matter. REF7 has a shallow fringe, probably an unresolved pair, and is not used to fix the frame. REF5 (G 16.3) gave one good exposure out of five and lies within 2 mas of its Gaia place; in the other four, and in both exposures of REF6, FGS did not hold the star. On a seventh orbit (visit fa1203) FGS did not lock on any star. All references fall on their Gaia places within 1.7 sigma per axis.",
- "comparison": "The parallax from this file, 67.0 +/- 0.9 mas, agrees with Gaia DR4 (66.27 +/- 0.01 mas; 0.8 sigma) and with the FGS parallax published from the same data (2020PASP..132e4201V), 67.40 +/- 0.47 mas. The mean position is 3.0 +/- 1.5 mas from Gaia DR4 carried back to the FGS epochs.",
+ "settings": {
+  "why": ""
+ },
+ "checks": "One target exposure of 2008.84 lies 12 mas from the other eight of its orbit and was removed; this is not a wrong fringe (those are 45-90 mas away), and with eight exposures left it does not matter. REF7 has a shallow fringe, probably an unresolved pair, and is not used to fix the frame. REF5 (G 16.3) gave one good exposure out of twelve and lies within 2 mas of its Gaia place; in the others, and in all exposures of REF6, FGS did not hold the star. On a seventh orbit (visit fa1203) FGS did not lock on any star. All reference stars fall on their Gaia places within 1.1 sigma per axis. REF4 is not used because Gaia DR4 finds it accelerating. Two of the six orbits fall in or near an eclipse (2008.706 and 2008.951, brightness falling by 13 and 32 percent). The two stars are only about 1 mas apart, so the shift of the light centre is well below the errors.",
+ "comparison": "Position, proper motion and parallax were fitted to this file alone. The parallax is 67.5 +/- 1.1 mas; Gaia DR4 has 66.27 +/- 0.01 (1.1 sigma lower) and the published analysis of the same HST data (2020PASP..132e4201V) 67.40 +/- 0.47. On average the positions lie (+3.6, +0.6) +/- (1.4, 1.5) mas from Gaia DR4, 2.5 sigma in right ascension. No cause for this was found and nothing was changed.",
  "after_comparison": ""
 }

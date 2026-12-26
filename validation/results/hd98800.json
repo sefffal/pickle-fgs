@@ -7,24 +7,24 @@
   "HD98800-0-REF"
  ],
  "model": "fgs1r_model.npz",
- "n_epochs": 5,
+ "n_epochs": 2,
  "n_ref_stars": 3,
- "n_roll_families": 4,
+ "n_roll_families": 2,
  "jyear": [
-  2000.462,
+  2001.981,
   2002.157
  ],
- "pi_mas": -22.365094892728358,
- "sigma_mas": 22.686966660593757,
- "parallax_measured": true,
- "chi2red": 3.179206347218642,
+ "pi_mas": 21.596352147235844,
+ "sigma_mas": 1000.0,
+ "parallax_measured": false,
+ "chi2red": 0.0,
  "gaia_plx": 21.596352147235844,
  "gaia_sig": 0.12749651074409485,
  "gaia_ruwe": 8.19426155090332,
  "gaia_solution": "all_source_astrometry",
  "companion": "quadruple system",
  "gaia_g": 9.032987594604492,
- "z_gaia": -1.937709589488438,
+ "z_gaia": 0.0,
  "pi_pub": null,
  "sig_pub": null,
  "bibcode": null,
@@ -34,30 +34,30 @@
    "exposure": "f5h50504m",
    "star": "8334_6",
    "displacement_mas": [
-    5.1,
-    68.9
+    6.2,
+    69.1
    ]
   }
  ],
  "rejected_orbits": [],
  "hyper": {
-  "ref_x": 1.218,
-  "ref_y": 1.64,
-  "tgt_x": 1.075,
-  "tgt_y": 2.619,
-  "scale": 0.202,
-  "plus": 0.241,
-  "cross": 0.297,
-  "curve": 0.116,
-  "static": 1.038,
-  "visit_x": 0.908,
-  "visit_y": 0.529
+  "ref_x": 1.178,
+  "ref_y": 1.71,
+  "tgt_x": 1.31,
+  "tgt_y": 0.376,
+  "scale": 0.216,
+  "plus": 0.26,
+  "cross": 0.309,
+  "curve": 0.182,
+  "static": 0.981,
+  "visit_x": 0.954,
+  "visit_y": 0.567
  },
  "reference_offsets": {
   "3534414216643230080": {
    "offset_mas": [
-    -0.14,
-    0.22
+    -0.18,
+    0.27
    ],
    "sigma_mas": [
     1.72,
@@ -66,8 +66,8 @@
   },
   "3534417549538260224": {
    "offset_mas": [
-    0.33,
-    -0.48
+    0.36,
+    -0.51
    ],
    "sigma_mas": [
     1.28,
@@ -76,8 +76,8 @@
   },
   "3534417996214453376": {
    "offset_mas": [
-    -0.19,
-    0.26
+    -0.18,
+    0.24
    ],
    "sigma_mas": [
     1.65,
@@ -92,8 +92,8 @@
   "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
   "star_terms_sha256": "c4f4e48cb3d98a1cfc63c01c293c9499e7244fd0f064fe429e22213f517bac61",
-  "target_jitter_from": "measured",
-  "target_jitter_mas": 14.248254642916436,
+  "target_jitter_from": "typical value: too few epochs to measure it",
+  "target_jitter_mas": 0.6,
   "loose_refs": "none",
   "dropped_refs": "joint-solve mis-locks: 1 exposures"
  }

@@ -1,18 +1,15 @@
 {
  "slug": "p915",
  "grade": "C",
- "summary": "HII 915 (V790 Tau) on two orbits one week apart in August 2000, against seven reference stars. This is in effect one position, good to about 1.7 mas; it gives no parallax or proper motion on its own.",
+ "summary": "HII 915 (V790 Tau) on two orbits one week apart in August 2000, against seven reference stars. This is in effect one position, good to 1.7 mas in right ascension and 1.4 mas in declination; it gives no parallax or proper motion on its own.",
  "caveats": [
-  "Both orbits were taken at the same telescope orientation, so an error fixed to the instrument would not show.",
-  "Each epoch's error includes 0.6 mas of extra scatter per orbit, the typical value for this data set, because two orbits cannot measure it.",
-  "The errors of the epochs are correlated, because they share the reference stars. Use the full covariance matrix in the file, not only its diagonal.",
-  "The zero point of the offsets is the Gaia DR4 solution. It is only a numerical origin; do not use it as a constraint if you want an independent result."
+  "The star is (1.9, 4.0) +- (1.7, 1.4) mas in right ascension and declination from where Gaia DR4 puts it, 2.9 sigma in declination. HII 923, measured in the same orbits against the same reference stars, is off by a similar amount in declination, (-1.3, 2.9) +- (1.3, 1.3) mas, so part of it is probably a common error of the frame. No cause was found.",
+  "Both orbits were taken at the same telescope orientation, so an error fixed to the instrument would not show."
  ],
  "settings": {
-  "target_jitter_mas": 0.6,
-  "why": "The scatter from orbit to orbit is set to 0.6 mas, the typical value for this data set. With two orbits the fit for position, proper motion and parallax leaves nothing over, so the scatter of this star cannot be measured (the automatic estimate of zero is not a measurement)."
+  "why": ""
  },
- "checks": "The star is at the commanded place and has the expected brightness. One exposure of PC-5-REF was locked on the wrong fringe (about 70 mas off along one sensor axis, the known signature) and was removed. One exposure of PC-8-REF, during which the sensor slid by more than half an arcsecond, was rejected automatically. Every reference star falls within 1.7 sigma of its Gaia position when predicted from the others, and leaving out any one moves the target by at most 0.8 mas. An eighth star (PC-1-REF) is not used because Gaia sees it accelerate. PC-5-REF is a binary in Gaia DR4 and gets a position error of 4 mas instead of 2. In one of the eight exposures of the target (f5h8020mm) the sensor held the star less steadily and lies 4 mas from the others along one axis; it was kept, because the errors allow for such scatter. HII 923, the other target of this field, is not used as a reference.",
- "comparison": "The mean position is (2.0, 3.1) +/- (1.7, 1.4) mas in right ascension and declination from where Gaia DR4 puts the star in 2000.65, a difference of 2 sigma. HII 923, which shares the reference stars, is off by a similar amount in declination, so part of it is probably a common error of the frame. No parallax can be compared.",
- "after_comparison": ""
+ "checks": "The star is at the commanded place and has the expected brightness. One exposure of PC-5-REF was locked on the wrong fringe (72 mas off along the sensor's y axis, the known signature) and is left out. In one exposure of PC-8-REF the sensor slid by 0.7 arcsec and never settled; it is not used. Every reference star falls within 1.6 sigma of its Gaia position when predicted from the others, and leaving out any one moves the target by at most 0.5 mas along either axis. An eighth star (PC-1-REF) is not used because Gaia sees it accelerate. PC-5-REF is a binary in Gaia DR4 and gets a position error of 4 mas instead of 2. In one of the eight exposures of the target (f5h8020mm) the sensor held the star less steadily and lies 4 mas from the others along one axis; it is kept, because the errors allow for such scatter. HII 923, the other target of this field, is not used as a reference. The scatter from orbit to orbit cannot be measured with two orbits; the typical value of 0.6 mas is included in the errors. The two orbits agree: they differ by (-1.9, -0.4) +- (1.9, 1.5) mas.",
+ "comparison": "The mean position is (1.9, 4.0) +- (1.7, 1.4) mas in right ascension and declination from where Gaia DR4 puts the star in 2000.65, 2.9 sigma in declination. HII 923, which shares the reference stars, is off by (-1.3, 2.9) mas, so part of it is probably a common error of the frame. The offset does not depend on any one reference star: leaving one out changes it by at most 0.5 mas. No parallax can be compared.",
+ "after_comparison": "The caveat on the offset from Gaia was added after the comparison. No setting was changed."
 }

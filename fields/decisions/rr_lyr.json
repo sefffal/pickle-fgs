@@ -1,17 +1,17 @@
 {
  "slug": "rr_lyr",
  "grade": "C",
- "summary": "RR Lyr on six orbits within three days (2008.86) against four reference stars. This is in effect one position, good to about 1.5 mas; it gives no parallax on its own.",
+ "summary": "RR Lyr on six orbits within three days (2008.86) against four reference stars. This is in effect one position, good to about 1.5 mas; it gives no parallax or proper motion on its own.",
  "caveats": [
-  "All six orbits were taken within three days at one roll angle, so parallax, proper motion and position cannot be separated. Use the file together with other data.",
-  "Errors common to the six orbits (reference stars, detector, filter) do not average down. They are in the covariance matrix, which must be used in full.",
-  "The star was observed through the neutral filter F5ND and the reference stars through F583W; the small offset between the two filters is a free parameter with a prior, supplied in the file, and must be fitted with it."
+  "All six orbits were taken within three days at nearly the same roll angle, so parallax, proper motion and position cannot be separated. Use the file together with other data.",
+  "Most of the error is common to the six orbits (reference stars, detector, filter) and does not average down. Averaging them with the diagonal errors alone would give 0.8 mas instead of 1.5 mas.",
+  "The star was observed through the neutral filter F5ND and the reference stars through F583W. The offset between the two filters is a parameter with a prior in the file (known to 0.7 and 0.35 mas on the two detector axes). With a single roll angle it shifts the position directly, so it must be part of the fit."
  ],
  "settings": {
   "max_offset_arcsec": 8.0,
-  "why": "The coordinates in the observing plan are 6 arcsec from RR Lyr, but the star FGS measured is RR Lyr: relative to the reference stars it lies within 0.2 arcsec of the Gaia place in all six orbits, and the nearest other Gaia source is 17 arcsec away and 9 magnitudes fainter. The miss is along the star's proper motion, as if about 27 years of motion had been left out."
+  "why": "The coordinates in the observing plan are 6.2 arcsec from RR Lyr, just beyond the usual limit of 6 arcsec, but the star FGS measured is RR Lyr: relative to the reference stars it lies within 0.05 arcsec of the predicted place in all six orbits, and the nearest other Gaia source is 17 arcsec away and 9 magnitudes fainter. The miss is along the star's proper motion, as if about 28 years of motion had been left out. Without this setting no exposure of the target would be used."
  },
- "checks": "Four references in every orbit, no mis-locked exposure, no lost orbit. Every reference, solved as if it were the target, falls on its Gaia place within 1.0 sigma per axis, and no single star moves the target by more than 0.6 mas. The coordinates in the observing plan are 6 arcsec from the star, along its proper motion, but the star measured is RR Lyr (see settings). RR-REF-5 is not used because Gaia finds it accelerating.",
- "comparison": "No parallax can be compared. The position is (0.0, +1.9) +/- (1.6, 1.5) mas from Gaia DR4 carried back to 2008.86, an agreement within 1.3 sigma.",
+ "checks": "Four references in every orbit, no mis-locked exposure, no lost orbit. Every reference, solved as if it were the target, falls on its Gaia place within 1.0 sigma per axis, and no single star moves the target by more than 0.5 mas. Two of the references repeat less well from orbit to orbit than expected (RR-REF-4: chi-square 37 for 10 degrees of freedom; RR-REF-6: 24 for 10), mostly because of the orbits fb8z44 and fb8z45, where they are off by up to 5 mas. RR Lyr itself repeats within its errors (chi-square 16 for 10). The coordinates in the observing plan are 6 arcsec from the star, along its proper motion, but the star measured is RR Lyr (see settings). RR-REF-5 is not used because Gaia finds it accelerating.",
+ "comparison": "No parallax can be compared. The position is (-0.7, +1.8) +/- (1.6, 1.4) mas from Gaia DR4 carried back to 2008.86, an agreement within 1.3 sigma.",
  "after_comparison": ""
 }

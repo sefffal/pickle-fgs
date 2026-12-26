@@ -4,14 +4,14 @@
  "summary": "Eight usable HST orbits over 1.5 years (2011.9 to 2013.4), tied to five reference stars in each orbit. The series is short, and its errors are about twice those of similar fields.",
  "caveats": [
   "The eight orbits fall on five dates only: three pairs were taken on the same day or one day apart.",
-  "Six more orbits, from 2008.8 to 2010.4, contain no usable measurement of the target: the instrument did not reach or hold fine lock on it.",
-  "All usable orbits date from after the realignment of January 2009, when the instrument's calibration is less well known. The errors in the file include this.",
-  "Observations at the two seasons were made at opposite telescope orientations, so errors of the reference frame that are fixed to the instrument look like parallax. The covariance matrix in the file includes this; use it in full, not only its diagonal."
+  "Six more orbits, from 2008.8 to 2010.4, are not in the file: the instrument did not reach or hold fine lock on the target, except once in an orbit with a single reference star.",
+  "All usable orbits date from after the realignment of the instrument in January 2009, when its calibration is less well known. The errors in the file include this.",
+  "The two seasons were observed at opposite telescope orientations, so errors of the reference frame that are fixed to the instrument look like parallax. The covariance matrix in the file includes this. With its diagonal alone the parallax error would come out as 1.1 mas instead of 1.6 mas."
  ],
  "settings": {
   "why": ""
  },
- "checks": "The star is at the commanded place and has the expected brightness; the names HIP-56291 and HIP-56291-FIX are the same star. HIP-56291-REF1 was planned 6 arcsec from its star, but the star observed was identified and agrees with Gaia. All reference stars that are used have the right brightness, and each one, when left out and predicted from the others, falls within 1.4 sigma of its Gaia position. Leaving out any one of them moves the parallax by at most 1.2 mas (0.7 sigma). Once the double star is removed, no exposure locked on a wrong fringe. HIP-56291-REF6 is not used: it has faint companions at 0.6 and 0.8 arcsec, and it was observed only in orbits without the target.",
- "comparison": "Parallax 11.27 ± 1.75 mas; Gaia DR4 gives 10.209 ± 0.005 (0.6 sigma lower). The mean position is 4.1 ± 2.0 mas west of the Gaia place (2 sigma) and agrees in declination (0.9 ± 2.0 mas).",
+ "checks": "The star is at the commanded place and has the expected brightness; the names HIP-56291 and HIP-56291-FIX are the same star. HIP-56291-REF1 was planned 6 arcsec from its star, but the star observed was identified and agrees with Gaia. The five reference stars seen together with the target have the brightness Gaia gives them, and each one, when left out and predicted from the others, falls within 1.5 sigma of its Gaia position. Leaving out any one of them moves the parallax by at most 1.2 mas (0.7 sigma). HIP-56291-REF4 is a pair of nearly equal stars 0.19 arcsec apart. HST locked in different places on it, 100 to 190 mas from the Gaia position, and 20 of its 21 exposures are left out automatically; removing the star altogether changes nothing. No other exposure locked on a wrong fringe. HIP-56291-REF1, REF2 and REF6 were observed only in three orbits without a measurement of the target, so they hardly matter for it.",
+ "comparison": "Parallax 11.5 ± 1.6 mas; Gaia DR4 gives 10.209 ± 0.005 (0.8 sigma lower). The mean position is 4.0 ± 1.8 mas west of the Gaia place (2.2 sigma) and agrees in declination (0.9 ± 1.8 mas).",
  "after_comparison": ""
 }

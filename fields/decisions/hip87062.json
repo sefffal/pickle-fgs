@@ -5,10 +5,12 @@
  "caveats": [
   "An eleventh visit (2009.69, fb7k45) is left out: the scale and shear of the field, measured from the reference stars alone, differ from those of the other visits by about 6 mas per 100 arcsec. Its individual exposures look normal, and the position of the target played no part in the choice.",
   "All visits were made after the January 2009 adjustment of the instrument, when its calibration is less well known; the stated errors include this.",
-  "The visits of one season share one spacecraft roll, and the other season has the opposite roll, so a small instrumental offset that depends on roll would look like parallax. The stated errors allow for 1.2 mas of it."
+  "The visits of one season share one spacecraft roll, and the other season has the opposite roll, so a small instrumental offset that depends on roll would look like parallax. The stated errors allow for 0.9 mas of it."
  ],
- "settings": {},
- "checks": "The target and all references have the brightness Gaia gives them (within 0.06 mag) and their fringes show no close pairs. Each reference, solved as if it were the target, falls on its Gaia place within 1 sigma. No exposure had to be removed as a wrong lock. Leaving out one reference at a time moves the mean position by at most 0.5 mas and the parallax by at most 1.2 mas (without reference 6, where the error rises to 1.5 mas). One observed star, HIP-87062-REF1, is not used because its Gaia solution is poor (RUWE 8.1).",
- "comparison": "Parallax 9.80 +/- 0.96 mas, against 8.658 +/- 0.010 in Gaia DR4 (1.2 sigma). The positions agree with the Gaia DR4 solution to 1.5 +/- 1.4 mas in right ascension and 0.5 +/- 1.4 mas in declination. The published FGS parallax from the same data is 8.21 +/- 0.11 mas (Chaboyer et al. 2017), further from Gaia than its error allows.",
+ "settings": {
+  "why": ""
+ },
+ "checks": "The target and all references have the brightness Gaia gives them (within 0.07 mag) and their fringes show no close pairs. Each reference, solved as if it were the target, falls on its Gaia place within 1 sigma. No exposure had to be removed as a wrong lock. In the visit that is left out, scale and shear differ by -6.0 and +6.3 mas per 100 arcsec, with an error of 1.7; the other visits scatter by about 1. Leaving out one reference at a time moves the mean position by at most 0.4 mas and the parallax by at most 0.2 mas, except reference 6: 1.0 mas, where the error rises from 0.8 to 1.4 mas. Reference 4, the faintest (G 15.1) and observed only once in most visits, scatters more from visit to visit than its errors allow (chi-square 47 for 18 degrees of freedom); without it the parallax changes by 0.1 mas. One observed star, HIP-87062-REF1, is not used because its Gaia solution is poor (RUWE 8.1).",
+ "comparison": "Parallax 9.38 +/- 0.81 mas, against 8.658 +/- 0.010 in Gaia DR4 (0.9 sigma). The positions are -1.5 +/- 1.3 mas (right ascension) and 0.3 +/- 1.3 mas (declination) from the Gaia DR4 solution. The published FGS parallax from the same data is 8.21 +/- 0.11 mas (Chaboyer et al. 2017), further from Gaia than its error allows.",
  "after_comparison": ""
 }

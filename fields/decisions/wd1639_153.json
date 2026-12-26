@@ -1,14 +1,24 @@
 {
  "slug": "wd1639_153",
- "grade": "X",
- "summary": "Not released. WD 1639+153 is a pair of white dwarfs about 0.04-0.14 arcsec apart, and FGS measured now one star, now the other, in a way that cannot be sorted out from these data.",
+ "grade": "C",
+ "summary": "Component A, the brighter star, of the double white dwarf WD 1639+153 on seven orbits from 2003.6 to 2008.2. The two stars are at most 0.14 arcsec apart and blend on some of the orbits, and seven epochs cannot fix the 3.8-year orbit and the parallax by themselves.",
  "caveats": [
-  "FGS chooses a star separately on each detector axis, so a position can combine the x of one white dwarf with the y of the other. Exposures minutes apart differ by 30-100 mas on four orbits.",
-  "On most orbits the two stars are less than 60 mas apart along at least one axis. Their signals then overlap and the measured point lies somewhere between them.",
-  "Orbit fits with a period near 3.6-3.7 years describe most of the positions to 5-10 mas, but several different assignments of the measurements to the two stars fit equally well. Using this series needs the scans taken on the same orbits, which measure the separation directly."
+  "FGS measured one star at a time and chose it separately on each detector axis. This file has only the exposures in which both axes were on component A, or in which the two stars were so close along an axis that they give one position. Gaia DR4 lists the pair as one source.",
+  "A moves around the centre of mass by up to about 70 mas, so a fit must include the orbit. The fringe scans of these observations give, for B relative to A: period 3.81 +/- 0.04 years, eccentricity 0.41 +/- 0.03, periastron 2004.18 +/- 0.05, semi-major axis 96 +/- 7 mas, inclination 85 +/- 2 degrees, node 85 +/- 2 degrees, argument of periastron of B 185 +/- 5 degrees. A lies at 0.50 +/- 0.04 of the separation from the centre of mass, and B gives about 0.7 times the light of A.",
+  "Where the stars are less than about 35 mas apart along an axis, the position is pulled from A towards B: by about 9 mas in 2004.09 and 6 mas in 2008.16 along the detector y axis, 3-4 mas in 2003.63 (x) and 2004.63 (y). The positions are not corrected for this, and the errors do not include it: add about 3 mas per epoch and axis in the fit.",
+  "Most orbits have only three usable reference stars."
  ],
- "settings": {},
- "checks": "The reference frame itself is sound: all four usable references fall on their Gaia places within 1.1 sigma per axis. Of 13 orbits, one has too few references and two have no usable target exposure, because FGS lost the star. Most orbits have only three usable reference stars. REF7 (RUWE 7.9) and REF6 (a pair 1 arcsec apart or less) are not used.",
- "comparison": "A fit of parallax and proper motion alone gives 9 mas, against 31.4 +/- 0.2 mas in Gaia DR4, as expected when positions of two different stars are mixed. No published orbit was available for comparison.",
+ "settings": {
+  "drop_exposures": [
+   "f8r90202m",
+   "f9pe01",
+   "fa3901",
+   "fb7e01",
+   "fb7e02"
+  ],
+  "why": "FGS picks a star separately on each axis. Which one it was on was found from the scans across the fringes that precede each exposure: they show both stars, and so their separation along each axis. An orbit fitted to the scans alone (period 3.8 years) is much better than any other (chi-square 98, next best 130), and it predicts the measured positions, which were not used in that fit, to about 5 mas (chi-square 22; at least 76 for the other orbits). The exposures left out have an axis on component B: f8r90202m and all of 2006.52, 2008.05 and 2009.66. In 2009.09 FGS lost the star and stopped 2.2 arcsec away."
+ },
+ "checks": "All four usable references fall on their Gaia places within 1.3 sigma per axis. REF7 (RUWE 7.9) and REF6 (a pair 1 arcsec apart or less) are not used. The target was observed on 13 orbits: one has too few references, two have no usable target exposure because FGS lost the star, and three were on component B along at least one axis. In 2007.16 one exposure of four was locked on a wrong fringe, 72 mas away along y, as is usual for this instrument; the scans show no star there.",
+ "comparison": "With the relative orbit found from the fringe scans held fixed and its amplitude free, the positions as they are in this file give a parallax of 30.0 +/- 1.6 mas (chi-square 16 for 8 degrees of freedom), or 30.3 +/- 2.3 mas with 3 mas of extra error per epoch and axis. Gaia DR4, which treats the pair as a single star (RUWE 9), gives 31.4 +/- 0.2 mas, in agreement. The Gaia value was not used to decide which star was measured. No published orbit was available for comparison.",
  "after_comparison": ""
 }

@@ -1,19 +1,17 @@
 {
  "slug": "v1223_sgr",
  "grade": "B",
- "summary": "Eight visits in three seasons from 2001.2 to 2002.7 with five reference stars, one of which does not sit at its Gaia place and is given a free position. The parallax error is 1.8 mas.",
+ "summary": "Ten visits in four seasons from 2000.7 to 2002.7 with five reference stars, one of which does not sit at its Gaia place and is given a free position. The parallax error is 1.3 mas.",
  "caveats": [
-  "The visits fall in only three seasons (2001.2, 2001.7, 2002.7), barely enough to separate parallax and proper motion. The series is best used together with other astrometry.",
-  "Two more visits from September 2000 (f63j03, f63j04) are in the HST archive but are not part of this file.",
-  "The parallax is 2.0 sigma higher than Gaia's. It rests on three visits within ten days of March 2001 against five visits half a year away, all at the opposite roll angle, so an error fixed to the instrument would look almost the same as parallax."
+  "The parallax rests on three visits within ten days of March 2001 against seven visits half a year away, all at the opposite roll angle, so an error fixed to the instrument would look almost the same as parallax."
  ],
  "settings": {
   "star_priors": {
    "6760253200778645760": 10.0
   },
-  "why": "Reference star V1223SGR-REF-277, solved as if it were the target, is 7.5 +- 2.1 mas north of its Gaia place. It is this star and not the others: without it the remaining four agree with Gaia to within 1.5 mas, whereas with it the star V1223SGR-REF-222 appears 5.9 mas off in the opposite direction. Its position is therefore left free within 10 mas; it still measures how the field of view changes from visit to visit."
+  "why": "Reference star V1223SGR-REF-277, solved as if it were the target, is 7.5 +- 1.7 mas north of its Gaia place, and between 5 and 9 mas north in each of the ten visits. It is this star and not the others: the other three single stars agree with Gaia to within 1 mas when it is not relied on, and the offset stays at 7.0 mas when the fifth star, the binary V1223SGR-REF-222, is left out. If REF-277 is trusted, REF-222 appears 5.8 mas off in the opposite direction. Its position is therefore left free within 10 mas; it still measures how the field of view changes from visit to visit. The setting moves the target by (-0.5, +0.8) mas, up to 0.4 sigma, and the parallax by less than 0.1 mas."
  },
- "checks": "Target identified by position; it is brighter than its mean Gaia magnitude in 2001 and fades by 40 % in 2002, as this star does. No mis-locked exposure was found. V1223SGR-REF-222 is a binary in Gaia DR4 and enters with its mean motion and a wider position error (4 mas). Freeing the position of V1223SGR-REF-277 changes the parallax by 0.01 mas and the target's position by (-0.5, +0.8) mas. When a reference star is left out, the parallax changes by at most 0.7 mas.",
- "comparison": "Parallax 5.2 +- 1.8 mas; Gaia DR4 1.713 +- 0.012 (2.0 sigma lower), published FGS value 1.96 +- 0.18. The position agrees with Gaia's prediction for 2001-2002 to (1.2 +- 2.1, -0.6 +- 2.1) mas.",
+ "checks": "Target identified by position; it is brighter than its mean Gaia magnitude in 2000 and 2001 and fades by 40 % in 2002, as this star does. No mis-locked exposure was found. V1223SGR-REF-222 is a binary in Gaia DR4 and enters with its mean motion and a wider position error (4 mas). Its place relative to the other stars differs by about 7 mas in RA between March 2001 and the other seasons, which the reduction treats as an error fixed to the instrument; this sets the size of the parallax error. Without that star the parallax changes by 0.2 mas and its error would be 0.6 mas. When any other reference star is left out, the parallax changes by at most 0.8 mas.",
+ "comparison": "Parallax 3.2 +- 1.3 mas; Gaia DR4 1.713 +- 0.012 (1.1 sigma lower), published FGS value 1.96 +- 0.18. The position agrees with Gaia's prediction for 2000-2002 to (1.2 +- 1.7, -0.7 +- 1.7) mas.",
  "after_comparison": ""
 }

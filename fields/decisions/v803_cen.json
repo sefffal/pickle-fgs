@@ -3,13 +3,12 @@
  "grade": "B",
  "summary": "Ten visits from 2001.6 to 2003.1 with four reference stars. The parallax depends on one of them more than its stated error suggests.",
  "caveats": [
-  "Leaving out reference star V803REF-2 changes the parallax by 2 mas, although the error then is only 1 mas; the other three references change it by less than 0.3 mas. The stated parallax error (0.8 mas) is probably too small.",
-  "V803REF-1 is a binary in Gaia DR4 and enters with its mean motion and a wider position error (4 mas)."
+  "Leaving out reference star V803REF-2 changes the parallax by 1.9 mas, although the error then is only 1.1 mas; the other three references change it by at most 0.3 mas. The stated parallax error (0.9 mas) is probably too small."
  ],
  "settings": {
   "why": ""
  },
- "checks": "Target identified by position; it varies between visits by a factor of eight in brightness, as this star does. Each of the four references, solved as if it were the target, falls within 1.5 sigma of its Gaia place. Four exposures of V803REF-2 at roll 38 deg are mis-locked by 67-79 mas along one axis; other exposures of the star in the same visits are not. V803REF-4 has an accelerating Gaia solution and is not used. In visit f6mp11 the image scale and shear differ slightly from the other visits, below the threshold for rejection; leaving that visit out changes the parallax by 0.15 mas.",
- "comparison": "Parallax 3.39 +- 0.80 mas; Gaia DR4 3.483 +- 0.018, published FGS value 2.88 +- 0.24. The position agrees with Gaia's prediction for 2001-2003 to (-1.4 +- 1.6, -0.4 +- 1.6) mas.",
+ "checks": "Target identified by position; it varies between visits by a factor of seven in brightness, as this star does. Each of the four references, solved as if it were the target, falls within 1.6 sigma of its Gaia place. V803REF-1 is a binary in Gaia DR4 and enters with its mean motion and a wider position error (4 mas). Four exposures of V803REF-2 at roll 38 deg are mis-locked by 67-79 mas along one axis; other exposures of the star in the same visits are not. V803REF-4 has an accelerating Gaia solution and is not used. In visit f6mp11 the image scale and shear differ slightly from the other visits, below the threshold for rejection; leaving that visit out changes the parallax by 0.2 mas.",
+ "comparison": "Parallax 2.61 +- 0.88 mas; Gaia DR4 3.483 +- 0.018 (1.0 sigma higher), published FGS value 2.88 +- 0.24. The position agrees with Gaia's prediction for 2001-2003 to (-1.5 +- 1.4, -0.4 +- 1.4) mas.",
  "after_comparison": ""
 }

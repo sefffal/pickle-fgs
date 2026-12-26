@@ -1,15 +1,16 @@
 {
  "slug": "p3030",
  "grade": "B",
- "summary": "HII 3030 (V382 Tau) on six orbits from 2000.6 to 2004.1 against nine reference stars. The frame is good, but the orbits cover only four dates and the parallax error is 1.2 mas.",
+ "summary": "HII 3030 (V382 Tau) on six orbits from 2000.6 to 2004.1 against nine reference stars. The frame is good, but the orbits cover only four dates and the parallax error is 1.1 mas.",
  "caveats": [
-  "HII 3063 was measured in the same orbits against the same reference stars. The parallaxes from the two files differ by 4.4 mas, although both stars are Pleiades members and Gaia finds them equal to 0.1 mas. Each is within 2 sigma of Gaia, on opposite sides, but the difference itself is at least 2.7 sigma. No cause was found. Do not rely on either parallax to better than about 2 mas.",
+  "HII 3063 was measured in the same orbits against the same reference stars. The parallax from its file is 4.4 +- 1.5 mas higher than from this one, although both stars are Pleiades members and Gaia finds them equal to 0.1 mas. This star agrees with Gaia (1.3 sigma lower) and with HII 3179, the third star of the field; HII 3063 does not agree. No cause was found, so the parallax error may be larger than stated.",
   "The August and February observations were made at opposite telescope orientations, so errors that are fixed to the instrument look like parallax. The covariance matrix in the file includes this; use it in full, not only its diagonal.",
-  "The last epoch (2004.13) has only four reference stars; the others have seven to nine.",
-  "The zero point of the offsets is the Gaia DR4 solution. It is only a numerical origin; do not use it as a constraint if you want an independent result."
+  "The last epoch (2004.13) has only four reference stars; the others have seven to nine."
  ],
- "settings": {},
- "checks": "The star is at the commanded place, has the expected brightness and normal fringes. Four exposures of reference stars were locked on the wrong fringe (about 70 mas off along one sensor axis, the known signature) and were removed. Three more, during which the sensor slid by several tenths of an arcsecond or more, were rejected automatically. All nine reference stars have the right brightness, and each falls within 1.4 sigma of its Gaia position when predicted from the others. Leaving out any one of them moves the parallax by at most 0.6 mas and the positions by at most 0.5 mas. Three more stars are not used: PA-2-REF (RUWE 3.4), PA-3-REF (Gaia sees it accelerate) and PA-7-REF (no Gaia source brighter than G 17.5 within 20 arcsec of the place observed). The other two targets of this field are not used as references.",
- "comparison": "The parallax is 5.1 +/- 1.2 mas; Gaia DR4 gives 7.36 +/- 0.01 (2.0 sigma higher) and the earlier FGS analysis (2005AJ....129.1616S) 7.41 +/- 0.18. The mean position is (-0.7, 2.1) +/- (1.3, 1.3) mas from the Gaia prediction. The three exposures of each orbit agree with each other, and no exposure or reference star was found that would explain the low parallax, so the result was left as it is.",
- "after_comparison": ""
+ "settings": {
+  "why": ""
+ },
+ "checks": "The star is at the commanded place, has the expected brightness and normal fringes. Four exposures of reference stars were locked on the wrong fringe (67-75 mas off along the sensor's y axis, the known signature) and are left out. In three more the sensor slid by several tenths of an arcsecond or more and never settled; they are not used. All nine reference stars have the right brightness, and each falls within 1.5 sigma of its Gaia position when predicted from the others. Leaving out any one of them moves the parallax by at most 0.4 mas and the positions by at most 0.6 mas. Three more stars are not used: PA-2-REF (RUWE 3.4), PA-3-REF (Gaia sees it accelerate) and PA-7-REF (no Gaia source brighter than G 17.5 within 20 arcsec of the place observed). The other two targets of this field are not used as references.",
+ "comparison": "The parallax is 6.0 +- 1.1 mas; Gaia DR4 gives 7.36 +- 0.01 (1.3 sigma higher) and the earlier FGS analysis (2005AJ....129.1616S) 7.41 +- 0.18. The mean position is (-0.8, 2.1) +- (1.3, 1.3) mas from the Gaia prediction.",
+ "after_comparison": "The caveat on HII 3063 was added after the comparison. No setting was changed."
 }

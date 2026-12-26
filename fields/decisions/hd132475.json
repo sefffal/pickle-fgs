@@ -3,10 +3,12 @@
  "grade": "A",
  "summary": "Ten HST orbits over 2.5 years, tied to six reference stars that all agree with Gaia. Nothing unusual was found.",
  "caveats": [
-  "Observations at the two seasons were made at opposite telescope orientations, so errors of the reference frame that are fixed to the instrument look like parallax. The covariance matrix in the file includes this; use it in full, not only its diagonal."
+  "The two seasons were observed at opposite telescope orientations, so errors of the reference frame that are fixed to the instrument look like parallax. The covariance matrix in the file includes this. With its diagonal alone the parallax error would come out as 0.8 mas instead of 1.0 mas."
  ],
- "settings": {},
- "checks": "The star is at the commanded place and has the expected brightness. All six reference stars have the right brightness, and each one, when left out and predicted from the others, falls within 2 sigma of its Gaia position on both axes. Leaving out any one of them moves the parallax by at most 0.4 mas. One exposure of a reference star (HD132475-REF1 in 2004.58) locked on a wrong fringe, 70 mas away along one axis, and is left out; one exposure of HD132475-REF4 was noisy and is left out too. A seventh star (HD132475-REF7) is not used because Gaia sees it accelerate.",
- "comparison": "Parallax 9.72 ± 1.04 mas; Gaia DR4 gives 10.631 ± 0.011 (0.9 sigma higher) and the published HST value is 10.18 ± 0.21. The mean position agrees with Gaia within 1 mas (0.5 sigma).",
+ "settings": {
+  "why": ""
+ },
+ "checks": "The star is at the commanded place and has the expected brightness. All six reference stars have the brightness Gaia gives them, and each one, when left out and predicted from the others, falls within 2 sigma of its Gaia position on both axes. Leaving out any one of them moves the parallax by at most 0.3 mas. One exposure of HD132475-REF1 in 2004.58 locked on a wrong fringe, 70 mas away along the detector's y axis, and is left out. One exposure of HD132475-REF4 in 2003.58 is left out because the sensor drifted across the star during all of it. A seventh star (HD132475-REF7) is not used because Gaia sees it accelerate.",
+ "comparison": "Parallax 10.2 ± 1.0 mas; Gaia DR4 gives 10.631 ± 0.011 (0.4 sigma higher) and the published HST value is 10.18 ± 0.21. The mean position agrees with Gaia within 1 mas (0.7 sigma).",
  "after_comparison": ""
 }

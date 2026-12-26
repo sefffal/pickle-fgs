@@ -5,13 +5,14 @@
  "caveats": [
   "The star is a binary, so a fit of position, proper motion and parallax alone fails. Include the orbit in the fit.",
   "The positions are those of component A. C is 3.3 mag fainter and 0.4-1.0 arcsec away at these epochs, too far to disturb them. GJ 1245 B, 6 arcsec away, is not used as a reference.",
-  "Around the published orbit the epochs scatter by about 2 mas per axis, with chi2 20 for 6 degrees of freedom. No cause was found. Fit an extra scatter term, or expect parameter errors that are too small.",
+  "Around the published orbit the epochs scatter more than their errors allow (chi2 21 for 6 degrees of freedom), and no cause was found. Add about 1.7 mas per epoch and axis in the fit, or let the fit find it; otherwise the parameter errors are too small.",
   "The series covers less than a third of the orbit, and five of the six epochs fall at the same time of year.",
-  "The offsets are written relative to a Gaia DR4 solution that treats the star as single. It is only a numerical origin; do not use its parallax or proper motion as a constraint.",
-  "Each epoch's error includes 0.6 mas of extra scatter per orbit, the typical value for this data set, because the series cannot measure its own."
+  "The offsets are written relative to a Gaia DR4 solution that treats the star as single. It is only a numerical origin; do not use its parallax or proper motion as a constraint."
  ],
- "settings": {},
- "checks": "All seven reference stars sit at their Gaia places when solved as if they were the target (within about 2 sigma), and no exposure was locked on the wrong fringe. The nearest reference (G 11.8, 40 arcsec away) has a high Gaia RUWE of 2.4. It was kept because it repeats and agrees with its Gaia place to 1 mas; without it the scatter of the target falls (chi2 12 instead of 20), which on its own is not a reason to remove it. With the published relative orbit (2016AJ....152..141B, which partly uses the same HST visits) the amplitude of A is 0.414 +/- 0.006 of the relative orbit (published mass fraction 0.406 +/- 0.003), so A was measured in every orbit.",
- "comparison": "With the published orbit included, the parallax is 214.7 +/- 1.4 mas. The wide companion GJ 1245 B, whose Gaia DR4 solution is much better, has 214.95 +/- 0.08, in agreement. Gaia DR4 gives 210.2 +/- 2.3 for A (RUWE 67). The earlier FGS analysis gave 219.9 +/- 0.5, which is 3.6 sigma higher than this file and disagrees with GJ 1245 B too.",
+ "settings": {
+  "why": ""
+ },
+ "checks": "All seven reference stars sit at their Gaia places when solved as if they were the target (within 2.3 sigma), leaving any one out moves the target by at most 0.6 mas and its parallax by at most 0.6 mas, and no exposure was locked on the wrong fringe. The nearest reference (G 11.8, 40 arcsec away) has a high Gaia RUWE of 2.4. It was kept because it repeats and agrees with its Gaia place to 1 mas. Leaving out any single reference does not remove the excess scatter: chi2 stays between 12 and 21 for 6 degrees of freedom. With the published relative orbit (2016AJ....152..141B, which partly uses the same HST visits) the amplitude of A is 0.417 +/- 0.006 of the relative orbit (published mass fraction 0.406 +/- 0.003), so A was measured in every orbit.",
+ "comparison": "With the published orbit included, the parallax is 216.5 +/- 1.3 mas. The wide companion GJ 1245 B, whose Gaia DR4 solution is much better, has 214.95 +/- 0.08, 1.2 sigma lower. Gaia DR4 gives 210.2 +/- 2.3 for A (RUWE 67), 2.4 sigma lower. The earlier FGS analysis gave 219.9 +/- 0.5, 2.3 sigma higher; it disagrees with GJ 1245 B.",
  "after_comparison": ""
 }

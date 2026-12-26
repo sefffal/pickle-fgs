@@ -2,12 +2,11 @@
  "slug": "rt_aur",
  "grade": "A",
  "summary": "RT Aur on 11 orbits from 2003.7 to 2005.2 against five reference stars. Nothing wrong was found.",
- "caveats": [
-  "On two of the eleven orbits (2003.98 and 2005.00) only three reference stars were observed; their larger errors are in the file.",
-  "The star was observed through the neutral filter F5ND and the reference stars through F583W; the small offset between the two filters is a free parameter with a prior, supplied in the file, and must be fitted with it."
- ],
- "settings": {},
- "checks": "Five roll angles, no lost orbit. One mis-locked reference exposure, 79 mas off along one axis, was removed. All references fall on their Gaia places within 1.9 sigma per axis. RT-7 is an astrometric binary in Gaia DR4 and gets twice the usual position error. Two stars are not used: RT-8, which Gaia finds to be accelerating, and RT-3, a pair with RUWE 146. RT-4 has a slightly shallow fringe but sits at its Gaia place; loosening it changes nothing.",
- "comparison": "The parallax from this file, 1.8 +/- 1.6 mas, agrees with Gaia DR4 (2.04 +/- 0.02 mas; 0.2 sigma) and with the FGS parallax published from the same data (2007AJ....133.1810B), 2.40 +/- 0.19 mas. The mean position agrees with Gaia DR4 carried back to the FGS epochs within its error of 1.7 to 2.0 mas.",
+ "caveats": [],
+ "settings": {
+  "why": ""
+ },
+ "checks": "Five roll angles, no lost orbit; the orbits of 2003.976 and 2005.003 have three reference stars, the others five. One mis-locked reference exposure, 78 mas off along the detector's y axis, was removed. All references, solved as if they were the target, fall on their Gaia places within 2.1 sigma per axis, and no single star changes the parallax by more than 0.35 sigma. RT-7 is an astrometric binary in Gaia DR4 and gets twice the usual position error. RT-4 has a slightly shallow fringe but sits at its Gaia place to 2 mas; not trusting its position moves the target by 0.9 mas (0.5 sigma) and leaves the parallax unchanged. Two stars are not used: RT-8, which Gaia finds to be accelerating, and RT-3, which FGS rarely held and which has RUWE 146.",
+ "comparison": "The parallax from this file, 2.0 +/- 1.6 mas, agrees with Gaia DR4 (2.04 +/- 0.02 mas) and with the FGS parallax published from the same data (2007AJ....133.1810B), 2.40 +/- 0.19 mas. The mean position agrees with Gaia DR4 carried back to the FGS epochs within its error of 1.6 to 1.8 mas.",
  "after_comparison": ""
 }

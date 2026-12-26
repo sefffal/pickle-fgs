@@ -4,14 +4,15 @@
  "summary": "Seven epochs (2000.82-2006.88) of GJ 22 A, whose faint companion C has a 16-year orbit. The parallax is poorly constrained because all epochs fall between late October and mid December.",
  "caveats": [
   "The star is a binary, so a fit of position, proper motion and parallax alone fails. Include the orbit in the fit.",
+  "All epochs fall between late October and mid December, so the parallax is known to only 4.5 mas from this file.",
   "The positions are those of component A. C is 3.1 mag fainter and 0.3-0.5 arcsec away at these epochs, too far to disturb them. The wide companion GJ 22 B is not used as a reference.",
-  "The epoch 2005.95 has three reference stars instead of four, was taken at a different spacecraft roll, and has the largest residuals from the published orbit (about 5 mas per axis, 1.5 sigma).",
-  "One of the four reference stars is itself a binary in Gaia DR4. It is used on its average motion with a larger position error.",
-  "The offsets are written relative to a Gaia DR4 solution that treats the star as single. It is only a numerical origin; do not use its parallax or proper motion as a constraint.",
-  "Each epoch's error includes 0.6 mas of extra scatter per orbit, the typical value for this data set, because the series cannot measure its own."
+  "The epoch 2005.95 has three reference stars instead of four, was taken at a different spacecraft roll, and has the largest residuals from the published orbit (5-6 mas per axis, about 1.5 sigma).",
+  "The offsets are written relative to a Gaia DR4 solution that treats the star as single. It is only a numerical origin; do not use its parallax or proper motion as a constraint."
  ],
- "settings": {},
- "checks": "All four reference stars sit at their Gaia places when solved as if they were the target. One reference exposure in the first orbit was left out: it lost the fringe along one axis, landing 436 mas away with six times the normal scatter, while the other three exposures of that star in the same orbit agree. With the published relative orbit (2016AJ....152..141B, which partly uses the same HST visits) the residuals have chi2 10 for 8 degrees of freedom, and the amplitude of A is 0.276 +/- 0.008 of the relative orbit (published mass fraction 0.279 +/- 0.002), so A was measured in every orbit.",
- "comparison": "With the published orbit included, the parallax is 100.2 +/- 4.7 mas. Gaia DR4 gives 100.22 +/- 0.06 for the wide companion GJ 22 B and 102.3 +/- 1.2 for A (RUWE 69); the earlier FGS analysis gave 99.2 +/- 0.6. All agree, but the test is weak.",
+ "settings": {
+  "why": ""
+ },
+ "checks": "All four reference stars sit at their Gaia places when solved as if they were the target. One of them is itself a binary in Gaia DR4 and is used on its average motion with a larger position error. One reference exposure in the first orbit was left out: the sensor lost the fringe along one axis and landed 464 mas away, with several times the normal scatter, while the other three exposures of that star in the same orbit agree. With the published relative orbit (2016AJ....152..141B, which partly uses the same HST visits) the positions in this file leave chi2 10 for 8 degrees of freedom, and the amplitude of A is 0.276 +/- 0.008 of the relative orbit (published mass fraction 0.279 +/- 0.002), so A was measured in every orbit.",
+ "comparison": "With the published orbit included, the parallax is 100.9 +/- 4.7 mas. Gaia DR4 gives 100.22 +/- 0.06 for the wide companion GJ 22 B and 102.3 +/- 1.2 for A (RUWE 69); the earlier FGS analysis gave 99.2 +/- 0.6. All agree, but the test is weak.",
  "after_comparison": ""
 }

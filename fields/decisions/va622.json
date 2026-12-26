@@ -3,15 +3,17 @@
  "grade": "C",
  "summary": "vA 622, a binary, on one orbit in 2008.95 and five orbits within a week in 2009.70, against only three reference stars. These are in effect two positions with errors of 5 to 7 mas; they give no parallax on their own.",
  "caveats": [
-  "There are only three reference stars, and the target lies outside the triangle they form. None of them can be checked against the others: leaving out one moves the position by up to 9 mas. The errors in the file include this.",
-  "The errors are large, about 6 and 7 mas in right ascension and declination in 2008.95 and 5 and 6 mas for the mean of the five orbits in 2009.70. The five orbits share most of their error, so averaging them gains little. Use the full covariance matrix in the file.",
+  "There are only three reference stars, and the target lies outside the triangle they form, which magnifies any error in them: leaving out one moves the position by up to 8 mas. The errors in the file include this.",
+  "The errors are large, 6 and 7 mas in right ascension and declination in 2008.95, and 5 and 6 mas for the mean of the five orbits in 2009.70. The five orbits share most of their error, so averaging them gains little. Use the full covariance matrix in the file.",
   "The instrument was realigned on 2009 January 22, between the two dates. Each date is reduced with its own calibration.",
   "vA 627 was measured in the same orbits against the same reference stars, so the errors of the two files are related.",
-  "The star is a binary (Gaia DR4 gives an orbit), so its positions contain orbital motion. The fringes show no second star; the position is that of the brighter star or very near it.",
-  "Gaia DR4 publishes no parallax for its source entry. The offsets are therefore written relative to the Gaia DR3 solution (parallax 22.24 mas) moved to 2017.5. It is only a numerical origin."
+  "The star is a binary. Gaia DR4 gives a poorly determined orbit in which the measured star moves by only 0.3 mas, far less than the errors here. The fringes show no second star; the position is that of the brighter star or very near it.",
+  "The main table of Gaia DR4 gives no parallax for this star (its orbit table has 22.19 mas). The offsets are therefore written relative to the Gaia DR3 solution (parallax 22.24 mas) moved to 2017.5. It is only a numerical origin."
  ],
- "settings": {},
- "checks": "The star is at the commanded place and has the expected brightness and normal fringes. The three reference stars have the right brightness, clean Gaia solutions and normal fringes. With only three, they cannot be tested against each other. No exposure was locked on the wrong fringe. One exposure of AST112-REF, during which the sensor slid by 0.6 arcsec, was rejected automatically. Five more visits, all in 2008 December, contain no data: no guide star was tracked and no light was recorded. vA 627, the other target of this field, is a binary and is not used as a reference. The five orbits of 2009 agree with each other within their errors.",
- "comparison": "The mean position is (2, -1) +/- (4, 6) mas from the prediction of Gaia DR3, which agrees. A parallax cannot be measured from this file (formal error 94 mas), so the published FGS value (2011AJ....141..172M, 24.11 +/- 0.30 mas) cannot be tested with it.",
+ "settings": {
+  "why": ""
+ },
+ "checks": "The star is at the commanded place and has the expected brightness and normal fringes. The three reference stars have the right brightness, clean Gaia solutions and normal fringes. Each falls within 1 sigma (2-4 mas) of its Gaia position when predicted from the other two. No exposure was locked on the wrong fringe. In one exposure of AST112-REF the sensor slid by 0.6 arcsec and never settled; it is not used. Five more visits, all in 2008 December, contain no data: no guide star was tracked and no light was recorded. vA 627, the other target of this field, is a binary and is not used as a reference. The five orbits of 2009 agree with each other within their errors.",
+ "comparison": "The mean position is (2, -1) +- (4, 6) mas from the prediction of Gaia DR3, which agrees. A parallax cannot be measured from this file, so the published FGS value (2011AJ....141..172M, 24.11 +- 0.30 mas) cannot be tested with it.",
  "after_comparison": ""
 }

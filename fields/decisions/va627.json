@@ -3,15 +3,16 @@
  "grade": "C",
  "summary": "vA 627 (HD 28634), a binary, on one orbit in 2008.95 and five orbits within a week in 2009.70, against only three reference stars. These are in effect two positions with errors of 6 to 11 mas; they give no parallax on their own.",
  "caveats": [
-  "There are only three reference stars, and the target lies outside the triangle they form. None of them can be checked against the others: leaving out one moves the position by up to 14 mas. The errors in the file include this.",
-  "The errors are large, about 7 and 11 mas in right ascension and declination in 2008.95 and 6 and 10 mas for the mean of the five orbits in 2009.70. The five orbits share most of their error, so averaging them gains little. Use the full covariance matrix in the file.",
+  "There are only three reference stars, and the target lies outside the triangle they form, which magnifies any error in them: leaving out one moves the position by up to 13 mas. The errors in the file include this.",
+  "The errors are large, 7 and 11 mas in right ascension and declination in 2008.95, and 6 and 10 mas for the mean of the five orbits in 2009.70. The five orbits share most of their error, so averaging them gains little. Use the full covariance matrix in the file.",
   "The instrument was realigned on 2009 January 22, between the two dates. Each date is reduced with its own calibration.",
   "vA 622 was measured in the same orbits against the same reference stars, so the errors of the two files are related.",
-  "The star is a binary (Gaia DR4 gives an orbit), so its positions contain orbital motion. The fringes show no clear sign of a second star; the position is that of the brighter star or very near it.",
-  "The zero point of the offsets is the Gaia DR4 solution. It is only a numerical origin; do not use it as a constraint if you want an independent result."
+  "The star is a binary. In the Gaia DR4 orbit (period 849 days) the measured star moves around the centre of mass on an ellipse with a semi-major axis of 13 mas, as large as the errors here. Include the orbit in any fit; the offsets in the file contain it."
  ],
- "settings": {},
- "checks": "The star is at the commanded place and has the expected brightness and normal fringes. The three reference stars have the right brightness, clean Gaia solutions and normal fringes. With only three, they cannot be tested against each other. No exposure was locked on the wrong fringe. One exposure of AST112-REF, during which the sensor slid by 0.6 arcsec, was rejected automatically. Five more visits, all in 2008 December, contain no data: no guide star was tracked and no light was recorded. vA 622, the other target of this field, is a binary and is not used as a reference. The five orbits of 2009 agree with each other within their errors.",
- "comparison": "The mean position is (4, 11) +/- (5, 9) mas from the prediction of Gaia DR4 for the centre of mass of the binary, which agrees. A parallax cannot be measured from this file (formal error 147 mas), so the published FGS value (2011AJ....141..172M, 21.74 +/- 0.25 mas, against 22.68 +/- 0.01 in Gaia DR4) cannot be tested with it.",
- "after_comparison": ""
+ "settings": {
+  "why": ""
+ },
+ "checks": "The star is at the commanded place and has the expected brightness and normal fringes. The three reference stars have the right brightness, clean Gaia solutions and normal fringes. Each falls within 1 sigma (2-4 mas) of its Gaia position when predicted from the other two. No exposure was locked on the wrong fringe. In one exposure of AST112-REF the sensor slid by 0.6 arcsec and never settled; it is not used. Five more visits, all in 2008 December, contain no data: no guide star was tracked and no light was recorded. vA 622, the other target of this field, is a binary and is not used as a reference. The five orbits of 2009 agree with each other within their errors.",
+ "comparison": "With the motion of the Gaia DR4 orbit removed, the mean position is (3, 1) +- (5, 9) mas from the prediction of Gaia DR4 for the centre of mass, and chi2 is 7.2 for 12 values: they agree. Without the orbit the star seems to move by (22, 6) +- (7, 7) mas between the two dates in excess of Gaia's parallax and proper motion; the orbit predicts (16, 10). A parallax cannot be measured from this file, so the published FGS value (2011AJ....141..172M, 21.74 +- 0.25 mas, against 22.68 +- 0.01 in Gaia DR4) cannot be tested with it.",
+ "after_comparison": "The size of the orbit was added to the caveats after the comparison. No setting was changed."
 }

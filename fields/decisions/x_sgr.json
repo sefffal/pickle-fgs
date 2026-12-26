@@ -3,11 +3,12 @@
  "grade": "A",
  "summary": "X Sgr on 11 orbits from 2003.7 to 2005.2 against six reference stars. Nothing wrong was found; the Cepheid is a spectroscopic binary whose companion is faint.",
  "caveats": [
-  "X Sgr is a spectroscopic binary (period about 574 days). FGS does not resolve the companion, which is much fainter. The motion of the light centre is expected to be well below the errors here, unless the orbit is seen nearly face-on; it has not been removed.",
-  "The star was observed through the neutral filter F5ND and the reference stars through F583W; the small offset between the two filters is a free parameter with a prior, supplied in the file, and must be fitted with it."
+  "X Sgr is a spectroscopic binary (period about 574 days). FGS does not resolve the companion, which is much fainter. The motion of the light centre is expected to be well below the errors here, unless the orbit is seen nearly face-on; it has not been removed."
  ],
- "settings": {},
- "checks": "Six references, each observed on all eleven orbits, three roll angles, no mis-locked exposure, no lost orbit. All references fall on their Gaia places within 1.8 sigma per axis, and no single star changes the parallax by more than 0.6 sigma. XS-7, observed on ten orbits, is not used: RUWE 28 and a shallow fringe show that it is a close pair.",
- "comparison": "The parallax from this file, 1.7 +/- 1.4 mas, agrees with Gaia DR4 (2.77 +/- 0.04 mas; 0.7 sigma) and with the FGS parallax published from the same data (2007AJ....133.1810B), 3.00 +/- 0.18 mas (0.9 sigma). The mean position agrees with Gaia DR4 carried back to the FGS epochs within its 1.6 mas error.",
+ "settings": {
+  "why": ""
+ },
+ "checks": "Six references, each observed on all eleven orbits, three roll angles, no mis-locked exposure, no lost orbit. All references, solved as if they were the target, fall on their Gaia places within 2.1 sigma per axis. Leaving out XS-6 changes the parallax by 0.8 mas (0.6 sigma), any other star by less than 0.2 sigma. XS-7, observed on ten orbits, is not used: RUWE 28 and a shallow fringe show that it is a close pair.",
+ "comparison": "The parallax from this file, 2.0 +/- 1.3 mas, agrees with Gaia DR4 (2.77 +/- 0.04 mas; 0.6 sigma) and with the FGS parallax published from the same data (2007AJ....133.1810B), 3.00 +/- 0.18 mas (0.8 sigma). The mean position agrees with Gaia DR4 carried back to the FGS epochs within its 1.4 mas error.",
  "after_comparison": ""
 }

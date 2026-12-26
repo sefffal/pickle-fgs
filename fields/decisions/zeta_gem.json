@@ -3,12 +3,13 @@
  "grade": "B",
  "summary": "zeta Gem on 10 orbits from 2003.8 to 2005.3. Only three reference stars fix the frame, and the absolute position leans on one of them.",
  "caveats": [
-  "Three reference stars fix the frame. Without ZG-11 the error of the absolute position would grow from 1.5 to 2.9 mas and the parallax would shift by 1.2 mas.",
-  "The first orbit (2003.760) was rejected: the reference stars do not fit together there, with ZG-11 off by 17 mas in both of its exposures. An orbit six days later at the same roll angle was kept.",
-  "The star was observed through the neutral filter F5ND and the reference stars through F583W; the small offset between the two filters is a free parameter with a prior, supplied in the file, and must be fitted with it."
+  "Three reference stars fix the frame. Without ZG-11 the error of the absolute position would grow from 1.5 to 2.9 mas and the parallax would shift by 1.1 mas, as much as its error.",
+  "The first orbit (2003.760) is not in the file: the reference stars do not fit together there, with ZG-11 off by 17 mas in both of its exposures. An orbit six days later at the same roll angle was kept; without it the parallax would shift by 0.8 mas."
  ],
- "settings": {},
- "checks": "Three roll angles, no mis-locked exposure. The three references fall on their Gaia places within 1 sigma per axis. ZG-3 is a pair that Gaia resolves (0.35 arcsec), and FGS measured the fainter star on every orbit. Its fitted offset from the brighter star, (350, -91) mas, agrees with (349, -93) mas from Gaia, an independent check of the frame. Its position is not used to fix the frame, because on most orbits the two stars are only about 50 mas apart along one detector axis, where they can disturb each other. ZG-5, observed on all orbits, is not used because Gaia finds it to be accelerating.",
- "comparison": "The parallax from this file, 1.6 +/- 1.0 mas, is 1.1 sigma below Gaia DR4 (2.66 +/- 0.05 mas) and 1.2 sigma below the FGS parallax published from the same data (2007AJ....133.1810B), 2.78 +/- 0.18 mas. The mean position agrees with Gaia DR4 carried back to the FGS epochs within its error of 1.6 to 1.7 mas.",
+ "settings": {
+  "why": ""
+ },
+ "checks": "Three roll angles, no mis-locked exposure. All references, solved as if they were the target, fall on their Gaia places within 1.4 sigma per axis on average, but ZG-2 and ZG-11 scatter from orbit to orbit by more than their errors (chi2 71 for 18 and 52 for 16 degrees of freedom). zeta Gem itself does not: chi2 is 7 for 15 degrees of freedom in a fit of position, proper motion and parallax. ZG-3 is a pair that Gaia resolves (0.35 arcsec), and FGS measured the fainter star, 3366754224008630528, on every orbit: it lies within (1.3, 1.8) +/- (1.4, 1.3) mas of that star's Gaia place, an independent check of the frame. Its position is not used to fix the frame, because on most orbits the two stars are only about 50 mas apart along one detector axis, where they can disturb each other. In the rejected orbit no star but ZG-11 can be blamed, and its offset, (-12, 11) mas on the detector, is not that of a mis-lock; keeping the orbit without ZG-11 would change the parallax by 0.6 sigma. ZG-5, observed on all orbits, is not used because Gaia finds it to be accelerating; ZG-8 was observed only through F5ND.",
+ "comparison": "The parallax from this file, 2.0 +/- 1.1 mas, agrees with Gaia DR4 (2.66 +/- 0.05 mas; 0.6 sigma) and with the FGS parallax published from the same data (2007AJ....133.1810B), 2.78 +/- 0.18 mas (0.7 sigma). The mean position agrees with Gaia DR4 carried back to the FGS epochs within its error of 1.5 to 1.6 mas.",
  "after_comparison": ""
 }

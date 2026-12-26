@@ -1,15 +1,17 @@
 {
  "slug": "v1334_cyg",
  "grade": "C",
- "summary": "V1334 Cyg, a Cepheid in a 5.3-year binary, on four orbits one year apart (2013.6 to 2016.6) against eight reference stars. The four positions are good to about 2.5 mas each, but they cannot give a parallax on their own.",
+ "summary": "V1334 Cyg, a Cepheid in a 5.3-year binary, on one orbit in 2000.6 and four orbits one year apart from 2013.6 to 2016.6. The positions are good to 2 to 2.6 mas each, but they cannot give a parallax on their own.",
  "caveats": [
-  "All four orbits were taken at the same time of year and the same roll angle. The parallax shifts the star by the same amount each time and cannot be separated from its position.",
+  "All five orbits were taken at the same time of year and the same roll angle. The parallax shifts the star by the same amount each time and cannot be separated from its position.",
   "The star is a binary with a separation of at most about 10 mas (published interferometric orbit), which FGS does not resolve. The positions refer to the light centre of the pair, which moves by a few mas over the orbit. Fit the orbit together with the motion; a straight-line fit is not meaningful.",
-  "The star was observed through the neutral filter F5ND and the reference stars through F583W; the small offset between the two filters is a free parameter with a prior, supplied in the file, and must be fitted with it. These orbits were taken after the 2009 adjustment of the instrument, when the filter offset is less well known; the file includes that uncertainty.",
+  "The orbit of 2000.586 has four reference stars, one of them with a single exposure; the later orbits have eight. It was also taken before the instrument was adjusted in January 2009 and the others after, when the offset between the filters F5ND (star) and F583W (references) is less well known. The proper motion over 16 years rests on this one orbit. The errors in the file include all of this.",
   "No season was observed twice, so the scatter of the star from orbit to orbit could not be measured. A typical value of 0.6 mas is included."
  ],
- "settings": {},
- "checks": "Eight references in every orbit, no mis-locked exposure, no lost orbit. Every reference, solved as if it were the target, falls on its Gaia place within 2.3 sigma per axis, and no single star moves the target by more than 0.7 mas. V1334-REF9 is not used because it has a neighbour 0.8 arcsec away.",
- "comparison": "No parallax can be compared. The mean position agrees with Gaia DR4, carried to the FGS epochs with the mean motion of its binary solution, within its 1.7 mas error. The first epoch lies about 4 mas from the other three, the size expected from the orbit.",
+ "settings": {
+  "why": ""
+ },
+ "checks": "Nine references, three of them (ADS14859-2-REF, ADS14859-3-REF and ADS14859-5-REF) seen on all five orbits; no lost orbit. The orbit of 2000 is a separate programme that calls the star ADS 14859; its commanded position and brightness are those of V1334 Cyg. One of its reference exposures, of ADS14859-4-REF, was mis-locked, 66 mas along the detector's y axis, the usual size and direction, and was removed. The other exposure of that star was kept; leaving the star out moves the target by at most 0.8 mas in 2000 and 0.3 mas on average. Every reference, solved as if it were the target, falls on its Gaia place within 2.1 sigma per axis, and no single star moves the target by more than 0.4 mas on average. Leaving out the orbit of 2000 moves the later four by 0.2 mas. V1334-REF9 is not used because Gaia finds a second star 0.8 arcsec away and gives no clean solution.",
+ "comparison": "No parallax can be compared. The mean position agrees with Gaia DR4, carried to the FGS epochs with the mean motion of its binary solution, within its error of 1.3 to 1.6 mas. The proper motion between 2000 and 2016, fitted to this file with Gaia's parallax held fixed and without an orbit, differs from that solution by (-0.27, -0.06) +/- (0.15, 0.19) mas per year. Single positions lie up to 4 mas from the mean motion, the size expected from the orbit.",
  "after_comparison": ""
 }

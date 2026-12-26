@@ -1,15 +1,15 @@
 {
  "slug": "hd47536",
  "grade": "A",
- "summary": "HD 47536 on 24 orbits from 2005.6 to 2009.1 against five reference stars. Three exposures of one reference star, in which FGS did not hold the star properly, were removed by hand; nothing else was found.",
- "caveats": [
-  "FGS1r was realigned in January 2009. The orbits after that date have larger calibration errors, which are included in the stated covariance. They are the last six, all within four days.",
-  "The star was observed through the neutral filter F5ND and the reference stars through F583W; the small offset between the two filters is a free parameter with a prior, supplied in the file, and must be fitted with it."
- ],
+ "summary": "HD 47536 on 24 orbits from 2005.6 to 2009.1 against five reference stars. One exposure of a reference star that FGS did not hold properly was removed by hand; nothing else was found.",
+ "caveats": [],
  "settings": {
-  "why": ""
+  "drop_exposures": [
+   "f9d21108m"
+  ],
+  "why": "In orbit f9d211 FGS tried REF-HD47-286 three times. In two tries (f9d21102m, f9d2110em) it swept over the star by 5 arcsec without holding it. In the third (f9d21108m) it stood still, but 17 mas along y from the place that the four other reference stars give, each of them measured two or three times and agreeing to 1.5 mas. No wrong lock falls there: those are 60-85 mas off. With this one exposure the reference stars of the orbit contradict each other and the whole orbit is lost; without it the orbit is an ordinary one. Leaving out any other exposure does not make the orbit consistent. The orbit changes the parallax by 0.3 sigma."
  },
- "checks": "All five references fall on their Gaia places within 2.2 sigma per axis when solved as if they were the target, and no single star changes the parallax by more than 0.5 sigma. Two exposures of REF-HD47-286 on the wrong part of the fringe (64 and 67 mas along one axis) were found and removed. Orbits f9d208 and f9nc01 have no data because the guide stars were never acquired. The scatter from orbit to orbit within a season is 1.3 mas and is included in the errors. A second reviewer repeated these tests and changed only the description of fb8z100em and fb8z120em. If the two are kept, the six positions of 2009 move by 6 to 8 mas in right ascension; if the settled part of each is used instead of dropping it, they agree with this file to 2 mas and the parallax to 0.1 mas. Leaving out other reference stars of orbit f9d211 instead of f9d21108m does not make the orbit consistent.",
- "comparison": "Parallax 8.81 +/- 1.14 mas; Gaia DR4 8.12 +/- 0.02 (0.6 sigma), published FGS value 8.71 +/- 0.16. The position agrees with the Gaia DR4 prediction: offset -1.4 +/- 1.7 mas in RA and 1.2 +/- 1.3 mas in Dec.",
+ "checks": "All five references fall on their Gaia places within 2.7 sigma per axis when solved as if they were the target, and no single star changes the parallax by more than 0.4 sigma. One exposure of REF-HD47-286 on the wrong part of the fringe (67 mas along one axis) was found and removed. In seven more exposures of this star (f9d20902m, f9d20908m, f9d2090em, f9d21008m, f9d2100em, fb8z100em, fb8z120em) FGS was not yet on the right place when the exposure began, and only the settled part is used. In the five of 2006 it first slid along y and, in four of them, sat 60-70 mas off, on the wrong part of the fringe, before it moved to the right place; in the two of 2009 it slid for almost half of the exposure, and the last half is used. Leaving the two of 2009 out changes the parallax by less than 0.1 mas and the positions of 2009 by about 1 mas. Orbits f9d208 and f9nc01 have no data because the guide stars were never acquired. The scatter from orbit to orbit within a season is 1.3 mas and is included in the errors. The last six orbits were taken within four days, shortly after the instrument was realigned in January 2009; their errors are larger for that reason (3.3 mas instead of 2.6).",
+ "comparison": "Parallax 9.61 +/- 1.12 mas; Gaia DR4 8.12 +/- 0.02 (1.3 sigma), published FGS value 8.71 +/- 0.16. The position agrees with the Gaia DR4 prediction: offset -1.3 +/- 1.6 mas in RA and 1.3 +/- 1.2 mas in Dec.",
  "after_comparison": ""
 }

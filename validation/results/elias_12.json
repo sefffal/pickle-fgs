@@ -7,24 +7,24 @@
   "ELIAS-12-REF0"
  ],
  "model": "fgs1r_model.npz",
- "n_epochs": 2,
+ "n_epochs": 5,
  "n_ref_stars": 3,
- "n_roll_families": 2,
+ "n_roll_families": 3,
  "jyear": [
   2000.677,
   2001.171
  ],
- "pi_mas": 4.435989918549969,
- "sigma_mas": 1000.0,
- "parallax_measured": false,
- "chi2red": 0.0,
+ "pi_mas": 15.476094682030357,
+ "sigma_mas": 23.654452506282986,
+ "parallax_measured": true,
+ "chi2red": 0.7477534295259574,
  "gaia_plx": 4.435989918549969,
  "gaia_sig": 0.6526877284049988,
  "gaia_ruwe": 27.845081329345703,
  "gaia_solution": "all_source_astrometry",
  "companion": "triple system",
  "gaia_g": 10.776580810546875,
- "z_gaia": 0.0,
+ "z_gaia": 0.46654660300292383,
  "pi_pub": null,
  "sig_pub": null,
  "bibcode": null,
@@ -34,53 +34,53 @@
    "exposure": "f64a040am",
    "star": "8783_20",
    "displacement_mas": [
-    -8.5,
-    69.2
+    -8.3,
+    68.7
    ]
   }
  ],
  "rejected_orbits": [],
  "hyper": {
-  "ref_x": 0.799,
-  "ref_y": 0.769,
-  "tgt_x": 0.945,
-  "tgt_y": 1.847,
-  "scale": 0.361,
-  "plus": 0.353,
-  "cross": 7.768,
-  "curve": 0.486,
-  "static": 0.838,
-  "visit_x": 0.827,
-  "visit_y": 3.085
+  "ref_x": 1.329,
+  "ref_y": 1.433,
+  "tgt_x": 0.677,
+  "tgt_y": 1.585,
+  "scale": 0.203,
+  "plus": 0.212,
+  "cross": 0.455,
+  "curve": 0.439,
+  "static": 2.968,
+  "visit_x": 0.377,
+  "visit_y": 0.483
  },
  "reference_offsets": {
   "147778043561027456": {
    "offset_mas": [
-    0.24,
-    0.95
+    1.27,
+    1.26
    ],
    "sigma_mas": [
-    1.84,
-    1.85
+    1.68,
+    1.83
    ]
   },
   "147778558957101184": {
    "offset_mas": [
-    -1.0,
-    -1.33
+    -1.89,
+    -1.49
    ],
    "sigma_mas": [
-    1.74,
-    1.72
+    1.64,
+    1.69
    ]
   },
   "147783541119161728": {
    "offset_mas": [
-    0.76,
-    0.38
+    0.61,
+    0.24
    ],
    "sigma_mas": [
-    1.62,
+    1.74,
     1.97
    ]
   }
@@ -92,10 +92,10 @@
   "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
   "star_terms_sha256": "c4f4e48cb3d98a1cfc63c01c293c9499e7244fd0f064fe429e22213f517bac61",
-  "target_jitter_from": "typical value: too few epochs to measure it",
-  "target_jitter_mas": 0.6,
+  "target_jitter_from": "measured",
+  "target_jitter_mas": 0.0,
   "loose_refs": "none",
   "dropped_refs": "joint-solve mis-locks: 1 exposures",
-  "thin_orbits": "f6gs06,f6gs07,f6gs08,f6mw02,f6mw03,f6mw08"
+  "thin_orbits": "f64a03b,f6gs06,f6gs07,f6gs08,f6mw02,f6mw03,f6mw08"
  }
 }

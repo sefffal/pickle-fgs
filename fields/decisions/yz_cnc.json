@@ -1,12 +1,15 @@
 {
  "slug": "yz_cnc",
  "grade": "B",
- "summary": "Six visits in three seasons from 2001.8 to 2002.9 with four good reference stars, but the two visits of November 2002 disagree with each other by 8 mas.",
+ "summary": "Six visits in three seasons from 2001.8 to 2002.9 with four good reference stars, but the two visits of November 2002 disagree with each other by 7 mas.",
  "caveats": [
-  "Visits f6kr01 and f6kr02, six days apart, give positions of the target that differ by 5.3 and 5.8 mas in RA and Dec, while the reference stars repeat. The cause is unknown; the star was near the peak of an outburst in the first and three times fainter in the second. The errors of all visits were enlarged by 2 mas per axis to allow for it. Leaving out either visit changes the parallax by about 0.5 mas."
+  "Visits f6kr01 and f6kr02, six days apart, give positions of the target that differ by 5.3 mas in RA and in Dec, while the reference stars repeat to 3 mas. The cause is unknown; the star was near the peak of an outburst in the first and three times fainter in the second. The errors of all visits were enlarged by 1.8 mas per axis to allow for it. Leaving out either visit changes the parallax by about 0.6 mas, half of its error.",
+  "Gaia DR4's own solution for this star has a RUWE of 1.78, so its stated errors may be too small when the two are combined."
  ],
- "settings": {},
- "checks": "Target identified by position; it varies between visits by more than a factor of ten in brightness, as this star does. Each of the four references, solved as if it were the target, falls within 1 sigma of its Gaia place. One mis-locked reference exposure (66 mas along one axis) was removed automatically. In f6kr01 and f6kr02 the position is steady within each exposure and between the three exposures of the visit, so there is no sign of lost guiding. The displacement does not follow the star's brightness in the other visits, so it does not look like light from a neighbour.",
- "comparison": "Parallax 4.9 +- 1.2 mas; Gaia DR4 4.245 +- 0.019, published FGS value 3.34 +- 0.45. The position agrees with Gaia's prediction for 2001-2003 to (-1.5 +- 1.9, 0.4 +- 1.8) mas. Gaia's RUWE of 1.78 shows that its single-star solution also fits this star less well than usual.",
+ "settings": {
+  "why": ""
+ },
+ "checks": "Target identified by position; it varies between visits by more than a factor of ten in brightness, as this star does. Each of the four references, solved as if it were the target, falls within 1.1 sigma of its Gaia place. One mis-locked reference exposure (66 mas along one axis) is left out. In f6kr01 and f6kr02 the position is steady within each exposure and between the three exposures of the visit, so there is no sign of lost guiding. The displacement does not follow the star's brightness in the other visits, so it does not look like light from a neighbour.",
+ "comparison": "Parallax 4.3 +- 1.2 mas; Gaia DR4 4.245 +- 0.019, published FGS value 3.34 +- 0.45. The position agrees with Gaia's prediction for 2001-2003 to (-1.7 +- 1.8, 0.1 +- 1.6) mas. Gaia's RUWE of 1.78 shows that its single-star solution also fits this star less well than usual.",
  "after_comparison": ""
 }

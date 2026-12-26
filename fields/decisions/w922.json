@@ -5,15 +5,13 @@
  "caveats": [
   "The star is a binary, so a fit of position, proper motion and parallax alone fails. Include the orbit in the fit.",
   "The five epochs span 0.25 yr. Parallax, proper motion and orbital motion cannot be separated with this file alone.",
-  "The positions are those of the brighter component. The companion is 2.1 mag fainter and 80-90 mas away. Where the separation along one sensor axis is small, it can pull the position by 1-2 mas. This is not corrected in the file.",
-  "The offsets are written relative to a Gaia DR4 solution that treats the star as single. It is only a numerical origin; do not use its parallax or proper motion as a constraint.",
-  "Each epoch's error includes 0.6 mas of extra scatter per orbit, the typical value for this data set."
+  "The positions are those of the brighter component. The companion is 2.1 mag fainter and 80-90 mas away. In 2000.72 and 2000.88 it can pull the position by 1-2 mas along one sensor axis. The positions are not corrected for this.",
+  "The offsets are written relative to a Gaia DR4 solution that treats the star as single. It is only a numerical origin; do not use its parallax or proper motion as a constraint."
  ],
  "settings": {
-  "target_jitter_mas": 0.6,
-  "why": "All five epochs lie within one season and the binary's period is 1.93 years. The scatter within the season (0.64 mas when measured) therefore contains the star's own orbital motion. The typical value for this data set is used instead."
+  "why": ""
  },
- "checks": "The four reference stars sit at their Gaia places when solved as if they were the target (within 1.5 sigma). One of them is itself a binary in Gaia DR4 and is used on its average motion with a larger error. Five of 43 reference exposures were left out for locking on the wrong fringe, all 58-70 mas away along the same axis, as is usual for this instrument. With the published relative orbit (2016AJ....152..141B, which partly uses the same HST visits) the residuals of the positions in this file have chi2 6 for 4 degrees of freedom, and 2 after a correction of up to 2 mas for the overlap of the two fringes. The brighter star was measured in every orbit; if it were the fainter one, chi2 would be above 40.",
- "comparison": "With the published orbit and mass fraction fixed, the parallax is 138 +/- 7 mas (139 with the correction for the overlap of the fringes); with a free amplitude it is 135 +/- 13 (142 with the correction). The earlier FGS analysis, which has a longer series, gave 125.3 +/- 0.3 and Gaia DR4 gives 120.9 +/- 2.2 (RUWE 104). The difference is 1.8 to 2.5 sigma with the fixed orbit and below 2 sigma with the free amplitude.",
+ "checks": "The four reference stars sit at their Gaia places when solved as if they were the target (within 1.5 sigma). One of them is itself a binary in Gaia DR4 and is used on its average motion with a larger error. Five of 43 reference exposures were left out for locking on the wrong fringe, all 59-70 mas away along the same axis, as is usual for this instrument. With the published relative orbit (2016AJ....152..141B, which partly uses the same HST visits) and the published mass fraction, the positions in this file leave chi2 6 for 5 degrees of freedom. If the fainter star had been measured, chi2 would be 49.",
+ "comparison": "With the published orbit and mass fraction fixed, the parallax is 135 +/- 8 mas; with a free amplitude it is 136 +/- 14. The earlier FGS analysis, which has a longer series, gave 125.3 +/- 0.3 and Gaia DR4 gives 120.9 +/- 2.2 (RUWE 104). The differences are below 2 sigma.",
  "after_comparison": ""
 }

@@ -3,11 +3,12 @@
  "grade": "A",
  "summary": "VY Pyx on 25 orbits from 2007.8 to 2010.4 at many roll angles, against five reference stars. Nothing wrong was found.",
  "caveats": [
-  "The star was observed through the neutral filter F5ND and the reference stars through F583W; the small offset between the two filters is a free parameter with a prior, supplied in the file, and must be fitted with it.",
   "Gaia lists a second source 0.43 arcsec away and 1.9 mag fainter, with a poor position (errors of 23 and 65 mas) and no parallax. The FGS scans across the star show no second fringe brighter than about 5 % of the star near that place, so the Gaia entry is doubtful, and a star that faint could not shift these positions by more than about 1 mas."
  ],
- "settings": {},
- "checks": "Five references in nearly every orbit, no lost orbit. Every reference, solved as if it were the target, falls on its Gaia place within 1.3 sigma per axis. Without VY-REF-6 the parallax changes by 1.1 mas, about its error of 0.9 mas; no other star matters as much. One reference exposure was left out because it landed 1 arcsec from the star. The scans of the target were searched for a companion at every roll angle; leaving out the eight orbits in which the second Gaia source would lie within 140 mas of the star along one axis changes the parallax by 0.04 mas.",
- "comparison": "The parallax from this file, 4.5 +/- 0.9 mas, agrees with Gaia DR4 (3.90 +/- 0.01 mas). It is 2.0 sigma below the FGS parallax published from the same orbits (2011AJ....142..187B), 6.44 +/- 0.23 mas, which disagrees with Gaia. The mean position agrees with Gaia DR4 carried back to the FGS epochs within its 1.1 mas error.",
+ "settings": {
+  "why": ""
+ },
+ "checks": "Five references in 22 of the 25 orbits and four in the others, no lost orbit. Every reference, solved as if it were the target, falls on its Gaia place within 1.2 sigma per axis. Without VY-REF-6 the parallax changes by 0.8 mas, less than its error of 0.9 mas; no other star changes it by more than 0.5 mas. One reference exposure was left out because the sensor settled 1 arcsec from the star. The scans of the target were searched for a companion at every roll angle; leaving out the eight orbits in which the second Gaia source would lie within 140 mas of the star along one axis changes the parallax by 0.04 mas.",
+ "comparison": "The parallax from this file, 5.3 +/- 0.9 mas, is 1.5 sigma above Gaia DR4 (3.90 +/- 0.01 mas) and 1.1 sigma below the FGS parallax published from the same orbits (2011AJ....142..187B), 6.44 +/- 0.23 mas. The published value disagrees with Gaia; this file cannot decide between them. The mean position agrees with Gaia DR4 carried back to the FGS epochs within its 1.0 mas error.",
  "after_comparison": ""
 }

@@ -4,10 +4,12 @@
  "summary": "The eclipsing binary V471 Tau on six orbits at four epochs, all in November, from 2001.9 to 2006.9. It gives positions but no parallax, and the reference frame is weak.",
  "caveats": [
   "All epochs fall at the same time of year, so the parallax cannot be measured; take it from Gaia.",
-  "Only two reference stars, REF3 and REF7, have reliable Gaia solutions, and the absolute position rests on them. The target lies outside the area covered by the reference stars.",
+  "Only two reference stars, REF3 and REF7, have reliable Gaia solutions, and the absolute position rests on them. REF3 lies 9 mas from the place the other stars predict (2.5 sigma in declination), and the target moves by 6 mas when REF7 is left out. The target also lies outside the area covered by the reference stars. Do not trust the absolute position to better than about 6 mas.",
   "The other three references are stars that Gaia DR4 finds accelerating. Their paths 11-16 years before the Gaia epoch are extrapolated, and one of them (REF4) drifts from its predicted path by 1.7 +/- 0.5 mas per year. A drift like this passes partly into the target. Do not interpret a proper motion that differs from Gaia's by 1-2 mas per year, or a curvature of a few mas, as a companion."
  ],
- "settings": {},
+ "settings": {
+  "why": ""
+ },
  "checks": "Pairs of orbits taken a day apart in 2001 and 2002 agree within their errors. No exposure was mis-locked. Two more orbits (2003.89, 2004.89) are lost because FGS did not lock on the stars. REF2 lies 8 mas from its extrapolated place, which its wide position error (14 mas) allows. REF1 (RUWE 18.5) and REF5 (a binary for which Gaia gives no mean position and motion) are not used. A star in the same field, HD 24040, was observed only through a filter without calibration.",
  "comparison": "The mean position agrees with Gaia DR4 carried back to the FGS epochs within its 3-4 mas error. No parallax can be derived for comparison.",
  "after_comparison": ""

@@ -2,17 +2,14 @@
  "slug": "au_mic",
  "grade": "A",
  "summary": "AU Mic on 17 orbits from 2007.4 to 2011.4 against seven reference stars. Two orbits in which the telescope lost its guide stars are left out; nothing else was found.",
- "caveats": [
-  "FGS1r was realigned in January 2009. The orbits after that date have larger calibration errors, which are included in the stated covariance. They are 11 of the 17.",
-  "All orbits of spring and summer were taken at a roll angle of 275 or 292 degrees and all orbits of autumn at the nearly opposite one, about 100 degrees. An error fixed to the instrument would therefore look like parallax. The stated errors allow for 1.1 mas of it. The parallax is 2.2 sigma lower than Gaia's and the mean position 2.1 sigma west of Gaia's prediction; do not read this offset as an acceleration of the star."
- ],
+ "caveats": [],
  "settings": {
   "drop_exposures": [
    "fbg250"
   ],
   "why": "Guiding was lost in orbit fbg250 (2011.52). The telemetry shows one of the two guide stars missing from the start and the other lost during the third exposure; for the rest of the orbit no guide star was tracked. The positions of all stars then drift by up to an arcsecond from one exposure to the next, and within most exposures they wander 2 to 10 times more than normal. The same orientation had been tried in orbit fbg210, where no guide star was tracked at all and which has no usable data."
  },
- "checks": "AU Mic was observed through the same filter as the reference stars, so there is no filter offset. All seven references fall on their Gaia places within 1.2 sigma per axis when solved as if they were the target, and no single star changes the parallax by more than 0.3 sigma. Four exposures of the two faintest references on the wrong part of the fringe (62-81 mas along one axis) were found and removed, and one that is 10 mas off. No scatter beyond the expected errors is seen within a season.",
- "comparison": "Parallax 100.65 +/- 1.01 mas; Gaia DR4 102.89 +/- 0.01 (2.2 sigma). The offset from the Gaia DR4 prediction is -2.8 +/- 1.3 mas in RA and 0.9 +/- 1.2 mas in Dec. Position, proper motion and parallax together differ from Gaia by chi-square 10.5 for 5 parameters, which happens by chance 6 % of the time. No cause was found. The Hipparcos position of 1991.25 agrees with Gaia's motion to 2 mas.",
+ "checks": "AU Mic was observed through the same filter as the reference stars, so there is no filter offset. All seven references fall on their Gaia places within 1.3 sigma per axis when solved as if they were the target, and no single star changes the parallax by more than 0.5 sigma. Four exposures of the two faintest references on the wrong part of the fringe (62-81 mas along one axis) were found and removed. So were two of the faintest, AUMIC-REF6, that are 20 and 10 mas off; in the first the sensor was still moving by 20 mas during the exposure. No scatter beyond the expected errors is seen within a season. All orbits of spring and summer were taken at a roll angle of 275 or 292 degrees and all orbits of autumn at the nearly opposite one, about 100 degrees, so an error fixed to the instrument would look like parallax. The stated errors allow for 1.1 mas of it.",
+ "comparison": "Parallax 101.84 +/- 1.04 mas; Gaia DR4 102.89 +/- 0.01 (1.0 sigma). The offset from the Gaia DR4 prediction is -2.0 +/- 1.3 mas in RA and 0.9 +/- 1.2 mas in Dec. Position, proper motion and parallax together differ from Gaia by chi-square 5 for 5 parameters.",
  "after_comparison": ""
 }

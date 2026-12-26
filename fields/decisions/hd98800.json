@@ -1,29 +1,40 @@
 {
  "slug": "hd98800",
  "grade": "C",
- "summary": "Two epochs of HD 98800 A (2001.98 and 2002.16), one of two spectroscopic binaries 0.8 arcsec apart. Most exposures are left out, because the instrument tracked A along one axis and B along the other, or was disturbed by B.",
+ "summary": "Two epochs of HD 98800 A (2001.98 and 2002.16), one of two spectroscopic binaries 0.8 arcsec apart, tied to three reference stars and good to about 2.5 mas. Most exposures are left out, because the instrument tracked A along one axis and B along the other, or was disturbed by B.",
  "caveats": [
   "The positions are those of component A, itself a binary with a period of 264 days (star and unseen companion). Its measured star moves by about 4-5 mas around the centre of mass; this is not in the errors.",
-  "The epoch 2001.98 rests on a single exposure.",
+  "The epoch 2001.98 rests on a single exposure, and 2002.16 has only two reference stars.",
   "B is so close that its light may shift the measured point by 1-3 mas.",
   "Two epochs in one season give a position only, no parallax or proper motion.",
-  "The origin of the offsets is the Gaia DR4 solution of A alone, extrapolated from 2017.5. The orbit of A and B, with a period of more than 200 years, bends the path over those 15 years by more than 100 mas, so offsets of that size are real. Do not use the DR4 proper motion without the A-B orbit.",
-  "Each epoch's error includes 0.6 mas of extra scatter per orbit, the typical value for this data set, because the series cannot measure its own."
+  "The origin of the offsets is the Gaia DR4 solution of A alone, extrapolated from 2017.5. The orbit of A and B, with a period of more than 200 years, bends the path over those 15 years by more than 100 mas, so offsets of that size are real. Do not use the DR4 proper motion without the A-B orbit."
  ],
  "settings": {
   "drop_exposures": [
-   "f6de0106m",
-   "f6de010am",
+   "f5h50901m",
+   "f5h50906m",
+   "f5h50908m",
+   "f5h5090dm",
+   "f5h55101m",
+   "f5h55106m",
+   "f5h55108m",
+   "f5h5510dm",
+   "f5h50501m",
+   "f5h50506m",
+   "f5h50508m",
+   "f5h5050dm",
    "f6de0202m",
    "f6de0206m",
    "f6de020am",
+   "f6de0106m",
+   "f6de010am",
    "f6de0302m",
    "f6de0306m",
    "f6de030am"
   ],
-  "why": "The two axes of the instrument find their star independently. In two of the three exposures of 2001.98 and in all three of 2001.97, the approach started next to the fringe of B along x and locked on it, while y locked on A. The first exposure of 2001.98 passed over the fringe of B, 0.35 arcsec from its lock point, and went on to A; the others are 349 mas away from it in x and agree with it in y to 2 mas. With the x offsets of both visits (349 and 271 mas) B lies 0.78 arcsec from A at position angle 4 degrees, as published, so the identification is certain. The three exposures of 2002.07 are locked on A in both axes, but their approach started on the edge of the fringe of B, where the instrument measured the zero level of its signal. It therefore held A off the centre of its fringe: the signal at lock is 0.16-0.19 instead of 0.00-0.06, which corresponds to 5-6 mas along x. The reference stars of all visits are still used."
+  "why": "HD 98800 is two stars, A and B, 0.8 arcsec apart, and the two axes of the instrument find their star independently. Four groups of exposures of the target are left out. (1) All twelve exposures of 2000.46-2000.56 are locked on A along x and on B along y. The approach scans show the fringe of the other star 690 mas from the lock point along y. The positions at the two telescope orientations, 3.2 degrees apart, differ by 49 mas within 15 days, which no single star can do and which this mixture explains. (2) Two of the three exposures of 2001.98 and (3) all three of 2001.97 are locked on B along x and on A along y. The first exposure of 2001.98 passed over the fringe of B, 0.35 arcsec from its lock point, and went on to A; the others are 349 mas away from it in x and agree with it in y to 2 mas. With the x offsets of both visits (349 and 271 mas) B lies 0.78 arcsec from A at position angle 4 degrees, as published, so the identification is certain. (4) The three exposures of 2002.07 are locked on A in both axes, but their approach started on the edge of the fringe of B, where the instrument measured the zero level of its signal. It therefore held A off the centre of its fringe: the signal at lock along x is 0.17-0.20 instead of 0.00-0.07, which corresponds to 5-6 mas. The reference stars of all visits are still used."
  },
- "checks": "The three reference stars have the brightness Gaia gives them (within 0.07 mag), show no close pairs, and lie within 1.5 mas of their Gaia places in the fit; each falls within 2 sigma of its place when solved as if it were the target. Solved without this selection, the four epochs jump by 0.3 arcsec and mean nothing.",
- "comparison": "In 2002 the star is 4 +/- 2 mas east and 127 +/- 2 mas north of the straight-line path of the Gaia DR4 solution for A. The orbit of A and B explains this: between 2002 and 2017.5 their relative path departs from a straight line by 240 mas in declination, and the share of A for the published masses (about 53 %) is 125-130 mas in the same direction. With the published orbits A and B would be 0.79 arcsec apart in 2002 at position angle 3 degrees; the locks on B give 0.78 arcsec and 4 degrees.",
+ "checks": "The three reference stars have the brightness Gaia gives them (within 0.08 mag) and show no close pairs, and each falls within 0.5 sigma of its Gaia place (2-5 mas) when solved as if it were the target. Leaving out any one moves the target by at most 1.1 mas. One reference exposure, 69 mas off along y, was locked on the wrong fringe and is left out. The visits of 2000 still help to tie the reference stars together. Solved without the selection of exposures described under settings, the epochs jump by 0.3 arcsec and more and mean nothing. The scatter from orbit to orbit cannot be measured with two epochs; the typical value of 0.6 mas is included in the errors.",
+ "comparison": "In 2002 the star is 4 +- 2 mas east and 126 +- 2 mas north of the straight-line path of the Gaia DR4 solution for A. The orbit of A and B explains this: between 2002 and 2017.5 their relative path departs from a straight line by 240 mas in declination, and the share of A for the published masses (about 53 %) is 125-130 mas in the same direction. With the published orbits A and B would be 0.79 arcsec apart in 2002 at position angle 3 degrees; the locks on B give 0.78 arcsec and 4 degrees.",
  "after_comparison": ""
 }
