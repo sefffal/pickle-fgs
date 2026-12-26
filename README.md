@@ -8,6 +8,9 @@ It reads raw telemetry, calibrates the instrument against **Gaia DR4**, and writ
 HST orbit with a full covariance matrix, ready for orbit fitting in
 [Octofitter.jl](https://github.com/sefffal/Octofitter.jl).
 
+**AI Disclosure**
+This project was substantially completed by Claude Fable 5.0 & Opus 5.5/5.6 with prompting from William Thompson. The results have been reviewed, but not the underlying code. As such, no journal publication is currently planned, though a DOI will be created in future for the data released.
+
 **The paper** ([PDF](paper/main.pdf)) explains the instrument, the method and the results in figures.
 
 **If you only want the data:** every star FGS1r measured this way is already reduced. The files are
