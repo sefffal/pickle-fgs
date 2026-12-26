@@ -2,9 +2,9 @@
 
 The standard reduction of FGS data runs in two stages, \calfgsa{} for single exposures and a second one for whole visits
 \citep[][Ch.~3]{dhb}. The positions then go into a least-squares program that solves for the plates and the stars.
-STScI kindly provided us with the source of \calfgsa. We used it as the reference for the star-selector geometry and
-for differential velocity aberration, where \pfgs{} reproduces its results. The source is not ours to redistribute, and none of it is
-in this release.
+STScI kindly provided us with the source of \calfgsa. The star-selector geometry and the correction for differential velocity
+aberration in \pfgs{} are translated from it into Python and reproduce its results. The original source is not
+included in this release.
 % src: docs/calfgs-findings.md; tests/test_dva.py, tests/test_geometry.py
 
 While comparing the two we noted some details that a user of older results may want to know.
