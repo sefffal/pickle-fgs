@@ -546,6 +546,23 @@ def test_target_jitter_ignores_season_offsets():
     assert chi2 / dof == pytest.approx(1.0, abs=0.15)
 
 
+@pytest.mark.parametrize("extra, added", [(0.0, False), (0.5, False), (3.0, True)])
+def test_target_jitter_only_where_it_shows(clean, extra, added):
+    """Seven orbits at each of two roll angles.  Ordinary scatter adds nothing, whichever side of its
+    expectation it falls on; scatter that the errors cannot explain is brought to its dof."""
+    field, j = clean[3], clean[4]
+    c, rng = j.cov / sc.MAS**2, np.random.default_rng(5)
+    n = np.zeros(20)
+    for k in range(20):
+        res = (np.linalg.cholesky(c) @ rng.normal(size=len(c)) + extra * rng.normal(size=len(c))).reshape(-1, 2)
+        out = jp.with_target_jitter(field, res).joint
+        n[k] = out.target_jitter_mas
+        np.testing.assert_allclose(out.cov, j.cov + np.eye(len(c)) * (n[k] * sc.MAS) ** 2)
+    assert (n > 0).sum() >= 15 if added else (n > 0).sum() <= 1
+    if added:
+        assert np.median(n) == pytest.approx(extra, rel=0.3)
+
+
 def test_star_terms_are_removed_from_every_star_and_priced():
     """Displace each star by its colour and brightness: with the calibration the target lands
     where it did, and the calibration's uncertainty is common to all its positions."""

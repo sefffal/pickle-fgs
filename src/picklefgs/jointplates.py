@@ -49,6 +49,7 @@ from itertools import combinations
 
 import numpy as np
 from scipy.optimize import minimize, minimize_scalar
+from scipy.stats import chi2 as chi2_distribution
 
 MAS = 1.0 / 1000.0  # arcsec per mas
 _U = 100.0  # arcsec per unit of the linear terms
@@ -58,9 +59,9 @@ _FREE = 1e5  # conditioning width of the unconstrained parameters
 #: star-level widths above this [mas] mean that a star does not repeat: fields without
 #: such a star give 0.2-3.  Which width takes it depends on the pattern of the hops.
 PLAUSIBLE_MAS = 10.0
-#: per-orbit target jitter of a series that cannot measure its own: rms over the fields that can
-TYPICAL_JITTER_MAS = 0.6
-MIN_JITTER_DOF = 4  #: two epochs more than there are seasons
+#: a target gets scatter of its own only if its epochs would scatter as much with less probability
+JITTER_P = 0.01
+MIN_JITTER_DOF = 4  #: with fewer degrees of freedom a series can hardly show it
 #: hyperparameters and their starting values
 HYPER = {"ref_x": 3.0, "ref_y": 3.0, "tgt_x": 1.7, "tgt_y": 1.7,  # exposure noise [mas]
          "scale": 3.0, "plus": 3.0, "cross": 2.0,  # orbit-to-orbit linear terms [mas/100"]
@@ -860,11 +861,11 @@ def solve_standard(field, *, wedge: str = "model", wedge_model=None, rv_kms: flo
                       "finding out which", stacklevel=2)
     out = with_f5nd_error(out, f5nd_sd_mas, late_f5nd_sd_mas)
     if target_jitter_mas is None:
-        info["target_jitter_from"] = "measured"
         out = with_target_jitter(out, fit_target_astrometry(
             out, wedge=wedge, wedge_model=wedge_model, rv_kms=rv_kms).res_mas)
-        if out.joint.target_jitter_mas == TYPICAL_JITTER_MAS:
-            info["target_jitter_from"] = "typical value: too few epochs to measure it"
+        dof = 2 * (out.joint.orbit_index.size - np.unique(_target_seasons(out)).size)
+        info["target_jitter_from"] = ("measured" if out.joint.target_jitter_mas else
+                                      "not needed" if dof >= MIN_JITTER_DOF else "none added: too few epochs to tell")
     else:
         info["target_jitter_from"] = "fixed"
         cov = out.joint.cov + (target_jitter_mas * MAS) ** 2 * np.eye(len(out.joint.cov))
@@ -959,36 +960,34 @@ def with_f5nd_error(field, sd_mas, late_sd_mas):
     return dataclasses.replace(field, joint=dataclasses.replace(jp, cov=cov))
 
 
-def with_target_jitter(field, res_mas: np.ndarray, gap_yr: float = 0.2):
-    """Add the per-orbit target scatter that the references do not show.
+def _target_seasons(field, gap_yr: float = 0.2) -> np.ndarray:
+    """Season label of every normal point."""
+    from astropy.time import Time
 
-    ``res_mas``: ideal-frame residuals of the normal points from a 5-parameter fit
-    (``fit_target_astrometry(field').res_mas``).  A free mean per season and axis is
-    removed, so slow signals (a planet, a frame offset) do not enter; the jitter is
-    the white per-axis width that brings the remaining chi2 to its dof, or zero.  With fewer
-    than :data:`MIN_JITTER_DOF` degrees of freedom that measures nothing, and the typical
-    value is used.
-
-    Its origin is unknown: 1-1.5 mas is typical, it does not follow the orbit's drift
-    or plate terms, and the references' own visit-level term is smaller, most of all
-    in y."""
     from . import refframe
     from .science import target_normal_points
 
-    jp = field.joint
-    npts = target_normal_points(field)
-    from astropy.time import Time
+    jy = refframe.jyear_tdb(Time(target_normal_points(field).time_mjd_utc, format="mjd", scale="utc"))
+    return seasons(jy, np.array([field.joint.family[field.ds.orbit == o][0] for o in field.joint.orbit_index]), gap_yr)
 
-    jy = refframe.jyear_tdb(Time(npts.time_mjd_utc, format="mjd", scale="utc"))
-    fam = np.array([jp.family[field.ds.orbit == o][0] for o in jp.orbit_index])
-    lab = seasons(jy, fam, gap_yr)
+
+def with_target_jitter(field, res_mas: np.ndarray, gap_yr: float = 0.2):
+    """Add per-orbit scatter to a target that demonstrably scatters more than its errors say.
+
+    ``res_mas``: ideal-frame residuals of the normal points from a 5-parameter fit
+    (``fit_target_astrometry(field').res_mas``).  A free mean per season and axis is
+    removed, so slow signals (a planet, a frame offset) do not enter.  If the remaining chi2 is
+    improbable (:data:`JITTER_P`), the jitter is the white per-axis width that brings it to its dof;
+    otherwise it is zero.
+
+    Targets as a whole do not need it, and neither do reference stars solved as targets
+    (spec/06 §5.3).  Adding whatever brings each chi2 down to its dof, as was done before, makes the
+    errors too large: half of all series exceed their dof by chance, and those below it were left alone."""
+    jp, lab = field.joint, _target_seasons(field, gap_yr)
     c0, eye = jp.cov / MAS**2, np.eye(2 * lab.size)
-    chi2, dof = season_chi2(res_mas, c0, lab)
+    x, dof = season_chi2(res_mas, c0, lab)
     lo, hi = 0.0, 20.0
-    if dof < MIN_JITTER_DOF or 2 * lab.size < 8:
-        # hardly ever twice in one season, or so few epochs that the fit leaves no residuals
-        lo = TYPICAL_JITTER_MAS
-    elif chi2 > dof:
+    if dof > 0 and chi2_distribution.sf(x, dof) < JITTER_P:
         for _ in range(40):
             mid = 0.5 * (lo + hi)
             lo, hi = (mid, hi) if season_chi2(res_mas, c0 + mid**2 * eye, lab)[0] > dof else (lo, mid)
