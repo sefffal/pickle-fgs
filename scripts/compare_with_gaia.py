@@ -4,8 +4,8 @@
 Reads validation/results/*.json (scripts/reduce_field.py); writes validation/summary.json,
 validation/README_table.md and docs/figures/parallax_validation.png.
 
-A star counts if Gaia DR4 gives it a single-star solution with RUWE <= 1.4 and its FGS
-series measures a parallax to better than 10 mas.  Its FGS
+A star counts if it has no companion that moves it measurably (fields/registry.json), Gaia DR4
+gives it a single-star solution with RUWE <= 1.4 and its FGS series measures a parallax to better than 10 mas.  Its FGS
 error is used as it is: nothing is inflated, and no star is left out for its result.
 The five criteria C1-C5 test whether the stated errors are right.
 
@@ -31,7 +31,8 @@ def star_row(d: dict) -> dict:
     return dict(
         name=d["name"], wedge=d["wedge"], gaia_ruwe=d["gaia_ruwe"], pi_mas=d["pi_mas"], sigma_mas=d["sigma_mas"],
         chi2red=d["chi2red"], n_epochs=d["n_epochs"], n_ref_stars=d["n_ref_stars"], gaia_mas=d["gaia_plx"],
-        gaia_sigma_mas=d["gaia_sig"], published_mas=d["pi_pub"], published_sigma_mas=d["sig_pub"], z=d["z_gaia"],
+        gaia_sigma_mas=d["gaia_sig"], published_mas=d["pi_pub"], published_sigma_mas=d["sig_pub"], measured=d["parallax_measured"],
+        z=d["z_gaia"] if d["parallax_measured"] else None,
         z_published=(d["pi_pub"] - d["gaia_plx"]) / np.hypot(d["sig_pub"], d["gaia_sig"]) if pub else None)
 
 
@@ -74,6 +75,8 @@ def criteria(rows: list[dict]) -> dict:
 
 def why_not(d: dict) -> str | None:
     """Reason a reduced star cannot be scored against Gaia, or None."""
+    if d["companion"]:
+        return f"moves on an orbit: {d['companion']}"
     if d["gaia_solution"] != "all_source_astrometry" or not np.isfinite(d["gaia_ruwe"]):
         return "not a single-star solution in Gaia DR4"
     if d["gaia_ruwe"] > RUWE_MAX:
@@ -90,10 +93,10 @@ def table(rows: list[dict], last: str = "") -> list[str]:
         pub = r["published_mas"] is not None
         gaia = np.isfinite(r["gaia_mas"])
         out.append("| " + " | ".join(
-            [r["name"], f"{r['pi_mas']:.2f} ± {r['sigma_mas']:.2f}",
+            [r["name"], f"{r['pi_mas']:.2f} ± {r['sigma_mas']:.2f}" if r["measured"] else "not measured",
              f"{r['published_mas']:.2f} ± {r['published_sigma_mas']:.2f}" if pub else "",
              f"{r['gaia_mas']:.3f} ± {r['gaia_sigma_mas']:.3f}" if gaia else "none",
-             f"{r['z']:+.2f}" if gaia else "", f"{r['z_published']:+.2f}" if pub and gaia else ""]
+             f"{r['z']:+.2f}" if gaia and r["measured"] else "", f"{r['z_published']:+.2f}" if pub and gaia else ""]
             + ([r["reason"]] if last else [])) + " |")
     return out
 
@@ -111,6 +114,7 @@ def main() -> None:
     sample.sort(key=lambda r: r["name"].lower())
     crit = criteria(sample)
     out = dict(reference="Gaia DR4", this_work=stats(sample, "z", "pi_mas"),
+               this_work_published_stars=stats([r for r in sample if r["published_mas"] is not None], "z", "pi_mas"),
                published=stats(sample, "z_published", "published_mas"), criteria=crit, sample=sample,
                excluded=excluded, failed=failed)
     (VAL / "summary.json").write_text(json.dumps(out, indent=1) + "\n")
@@ -118,7 +122,7 @@ def main() -> None:
     if failed:
         lines += ["", "Not reduced:", ""] + [f"- **{r['name']}**: {r['reason']}" for r in failed]
     (VAL / "README_table.md").write_text("\n".join(lines) + "\n")
-    for k in ("this_work", "published"):
+    for k in ("this_work", "this_work_published_stars", "published"):
         print(k, out[k])
     for k, c in crit.items():
         print(k, "ok" if c["ok"] else "MISSED", {a: b for a, b in c.items() if a != "ok"})
@@ -133,7 +137,8 @@ def figure(out: dict) -> None:
 
     rows = [r for r in out["sample"] if r["published_mas"] is not None][::-1]
     y = np.arange(len(rows))
-    fig, axes = plt.subplots(1, 2, figsize=(9.6, 0.8 + 0.24 * len(rows)), sharey=True)
+    height = 1.0 + 0.2 * len(rows)
+    fig, axes = plt.subplots(1, 2, figsize=(9.0, height), sharey=True, layout="constrained")
     panels = (("Error in units of its own uncertainty (z)", "z", "z_published", None),
               ("Difference from Gaia DR4 (mas)", "pi_mas", "published_mas", "gaia_mas"))
     for ax, (label, a, b, ref) in zip(axes, panels):
@@ -149,10 +154,10 @@ def figure(out: dict) -> None:
         ax.set_xlabel(label)
         ax.spines[["top", "right"]].set_visible(False)
     axes[0].set_yticks(y, [r["name"] for r in rows])
-    axes[0].legend(loc="upper center", bbox_to_anchor=(1.02, 1.09), ncol=2, frameon=False)
+    axes[0].set_ylim(-0.7, len(rows) - 0.3)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="outside upper center", ncol=2, frameon=False)
     dest = REPO / "docs/figures"
     dest.mkdir(parents=True, exist_ok=True)
-    fig.tight_layout()
     fig.savefig(dest / "parallax_validation.png", dpi=160)
 
 

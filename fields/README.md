@@ -53,5 +53,6 @@ under `after_comparison`, with its independent evidence.
 
 `settings` may hold (all optional): `drop_refs` (Gaia source ids), `star_priors`
 (`{"source_id": width_mas}`, a reference whose position is not trusted but which still measures the
-plate), `drop_exposures` (rootname prefixes, e.g. `"fbg250"` for a whole orbit), `target_jitter_mas`,
+plate; or four numbers, mean RA*, mean Dec and their widths, for a known offset from Gaia), `admit_refs`
+(`{"source_id": width_mas}`, a star that fails the rules for references but is used with such a position), `drop_exposures` (rootname prefixes, e.g. `"fbg250"` for a whole orbit), `target_jitter_mas`,
 `max_bad`, `max_offset_arcsec`.

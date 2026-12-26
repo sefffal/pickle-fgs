@@ -11,9 +11,6 @@
   "The zero point of the offsets is the Gaia DR4 solution. It is only a numerical origin; do not use it as a constraint if you want an independent result."
  ],
  "settings": {
-  "drop_exposures": [
-   "f657070im"
-  ],
   "target_jitter_mas": 0.6,
   "why": "Exposure f657070im of the reference star PB-USNO-1-REF (Gaia DR4 65289588870240384) is left out. During the first half of the exposure FGS was still sliding along one axis, by 0.8 arcsec in total, before it settled on the star. The median over the exposure, which is what the reduction uses, is 13 mas away from the settled position. It is the star's only exposure at the second telescope orientation, so the error cannot show up as a disagreement between exposures. It inflated the assumed error of all reference stars at that orientation from 0.9 to 2.5 mas. Without it that value is normal and the target's errors are about a third smaller. The scatter from orbit to orbit is set to 0.6 mas, the typical value for this data set. With two orbits the fit for position, proper motion and parallax leaves nothing over, so the scatter of this star cannot be measured (the automatic estimate of zero is not a measurement)."
  },

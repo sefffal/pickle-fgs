@@ -4,20 +4,24 @@ The serialized product of one reduced FGS science target: per-orbit normal
 points in the sky tangent plane with a factorized covariance, the cross-filter
 wedge as an explicit nuisance prior, the reference-frame offset nuisances in
 re-instantiable form, and the calibration provenance chain. Consumed by an
-Octofitter.jl likelihood (developed on an Octofitter feature branch; the
-reference algebra is `picklefgs.export.refit_from_product`, which the Julia
-loader must reproduce).
+Octofitter.jl likelihood, `FGSEpochAstromObs` (the reference algebra is
+`picklefgs.export.refit_from_product`, which the Julia loader reproduces).
 
 Code: `src/picklefgs/export.py` (build/write/read/refit).
-Driver: `scripts/export_epoch_astrometry.py <star>` (one command, raw MAST tree → FITS product).
+Driver: `scripts/reduce_field.py <star>` (raw MAST tree → FITS product).
 Tests: `tests/test_export.py`.
 
 ## 1. Error-model configuration (spec/06 §4)
 
-The exported reduction is `reduce_field(drift=1, ruwe_max=2.5,
-star_offset_prior_mas=2.0)` + the frozen cross-filter wedge model as prior
-(`wedge="model"`). Constant per-star sky offsets carry the reference-frame uncertainty, and the
-star-selector calibration covariance is propagated (§4).
+The exported reduction is `picklefgs.standard.reduce_target` (`RECIPE = 'standard'`): the plates of
+all orbits of a field are solved together (`jointplates.solve_standard`), with the frozen
+cross-filter wedge model as prior. Constant per-star sky offsets (2.0 mas prior; wider for stars
+Gaia cannot place well) carry the reference-frame uncertainty, and the star-selector calibration
+covariance is propagated (§4). Settings changed for one star are listed, with the reason, in
+`fields/decisions/<star>.json`.
+
+The dependence of measured positions on a star's color and brightness (spec/05) is removed from the
+target and the references before the solve; `STRMFIL`/`STRMSHA` name the coefficients.
 
 ## 2. Frames, epochs, observables
 
@@ -176,7 +180,7 @@ change.
 
 Provenance policy: embed in full everything acting downstream of the normal
 points (wedge model + samples, offsets, reference stars, REFSOL, recipe);
-hash + name for upstream calibrations (frozen instrument model, raw trees) —
+hash + name for upstream calibrations (frozen instrument model, star terms, raw trees) —
 the product identifies its inputs unambiguously without pretending to be
 self-reproducible.
 
@@ -259,6 +263,20 @@ Companion notes for joint fits:
   than emitting a downgraded file, and `read_product` still accepts v1–v3
   because it is the pipeline's own archive reader — several regression tests
   read products built before this bump.
+
+### Keys of the released files
+
+Additive, no format bump. A reader may ignore them; a user should not ignore the first three.
+
+| Key | Meaning |
+|---|---|
+| `GRADE` | A, B or C from the check of this star (`fields/README.md`) |
+| `SUMMARY` | What the file can be used for, in one or two sentences |
+| `COMPANIO` | Present if a companion moves the star measurably: include it in the fit |
+| `PLXOK` | False if the series is too short to measure a parallax |
+| `LOSTLOCK`, `REJORBS` | Exposures and orbits of the target left out |
+| `THINORB` | Orbits that rest on two reference stars |
+| `REFSRC` | Where the reference solution comes from, when it is not Gaia DR4 |
 
 ### v3 addendum — the OFAD-era flag, null wedge, epoch of PLXCHK
 

@@ -151,7 +151,7 @@ def _solve_and_check(ds, *, n_used, fit_bounds, ssys_bounds, cv_bounds, chi2_bou
 @needs_10010
 def test_10010_end_to_end(match10010):
     gaia, pass2, ds = _prep(match10010)
-    assert len(pass2) == 211  # 2 failed acquisitions of target _37 skipped
+    assert len(pass2) == 209  # 2 failed acquisitions of target _37 skipped, 2 never settle
     assert {r.median.rootname[:6].lower() for r in pass2} == set(EPOCHS_10010)
     src = {int(gaia["source_id"][r.matched_index if r.matched_index is not None else r.nn_index]) for r in pass2}
     assert len(src) == 32
@@ -177,7 +177,7 @@ def test_10010_end_to_end(match10010):
 @needs_10386
 def test_10386_end_to_end(match10386):
     gaia, pass2, ds = _prep(match10386)
-    assert len(pass2) == 210  # 3 failed acquisitions of target _37 skipped
+    assert len(pass2) == 209  # 3 failed acquisitions of target _37 skipped, 1 never settles
     assert {r.median.rootname[:6].lower() for r in pass2} == set(EPOCHS_10386)
     src = {int(gaia["source_id"][r.matched_index if r.matched_index is not None else r.nn_index]) for r in pass2}
     assert len(src) == 32

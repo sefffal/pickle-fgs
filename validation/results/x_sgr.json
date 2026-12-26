@@ -13,16 +13,17 @@
   2003.727,
   2005.216
  ],
- "pi_mas": 1.9886038928959966,
- "sigma_mas": 1.2970078860988081,
+ "pi_mas": 1.9946599295316936,
+ "sigma_mas": 1.3013683572765296,
  "parallax_measured": true,
- "chi2red": 0.47649105226076605,
+ "chi2red": 0.4765721178120838,
  "gaia_plx": 2.774008135759574,
  "gaia_sig": 0.038075946271419525,
  "gaia_ruwe": 0.9111614227294922,
  "gaia_solution": "all_source_astrometry",
+ "companion": null,
  "gaia_g": 4.311870574951172,
- "z_gaia": -0.6052900924025364,
+ "z_gaia": -0.598612094722187,
  "pi_pub": 3.0,
  "sig_pub": 0.18,
  "bibcode": "2007AJ....133.1810B",
@@ -32,14 +33,14 @@
  "hyper": {
   "ref_x": 1.051,
   "ref_y": 1.231,
-  "tgt_x": 0.745,
-  "tgt_y": 1.642,
-  "scale": 0.944,
-  "plus": 0.959,
-  "cross": 1.026,
-  "curve": 0.393,
-  "static": 1.232,
-  "visit_x": 1.026,
+  "tgt_x": 0.746,
+  "tgt_y": 1.644,
+  "scale": 0.949,
+  "plus": 0.958,
+  "cross": 1.031,
+  "curve": 0.392,
+  "static": 1.239,
+  "visit_x": 1.027,
   "visit_y": 0.451
  },
  "reference_offsets": {
@@ -55,8 +56,8 @@
   },
   "4057701104874880896": {
    "offset_mas": [
-    0.19,
-    -0.53
+    0.2,
+    -0.54
    ],
    "sigma_mas": [
     1.08,
@@ -65,8 +66,8 @@
   },
   "4057701173584361984": {
    "offset_mas": [
-    -1.26,
-    0.72
+    -1.25,
+    0.71
    ],
    "sigma_mas": [
     1.14,
@@ -75,8 +76,8 @@
   },
   "4057701792069687680": {
    "offset_mas": [
-    2.03,
-    -0.04
+    2.0,
+    -0.03
    ],
    "sigma_mas": [
     1.21,
@@ -95,12 +96,12 @@
   },
   "4057702651053157888": {
    "offset_mas": [
-    -1.17,
+    -1.16,
     -0.22
    ],
    "sigma_mas": [
     1.25,
-    1.1
+    1.11
    ]
   }
  },
@@ -108,9 +109,9 @@
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
-  "plate_shape_sha256": "13afc5c837bf604eb480dbeb57fb7f7d7d6e7a347189fc2d2dbdd1a5e48848c3",
+  "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "d90c657dc1c1798d582be681266fc321925dcc4bab2c3708557211461bd5ce62",
+  "star_terms_sha256": "c4f4e48cb3d98a1cfc63c01c293c9499e7244fd0f064fe429e22213f517bac61",
   "target_jitter_from": "measured",
   "target_jitter_mas": 0.0,
   "loose_refs": "none"

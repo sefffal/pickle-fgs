@@ -13,16 +13,17 @@
   2008.94,
   2011.952
  ],
- "pi_mas": 10.729093653881097,
- "sigma_mas": 0.8917160459824801,
+ "pi_mas": 10.69850814770506,
+ "sigma_mas": 0.8978144704825619,
  "parallax_measured": true,
- "chi2red": 1.072124739437318,
+ "chi2red": 1.081700372931415,
  "gaia_plx": 12.170221903061984,
  "gaia_sig": 0.016668792814016342,
  "gaia_ruwe": 1.3507165908813477,
  "gaia_solution": "all_source_astrometry",
+ "companion": "accelerating: Gaia's proper motion changed by 0.35 mas/yr from DR3 to DR4",
  "gaia_g": 11.147709846496582,
- "z_gaia": -1.6158468133959079,
+ "z_gaia": -1.6389356855303703,
  "pi_pub": 11.116,
  "sig_pub": 0.113,
  "bibcode": "2017ApJ...835..152C",
@@ -32,42 +33,42 @@
   "fbkb11"
  ],
  "hyper": {
-  "ref_x": 1.08,
-  "ref_y": 1.649,
-  "tgt_x": 1.07,
-  "tgt_y": 1.585,
-  "scale": 0.63,
-  "plus": 0.176,
-  "cross": 0.899,
-  "curve": 0.724,
-  "static": 0.543,
-  "visit_x": 1.558,
-  "visit_y": 0.281
+  "ref_x": 1.035,
+  "ref_y": 1.654,
+  "tgt_x": 1.059,
+  "tgt_y": 1.584,
+  "scale": 0.606,
+  "plus": 0.17,
+  "cross": 0.917,
+  "curve": 0.725,
+  "static": 0.537,
+  "visit_x": 1.592,
+  "visit_y": 0.274
  },
  "reference_offsets": {
   "3817964349751441280": {
    "offset_mas": [
-    0.3,
+    0.29,
     -0.25
    ],
    "sigma_mas": [
-    1.39,
+    1.4,
     1.2
    ]
   },
   "3817964521550132096": {
    "offset_mas": [
-    0.64,
-    -0.09
+    0.63,
+    -0.08
    ],
    "sigma_mas": [
     1.47,
-    1.8
+    1.81
    ]
   },
   "3817965483622807168": {
    "offset_mas": [
-    -0.55,
+    -0.54,
     1.02
    ],
    "sigma_mas": [
@@ -90,11 +91,11 @@
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
-  "plate_shape_sha256": "13afc5c837bf604eb480dbeb57fb7f7d7d6e7a347189fc2d2dbdd1a5e48848c3",
+  "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "d90c657dc1c1798d582be681266fc321925dcc4bab2c3708557211461bd5ce62",
+  "star_terms_sha256": "c4f4e48cb3d98a1cfc63c01c293c9499e7244fd0f064fe429e22213f517bac61",
   "target_jitter_from": "measured",
-  "target_jitter_mas": 0.8019946495369368,
+  "target_jitter_mas": 0.7880187181763176,
   "loose_refs": "none",
   "target_orbits_rejected": "fbkb11"
  }

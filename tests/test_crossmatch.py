@@ -148,7 +148,7 @@ def full_field():
 def test_all_targets_match_prior_art(full_field):
     """Every 8469 target maps to exactly one Gaia source; IDs equal prior art."""
     _, pass1, _, _ = full_field
-    assert len(pass1) == 420  # all oracle-era observations yield a median
+    assert len(pass1) == 417  # of 420 observations; three never settle on their star
 
     by_target: dict[str, set] = {}
     for r in pass1:

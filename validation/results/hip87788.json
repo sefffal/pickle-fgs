@@ -13,16 +13,17 @@
   2009.216,
   2011.723
  ],
- "pi_mas": 11.064219894882841,
- "sigma_mas": 0.950498812345349,
+ "pi_mas": 11.069650695594678,
+ "sigma_mas": 0.9505279231444024,
  "parallax_measured": true,
- "chi2red": 0.35044144924220333,
+ "chi2red": 0.3540594906891145,
  "gaia_plx": 10.756447299085405,
  "gaia_sig": 0.009261876344680786,
  "gaia_ruwe": 0.9720433950424194,
  "gaia_solution": "all_source_astrometry",
+ "companion": null,
  "gaia_g": 11.112395286560059,
- "z_gaia": 0.3237857652659185,
+ "z_gaia": 0.3294890360687166,
  "pi_pub": 10.83,
  "sig_pub": 0.127,
  "bibcode": "2017ApJ...835..152C",
@@ -42,22 +43,22 @@
   "fb7k55"
  ],
  "hyper": {
-  "ref_x": 1.284,
-  "ref_y": 1.465,
-  "tgt_x": 1.156,
+  "ref_x": 1.231,
+  "ref_y": 1.466,
+  "tgt_x": 1.14,
   "tgt_y": 1.762,
-  "scale": 0.316,
-  "plus": 0.381,
-  "cross": 0.37,
-  "curve": 0.565,
-  "static": 0.642,
-  "visit_x": 1.466,
-  "visit_y": 1.065
+  "scale": 0.317,
+  "plus": 0.386,
+  "cross": 0.365,
+  "curve": 0.562,
+  "static": 0.641,
+  "visit_x": 1.475,
+  "visit_y": 1.07
  },
  "reference_offsets": {
   "4144899184562664320": {
    "offset_mas": [
-    0.46,
+    0.47,
     -0.27
    ],
    "sigma_mas": [
@@ -67,8 +68,8 @@
   },
   "4144902272549151744": {
    "offset_mas": [
-    1.51,
-    0.97
+    1.46,
+    0.95
    ],
    "sigma_mas": [
     0.99,
@@ -77,8 +78,8 @@
   },
   "4144902414378140416": {
    "offset_mas": [
-    -0.79,
-    -0.12
+    -0.85,
+    -0.1
    ],
    "sigma_mas": [
     0.94,
@@ -87,7 +88,7 @@
   },
   "4144902620536595712": {
    "offset_mas": [
-    0.11,
+    0.13,
     -1.52
    ],
    "sigma_mas": [
@@ -97,8 +98,8 @@
   },
   "4144902792335539968": {
    "offset_mas": [
-    0.39,
-    0.4
+    0.38,
+    0.43
    ],
    "sigma_mas": [
     1.98,
@@ -107,8 +108,8 @@
   },
   "4144903097190396544": {
    "offset_mas": [
-    -0.97,
-    0.29
+    -0.94,
+    0.28
    ],
    "sigma_mas": [
     1.33,
@@ -117,8 +118,8 @@
   },
   "4144903234621824896": {
    "offset_mas": [
-    -1.94,
-    0.76
+    -1.95,
+    0.75
    ],
    "sigma_mas": [
     1.19,
@@ -127,32 +128,32 @@
   },
   "4144903273371697280": {
    "offset_mas": [
-    2.13,
+    2.16,
     0.17
    ],
    "sigma_mas": [
-    1.25,
+    1.24,
     1.26
    ]
   },
   "4144904957000042496": {
    "offset_mas": [
-    -0.4,
+    -0.35,
     0.52
    ],
    "sigma_mas": [
-    1.37,
+    1.36,
     1.4
    ]
   },
   "4144908216791446912": {
    "offset_mas": [
-    -0.11,
+    -0.12,
     -0.8
    ],
    "sigma_mas": [
     1.23,
-    1.08
+    1.09
    ]
   }
  },
@@ -160,9 +161,9 @@
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
-  "plate_shape_sha256": "13afc5c837bf604eb480dbeb57fb7f7d7d6e7a347189fc2d2dbdd1a5e48848c3",
+  "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "d90c657dc1c1798d582be681266fc321925dcc4bab2c3708557211461bd5ce62",
+  "star_terms_sha256": "c4f4e48cb3d98a1cfc63c01c293c9499e7244fd0f064fe429e22213f517bac61",
   "target_jitter_from": "measured",
   "target_jitter_mas": 0.0,
   "loose_refs": "4144902792335539968",

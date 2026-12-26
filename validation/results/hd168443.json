@@ -13,16 +13,17 @@
   2005.416,
   2007.232
  ],
- "pi_mas": 23.431242802660265,
- "sigma_mas": 2.8116679952976193,
+ "pi_mas": 23.43699713306311,
+ "sigma_mas": 2.8078259746545564,
  "parallax_measured": true,
- "chi2red": 0.8828745514009373,
+ "chi2red": 0.8701734792240795,
  "gaia_plx": 25.486941206732368,
  "gaia_sig": 0.015138114802539349,
  "gaia_ruwe": NaN,
  "gaia_solution": "nss_two_body_orbit",
+ "companion": "outer companion; Gaia DR4 solves an orbit",
  "gaia_g": 6.764542579650879,
- "z_gaia": -0.7311206774957361,
+ "z_gaia": -0.7300716995121791,
  "pi_pub": null,
  "sig_pub": null,
  "bibcode": null,
@@ -30,23 +31,23 @@
  "mislocks": [],
  "rejected_orbits": [],
  "hyper": {
-  "ref_x": 1.0,
-  "ref_y": 1.225,
-  "tgt_x": 0.969,
-  "tgt_y": 1.849,
+  "ref_x": 1.002,
+  "ref_y": 1.226,
+  "tgt_x": 0.976,
+  "tgt_y": 1.851,
   "scale": 0.132,
   "plus": 0.451,
-  "cross": 0.334,
+  "cross": 0.332,
   "curve": 0.755,
-  "static": 1.558,
-  "visit_x": 1.331,
-  "visit_y": 0.853
+  "static": 1.555,
+  "visit_x": 1.329,
+  "visit_y": 0.852
  },
  "reference_offsets": {
   "4157583833505481984": {
    "offset_mas": [
-    0.26,
-    -0.07
+    0.28,
+    -0.05
    ],
    "sigma_mas": [
     1.47,
@@ -55,8 +56,8 @@
   },
   "4157584318880375424": {
    "offset_mas": [
-    -0.75,
-    -0.14
+    -0.77,
+    -0.15
    ],
    "sigma_mas": [
     1.33,
@@ -65,18 +66,18 @@
   },
   "4157584967376845824": {
    "offset_mas": [
-    0.01,
-    0.13
+    0.03,
+    0.14
    ],
    "sigma_mas": [
-    1.24,
+    1.23,
     1.42
    ]
   },
   "4157585143514131968": {
    "offset_mas": [
-    0.48,
-    0.07
+    0.46,
+    0.06
    ],
    "sigma_mas": [
     1.35,
@@ -88,9 +89,9 @@
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
-  "plate_shape_sha256": "13afc5c837bf604eb480dbeb57fb7f7d7d6e7a347189fc2d2dbdd1a5e48848c3",
+  "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "d90c657dc1c1798d582be681266fc321925dcc4bab2c3708557211461bd5ce62",
+  "star_terms_sha256": "c4f4e48cb3d98a1cfc63c01c293c9499e7244fd0f064fe429e22213f517bac61",
   "target_jitter_from": "measured",
   "target_jitter_mas": 0.0,
   "loose_refs": "none"

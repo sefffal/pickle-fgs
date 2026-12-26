@@ -219,7 +219,7 @@ def _mad_clip(x: np.ndarray, y: np.ndarray, nsigma: float, max_iter: int = 10):
 SETTLED_ARCSEC = 0.015
 SETTLE_BLOCKS = 12
 #: raise when :func:`finelock_median` changes, so that no script reuses an older cache
-MEDIAN_VERSION = 2
+MEDIAN_VERSION = 3
 
 
 def settled(x: np.ndarray, y: np.ndarray) -> np.ndarray | None:
@@ -227,9 +227,9 @@ def settled(x: np.ndarray, y: np.ndarray) -> np.ndarray | None:
 
     The fine-lock flag can be set while the interferometer still slides onto the fringe, by up to an
     arcsecond; if that takes nearly half of the exposure, its median is off by 3-15 mas
-    although its scatter looks harmless.  The level is the median of the last third, and the
-    longest run of stretches within :data:`SETTLED_ARCSEC` of it is kept.  All samples of an
-    ordinary exposure pass."""
+    although its scatter looks harmless.  The level is the median of the last third;
+    stretches whose own median is within :data:`SETTLED_ARCSEC` of it are kept, so a brief
+    excursion costs only itself.  All samples of an ordinary exposure pass."""
     n = x.size
     size = max(20, int(np.ceil(n / SETTLE_BLOCKS)))
     block = np.arange(n) // size
@@ -238,12 +238,7 @@ def settled(x: np.ndarray, y: np.ndarray) -> np.ndarray | None:
                      for k in range(block[-1] + 1)])
     if good.all():
         return np.ones(n, bool)
-    edge = np.flatnonzero(np.diff(np.concatenate([[False], good, [False]]).astype(int)))
-    runs = [(b - a, a, b) for a, b in zip(edge[::2], edge[1::2])]
-    if not runs or max(runs)[0] < good.size / 4:
-        return None
-    _, a, b = max(runs)
-    return (block >= a) & (block < b)
+    return good[block] if good.mean() >= 0.25 else None
 
 
 def finelock_median(

@@ -7,12 +7,7 @@
   "The star was observed through the neutral filter F5ND and the reference stars through F583W; the small offset between the two filters is a free parameter with a prior, supplied in the file, and must be fitted with it."
  ],
  "settings": {
-  "drop_exposures": [
-   "f9d21108m",
-   "fb8z100em",
-   "fb8z120em"
-  ],
-  "why": "All three are exposures of REF-HD47-286 near roll 150 degrees, where FGS has trouble locking on this star along one axis (most of its exposures at this roll have no lock at all). In fb8z100em and fb8z120em the sensor was still sliding along that axis, by 1.7 arcsec in total, during the first half of the time counted as fine lock. The median over the exposure, which is what the reduction uses, is 11 mas away from the place where the star finally settled. In f9d21108m the star is 14 mas from where the other four references of the orbit put it, and its two other exposures in the same orbit swept over 1.5 arcsec without locking. With that exposure the whole orbit f9d211 was rejected; without it the four remaining references agree to 1.3 mas and the orbit is used."
+  "why": ""
  },
  "checks": "All five references fall on their Gaia places within 2.2 sigma per axis when solved as if they were the target, and no single star changes the parallax by more than 0.5 sigma. Two exposures of REF-HD47-286 on the wrong part of the fringe (64 and 67 mas along one axis) were found and removed. Orbits f9d208 and f9nc01 have no data because the guide stars were never acquired. The scatter from orbit to orbit within a season is 1.3 mas and is included in the errors. A second reviewer repeated these tests and changed only the description of fb8z100em and fb8z120em. If the two are kept, the six positions of 2009 move by 6 to 8 mas in right ascension; if the settled part of each is used instead of dropping it, they agree with this file to 2 mas and the parallax to 0.1 mas. Leaving out other reference stars of orbit f9d211 instead of f9d21108m does not make the orbit consistent.",
  "comparison": "Parallax 8.81 +/- 1.14 mas; Gaia DR4 8.12 +/- 0.02 (0.6 sigma), published FGS value 8.71 +/- 0.16. The position agrees with the Gaia DR4 prediction: offset -1.4 +/- 1.7 mas in RA and 1.2 +/- 1.3 mas in Dec.",

@@ -162,6 +162,7 @@ def summarize(target: dict, red: standard.Reduction, row: dict) -> dict:
         jyear=[round(2000.0 + (float(f(red.product.time_mjd_utc)) - 51544.5) / 365.25, 3) for f in (np.min, np.max)],
         pi_mas=pi, sigma_mas=sig, parallax_measured=m["plx_measured"], chi2red=m["chi2red_5p"], gaia_plx=float(row["parallax"]), gaia_sig=gsig,
         gaia_ruwe=float(row["ruwe"]), gaia_solution=str(row["astrometry_origin"]).strip(),
+        companion=target.get("companion_reason") if target.get("companion") else None,
         gaia_g=float(row["phot_g_mean_mag"]), z_gaia=float((pi - row["parallax"]) / np.hypot(sig, gsig)),
         pi_pub=target.get("pi_pub_mas"), sig_pub=target.get("sigma_pub_mas"), bibcode=target.get("bibcode"),
         wedge=bool(np.any(red.field.filter[red.field.role == "target"] == science.ATTENUATOR_FILTER)),

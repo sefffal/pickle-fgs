@@ -11,10 +11,6 @@
   "Much of the error is common to all epochs with the same roll. Use the full covariance matrix in the file."
  ],
  "settings": {
-  "drop_exposures": [
-   "f5b10206m",
-   "f5b1020am"
-  ],
   "drop_refs": [
    "3326740693772293248"
   ],

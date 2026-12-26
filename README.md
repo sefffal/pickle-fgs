@@ -8,9 +8,13 @@ It reads raw telemetry, calibrates the instrument against **Gaia DR4**, and writ
 HST orbit with a full covariance matrix, ready for orbit fitting in
 [Octofitter.jl](https://github.com/sefffal/Octofitter.jl).
 
+**If you only want the data:** every star FGS1r measured this way is already reduced. The files are
+attached to the [releases](https://github.com/sefffal/pickle-fgs/releases) of this repository; see
+[The data release](#the-data-release).
+
 ## Why reduce FGS data again?
 
-- FGS measured absolute positions for about 100 targets from the 1990s to the 2010s. Those epochs
+- FGS measured absolute positions for more than 100 targets from the 1990s to the 2010s. Those epochs
   extend Gaia's time baseline by up to two decades.
 - FGS works well on bright stars, where Gaia is limited by systematic errors.
 - The original pipeline, `calfgs`, is not public. The uncertainties it reports cover only the
@@ -20,66 +24,76 @@ HST orbit with a full covariance matrix, ready for orbit fitting in
 
 ![Parallaxes from this pipeline and from the literature compared with Gaia DR4](docs/figures/parallax_validation.png)
 
-Across the 19 stars that pass the selection rules, reduced from the same raw data as the
-published FGS parallaxes:
+FGS and Gaia measure the parallax of a single star independently, so it tests both the positions and
+their errors. 61 stars can be tested this way; 48 of them have a published FGS parallax from the
+same raw data.
 
-| | This pipeline | Published FGS |
-|---|---|---|
-| Spread of z (1 means the stated errors are right) | **0.95** | 3.18 |
-| Mean z (0 means no overall offset) | -0.28 | **+0.05** |
-| RMS difference from Gaia DR4 | 1.29 mas | **0.72 mas** |
+| | This pipeline, all 61 | This pipeline, the 48 | Published FGS, the 48 |
+|---|---|---|---|
+| Spread of z (1 means the stated errors are right) | **0.85** | **0.81** | 3.46 |
+| Mean z (0 means no overall offset) | +0.10 | +0.07 | +0.43 |
+| RMS difference from Gaia DR4 (mas) | 1.00 | 0.88 | **0.89** |
+| Median difference (mas) | 0.72 | 0.68 | **0.37** |
 
 Here z is the difference from Gaia divided by the combined uncertainty.
 
-- **This pipeline's errors are realistic; the published ones are too small** by about a factor of
-  three.
-- **The published parallaxes are closer to Gaia**, by about a factor of two. This pipeline's
-  individual parallaxes are less precise.
-- One of the five consistency criteria set in advance is missed: the mean z is outside ±0.25. The
-  rules and results are in `validation/error_rules.md`.
+- **This pipeline's errors are realistic; the published ones are too small** by a factor of three to
+  four. No error was enlarged to get there, and no star was left out for its result.
+- **The published parallaxes are closer to Gaia.** This pipeline's individual parallaxes are less
+  precise.
+- All five consistency criteria set in advance are met (`scripts/compare_with_gaia.py`).
 
-<details>
-<summary>Every star, including those left out and why</summary>
+Every star is listed in [`validation/README_table.md`](validation/README_table.md), including those
+that cannot be tested and why: mostly binaries and planet hosts, whose motion is what the data are for.
 
-| Star | This pipeline (mas) | Published FGS (mas) | Gaia DR4 (mas) | z, this pipeline | z, published |
-|---|---|---|---|---|---|
-| AM CVn | 5.37 ± 4.84 | 1.65 ± 0.30 | 3.294 ± 0.013 | +0.43 | -5.47 |
-| beta Dor | 3.67 ± 1.69 | 3.14 ± 0.16 | 2.962 ± 0.038 | +0.42 | +1.08 |
-| CR Boo | 3.24 ± 1.15 | 2.97 ± 0.34 | 2.847 ± 0.022 | +0.34 | +0.36 |
-| ell Car | 3.09 ± 1.03 | 2.01 ± 0.20 | 1.976 ± 0.035 | +1.07 | +0.17 |
-| EX Hya | 17.34 ± 1.42 | 15.50 ± 0.29 | 17.545 ± 0.010 | -0.14 | -7.05 |
-| GP Com | 11.32 ± 3.91 | 13.34 ± 0.33 | 13.725 ± 0.030 | -0.62 | -1.16 |
-| HD 132475 | 9.10 ± 0.52 | 10.18 ± 0.21 | 10.631 ± 0.011 | -2.92 | -2.14 |
-| HD 140283 | 15.77 ± 2.56 | 17.15 ± 0.14 | 16.222 ± 0.011 | -0.18 | +6.61 |
-| P3030 | 5.71 ± 0.75 | 7.41 ± 0.18 | 7.361 ± 0.011 | -2.21 | +0.27 |
-| RT Aur | 1.47 ± 1.38 | 2.40 ± 0.19 | 2.044 ± 0.024 | -0.41 | +1.86 |
-| RU Peg | 3.44 ± 0.55 | 3.55 ± 0.26 | 3.666 ± 0.010 | -0.41 | -0.45 |
-| T Vul | 0.90 ± 1.82 | 1.90 ± 0.23 | 1.598 ± 0.019 | -0.38 | +1.31 |
-| V1223 Sgr | 5.24 ± 3.16 | 1.96 ± 0.18 | 1.713 ± 0.012 | +1.11 | +1.37 |
-| V803 Cen | 3.30 ± 0.66 | 2.88 ± 0.24 | 3.483 ± 0.018 | -0.28 | -2.51 |
-| W Sgr | 2.24 ± 1.88 | 2.28 ± 0.20 | 2.629 ± 0.065 | -0.21 | -1.66 |
-| WZ Sge | 22.14 ± 1.79 | 22.97 ± 0.15 | 22.109 ± 0.020 | +0.02 | +5.69 |
-| X Sgr | 2.74 ± 0.62 | 3.00 ± 0.18 | 2.774 ± 0.038 | -0.05 | +1.23 |
-| Y Sgr | 1.46 ± 1.78 | 2.13 ± 0.29 | 1.920 ± 0.022 | -0.26 | +0.72 |
-| zeta Gem | 2.00 ± 1.06 | 2.78 ± 0.18 | 2.660 ± 0.052 | -0.62 | +0.64 |
+## The data release
 
-Reduced but left out of the statistics:
+One file per star, for 111 stars. Each star was checked by itself: whether it is the right star, whether
+its reference stars are where Gaia puts them, and whether the result rests on any single one of them
+(`fields/README.md`).
 
-| Star | This pipeline (mas) | Published FGS (mas) | Gaia DR4 (mas) | z, this pipeline | z, published | Why |
-|---|---|---|---|---|---|---|
-| FF Aql | 1.90 ± 1.23 | 2.81 ± 0.18 | 1.866 ± 0.046 | +0.03 | +5.08 | Gaia DR4 RUWE 1.84 > 1.4 |
-| HD 84937 | 11.56 ± 0.41 | 12.24 ± 0.20 | 13.457 ± 0.014 | -4.67 | -6.07 | published FGS reduction of the same data is offset the same way |
-| HP Lib | 4.97 ± 0.96 | 5.07 ± 0.33 | 3.499 ± 0.012 | +1.53 | +4.76 | published FGS reduction of the same data is offset the same way; photocentre drift of the accretion disk |
-| P3063 | 9.57 ± 2.16 | 7.43 ± 0.16 | 7.433 ± 0.012 | +0.99 | -0.02 | not a single-star solution in Gaia DR4 |
-| YZ Cnc | 5.95 ± 1.23 | 3.34 ± 0.45 | 4.245 ± 0.019 | +1.39 | -2.01 | Gaia DR4 RUWE 1.78 > 1.4 |
+| Grade | Stars | Meaning |
+|---|---|---|
+| A | 43 | Nothing wrong was found; use the errors as they are |
+| B | 36 | Usable, with the caveats listed |
+| C | 32 | Limited: few epochs, few reference stars, or a position that rests on one of them |
 
-No comparison possible:
+**Read the summary and caveats of your star before you fit it.** They are in `index.json`, and the
+grade and summary are also in the header of the file. `index.csv` is the same list as a table.
 
-- **P3179**: no single-star parallax in Gaia DR4
+- A star can be looked up under any of its names or its Gaia DR3 or DR4 number (`names` in `index.json`).
+- The errors include everything known: scatter, calibration, and the reference frame. Use the full
+  covariance matrix, because epochs share much of their error.
+- The positions are absolute, in the frame of Gaia DR4, and independent of Gaia's own measurement of the star.
 
-</details>
+### Fitting a file with Octofitter
 
-Stars that host known planets are not included in this release.
+```julia
+using Octofitter, Distributions
+
+A = Body(name="A", variables=@variables begin
+    mass = 1.0
+end)
+fgs = FGSEpochAstromObs("ru_peg_fgs1r.fits"; host=A)
+ref = fgs.refsol   # the solution the offsets in the file are relative to; not a prior
+
+sys = System(name="ru_peg", bodies=[A], observations=[fgs], variables=@variables begin
+    plx ~ Uniform(0.01, 100)
+    pmra ~ Normal(ref.pmra, 20)
+    pmdec ~ Normal(ref.pmdec, 20)
+    dra ~ Normal(0, 200)    # mas
+    ddec ~ Normal(0, 200)
+    ra = $(ref.ra) + dra / 3.6e6 / cosd($(ref.dec))
+    dec = $(ref.dec) + ddec / 3.6e6
+    rv = $(ref.rv_kms * 1e3)
+    ref_epoch = $(fgs.ref_epoch_mjd)
+end)
+chain = octofit(Octofitter.LogDensityModel(sys))
+```
+
+Add companions, radial velocities or Gaia as for any other data. `FGSEpochAstromObs` is on the branch
+`feat/fgs-epoch-astrometry-v9` of Octofitter until it is merged. The format is described in
+`spec/09_octofitter_export.md`; the files are plain FITS tables.
 
 ## Install
 
@@ -96,30 +110,21 @@ pytest
 Install from a clone, as above: the scripts read calibration files from `products/`. Tests that
 need raw telemetry are skipped when it is not there.
 
-## Worked example: RU Peg
+## Reduce a star yourself
 
-This fetches the raw files for one star from the public
-[MAST archive](https://mast.stsci.edu/) and reduces them.
+This fetches the raw files for one star from the public [MAST archive](https://mast.stsci.edu/) and
+reduces them.
 
 ```bash
-python scripts/fetch_validation_fields.py ru_peg
-python scripts/export_epoch_astrometry.py ru_peg my_ru_peg.fits
+python scripts/fields.py fetch ru_peg
+python scripts/reduce_field.py ru_peg
 ```
 
-It should report a parallax of 3.441 ± 0.551 mas; Gaia DR4 gives 3.666 ± 0.010 mas. The same file is
-in `products/ru_peg_fgs1r_epoch_astrometry.fits`, and `spec/09_octofitter_export.md` describes its
-format.
+It should report a parallax of 3.90 ± 0.92 mas; Gaia DR4 gives 3.666 ± 0.010 mas. The result is
+written to `products/epoch_astrometry/ru_peg_fgs1r.fits`, and a copy is in this repository.
 
-## What is in `products/`
-
-- Calibration models for FGS1r and FGS3 (`docs/calibration.md`).
-- Gaia DR4 catalogs for the calibration and validation fields.
-- Epoch astrometry for the 19 comparison stars.
-
-**Before fitting with the epoch-astrometry files:** their errors include the calibration, reference
-frame and χ² terms, but not the extra terms used in the comparison above. For stars seen at only two
-rolls they can be much too small. V1223 Sgr is the clearest case: its file gives 5.29 ± 1.17 mas,
-against 1.71 mas from Gaia. Check `validation/summary.json` first.
+`python scripts/fields.py show` lists every star. `python scripts/field_report.py ru_peg` prints what is
+needed to judge a reduction.
 
 ## Repository layout
 
@@ -127,9 +132,10 @@ against 1.71 mas from Gaia. Check `validation/summary.json` first.
 |---|---|
 | `src/picklefgs/` | The Python package |
 | `scripts/` | Command-line tools (`scripts/README.md`) |
+| `fields/` | Every star: coordinates, reference stars, and what was found when it was checked |
 | `spec/` | Data formats, instrument model, corrections, error budget, export format |
 | `docs/` | Calibration performance and findings about the original pipeline |
-| `products/` | Calibration models, Gaia catalogs, epoch astrometry |
+| `products/` | Calibration models and Gaia DR4 catalogs of the fields |
 | `validation/` | Comparison with Gaia DR4 |
 | `tests/` | Test suite |
 

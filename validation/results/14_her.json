@@ -13,16 +13,17 @@
   2005.85,
   2007.195
  ],
- "pi_mas": 58.346526351654305,
- "sigma_mas": 1.3073772290885946,
+ "pi_mas": 58.35973465487447,
+ "sigma_mas": 1.3054924958999616,
  "parallax_measured": true,
- "chi2red": 1.0492911217973837,
+ "chi2red": 1.048401581706743,
  "gaia_plx": 55.819335038809925,
  "gaia_sig": 0.01067619863897562,
  "gaia_ruwe": NaN,
  "gaia_solution": "nss_two_body_orbit",
+ "companion": "planet; Gaia DR4 solves an orbit",
  "gaia_g": 6.416729927062988,
- "z_gaia": 1.932959361165466,
+ "z_gaia": 1.9458669273359956,
  "pi_pub": 54.77,
  "sig_pub": 0.22,
  "bibcode": "2023AJ....166...27B",
@@ -34,11 +35,11 @@
   "ref_y": 1.447,
   "tgt_x": 1.23,
   "tgt_y": 1.622,
-  "scale": 0.129,
-  "plus": 0.214,
+  "scale": 0.13,
+  "plus": 0.212,
   "cross": 0.31,
   "curve": 0.784,
-  "static": 0.383,
+  "static": 0.384,
   "visit_x": 0.701,
   "visit_y": 0.18
  },
@@ -55,8 +56,8 @@
   },
   "1385293739426146816": {
    "offset_mas": [
-    -0.05,
-    -0.76
+    -0.04,
+    -0.74
    ],
    "sigma_mas": [
     1.03,
@@ -66,7 +67,7 @@
   "1385299408782987136": {
    "offset_mas": [
     -0.19,
-    0.45
+    0.46
    ],
    "sigma_mas": [
     1.21,
@@ -75,7 +76,7 @@
   },
   "1385300130337495040": {
    "offset_mas": [
-    0.49,
+    0.48,
     0.93
    ],
    "sigma_mas": [
@@ -85,8 +86,8 @@
   },
   "1385305937133270784": {
    "offset_mas": [
-    -0.9,
-    -0.43
+    -0.92,
+    -0.46
    ],
    "sigma_mas": [
     0.92,
@@ -95,8 +96,8 @@
   },
   "1385305971493011456": {
    "offset_mas": [
-    1.67,
-    -1.49
+    1.66,
+    -1.51
    ],
    "sigma_mas": [
     0.96,
@@ -106,21 +107,21 @@
   "1385306418169608320": {
    "offset_mas": [
     -2.54,
-    0.06
+    0.08
    ],
    "sigma_mas": [
     1.14,
-    1.12
+    1.11
    ]
   },
   "1385307311522806656": {
    "offset_mas": [
     1.59,
-    0.22
+    0.23
    ],
    "sigma_mas": [
     1.47,
-    1.42
+    1.41
    ]
   }
  },
@@ -128,11 +129,11 @@
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
-  "plate_shape_sha256": "13afc5c837bf604eb480dbeb57fb7f7d7d6e7a347189fc2d2dbdd1a5e48848c3",
+  "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "d90c657dc1c1798d582be681266fc321925dcc4bab2c3708557211461bd5ce62",
+  "star_terms_sha256": "c4f4e48cb3d98a1cfc63c01c293c9499e7244fd0f064fe429e22213f517bac61",
   "target_jitter_from": "measured",
-  "target_jitter_mas": 1.209163494531822,
+  "target_jitter_mas": 1.2097071239259094,
   "loose_refs": "none"
  }
 }

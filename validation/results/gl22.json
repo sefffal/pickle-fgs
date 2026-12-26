@@ -14,16 +14,17 @@
   2000.818,
   2006.881
  ],
- "pi_mas": 61.6020541973822,
- "sigma_mas": 4.504611868996085,
+ "pi_mas": 61.85175806547122,
+ "sigma_mas": 4.537537531553927,
  "parallax_measured": true,
- "chi2red": 127.22225418348674,
+ "chi2red": 126.15203163078053,
  "gaia_plx": 102.29126639538447,
  "gaia_sig": 1.165221095085144,
  "gaia_ruwe": 69.06470489501953,
  "gaia_solution": "all_source_astrometry",
+ "companion": "M-dwarf binary (A and C) with a 16-year orbit",
  "gaia_g": 9.633156776428223,
- "z_gaia": -8.744956834287034,
+ "z_gaia": -8.63213876190859,
  "pi_pub": 99.2,
  "sig_pub": 0.6,
  "bibcode": "2016AJ....152..141B",
@@ -33,30 +34,30 @@
    "exposure": "f5d2010jm",
    "star": "8292_6",
    "displacement_mas": [
-    -5.4,
-    463.6
+    -5.3,
+    463.5
    ]
   }
  ],
  "rejected_orbits": [],
  "hyper": {
-  "ref_x": 1.029,
-  "ref_y": 1.002,
-  "tgt_x": 0.971,
-  "tgt_y": 1.349,
-  "scale": 0.192,
-  "plus": 0.168,
-  "cross": 0.454,
-  "curve": 1.025,
-  "static": 1.8,
-  "visit_x": 0.21,
-  "visit_y": 0.776
+  "ref_x": 1.024,
+  "ref_y": 0.965,
+  "tgt_x": 0.945,
+  "tgt_y": 1.363,
+  "scale": 0.214,
+  "plus": 0.186,
+  "cross": 0.457,
+  "curve": 1.036,
+  "static": 1.792,
+  "visit_x": 0.217,
+  "visit_y": 0.835
  },
  "reference_offsets": {
   "527956041662525312": {
    "offset_mas": [
-    0.26,
-    -0.64
+    0.24,
+    -0.63
    ],
    "sigma_mas": [
     2.06,
@@ -76,7 +77,7 @@
   "527956625778069760": {
    "offset_mas": [
     -0.39,
-    0.48
+    0.5
    ],
    "sigma_mas": [
     1.44,
@@ -85,8 +86,8 @@
   },
   "527968617326734720": {
    "offset_mas": [
-    0.39,
-    -0.92
+    0.4,
+    -0.94
    ],
    "sigma_mas": [
     1.89,
@@ -98,9 +99,9 @@
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
-  "plate_shape_sha256": "13afc5c837bf604eb480dbeb57fb7f7d7d6e7a347189fc2d2dbdd1a5e48848c3",
+  "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "d90c657dc1c1798d582be681266fc321925dcc4bab2c3708557211461bd5ce62",
+  "star_terms_sha256": "c4f4e48cb3d98a1cfc63c01c293c9499e7244fd0f064fe429e22213f517bac61",
   "target_jitter_from": "typical value: too few epochs to measure it",
   "target_jitter_mas": 0.6,
   "loose_refs": "none",

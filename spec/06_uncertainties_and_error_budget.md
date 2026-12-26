@@ -282,9 +282,52 @@ sides are separate roll families: neither the linear plate terms nor the detecto
 ### 4.6 Reference stars that are not single
 
 Stars that Gaia DR4 solves as astrometric binaries stay in the frame with a wider offset prior
-(4 mas); accelerating and environment solutions are dropped. Any star with another catalogue source
-within 1″ is dropped as well (`crossmatch.close_pairs`): FGS can lock on either component. `docs/calibration.md`
-has the evidence and the one exception.
+(4 mas); accelerating and environment solutions are dropped, except where too few stars would be left. Stars with
+another catalogue source within 1″, and probable unresolved pairs, stay with a loose position (§5). `docs/calibration.md`
+has the evidence.
+
+## 5. The standard recipe: all orbits of a field in one solve
+
+`picklefgs.standard.reduce_target`, built on `picklefgs.jointplates.solve_standard`.
+
+**Why.** Solving every orbit on its own gives it a free affine plate and a drift: 4 numbers per axis, often from about 7
+reference exposures. A mis-locked reference can then disappear into the plate, leave normal residuals, and displace the target
+instead. Orbits that looked like wrong locks of the target were often this.
+
+**Exposures.** The position is the median of the samples taken after the sensor settled (`crossmatch.settled`). The fine-lock flag can
+be set while it still slides onto the star, by up to an arcsecond; 1 % of all exposures were off by more than 1 mas for this
+reason and still looked quiet. A visit that spans two HST orbits is split.
+
+**Model.** Everything is linear and Gaussian, given the noise widths, which are fitted by marginal likelihood.
+
+1. Target exposures enter with one free position per orbit: they constrain the drift, not the target's place.
+2. Rotation is free in every orbit. Scale and shear share one value per roll family, with a fitted scatter from orbit to orbit, and a prior
+   from the M35 calibration orbits (`products/fgs1r_plate_shape.json`), which follows their slow drift.
+3. Each star has an offset per roll family, fixed on the detector (residual field distortion), and one per orbit. The target gets
+   both as well.
+4. Color and brightness terms are removed from every star (spec/05 (e)).
+5. References whose position is not trusted (probable pairs, Gaia binaries) keep a loose position. They still measure how the plate
+   changes from orbit to orbit.
+6. What the target scatters within a season beyond all this is added to its errors (`TGTJIT`), typically 0–1.2 mas. Its cause is unknown.
+
+**Wrong locks.** FGS1r sometimes stops on the fringe next to the right one. Of 128 such exposures along one axis, 121 were
+displaced by +70 ± 7 mas in y and none by −70: the sensor approaches from one side. The search tries every subset of up to three
+exposures per orbit, whole stars, and stars displaced throughout a roll family, in this order:
+
+- first at a-priori noise widths. Fitted first, the widths would absorb a few wrong locks as "scatter" of 13–17 mas, at which 70 mas is
+  unremarkable;
+- then with fitted widths, and with a preference for the neighbouring fringe, which settles the case of two exposures against two.
+
+An orbit whose references alone reject the common scale and shear (ln Bayes factor > 5) is left out. The search never uses the
+target's position.
+
+**What does not carry over between orbits.** Visits on the two sides of the January 2009 realignment are separate roll families.
+
+**Warnings.** A reference without a fringe check (`UNVETREF`) and star widths above 10 mas (`SUSPECT`) are written to the file's header.
+
+**Not corrected, known.** (a) The zero point of the fringe lock is measurable for faint stars; in tests correcting it improved the
+repeatability in y from about 1.6 to 1.0 mas. (b) Scattered light of a very bright target can make a reference look like a pair; it is then
+loose without need, which costs at most a few per cent. (c) The pair test averages the two axes, so a pair along one axis can escape it.
 
 ## References
 

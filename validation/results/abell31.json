@@ -14,16 +14,17 @@
   2004.879,
   2008.866
  ],
- "pi_mas": 0.7507143241443345,
- "sigma_mas": 0.8272263065981503,
+ "pi_mas": 0.7582477460198026,
+ "sigma_mas": 0.8354904523200338,
  "parallax_measured": true,
- "chi2red": 1.0084995070338523,
+ "chi2red": 1.0040801372967494,
  "gaia_plx": 1.6474436608544816,
  "gaia_sig": 0.028140628710389137,
  "gaia_ruwe": 0.9952248334884644,
  "gaia_solution": "all_source_astrometry",
+ "companion": null,
  "gaia_g": 15.494675636291504,
- "z_gaia": -1.0833926814547306,
+ "z_gaia": -1.063676990944229,
  "pi_pub": 1.51,
  "sig_pub": 0.26,
  "bibcode": "2009AJ....138.1969B",
@@ -89,21 +90,21 @@
  "rejected_orbits": [],
  "hyper": {
   "ref_x": 1.242,
-  "ref_y": 1.435,
+  "ref_y": 1.434,
   "tgt_x": 1.765,
-  "tgt_y": 3.031,
-  "scale": 0.535,
-  "plus": 0.157,
-  "cross": 0.619,
-  "curve": 0.398,
-  "static": 0.589,
+  "tgt_y": 3.035,
+  "scale": 0.536,
+  "plus": 0.158,
+  "cross": 0.618,
+  "curve": 0.399,
+  "static": 0.61,
   "visit_x": 0.371,
-  "visit_y": 0.569
+  "visit_y": 0.565
  },
  "reference_offsets": {
   "597323233821784832": {
    "offset_mas": [
-    -0.62,
+    -0.61,
     -0.77
    ],
    "sigma_mas": [
@@ -113,8 +114,8 @@
   },
   "597323371260734208": {
    "offset_mas": [
-    0.99,
-    0.58
+    0.98,
+    0.57
    ],
    "sigma_mas": [
     1.4,
@@ -123,8 +124,8 @@
   },
   "597371337455503744": {
    "offset_mas": [
-    -1.51,
-    0.79
+    -1.49,
+    0.78
    ],
    "sigma_mas": [
     2.44,
@@ -136,11 +137,11 @@
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
-  "plate_shape_sha256": "13afc5c837bf604eb480dbeb57fb7f7d7d6e7a347189fc2d2dbdd1a5e48848c3",
+  "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "d90c657dc1c1798d582be681266fc321925dcc4bab2c3708557211461bd5ce62",
+  "star_terms_sha256": "c4f4e48cb3d98a1cfc63c01c293c9499e7244fd0f064fe429e22213f517bac61",
   "target_jitter_from": "measured",
-  "target_jitter_mas": 1.0630713835416827,
+  "target_jitter_mas": 1.0549801592969743,
   "loose_refs": "none",
   "wide_refs": "597371337455503744:4.0",
   "dropped_refs": "joint-solve mis-locks: 7 exposures",

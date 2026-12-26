@@ -442,13 +442,15 @@ class _System:
         sig, loc, gsd = self.widths(h, star_prior)
         return sig, loc, override(gsd)
 
-    def search(self, h, star_prior, mg, rate, box_mas, max_bad, whole_stars=False):
+    def search(self, h, star_prior, mg, rate, box_mas, max_bad, whole_stars=False, fringes=True):
         """Best mis-lock subset per orbit, global parameters held at ``mg``.
 
         Each removed exposure is modelled by its own displacement, uniform over
         +/- ``box_mas`` per axis or on the neighbouring fringe (:func:`_fringe_gain`), and
         pays ln(rate/(1-rate)).  At least two references must survive, and one target
-        exposure if there was any."""
+        exposure if there was any.  ``fringes`` False: no preference for the neighbouring
+        fringe.  The first pass needs that: a star locked wrongly throughout one roll family
+        must first be seen whole, before its exposures are picked off one by one."""
         sig, loc, _ = self.widths(h, star_prior)
         good = np.ones(self.n, bool)
         prob = np.ones(self.no)
@@ -488,7 +490,7 @@ class _System:
                 x = np.linalg.solve(lam, b[..., None])[..., 0]
                 r2 = y2 - np.einsum("mia,sa->smi", a2, x)
                 # the removed exposures' displacements, measured minus true
-                gain = np.where(keep[lo:lo + 512] > 0, 0.0, _fringe_gain(-r2, box_mas))
+                gain = np.where(keep[lo:lo + 512] > 0, 0.0, _fringe_gain(-r2, box_mas) if fringes else 0.0)
                 score[lo:lo + 512] = gain.sum(1) - 0.5 * ((w * r2**2).sum((1, 2)) + (x**2 * loc[j]).sum(1)
                                                           + np.linalg.slogdet(lam)[1])
             score += keep @ (0.5 * np.log(w0 / (2 * np.pi))).sum(1) + (m - keep.sum(1)) * price
@@ -544,7 +546,8 @@ def solve_joint_plates(field, *, star_offset_prior_mas: float = 2.0, family_gap_
     lost = np.zeros(sy.n, bool)  # rows of stars mis-locked for a whole roll family
     for _ in range(8 if thorough else 0):
         sol = sy.solve(HYPER, star_offset_prior_mas, good)
-        new, _ = sy.search(HYPER, star_offset_prior_mas, sol["mg"], mislock_rate, mislock_box_mas, max_bad, True)
+        new, _ = sy.search(HYPER, star_offset_prior_mas, sol["mg"], mislock_rate, mislock_box_mas, max_bad, True,
+                           fringes=False)
         new &= ~lost
         if (new == good).all():
             hit = sy.captured(HYPER, star_offset_prior_mas, good)

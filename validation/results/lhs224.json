@@ -16,60 +16,61 @@
   2003.829,
   2008.344
  ],
- "pi_mas": 84.47811629624333,
- "sigma_mas": 2.1735304320461966,
+ "pi_mas": 84.31032694143465,
+ "sigma_mas": 2.1411512353989814,
  "parallax_measured": true,
- "chi2red": 791.3679386924578,
+ "chi2red": 770.2360187730121,
  "gaia_plx": 98.63473058507573,
  "gaia_sig": 1.1585419178009033,
  "gaia_ruwe": 44.09379577636719,
  "gaia_solution": "all_source_astrometry",
+ "companion": "M-dwarf binary with a 3.3-year orbit",
  "gaia_g": 11.71793270111084,
- "z_gaia": -5.747671624393077,
- "pi_pub": 110.2,
- "sig_pub": 1.1,
+ "z_gaia": -5.883941143990689,
+ "pi_pub": 112.6,
+ "sig_pub": 1.4,
  "bibcode": "2016AJ....152..141B",
  "wedge": false,
  "mislocks": [],
  "rejected_orbits": [],
  "hyper": {
-  "ref_x": 0.697,
+  "ref_x": 0.685,
   "ref_y": 1.119,
-  "tgt_x": 1.233,
-  "tgt_y": 1.092,
-  "scale": 0.188,
-  "plus": 0.543,
+  "tgt_x": 1.213,
+  "tgt_y": 1.088,
+  "scale": 0.189,
+  "plus": 0.551,
   "cross": 0.57,
-  "curve": 0.657,
-  "static": 0.705,
-  "visit_x": 1.638,
-  "visit_y": 0.649
+  "curve": 0.67,
+  "static": 0.776,
+  "visit_x": 1.583,
+  "visit_y": 0.66
  },
  "reference_offsets": {
   "981545648004142336": {
    "offset_mas": [
-    -0.8,
+    -0.78,
     1.23
    ],
    "sigma_mas": [
     1.51,
-    1.61
+    1.62
    ]
   },
   "981548671661114368": {
    "offset_mas": [
-    0.98,
-    -1.6
+    0.97,
+    -1.59
    ],
    "sigma_mas": [
     1.27,
-    1.28
+    1.29
    ]
   },
   "981549633733779840": {
    "offset_mas": [
-    -1.15,
-    0.25
+    -1.13,
+    0.26
    ],
    "sigma_mas": [
     1.49,
@@ -78,12 +79,12 @@
   },
   "981549698156342912": {
    "offset_mas": [
-    0.97,
+    0.94,
     0.11
    ],
    "sigma_mas": [
-    1.31,
-    1.36
+    1.32,
+    1.37
    ]
   }
  },
@@ -91,9 +92,9 @@
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
-  "plate_shape_sha256": "13afc5c837bf604eb480dbeb57fb7f7d7d6e7a347189fc2d2dbdd1a5e48848c3",
+  "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "d90c657dc1c1798d582be681266fc321925dcc4bab2c3708557211461bd5ce62",
+  "star_terms_sha256": "c4f4e48cb3d98a1cfc63c01c293c9499e7244fd0f064fe429e22213f517bac61",
   "target_jitter_from": "fixed",
   "target_jitter_mas": 0.6,
   "loose_refs": "none",

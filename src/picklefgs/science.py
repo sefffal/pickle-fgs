@@ -85,7 +85,7 @@ from .fitdata import (
 
 MAS = 1e-3  # arcsec per mas
 #: smallest per-exposure noise the preliminary plate solve will believe [arcsec]
-MIN_NOISE_ARCSEC = 5e-4
+MIN_NOISE_ARCSEC = 2e-5
 #: a longer pause within a visit means that it continues in another HST orbit [min]
 ORBIT_GAP_MIN = 30.0
 #: error given to combinations of parameters that a fit cannot measure [mas]

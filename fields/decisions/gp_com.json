@@ -6,13 +6,7 @@
   "The first two visits (f6cs25, f6cs26) have two target exposures each instead of four. They are the only ones on their side of the parallax ellipse, so the parallax depends on them."
  ],
  "settings": {
-  "drop_exposures": [
-   "f6cs2501m",
-   "f6cs250bm",
-   "f6cs260bm",
-   "f6cs260fm"
-  ],
-  "why": "In these four target exposures the measured position moves by 100-330 mas along one axis during the exposure, although the instrument reports fine lock; in every other target exposure it is steady to a few mas. Two of the four are in the same visit (f6cs25), and the automatic search removes at most one target exposure per visit, so a 60 mas error remained in that visit and inflated the error of all others. Leaving the four out reduces the scatter between target exposures from 10 to 2.7 mas."
+  "why": ""
  },
  "checks": "Target identified by position, proper motion and brightness. Each of the five references, solved as if it were the target, falls within 1.7 sigma of its Gaia place. GPREF-4 has a neighbour at 1.07 arcsec, which explains its extra light and higher Gaia RUWE (1.6); its position is normal. One early reference exposure (f6cs2606m, GPREF-5) also moves during the exposure and was already rejected automatically.",
  "comparison": "Parallax 13.8 +- 1.3 mas; Gaia DR4 13.725 +- 0.030, published FGS value 13.34 +- 0.33. The position agrees with Gaia's prediction for 2001-2004 to (2.0 +- 1.4, -0.2 +- 1.5) mas.",

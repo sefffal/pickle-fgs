@@ -15,19 +15,20 @@
   2003.447,
   2008.008
  ],
- "pi_mas": 87.36725394001724,
- "sigma_mas": 0.9905987809607405,
+ "pi_mas": 87.41238958373006,
+ "sigma_mas": 0.9831678175163184,
  "parallax_measured": true,
- "chi2red": 294.8336826496985,
+ "chi2red": 296.9448966676763,
  "gaia_plx": 123.81132331989652,
  "gaia_sig": 0.7227770090103149,
  "gaia_ruwe": NaN,
  "gaia_solution": "nss_multiple_orbits",
+ "companion": "M-dwarf binary with a 1.15-year orbit",
  "gaia_g": 8.732939720153809,
- "z_gaia": -29.71989979414575,
- "pi_pub": null,
- "sig_pub": null,
- "bibcode": null,
+ "z_gaia": -29.828923821100094,
+ "pi_pub": 126.9,
+ "sig_pub": 0.4,
+ "bibcode": "2016AJ....152..141B",
  "wedge": false,
  "mislocks": [],
  "rejected_orbits": [],
@@ -36,19 +37,19 @@
   "ref_y": 0.84,
   "tgt_x": 0.703,
   "tgt_y": 0.721,
-  "scale": 0.35,
-  "plus": 0.224,
-  "cross": 0.557,
+  "scale": 0.352,
+  "plus": 0.227,
+  "cross": 0.574,
   "curve": 0.466,
-  "static": 1.218,
-  "visit_x": 0.506,
-  "visit_y": 0.879
+  "static": 1.2,
+  "visit_x": 0.504,
+  "visit_y": 0.896
  },
  "reference_offsets": {
   "4704271808089855872": {
    "offset_mas": [
-    -0.08,
-    -0.4
+    -0.07,
+    -0.41
    ],
    "sigma_mas": [
     1.53,
@@ -57,8 +58,8 @@
   },
   "4704272735802787968": {
    "offset_mas": [
-    0.77,
-    0.75
+    0.76,
+    0.76
    ],
    "sigma_mas": [
     1.31,
@@ -80,9 +81,9 @@
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
-  "plate_shape_sha256": "13afc5c837bf604eb480dbeb57fb7f7d7d6e7a347189fc2d2dbdd1a5e48848c3",
+  "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "d90c657dc1c1798d582be681266fc321925dcc4bab2c3708557211461bd5ce62",
+  "star_terms_sha256": "c4f4e48cb3d98a1cfc63c01c293c9499e7244fd0f064fe429e22213f517bac61",
   "target_jitter_from": "typical value: too few epochs to measure it",
   "target_jitter_mas": 0.6,
   "loose_refs": "none"

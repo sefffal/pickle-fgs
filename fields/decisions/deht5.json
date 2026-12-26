@@ -7,11 +7,7 @@
   "Gaia lists a G 19 star 0.8 arcsec from the target. It gives 4 % of the light, too little for the instrument to lock on; it could shift the measured position by a few tenths of a mas at most."
  ],
  "settings": {
-  "drop_exposures": [
-   "f9d11101m",
-   "f9d1110dm"
-  ],
-  "why": "In orbit f9d111 two of the four target exposures (f9d11106m and f9d1110am) agree to 2 mas, and the other two (f9d11101m and f9d1110dm) lie 62 to 71 mas away from them along the instrument y axis. That is the size of a lock on the neighbouring fringe. The automatic search removes at most one target exposure per orbit, so it left the epoch 20 mas off. The displaced pair is the wrong one: all 120 wrong locks of this kind found so far in 45 fields are displaced towards positive y, and so is this pair. In the same orbit a reference star was displaced by 60 mas in the same way."
+  "why": ""
  },
  "checks": "The mis-locks were checked one by one. Four exposures of the target and three of a faint reference star, besides the two left out by hand, are displaced by 60 to 77 mas along the y axis, always in the same direction: these are locks on the wrong fringe. Six exposures of the reference star Gaia DR4 2229619026318359168 are displaced by 29 to 42 mas along the x axis, in a direction that turns with the telescope: this star is a close pair, and the instrument sometimes locks on the other component. Its fringes also show the pair. Its offset from Gaia (19 mas) is otherwise constant from 2005 to 2008, so it is kept with a free position and serves only to measure the changes of the plate. One more reference exposure, off by 10 mas, was removed by the automatic search, and one lost lock. The other nine reference stars have the brightness Gaia gives them, to 0.05 mag, and lie within 4 mas of their Gaia places (at most 1.9 sigma per axis). Leaving out any one star changes the parallax by at most 0.3 mas, for a stated error of 0.9.",
  "comparison": "The parallax is 3.53 +/- 0.91 mas. Gaia DR4 gives 2.89 +/- 0.02 (0.7 sigma apart) and the published FGS analysis (2009AJ....138.1969B) 2.86 +/- 0.16. The positions lie -1.1 +/- 1.3 mas (RA) and -0.1 +/- 1.3 mas (Dec) from the Gaia DR4 solution carried back to 2005-2009. The epoch of 2005.69, with its two mis-locked exposures removed, lies within 1 sigma of it.",

@@ -801,7 +801,7 @@ def write_product(prod: EpochAstrometry, path) -> None:
             "are a function of the reference solution and the epoch times, but they "
             "are computed during the reduction (export._ref_track) and cannot be "
             "recovered from an old product — rebuild it with "
-            "scripts/export_epoch_astrometry.py."
+            "scripts/reduce_field.py."
         )
     h["FVERS"] = (FORMAT_VERSION, "format version")
     h["TARGET"] = prod.target
