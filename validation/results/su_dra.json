@@ -13,17 +13,17 @@
   2007.73,
   2010.329
  ],
- "pi_mas": 0.78163768443216,
- "sigma_mas": 0.4695457734184714,
+ "pi_mas": 0.8108476140403669,
+ "sigma_mas": 0.5028138576574711,
  "parallax_measured": true,
- "chi2red": 0.8824098095475145,
+ "chi2red": 0.8051279023191735,
  "gaia_plx": 1.3317544836660344,
  "gaia_sig": 0.008977980352938175,
  "gaia_ruwe": 1.1498997211456299,
  "gaia_solution": "all_source_astrometry",
  "companion": null,
  "gaia_g": 9.68809986114502,
- "z_gaia": -1.171379443041399,
+ "z_gaia": -1.0358184133202089,
  "pi_pub": 1.42,
  "sig_pub": 0.16,
  "bibcode": "2011AJ....142..187B",
@@ -44,13 +44,13 @@
   "ref_y": 1.852,
   "tgt_x": 1.115,
   "tgt_y": 1.709,
-  "scale": 0.393,
-  "plus": 0.962,
-  "cross": 0.56,
+  "scale": 0.391,
+  "plus": 0.963,
+  "cross": 0.559,
   "curve": 0.61,
-  "static": 0.305,
-  "visit_x": 1.055,
-  "visit_y": 2.138
+  "static": 0.308,
+  "visit_x": 1.054,
+  "visit_y": 2.137
  },
  "reference_offsets": {
   "1057878967883412992": {
@@ -105,14 +105,15 @@
   }
  },
  "implausible": "",
+ "target_apart": [],
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
   "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "c4f4e48cb3d98a1cfc63c01c293c9499e7244fd0f064fe429e22213f517bac61",
-  "target_jitter_from": "measured",
-  "target_jitter_mas": 0.0,
+  "star_terms_sha256": "2209957f0615862b03e77fa9933809c1a6129ea715e1f4815269934a2f87c11a",
+  "target_jitter_from": "typical value: too few epochs to measure it",
+  "target_jitter_mas": 0.6,
   "loose_refs": "none",
   "dropped_refs": "joint-solve mis-locks: 1 exposures"
  }

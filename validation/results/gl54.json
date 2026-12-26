@@ -15,17 +15,17 @@
   2003.447,
   2008.008
  ],
- "pi_mas": 87.41238958373006,
- "sigma_mas": 0.9831678175163184,
+ "pi_mas": 87.37421368477327,
+ "sigma_mas": 0.9840031875315276,
  "parallax_measured": true,
- "chi2red": 296.9448966676763,
+ "chi2red": 296.68612482931593,
  "gaia_plx": 123.81132331989652,
  "gaia_sig": 0.7227770090103149,
  "gaia_ruwe": NaN,
  "gaia_solution": "nss_multiple_orbits",
  "companion": "M-dwarf binary with a 1.15-year orbit",
  "gaia_g": 8.732939720153809,
- "z_gaia": -29.828923821100094,
+ "z_gaia": -29.843745458968836,
  "pi_pub": 126.9,
  "sig_pub": 0.4,
  "bibcode": "2016AJ....152..141B",
@@ -39,11 +39,11 @@
   "tgt_y": 0.721,
   "scale": 0.352,
   "plus": 0.227,
-  "cross": 0.574,
+  "cross": 0.573,
   "curve": 0.466,
-  "static": 1.2,
+  "static": 1.201,
   "visit_x": 0.504,
-  "visit_y": 0.896
+  "visit_y": 0.897
  },
  "reference_offsets": {
   "4704271808089855872": {
@@ -78,12 +78,13 @@
   }
  },
  "implausible": "",
+ "target_apart": [],
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
   "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "c4f4e48cb3d98a1cfc63c01c293c9499e7244fd0f064fe429e22213f517bac61",
+  "star_terms_sha256": "2209957f0615862b03e77fa9933809c1a6129ea715e1f4815269934a2f87c11a",
   "target_jitter_from": "typical value: too few epochs to measure it",
   "target_jitter_mas": 0.6,
   "loose_refs": "none"

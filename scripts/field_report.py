@@ -31,6 +31,7 @@ import json  # noqa: E402
 import sys  # noqa: E402
 import warnings  # noqa: E402
 from concurrent.futures import ProcessPoolExecutor  # noqa: E402
+from concurrent.futures.process import BrokenProcessPool  # noqa: E402
 from pathlib import Path  # noqa: E402
 
 import numpy as np  # noqa: E402
@@ -47,7 +48,6 @@ VETTING = json.loads(fgs1r_select.VETTING.read_text())
 OUT = REPO / "validation/reports"
 MAS = science.MAS
 WIDE_TARGET_MAS = 5.0  #: a fitted target noise above this usually means a bad exposure of the target
-SPLIT_TARGET_MAS = 100.0  #: target exposures of one orbit this far apart: two stars, or lost lock
 UNKNOWN_ERROR_MAS = 0.05  #: per year for motions; where Gaia states none
 
 
@@ -108,6 +108,13 @@ def solve_kw(ids, settings) -> dict:
                 plate_shape=jointplates.PlateShape.load(fgs1r_select.plate_shape_path()))
 
 
+def reason(exc: Exception) -> str:
+    """Why a test without one star failed: mostly because nothing can be solved without it."""
+    if any(k in str(exc) for k in ("broadcast", "Singular matrix", "rank-deficient", "no target exposure", "enough reference")):
+        return "too few stars without it"
+    return f"{type(exc).__name__}: {exc}"[:150]
+
+
 def held_out(a) -> dict:
     """Reference ``sid`` solved as the target.  Its own mis-locked exposures, found while it
     was a reference, are left out: the search does not look at the target's position."""
@@ -140,7 +147,7 @@ def held_out(a) -> dict:
             c = c + wide**2 * np.tile(np.eye(2), (m, m))
         return dict(source_id=int(sid), n_orbits=int(m), **constant_offset(r, c), **drift(r, c, year))
     except Exception as exc:  # noqa: BLE001
-        return dict(source_id=int(sid), error=f"{type(exc).__name__}: {exc}"[:150])
+        return dict(source_id=int(sid), error=reason(exc))
 
 
 def left_out(a) -> dict:
@@ -160,7 +167,7 @@ def left_out(a) -> dict:
                     mislocks=int(red.joint.bad_rows.size), orbits=[str(o) for o in p.orbit_id], stars=stars,
                     dxy=p.dxy_mas, cov=p.cov_marg)
     except Exception as exc:  # noqa: BLE001
-        return dict(source_id=sid, error=f"{type(exc).__name__}: {exc}"[:150])
+        return dict(source_id=sid, error=reason(exc))
 
 
 def shift_without(base: dict, x: dict) -> dict:
@@ -234,18 +241,6 @@ def why_not_used(entry: dict, name: str, known: dict, filters: set, gaia: dict) 
     if not ruwe <= standard.RUWE_MAX:
         return f"{star}, RUWE {ruwe:.2f}"
     return f"{star}, no usable exposure in an orbit that could be solved"
-
-
-def split_orbits(red) -> list[str]:
-    """Orbits whose target exposures, all in lock, lie far apart."""
-    ds, role, out = red.field.ds, red.field.role, []
-    ok = np.isin(role, ("target", "target_rej")) & (np.maximum(ds.sigma_x, ds.sigma_y) < standard.SIGMA_GATE_ARCSEC)
-    for o in np.unique(ds.orbit_id[ok]):
-        i = np.flatnonzero(ok & (ds.orbit_id == o))
-        w = np.ptp(ds.x[i]) / MAS, np.ptp(ds.y[i]) / MAS
-        if max(w) > SPLIT_TARGET_MAS:
-            out.append(f"{o} ({w[0]:.0f}, {w[1]:.0f}) mas")
-    return out
 
 
 def compare(red, row, summary) -> None:
@@ -323,9 +318,15 @@ def main() -> None:
         i = int(np.flatnonzero(gaia["source_id"] == s)[0])
         return {k: float(gaia[k][i]) for k in ("ra_error", "dec_error", "pmra_error", "pmdec_error")}
 
-    with ProcessPoolExecutor(2) as pool:
-        ho = list(pool.map(held_out, [(f, int(s), errors(s), catalog_epoch(gaia), settings) for s in used])) if used.size > 2 else []
-        lo = list(pool.map(left_out, [(entry, s) for s in [None, *map(int, used)]]))
+    for attempt in range(3):  # Apple's BLAS now and then kills a worker; no result is affected
+        try:
+            with ProcessPoolExecutor(2) as pool:
+                ho = list(pool.map(held_out, [(f, int(s), errors(s), catalog_epoch(gaia), settings) for s in used])) if used.size > 2 else []
+                lo = list(pool.map(left_out, [(entry, s) for s in [None, *map(int, used)]]))
+            break
+        except BrokenProcessPool:
+            if attempt == 2:
+                raise
     ho = {h["source_id"]: h for h in ho}
     base, lo = lo[0], {x["source_id"]: x for x in lo[1:]}
 
@@ -359,7 +360,7 @@ def main() -> None:
                    n_target=int(n), n_ref=int((active & (ds.orbit_id == o)).sum()),
                    n_ref_stars=int(np.unique(ds.source_id[active & (ds.orbit_id == o)]).size),
                    f5nd=bool(b)) for o, t, r, n, b in zip(prod.orbit_id, year, prod.roll_v3, prod.n_exp, prod.is_f5nd)]
-    split = split_orbits(red)
+    split = rf.split_orbits(red, ("target", "target_rej"))
     summary = rf.summarize(entry, red, row)
     hidden = ("pi_mas", "gaia_plx", "gaia_sig", "z_gaia", "pi_pub", "sig_pub")
     out = dict({k: v for k, v in summary.items() if k not in hidden}, orbits=orbits, references=refs, names_not_used=not_used,

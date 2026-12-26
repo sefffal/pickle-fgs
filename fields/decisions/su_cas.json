@@ -10,6 +10,6 @@
   "why": ""
  },
  "checks": "Eight references, all on every orbit, three roll angles (90, 100 and 277 degrees), no mis-locked exposure, no lost orbit. Every reference, solved as if it were the target, falls on its Gaia place within 1.8 sigma per axis, and no single star moves the target by more than 0.4 mas or the parallax by more than 0.3 sigma. SUCAS-GSC3 has a neighbour 0.8 arcsec away, so its own position is not used to fix the frame. SUCAS-REF1 is an astrometric binary in Gaia DR4 and gets twice the usual position error. SUCAS-REF2 is not used because Gaia finds it accelerating.",
- "comparison": "The parallax from this file, 0.8 +/- 1.4 mas, is 1.1 sigma below Gaia DR4 (2.32 +/- 0.03 mas). The mean position is (+1.1, -1.9) +/- (1.3, 1.3) mas from Gaia DR4 carried back to the FGS epochs, which is not significant.",
+ "comparison": "The parallax from this file, 0.9 +/- 1.4 mas, is 1.1 sigma below Gaia DR4 (2.32 +/- 0.03 mas). The mean position is (+1.1, -1.9) +/- (1.3, 1.3) mas from Gaia DR4 carried back to the FGS epochs, which is not significant.",
  "after_comparison": ""
 }

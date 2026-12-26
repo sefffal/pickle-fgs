@@ -10,6 +10,6 @@
   "why": ""
  },
  "checks": "The target and all references have the brightness Gaia gives them (within 0.1 mag) and their fringes show no close pairs. Each reference, solved as if it were the target, falls on its Gaia place within 1.2 sigma. No exposure had to be removed. Leaving out one reference at a time moves the position by at most 0.3 mas and the parallax by at most 0.5 mas.",
- "comparison": "Parallax 14.05 +/- 1.28 mas, against 13.934 +/- 0.006 in Gaia DR4 (0.1 sigma). The positions agree with the Gaia DR4 solution to 0.3 +/- 1.7 mas. The published FGS parallax from the same data is 14.12 +/- 0.10 mas (Chaboyer et al. 2017).",
+ "comparison": "Parallax 14.06 +/- 1.28 mas, against 13.934 +/- 0.006 in Gaia DR4 (0.1 sigma). The positions agree with the Gaia DR4 solution to 0.3 +/- 1.7 mas. The published FGS parallax from the same data is 14.12 +/- 0.10 mas (Chaboyer et al. 2017).",
  "after_comparison": ""
 }

@@ -55,6 +55,7 @@ _FREE = 1e5  # conditioning width of the unconstrained parameters
 PLAUSIBLE_MAS = 10.0
 #: per-orbit target jitter of a series that cannot measure its own: rms over the fields that can
 TYPICAL_JITTER_MAS = 0.6
+MIN_JITTER_DOF = 4  #: two epochs more than there are seasons
 #: hyperparameters and their starting values
 HYPER = {"ref_x": 3.0, "ref_y": 3.0, "tgt_x": 1.7, "tgt_y": 1.7,  # exposure noise [mas]
          "scale": 3.0, "plus": 3.0, "cross": 2.0,  # orbit-to-orbit linear terms [mas/100"]
@@ -442,21 +443,27 @@ class _System:
         sig, loc, gsd = self.widths(h, star_prior)
         return sig, loc, override(gsd)
 
-    def search(self, h, star_prior, mg, rate, box_mas, max_bad, whole_stars=False, fringes=True):
+    def search(self, h, star_prior, mg, rate, box_mas, max_bad, whole_stars=False, fringes=True, orbit_sd=None,
+               only=None):
         """Best mis-lock subset per orbit, global parameters held at ``mg``.
 
         Each removed exposure is modelled by its own displacement, uniform over
         +/- ``box_mas`` per axis or on the neighbouring fringe (:func:`_fringe_gain`), and
-        pays ln(rate/(1-rate)).  At least two references must survive, and one target
-        exposure if there was any.  ``fringes`` False: no preference for the neighbouring
+        pays ln(rate/(1-rate)).  At least two exposures of references must survive, of two
+        different stars, and one target exposure if there was any.  ``fringes`` False: no preference for the neighbouring
         fringe.  The first pass needs that: a star locked wrongly throughout one roll family
-        must first be seen whole, before its exposures are picked off one by one."""
+        must first be seen whole, before its exposures are picked off one by one.
+        ``orbit_sd`` (no, 3): widths of each orbit's scale, plus and cross terms instead of the
+        fitted ones.  ``only``: orbits to search.  Returns (kept rows, probability of each
+        orbit's subset, its log evidence)."""
         sig, loc, _ = self.widths(h, star_prior)
+        if orbit_sd is not None:
+            loc[:, 5:8] = 1.0 / orbit_sd**2
         good = np.ones(self.n, bool)
-        prob = np.ones(self.no)
+        prob, evidence = np.ones(self.no), np.zeros(self.no)
         price = np.log(rate / (1.0 - rate)) - 2.0 * np.log(2.0 * box_mas)
         ygl = self.y - self.ag @ mg
-        for j in range(self.no):
+        for j in range(self.no) if only is None else only:
             i = np.flatnonzero(self.o == j)
             m = i.size
             refs = [a for a in range(m) if not self.is_t[i[a]]]
@@ -476,6 +483,8 @@ class _System:
                             if len(refs) - len(s) >= 2 and s not in have:
                                 have.add(s)
                                 subs.append(s)
+            # one star, however often observed, leaves the field free to turn
+            subs = [s for s in subs if not s or len({self.star[i[a]] for a in refs if a not in s}) >= 2]
             keep = np.ones((len(subs), m))
             for a, s in enumerate(subs):
                 keep[a, list(s)] = 0.0
@@ -492,12 +501,12 @@ class _System:
                 # the removed exposures' displacements, measured minus true
                 gain = np.where(keep[lo:lo + 512] > 0, 0.0, _fringe_gain(-r2, box_mas) if fringes else 0.0)
                 score[lo:lo + 512] = gain.sum(1) - 0.5 * ((w * r2**2).sum((1, 2)) + (x**2 * loc[j]).sum(1)
-                                                          + np.linalg.slogdet(lam)[1])
+                                                          + np.linalg.slogdet(lam)[1] - np.log(loc[j]).sum())
             score += keep @ (0.5 * np.log(w0 / (2 * np.pi))).sum(1) + (m - keep.sum(1)) * price
             best = int(np.argmax(score))
-            prob[j] = 1.0 / np.exp(score - score[best]).sum()
+            prob[j], evidence[j] = 1.0 / np.exp(score - score[best]).sum(), score[best]
             good[i[list(subs[best])]] = False
-        return good, prob
+        return good, prob, evidence
 
 
 def solve_joint_plates(field, *, star_offset_prior_mas: float = 2.0, family_gap_deg: float = 3.0,
@@ -542,11 +551,11 @@ def solve_joint_plates(field, *, star_offset_prior_mas: float = 2.0, family_gap_
     sy = _System(field, family_gap_deg, star_motion_mas_yr, plate_shape, star_terms)
     star_offset_prior_mas = sy.star_priors(star_offset_prior_mas, star_priors)
     ds = field.ds
-    good, seen, hyper = np.ones(sy.n, bool), set(), None
+    good = np.ones(sy.n, bool)
     lost = np.zeros(sy.n, bool)  # rows of stars mis-locked for a whole roll family
     for _ in range(8 if thorough else 0):
         sol = sy.solve(HYPER, star_offset_prior_mas, good)
-        new, _ = sy.search(HYPER, star_offset_prior_mas, sol["mg"], mislock_rate, mislock_box_mas, max_bad, True,
+        new, _, _ = sy.search(HYPER, star_offset_prior_mas, sol["mg"], mislock_rate, mislock_box_mas, max_bad, True,
                            fringes=False)
         new &= ~lost
         if (new == good).all():
@@ -556,50 +565,87 @@ def solve_joint_plates(field, *, star_offset_prior_mas: float = 2.0, family_gap_
             lost |= hit
             new = good & ~lost
         good = new
-    for _ in range(max_iter):
-        hyper = sy.fit(star_offset_prior_mas, good, hyper)
-        sol = sy.solve(hyper, star_offset_prior_mas, good)
-        new, prob = sy.search(hyper, star_offset_prior_mas, sol["mg"], mislock_rate, mislock_box_mas, max_bad,
-                              thorough)
-        new &= ~lost
-        key = new.tobytes()
-        if (new == good).all():
-            break
-        if key in seen:
-            raise RuntimeError("mis-lock search is cycling between assignments")
-        seen.add(key)
-        good = new
-    else:
+    ids = np.array([str(ds.orbit_id[ds.orbit == o][0]) for o in sy.orbits])
+    usual = np.zeros((sy.no, 3))  # orbit-to-orbit scatter of the M35 calibration orbits
+    if plate_shape is not None:
+        usual = plate_shape.sd_at([_jyear(ds.time_mjd_utc[sy.rows[sy.o == j]].mean()) for j in range(sy.no)])
+
+    def search(good, hyper, out):
+        """Widths and wrong locks in turn until neither changes; orbits ``out`` do not
+        contribute to the widths and the shared terms, but are searched like the others."""
+        seen = set()
+        for _ in range(max_iter):
+            use = good & ~out[sy.o]
+            hyper = sy.fit(star_offset_prior_mas, use, hyper)
+            sol = sy.solve(hyper, star_offset_prior_mas, use)
+            args = hyper, star_offset_prior_mas, sol["mg"], mislock_rate, mislock_box_mas, max_bad, thorough
+            sd = np.tile([hyper["scale"], hyper["plus"], hyper["cross"]], (sy.no, 1))
+            sd[out] = np.maximum(sd[out], usual[out])
+            new, prob, evidence = sy.search(*args, orbit_sd=sd)
+            if out.any():  # a plate of its own remains the better explanation: leave the orbit as it was
+                sd[out] = 10.0
+                own = sy.search(*args, orbit_sd=sd, only=np.flatnonzero(out))[2]
+                stay = (out & (own - evidence > reject_lnbf))[sy.o]
+                new[stay] = good[stay]
+            new &= ~lost
+            if (new == good).all():
+                return good, hyper, prob
+            if new.tobytes() in seen:
+                raise RuntimeError("mis-lock search is cycling between assignments")
+            seen.add(new.tobytes())
+            good = new
         raise RuntimeError(f"mis-lock search did not converge in {max_iter} iterations")
 
     # reference-only plate test: does this orbit want its own linear part?  A bad
     # orbit widens the shared scatter that should expose it, so the leading
-    # suspect is judged against widths fitted without it, one orbit at a time.
-    ids = np.array([str(ds.orbit_id[ds.orbit == o][0]) for o in sy.orbits])
+    # suspect is judged against widths fitted without it, one orbit at a time.  A few
+    # orbits can agree by chance to 0.1 mas/100": no orbit is judged against widths
+    # smaller than the scatter of the M35 calibration orbits.
 
     def plate_lnbf(j, h, g):
-        def own(loc):
-            loc = loc.copy()
-            loc[j, 5:8] = 1.0 / 10.0**2
-            return loc
-        return (sy.loglike(h, star_offset_prior_mas, g, own)
-                - sy.loglike(h, star_offset_prior_mas, g))
+        def orbit_sd(sd):
+            def change(loc):
+                loc = loc.copy()
+                loc[j, 5:8] = 1.0 / np.asarray(sd) ** 2
+                return loc
+            return change
+        shared = np.maximum([h["scale"], h["plus"], h["cross"]], usual[j])
+        return (sy.loglike(h, star_offset_prior_mas, g, orbit_sd(np.full(3, 10.0)))
+                - sy.loglike(h, star_offset_prior_mas, g, orbit_sd(shared)))
 
-    reject, lnbf = np.zeros(sy.no, bool), np.full(sy.no, np.nan)
+    def judge(good, hyper):
+        """(orbits to leave out, widths without them, ln Bayes factors)"""
+        reject = np.array([np.unique(sy.star[good & ~sy.is_t & (sy.o == j)]).size < 2 for j in range(sy.no)])
+        lnbf = np.full(sy.no, np.nan)
+        hyper = sy.fit(star_offset_prior_mas, good & ~reject[sy.o], hyper)
+        while (left := np.flatnonzero(~reject)).size > 3:
+            g = good & ~reject[sy.o]
+            lnbf[left] = [plate_lnbf(j, hyper, g) for j in left]
+            j = left[np.argmax(lnbf[left])]
+            without = sy.fit(star_offset_prior_mas, g & (sy.o != j), hyper)
+            lnbf[j] = plate_lnbf(j, without, g)
+            if lnbf[j] <= reject_lnbf:
+                break
+            reject[j], hyper = True, without
+        return reject, hyper, lnbf
+
+    # one bad exposure can hide behind the widths that its own orbit inflates, and take
+    # the orbit with it: search again without the rejected orbits' influence.  If wrong
+    # locks explain the orbit nearly as well as a plate of its own, it gets another hearing
+    good, hyper, prob = search(good, None, np.zeros(sy.no, bool))
+    tried = {good.tobytes()}
     while True:
-        g = good & ~reject[sy.o]
-        left = np.flatnonzero(~reject)
-        lnbf[left] = [plate_lnbf(j, hyper, g) for j in left]
-        j = left[np.argmax(lnbf[left])]
-        without = sy.fit(star_offset_prior_mas, g & (sy.o != j), hyper)
-        lnbf[j] = plate_lnbf(j, without, g)
-        if lnbf[j] <= reject_lnbf or left.size <= 3:
+        reject, hyper, lnbf = judge(good, hyper)
+        if not reject.any():
             break
-        reject[j], hyper = True, without
+        new, _, prob = search(good, hyper, reject)
+        if new.tobytes() in tried:
+            break
+        tried.add(new.tobytes())
+        good = new
     good = good & ~reject[sy.o]
     base = sy.loglike(hyper, star_offset_prior_mas, good)
-    if reject.any():
-        sol = sy.solve(hyper, star_offset_prior_mas, good)
+    sol = sy.solve(hyper, star_offset_prior_mas, good)
 
     keep = np.flatnonzero(sy.has_target & ~reject)
     ii = np.ravel(np.column_stack([2 * keep, 2 * keep + 1]))
@@ -818,7 +864,9 @@ def with_target_jitter(field, res_mas: np.ndarray, gap_yr: float = 0.2):
     ``res_mas``: ideal-frame residuals of the normal points from a 5-parameter fit
     (``fit_target_astrometry(field').res_mas``).  A free mean per season and axis is
     removed, so slow signals (a planet, a frame offset) do not enter; the jitter is
-    the white per-axis width that brings the remaining chi2 to its dof, or zero.
+    the white per-axis width that brings the remaining chi2 to its dof, or zero.  With fewer
+    than :data:`MIN_JITTER_DOF` degrees of freedom that measures nothing, and the typical
+    value is used.
 
     Its origin is unknown: 1-1.5 mas is typical, it does not follow the orbit's drift
     or plate terms, and the references' own visit-level term is smaller, most of all
@@ -836,8 +884,8 @@ def with_target_jitter(field, res_mas: np.ndarray, gap_yr: float = 0.2):
     c0, eye = jp.cov / MAS**2, np.eye(2 * lab.size)
     chi2, dof = season_chi2(res_mas, c0, lab)
     lo, hi = 0.0, 20.0
-    if dof <= 0 or 2 * lab.size < 8:
-        # never twice in one season, or so few epochs that the fit leaves no residuals
+    if dof < MIN_JITTER_DOF or 2 * lab.size < 8:
+        # hardly ever twice in one season, or so few epochs that the fit leaves no residuals
         lo = TYPICAL_JITTER_MAS
     elif chi2 > dof:
         for _ in range(40):

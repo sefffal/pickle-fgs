@@ -209,5 +209,7 @@ def test_settled_drops_the_slide_and_nothing_else():
     assert not on[:600].any() and on[-700:].all()
     assert abs(np.median(slide)) > 0.004 and abs(np.median(slide[on])) < 0.001
     assert cm.settled(x, y + np.linspace(0.0, 2.0, n)) is None  # never came to rest
+    creep = y + 0.5 * (1 - np.arange(n) / (0.8 * n)).clip(0)  # on the star for the last quarter only
+    assert cm.settled(x, creep) is None
     late = y + np.where(np.arange(n) > 1300, 0.3, 0.0)  # lost at the very end
     assert cm.settled(x, late)[:1200].all() and not cm.settled(x, late)[1400:].any()

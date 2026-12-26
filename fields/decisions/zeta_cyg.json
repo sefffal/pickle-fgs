@@ -11,6 +11,6 @@
   "why": ""
  },
  "checks": "A fifth orbit (2002.85) is not in the file: its nine reference stars show a distortion of the field of 3 mas per 100 arcsec that the other four orbits do not have, whichever star is removed. That is several times the usual change from orbit to orbit in other fields, though a few reach half of it. With it the parallax would change by 0.2 mas and the other positions by at most 0.3 mas. Two roll angles, five target exposures per orbit, no mis-locked exposure. All ten references fall on their Gaia places within 2.5 sigma per axis, and none changes the parallax by more than 0.3 mas.",
- "comparison": "The parallax from a fit without an orbit, 21.5 +/- 1.1 mas, agrees with Gaia DR4 (22.20 +/- 0.09 mas; 0.6 sigma). The mean position is 91 mas west and 192 mas north of Gaia DR4 carried back to the FGS epochs. This is what the orbit around the white dwarf should do: the orbital velocity of the giant, of the order of 10 mas per year, is part of Gaia's proper motion but was different 15 years earlier.",
+ "comparison": "The parallax from a fit without an orbit, 21.6 +/- 1.2 mas, agrees with Gaia DR4 (22.20 +/- 0.09 mas; 0.6 sigma). The mean position is 91 mas west and 192 mas north of Gaia DR4 carried back to the FGS epochs. This is what the orbit around the white dwarf should do: the orbital velocity of the giant, of the order of 10 mas per year, is part of Gaia's proper motion but was different 15 years earlier.",
  "after_comparison": ""
 }

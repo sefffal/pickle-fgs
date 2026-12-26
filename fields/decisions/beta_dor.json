@@ -9,6 +9,6 @@
   "why": ""
  },
  "checks": "Seven references, four roll angles, no mis-locked exposure, no lost orbit. Every reference, solved as if it were the target, falls on its Gaia place within 1.5 sigma per axis. BD-8 (G 16.1, 90 arcsec from the Cepheid) has a shallow fringe and 0.4 mag more light than Gaia lists. This is probably scattered light from beta Dor and not a companion, but it gets the standard treatment for a probable pair: its own position is not used to fix the frame. Trusting its position instead moves the target by 0.6 mas and changes nothing else. Leaving BD-8 out altogether changes the parallax by 0.5 sigma; no other single star changes it by more than 0.12 sigma.",
- "comparison": "The parallax from this file, 3.9 +/- 1.4 mas, agrees with Gaia DR4 (2.96 +/- 0.04 mas; 0.7 sigma) and with the FGS parallax published from the same data (2007AJ....133.1810B), 3.14 +/- 0.16 mas. The mean position agrees with Gaia DR4 carried back to the FGS epochs within its 1.6 mas error.",
+ "comparison": "The parallax from this file, 4.0 +/- 1.4 mas, agrees with Gaia DR4 (2.96 +/- 0.04 mas; 0.7 sigma) and with the FGS parallax published from the same data (2007AJ....133.1810B), 3.14 +/- 0.16 mas. The mean position agrees with Gaia DR4 carried back to the FGS epochs within its 1.6 mas error.",
  "after_comparison": ""
 }

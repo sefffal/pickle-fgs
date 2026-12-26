@@ -9,9 +9,12 @@
   "The epoch of 2003.38 has only two reference stars: its error along declination is twice that of the others."
  ],
  "settings": {
-  "why": ""
+  "drop_exposures": [
+   "f6gs03"
+  ],
+  "why": "In the orbit of 2003.11 the pointing drifted: the three exposures of the target lie 200 to 450 mas apart, in three different places, and their scatter is two to three times that of the other orbits. No two of them agree, so the orbit gives no position."
  },
- "checks": "The commanded position and the brightness are those of V853 Oph. All five reference stars are single stars in Gaia DR4 with RUWE below 1.1, lie on their Gaia places within 1.2 sigma when solved as if they were the target, and none was locked wrongly. The exposures of the target repeat to 2-3 mas within each orbit that is used. The orbit of 2003.11 was left out by the solution because its three exposures of the target lie up to 450 mas apart with raised scatter: the pointing drifted. The orbit of 2003.51 has one reference star and gives no position; in one of its three exposures the target is 339 mas away along x with the same y, as when the sensor locks on the companion on that axis.",
- "comparison": "At the FGS epochs the star is (-0.2, +7.8) +/- (2.2, 2.5) mas from the straight line of its Gaia DR4 solution. The 3 sigma in declination amount to 0.6 mas per year over the 14 years between them, no more than the orbit of a pair this wide can do. The parallax from FGS alone is 19 +/- 14 mas (Gaia 7.64 +/- 0.02), so it is not a test.",
+ "checks": "The commanded position and the brightness are those of V853 Oph. All five reference stars are single stars in Gaia DR4 with RUWE below 1.1, lie on their Gaia places within 1.4 sigma when solved as if they were the target, and none was locked wrongly. The fringes of the brightest, USNO5, have 76 % of the normal depth, as for a close pair, so its position is left free. The exposures of the target repeat to 2-3 mas within each orbit that is used. The orbit of 2003.11 is left out by setting: the pointing drifted. The orbit of 2003.51 has one reference star and gives no position; in one of its three exposures the target is 339 mas away along x with the same y, as when the sensor locks on the companion on that axis.",
+ "comparison": "At the FGS epochs the star is (-0.8, +9.2) +/- (1.9, 2.2) mas from the straight line of its Gaia DR4 solution. The 4 sigma in declination amount to 0.6 mas per year over the 14 years between them, no more than the orbit of a pair this wide can do. The parallax from FGS alone is 14 +/- 14 mas (Gaia 7.64 +/- 0.02), so it is not a test.",
  "after_comparison": ""
 }

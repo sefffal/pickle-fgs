@@ -11,6 +11,6 @@
   "why": ""
  },
  "checks": "Both reference stars have the brightness Gaia gives them, to 0.01 mag, normal fringes, and exposures that agree to about 2 mas in every orbit. One target exposure was locked on the wrong fringe (71 mas along the y axis) and is left out; the other 52 agree within their orbits to 3.5 mas or better. In the test with a third star, no epoch moved by more than 1.1 mas. That star is not used in the released file because a RUWE of 12 means that it moves in a way that is not known. A fourth observed star is a pair 0.2 arcsec apart and often did not lock.",
- "comparison": "The parallax is 5.69 +/- 0.95 mas. Gaia DR4 gives 4.94 +/- 0.01 (0.8 sigma apart) and the published FGS analysis (Benedict et al. 2009, 2009AJ....138.1969B) 4.67 +/- 0.33. The positions lie -0.4 +/- 2.3 mas (RA) and -0.7 +/- 2.5 mas (Dec) from the Gaia DR4 solution carried back to 2005-2007.",
+ "comparison": "The parallax is 5.73 +/- 0.95 mas. Gaia DR4 gives 4.94 +/- 0.01 (0.8 sigma apart) and the published FGS analysis (Benedict et al. 2009, 2009AJ....138.1969B) 4.67 +/- 0.33. The positions lie -0.4 +/- 2.3 mas (RA) and -0.7 +/- 2.5 mas (Dec) from the Gaia DR4 solution carried back to 2005-2007.",
  "after_comparison": ""
 }

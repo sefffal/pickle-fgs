@@ -25,6 +25,7 @@ import sys
 import tarfile
 from pathlib import Path
 
+import numpy as np
 from astropy.io import fits
 
 REPO = Path(__file__).resolve().parents[1]
@@ -35,6 +36,10 @@ from picklefgs import fgs1r_select, standard  # noqa: E402
 
 COLUMNS = ("name", "file", "grade", "gaia_dr4_source_id", "ra_deg", "dec_deg", "gaia_g", "n_epochs", "first_epoch", "last_epoch",
            "filters", "n_reference_stars", "companion", "parallax_mas", "parallax_error_mas", "summary")
+
+
+#: an epoch beyond these is not a measurement of the star
+MAX_SIGMA_MAS, MAX_OFFSET_MAS = 50.0, 1000.0
 
 
 def sha256(p: Path) -> str:
@@ -52,6 +57,8 @@ def entry(t: dict) -> dict:
     res = json.loads((rf.RESULTS / f"{slug}.json").read_text())
     if "error" in res:
         raise ValueError(f"{slug}: not reduced: {res['error']}")
+    if res["target_apart"] or res["implausible"]:
+        raise ValueError(f"{slug}: suspect: {res['target_apart']} {res['implausible']}")
     with fits.open(path) as h:
         head, ep = h[0].header, h["EPOCHS"].data
         nd = {bool(v) for v in ep["IS_F5ND"]}
@@ -61,6 +68,11 @@ def entry(t: dict) -> dict:
                 raise ValueError(f"{slug}: made with another {f.name}; reduce it again")
         if head.get("GRADE") != d["grade"] or head.get("SUMMARY") != d["summary"]:
             raise ValueError(f"{slug}: the file does not carry its current decision; reduce it again")
+        if head.get("PIPESHA", "-dirty").endswith("-dirty"):
+            raise ValueError(f"{slug}: made with uncommitted code; commit, then reduce it again")
+        worst = max(ep["SIG_X_MAS"].max(), ep["SIG_Y_MAS"].max()), np.hypot(ep["DX_MAS"], ep["DY_MAS"]).max()
+        if worst[0] > MAX_SIGMA_MAS or worst[1] > MAX_OFFSET_MAS:
+            raise ValueError(f"{slug}: an epoch is {worst[1]:.0f} mas off, or known to {worst[0]:.0f} mas only")
         dates = float(ep["JYEAR_TDB"].min()), float(ep["JYEAR_TDB"].max())
         measured = bool(head["PLXOK"]) and not t.get("companion")
         out = dict(

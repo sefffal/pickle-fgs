@@ -93,7 +93,7 @@ slope gets an extra error as large as itself.
 - **The cross-filter model** (`products/fgs1r_crossfilter_wedge.npz`) compares each star with
   itself and does not use Gaia.
 - **Colour and brightness** (`products/fgs1r_star_terms.json`): FGS1r measures red stars at larger x than blue ones,
-  0.78 ± 0.14 mas per magnitude of BP−RP, and faint stars at slightly smaller x (−0.29 ± 0.06 mas at G 14). Both were measured on the reference
+  0.76 ± 0.14 mas per magnitude of BP−RP, and faint stars at slightly smaller x (−0.31 ± 0.06 mas at G 14). Both were measured on the reference
   stars of all science fields and are removed from every star. Leaving them out would bias the parallax of a target
   one magnitude redder than its references by about −0.8 mas, and that of a bright star seen through F5ND by about
   −0.6 mas (`spec/05`).

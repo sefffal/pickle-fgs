@@ -7,6 +7,6 @@
   "why": ""
  },
  "checks": "Target identified by position, proper motion and brightness; it fades from visit to visit after its outburst of July 2001. Each of the four references, solved as if it were the target, falls within 1.3 sigma of its Gaia place; no mis-locked exposure was found. WZSGE-REF-3 is not used: it has a neighbour at 0.4 arcsec and Gaia DR4 flags its surroundings as disturbed. No reference star changes the parallax by more than 0.6 mas when left out. In visit f6kr04 the image scale and shape differ slightly from the other visits, below the threshold for rejection; leaving that visit out changes the parallax by 0.2 mas.",
- "comparison": "Parallax 22.4 +- 1.4 mas; Gaia DR4 22.109 +- 0.020, published FGS value 22.97 +- 0.15. The position agrees with Gaia's prediction for 2001-2003 to (-0.1 +- 2.0, -1.5 +- 1.7) mas.",
+ "comparison": "Parallax 22.4 +- 1.3 mas; Gaia DR4 22.109 +- 0.020, published FGS value 22.97 +- 0.15. The position agrees with Gaia's prediction for 2001-2003 to (-0.1 +- 2.0, -1.5 +- 1.7) mas.",
  "after_comparison": ""
 }

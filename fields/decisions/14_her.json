@@ -12,6 +12,6 @@
   "why": ""
  },
  "checks": "No lost guiding, no exposure on the wrong part of the fringe. All eight references match their Gaia brightness. Solved as if they were the target, seven fall on their Gaia places within 1.9 sigma per axis; the brightest, REF-HD14-151 (G 9.4), is 3.8 +/- 1.4 mas off in right ascension. Leaving that star out changes the parallax by 0.01 mas and the positions by 0.1 mas. Only one reference (REF-HD14-276) was observed at both roll angles, so it alone ties the two together; leaving it out raises the parallax error from 1.3 to 1.7 mas and changes the parallax by 0.8 mas. No other star changes it by more than 0.2 mas. REF-HD14-86 is not used because its RUWE is 14.6.",
- "comparison": "Parallax 58.36 +/- 1.31 mas; Gaia DR4 55.82 +/- 0.01 (1.9 sigma), published FGS value 54.77 +/- 0.22. The position is offset from the Gaia DR4 prediction by -4.0 +/- 1.2 mas in RA and 2.1 +/- 1.1 mas in Dec, a difference of more than 3 sigma. Leaving out any one reference star moves the position by at most 1.0 mas.",
+ "comparison": "Parallax 58.38 +/- 1.31 mas; Gaia DR4 55.82 +/- 0.01 (2.0 sigma), published FGS value 54.77 +/- 0.22. The position is offset from the Gaia DR4 prediction by -4.0 +/- 1.2 mas in RA and 2.1 +/- 1.1 mas in Dec, a difference of more than 3 sigma. Leaving out any one reference star moves the position by at most 1.0 mas.",
  "after_comparison": ""
 }

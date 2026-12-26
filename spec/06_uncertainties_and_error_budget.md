@@ -296,7 +296,8 @@ instead. Orbits that looked like wrong locks of the target were often this.
 
 **Exposures.** The position is the median of the samples taken after the sensor settled (`crossmatch.settled`). The fine-lock flag can
 be set while it still slides onto the star, by up to an arcsecond; 1 % of all exposures were off by more than 1 mas for this
-reason and still looked quiet. A visit that spans two HST orbits is split.
+reason and still looked quiet. An exposure that is on the star for less than a third of its time does not count. A visit that
+spans two HST orbits is split.
 
 **Model.** Everything is linear and Gaussian, given the noise widths, which are fitted by marginal likelihood.
 
@@ -308,26 +309,32 @@ reason and still looked quiet. A visit that spans two HST orbits is split.
 4. Color and brightness terms are removed from every star (spec/05 (e)).
 5. References whose position is not trusted (probable pairs, Gaia binaries) keep a loose position. They still measure how the plate
    changes from orbit to orbit.
-6. What the target scatters within a season beyond all this is added to its errors (`TGTJIT`), typically 0–1.2 mas. Its cause is unknown.
+6. What the target scatters within a season beyond all this is added to its errors (`TGTJIT`), typically 0–1.2 mas. Its cause is
+   unknown. A series with fewer than four degrees of freedom within its seasons gets the typical 0.6 mas.
 
 **Wrong locks.** FGS1r sometimes stops on the fringe next to the right one. Of 128 such exposures along one axis, 121 were
 displaced by +70 ± 7 mas in y and none by −70: the sensor approaches from one side. The search tries every subset of up to three
-exposures per orbit, whole stars, and stars displaced throughout a roll family, in this order:
+exposures per orbit, whole stars, and stars displaced throughout a roll family, always leaving two different stars, in this order:
 
 - first at a-priori noise widths. Fitted first, the widths would absorb a few wrong locks as "scatter" of 13–17 mas, at which 70 mas is
   unremarkable;
 - then with fitted widths, and with a preference for the neighbouring fringe, which settles the case of two exposures against two.
 
-An orbit whose references alone reject the common scale and shear (ln Bayes factor > 5) is left out. The search never uses the
-target's position.
+An orbit whose references alone reject the common scale and shear (ln Bayes factor > 5) is left out. Two safeguards: it is never
+judged against a scatter smaller than that of the M35 calibration orbits, because a few orbits can agree by chance; and the search
+for wrong locks is repeated without the influence of the rejected orbits, because a single bad exposure can take its orbit with it. If
+wrong locks explain such an orbit nearly as well as a plate of its own, it is judged again. None of this uses the target's position.
 
 **What does not carry over between orbits.** Visits on the two sides of the January 2009 realignment are separate roll families.
 
 **Warnings.** A reference without a fringe check (`UNVETREF`) and star widths above 10 mas (`SUSPECT`) are written to the file's header.
 
-**Not corrected, known.** (a) The zero point of the fringe lock is measurable for faint stars; in tests correcting it improved the
-repeatability in y from about 1.6 to 1.0 mas. (b) Scattered light of a very bright target can make a reference look like a pair; it is then
+**Not corrected, known.** (a) The zero point of the fringe lock wanders for faint stars, and the photometers show it: the position moves
+by about −20 mas in x and −28 mas in y per unit of (A−B)/(A+B) at lock. In tests, removing this lowered the scatter of G 14.5–15.5
+reference stars from 1.5 to 1.0 mas in x and from 1.7 to 1.0 mas in y. It is in the stated errors as scatter. (b) Scattered light of a very bright target can make a reference look like a pair; it is then
 loose without need, which costs at most a few per cent. (c) The pair test averages the two axes, so a pair along one axis can escape it.
+(d) A reference is assumed to move as Gaia says; one that does not is found by its drift in `scripts/field_report.py`. (e) In
+fields with many orbits the errors look too large: reduced χ² of 0.6 for HD 128311 and mu Ara.
 
 ## References
 

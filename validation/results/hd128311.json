@@ -13,17 +13,17 @@
   2007.984,
   2010.423
  ],
- "pi_mas": 59.70440468100953,
- "sigma_mas": 1.0698371477341282,
+ "pi_mas": 59.758100019839574,
+ "sigma_mas": 1.0668167434230516,
  "parallax_measured": true,
- "chi2red": 0.5890430719557616,
+ "chi2red": 0.5910538018358509,
  "gaia_plx": 61.10327109325518,
  "gaia_sig": 0.021382136270403862,
  "gaia_ruwe": 1.5277882814407349,
  "gaia_solution": "all_source_astrometry",
  "companion": "planet seen in astrometry (2014ApJ...795...41M)",
  "gaia_g": 7.205930233001709,
- "z_gaia": -1.30728971923417,
+ "z_gaia": -1.260667281979134,
  "pi_pub": 60.53,
  "sig_pub": 0.15,
  "bibcode": "2014ApJ...795...41M",
@@ -64,33 +64,33 @@
  ],
  "rejected_orbits": [],
  "hyper": {
-  "ref_x": 2.079,
-  "ref_y": 2.625,
+  "ref_x": 2.084,
+  "ref_y": 2.623,
   "tgt_x": 1.038,
-  "tgt_y": 1.475,
-  "scale": 0.384,
-  "plus": 0.622,
-  "cross": 0.365,
-  "curve": 1.038,
-  "static": 0.915,
-  "visit_x": 1.511,
-  "visit_y": 0.401
+  "tgt_y": 1.477,
+  "scale": 0.354,
+  "plus": 0.645,
+  "cross": 0.367,
+  "curve": 1.039,
+  "static": 0.897,
+  "visit_x": 1.512,
+  "visit_y": 0.395
  },
  "reference_offsets": {
   "1176206828716689920": {
    "offset_mas": [
-    1.04,
-    -0.28
+    1.02,
+    -0.3
    ],
    "sigma_mas": [
-    1.03,
+    1.02,
     1.04
    ]
   },
   "1176206931795905664": {
    "offset_mas": [
-    0.42,
-    -0.03
+    0.47,
+    -0.01
    ],
    "sigma_mas": [
     0.99,
@@ -99,18 +99,18 @@
   },
   "1176208134386747776": {
    "offset_mas": [
-    -0.99,
+    -0.97,
     0.12
    ],
    "sigma_mas": [
-    1.14,
+    1.13,
     1.41
    ]
   },
   "1176209744999448576": {
    "offset_mas": [
-    -0.59,
-    0.71
+    -0.63,
+    0.7
    ],
    "sigma_mas": [
     1.04,
@@ -119,8 +119,8 @@
   },
   "1176210951885306368": {
    "offset_mas": [
-    0.12,
-    -0.51
+    0.11,
+    -0.5
    ],
    "sigma_mas": [
     1.46,
@@ -129,12 +129,13 @@
   }
  },
  "implausible": "",
+ "target_apart": [],
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
   "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "c4f4e48cb3d98a1cfc63c01c293c9499e7244fd0f064fe429e22213f517bac61",
+  "star_terms_sha256": "2209957f0615862b03e77fa9933809c1a6129ea715e1f4815269934a2f87c11a",
   "target_jitter_from": "measured",
   "target_jitter_mas": 0.0,
   "loose_refs": "none",

@@ -170,8 +170,12 @@ def _sha256(path) -> str:
     return h.hexdigest()
 
 
+OUTPUTS = (":!validation", ":!products/epoch_astrometry", ":!docs/figures", ":!README.md")
+
+
 def _git_sha(repo: Path) -> str:
-    """Commit of the checkout (``-dirty`` when modified), else the package version."""
+    """Commit of the checkout (``-dirty`` when modified), else the package version.  The files
+    that a reduction writes do not count as modifications."""
     from . import __version__
 
     def git(*args):
@@ -180,7 +184,7 @@ def _git_sha(repo: Path) -> str:
     try:
         head = git("rev-parse", "--verify", "-q", "HEAD")
         if head.returncode == 0:
-            return head.stdout.strip() + ("-dirty" if git("status", "--porcelain").stdout.strip() else "")
+            return head.stdout.strip() + ("-dirty" if git("status", "--porcelain", "--", ".", *OUTPUTS).stdout.strip() else "")
     except OSError:
         pass
     return f"v{__version__}"
@@ -859,6 +863,8 @@ def write_product(prod: EpochAstrometry, path) -> None:
         ("excluded_refs", "EXCLREF"),
         ("thin_orbits", "THINORB"),
         ("lost_lock", "LOSTLOCK"),
+        ("dropped_exposures", "DROPEXP"),
+        ("planned_elsewhere", "PLANOFF"),
         ("companion", "COMPANIO"),
         ("grade", "GRADE"),
         ("summary", "SUMMARY"),

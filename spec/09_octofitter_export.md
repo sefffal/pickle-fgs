@@ -274,7 +274,9 @@ Additive, no format bump. A reader may ignore them; a user should not ignore the
 | `SUMMARY` | What the file can be used for, in one or two sentences |
 | `COMPANIO` | Present if a companion moves the star measurably: include it in the fit |
 | `PLXOK` | False if the series is too short to measure a parallax |
-| `LOSTLOCK`, `REJORBS` | Exposures and orbits of the target left out |
+| `LOSTLOCK`, `REJORBS` | Exposures and orbits of the target left out by the program |
+| `DROPEXP` | Exposures or orbits left out by hand, for the reason in `fields/decisions/<star>.json` |
+| `PLANOFF` | Target exposures not used because they were planned too far from the star |
 | `THINORB` | Orbits that rest on two reference stars |
 | `REFSRC` | Where the reference solution comes from, when it is not Gaia DR4 |
 

@@ -11,6 +11,6 @@
   "why": ""
  },
  "checks": "All five references were observed in every orbit, match their Gaia brightness, and fall on their Gaia places within 2.0 sigma per axis when solved as if they were the target. No single star changes the parallax by more than 0.5 sigma. No lost guiding. The six orbits of 2008.86 were guided on a single guide star; their exposures scatter 1.4 times more than the others (1.1-1.9 mas instead of 0.8-1.3). One reference exposure in them, 9 mas off, was removed.",
- "comparison": "Parallax 21.59 +/- 2.62 mas; Gaia DR4 23.58 +/- 0.01 (0.8 sigma), published FGS value 25.11 +/- 0.19. The position is offset from the Gaia DR4 prediction by 4.5 +/- 1.4 mas in RA and 2.9 +/- 1.2 mas in Dec, the same in all years to about 1 mas. Leaving out any one reference star changes this by at most 0.8 mas.",
+ "comparison": "Parallax 21.60 +/- 2.62 mas; Gaia DR4 23.58 +/- 0.01 (0.8 sigma), published FGS value 25.11 +/- 0.19. The position is offset from the Gaia DR4 prediction by 4.5 +/- 1.4 mas in RA and 2.9 +/- 1.2 mas in Dec, the same in all years to about 1 mas. Leaving out any one reference star changes this by at most 0.8 mas.",
  "after_comparison": ""
 }

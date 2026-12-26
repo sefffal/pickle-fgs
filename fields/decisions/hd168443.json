@@ -10,6 +10,6 @@
   "why": ""
  },
  "checks": "The star was confirmed by position, proper motion and brightness. All four reference stars are single in Gaia, have the right brightness and a clean fringe, and each one, solved as if it were the target, falls on its Gaia place within 1 sigma. No exposure locked on a wrong fringe and no orbit was lost. REF-HD16-205 scatters from orbit to orbit about 1.4 times more than its errors allow (chi-squared 70 for 34 degrees of freedom), without a trend; leaving it out changes the parallax by 0.3 mas. Without REF-HD16-314 the parallax error grows to 3.7 mas. The parallax changes by 0.7 mas or less whichever star is left out. HD 168443 itself shows no scatter beyond that of the reference stars.",
- "comparison": "Position, proper motion and parallax were fitted to this file alone. The parallax is 23.4 +/- 2.8 mas; Gaia DR4 has 25.49 +/- 0.02 (0.7 sigma higher). The companions are not in this fit. On average the positions agree with the mean motion of the Gaia DR4 binary solution within 1 sigma, (+1.5, -0.1) +/- (1.8, 1.6) mas.",
+ "comparison": "Position, proper motion and parallax were fitted to this file alone. The parallax is 23.5 +/- 2.8 mas; Gaia DR4 has 25.49 +/- 0.02 (0.7 sigma higher). The companions are not in this fit. On average the positions agree with the mean motion of the Gaia DR4 binary solution within 1 sigma, (+1.5, -0.1) +/- (1.8, 1.6) mas.",
  "after_comparison": ""
 }

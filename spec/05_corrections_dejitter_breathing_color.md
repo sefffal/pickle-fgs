@@ -304,11 +304,11 @@ references alike:
 They are measured on the reference stars of all science fields: each field is solved with the four coefficients
 free, and the information of the fields is added. Errors come from resampling whole fields.
 
-| 15,647 reference exposures | a_x [mas/mag] | b_x [mas at G 14] | a_y | b_y |
+| 15,806 reference exposures | a_x [mas/mag] | b_x [mas at G 14] | a_y | b_y |
 |---|---|---|---|---|
-| before January 2009 | +0.77 ± 0.16 | −0.27 ± 0.07 | +0.24 ± 0.13 | +0.09 ± 0.07 |
-| after | +0.80 ± 0.24 | −0.37 ± 0.11 | +0.26 ± 0.14 | +0.28 ± 0.14 |
-| **all (adopted)** | **+0.78 ± 0.14** | **−0.29 ± 0.06** | **+0.25 ± 0.09** | **+0.13 ± 0.07** |
+| before January 2009 | +0.75 ± 0.16 | −0.29 ± 0.07 | +0.22 ± 0.12 | +0.02 ± 0.07 |
+| after | +0.78 ± 0.24 | −0.38 ± 0.11 | +0.24 ± 0.15 | +0.32 ± 0.14 |
+| **all (adopted)** | **+0.76 ± 0.14** | **−0.31 ± 0.06** | **+0.22 ± 0.10** | **+0.08 ± 0.07** |
 
 - *Independent check.* Parallax responds to a shift of the target in x almost one to one (−1.0 mas/mas), because HST's roll
   follows the season. No target entered the measurement, yet the parallaxes of the clean single stars move closer to Gaia

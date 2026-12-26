@@ -3,7 +3,7 @@
  "grade": "B",
  "summary": "The eclipsing binary TrES-Her0-07621 on six orbits from 2008.0 to 2009.0 against six reference stars. A seventh orbit was left out because its reference stars do not fix the field at the target.",
  "caveats": [
-  "The parallax depends on which orbits are used. It is 5.6 +/- 1.3 mas with the six orbits of this file, 6.7 +/- 1.3 mas with all seven (with fa1230 of 2007.80), and 6.6 +/- 1.4 mas if the orbit of 2008.73 (fa1234) is left out as well.",
+  "The parallax depends on which orbits are used. It is 5.5 +/- 1.3 mas with the six orbits of this file, 6.7 +/- 1.3 mas with all seven (with fa1230 of 2007.80), and 6.6 +/- 1.4 mas if the orbit of 2008.73 (fa1234) is left out as well.",
   "The orbit of 2008.73 (fa1234) has only three reference stars, close together and far from the target. Its position errors are 6 and 10 mas, against 2 to 6 mas for the others.",
   "There are only six orbits for five astrometric parameters, two of them within a day of each other, so little is left over to test the errors."
  ],
@@ -14,6 +14,6 @@
   "why": "On the orbit of 2007.80 (visit fa1230) the three usable reference stars lie within 75 arcsec of each other and 4.4 to 5.6 arcmin from the target, so the orientation of the field at the target is poorly known. A fourth star, REF394, shows that the solution of this orbit is wrong: it is not used as a reference because Gaia DR4 finds it accelerating, but its place is predicted to 5-10 mas, and it comes out 61 +/- 21 mas away in declination (p = 0.007 to 0.02 on both axes together). The orbit of 2008.73 (visit fa1234) has the same three stars, but there REF394 is off by only 36 +/- 20 mas (p = 0.2), and the poor geometry is already in the errors, so it is kept."
  },
  "checks": "One target exposure of 2008.73, in which FGS never settled on the star, is not used. No exposure was mis-locked. All six reference stars fall on their Gaia places within 1.1 sigma per axis, and none changes the parallax by more than a fifth of its error. REF377 scatters from orbit to orbit more than its errors allow (chi-squared 29 for 10 degrees of freedom); leaving it out changes the parallax by 0.2 mas. The reduced chi-square of a parallax and proper-motion fit is 3.5 with all seven orbits, 1.8 without fa1230 and 1.4 without fa1230 and fa1234. The star is faint and red (about 42 counts per 25 ms), and its single exposures scatter by about 2 and 4 mas along the two detector axes.",
- "comparison": "Position, proper motion and parallax were fitted to this file alone. The parallax is 5.6 +/- 1.3 mas; Gaia DR4 has 7.14 +/- 0.01 (1.2 sigma higher) and the published analysis of the same HST data (2020PASP..132e4201V) 6.11 +/- 0.49. With all seven orbits it is 6.7 +/- 1.3 mas, without fa1230 and fa1234 6.6 +/- 1.4 mas. On average the positions agree with Gaia DR4 within 1 sigma, (-0.8, -0.5) +/- (1.3, 1.5) mas.",
+ "comparison": "Position, proper motion and parallax were fitted to this file alone. The parallax is 5.5 +/- 1.3 mas; Gaia DR4 has 7.14 +/- 0.01 (1.3 sigma higher) and the published analysis of the same HST data (2020PASP..132e4201V) 6.11 +/- 0.49. With all seven orbits it is 6.7 +/- 1.3 mas, without fa1230 and fa1234 6.6 +/- 1.4 mas. On average the positions agree with Gaia DR4 within 1 sigma, (-0.8, -0.5) +/- (1.3, 1.5) mas.",
  "after_comparison": ""
 }

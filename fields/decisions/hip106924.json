@@ -11,6 +11,6 @@
   "why": ""
  },
  "checks": "The target and the references have the brightness Gaia gives them (within 0.05 mag) and their fringes show no close pairs. Each reference, solved as if it were the target, falls on its Gaia place within 1.8 sigma. No wrong locks were found. Leaving out one reference at a time moves the position by at most 1 mas and the parallax by at most 0.2 mas. Three more stars were observed but cannot serve as references: REF1 has a neighbour 0.6 arcsec away, REF4 has an accelerated motion in Gaia DR4, and REF7 has a poor Gaia solution (RUWE 7.8).",
- "comparison": "Parallax 14.93 +/- 0.69 mas, against 15.002 +/- 0.006 in Gaia DR4 (0.1 sigma). The positions are 1.1 +/- 1.4 mas (right ascension) and 1.9 +/- 1.4 mas (declination) from the Gaia DR4 solution. The published FGS parallax from the same data is 14.47 +/- 0.10 mas (Chaboyer et al. 2017), further from Gaia than its error allows.",
+ "comparison": "Parallax 14.97 +/- 0.69 mas, against 15.002 +/- 0.006 in Gaia DR4 (0.0 sigma). The positions are 1.1 +/- 1.4 mas (right ascension) and 1.9 +/- 1.4 mas (declination) from the Gaia DR4 solution. The published FGS parallax from the same data is 14.47 +/- 0.10 mas (Chaboyer et al. 2017), further from Gaia than its error allows.",
  "after_comparison": ""
 }

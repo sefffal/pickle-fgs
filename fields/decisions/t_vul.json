@@ -7,6 +7,6 @@
   "why": ""
  },
  "checks": "Four roll angles, no lost orbit. All six references, solved as if they were the target, fall on their Gaia places within 1 sigma per axis, and no single star changes the parallax by more than 0.35 sigma. One mis-locked reference exposure, 64 mas off along the detector's y axis, was removed. TV-2 is missing from the two orbits near roll 292.5 degrees: FGS did not hold the star there. In two of these four exposures it kept drifting by 0.8 to 1.3 arcsec, in the other two it came to rest 0.7 arcsec from the star. Solved as the target, TV-5 drifts by 3.0 +/- 0.9 mas/yr in right ascension relative to Gaia, but leaving it out moves T Vul by only 0.1 mas. TV-3, observed on ten orbits, is not used: its fringe shows a pair of similar brightness and Gaia has no clean solution for it.",
- "comparison": "The parallax from this file, 1.1 +/- 1.2 mas, agrees with Gaia DR4 (1.60 +/- 0.02 mas; 0.4 sigma) and with the FGS parallax published from the same data (2007AJ....133.1810B), 1.90 +/- 0.23 mas (0.6 sigma). The mean position is 1.7 sigma in right ascension from Gaia DR4 carried back to the FGS epochs.",
+ "comparison": "The parallax from this file, 1.2 +/- 1.2 mas, agrees with Gaia DR4 (1.60 +/- 0.02 mas; 0.4 sigma) and with the FGS parallax published from the same data (2007AJ....133.1810B), 1.90 +/- 0.23 mas (0.6 sigma). The mean position is 1.7 sigma in right ascension from Gaia DR4 carried back to the FGS epochs.",
  "after_comparison": ""
 }

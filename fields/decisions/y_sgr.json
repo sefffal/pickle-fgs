@@ -10,6 +10,6 @@
   "why": ""
  },
  "checks": "No mis-locked exposure, no lost orbit; each reference was observed on all eleven orbits. The four references that fix the frame fall on their Gaia places within 1.5 sigma per axis when solved as if they were the target. YS-9 has a shallow fringe, at least partly because a star of G 16.7 lies 1.5 arcsec away, and falls 4.5 mas (2.5 sigma) from its Gaia place in declination; its position is not used to fix the frame. YS-10 is not used because its RUWE is 7.0.",
- "comparison": "The parallax from this file, 1.1 +/- 1.1 mas, agrees with Gaia DR4 (1.92 +/- 0.02 mas; 0.8 sigma) and with the FGS parallax published from the same data (2007AJ....133.1810B), 2.13 +/- 0.29 mas (0.9 sigma). The mean position is 1.2 sigma in right ascension and 1.4 sigma in declination from Gaia DR4 carried back to the FGS epochs.",
+ "comparison": "The parallax from this file, 1.1 +/- 1.1 mas, agrees with Gaia DR4 (1.92 +/- 0.02 mas; 0.7 sigma) and with the FGS parallax published from the same data (2007AJ....133.1810B), 2.13 +/- 0.29 mas (0.9 sigma). The mean position is 1.2 sigma in right ascension and 1.4 sigma in declination from Gaia DR4 carried back to the FGS epochs.",
  "after_comparison": ""
 }

@@ -9,6 +9,7 @@ To reduce a star you need only the first two.
 | **`fields.py`** | List the fields and targets; fetch raw data and Gaia catalogs (`fields.py fetch ru_peg`) |
 | **`reduce_field.py`** | Reduce a target and write its epoch-astrometry file (`reduce_field.py ru_peg`, or `--all`) |
 | `field_report.py` | Everything needed to judge one reduced field (`fields/README.md`) |
+| `pair_orbit.py` | Which star of a close pair FGS was on, from the fringe scans (`pair_orbit.py wd1639_153 --skip f9pe030am:y`) |
 | `compare_with_gaia.py` | Statistics, table and figure against Gaia DR4 |
 | `make_release.py` | The release files: products, index and checksums |
 

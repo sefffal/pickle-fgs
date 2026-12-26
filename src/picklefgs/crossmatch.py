@@ -219,7 +219,7 @@ def _mad_clip(x: np.ndarray, y: np.ndarray, nsigma: float, max_iter: int = 10):
 SETTLED_ARCSEC = 0.015
 SETTLE_BLOCKS = 12
 #: raise when :func:`finelock_median` changes, so that no script reuses an older cache
-MEDIAN_VERSION = 3
+MEDIAN_VERSION = 4
 
 
 def settled(x: np.ndarray, y: np.ndarray) -> np.ndarray | None:
@@ -238,7 +238,8 @@ def settled(x: np.ndarray, y: np.ndarray) -> np.ndarray | None:
                      for k in range(block[-1] + 1)])
     if good.all():
         return np.ones(n, bool)
-    return good[block] if good.mean() >= 0.25 else None
+    # the level is that of the last third: less than that, and the sensor was still creeping
+    return good[block] if good.mean() >= 1 / 3 else None
 
 
 def finelock_median(

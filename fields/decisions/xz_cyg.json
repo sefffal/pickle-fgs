@@ -11,6 +11,6 @@
   "why": ""
  },
  "checks": "Three references, no mis-locked exposure, no lost orbit. Each reference, predicted from the other two, falls on its Gaia place within 0.3 sigma per axis, a weak test with so few stars. A stronger one: XZ-175, observed 88 times but not used because Gaia gives no mean motion for this binary, was solved as if it were the target. It follows a straight line plus parallax to about 2 mas rms over all 15 orbits, within the errors (chi-square 17 for 25 degrees of freedom). XZ-REF3 (Gaia RUWE 4.5) is not used: five of its 34 exposures locked 60 to 71 mas off, the others scatter, and with it the parallax error grows from 0.7 to 1.0 mas.",
- "comparison": "The parallax from this file, 1.6 +/- 0.7 mas, agrees with the Gaia DR4 acceleration solution (1.55 mas) and with the FGS parallax published from the same orbits (2011AJ....142..187B), 1.67 +/- 0.17 mas. The mean position is (+3.9, +2.0) +/- (1.5, 1.6) mas from the straight line of the Gaia solution. Gaia's acceleration, carried back nine years, predicts (+3.5, +4.4) mas, so the two are consistent.",
+ "comparison": "The parallax from this file, 1.7 +/- 0.7 mas, agrees with the Gaia DR4 acceleration solution (1.55 mas) and with the FGS parallax published from the same orbits (2011AJ....142..187B), 1.67 +/- 0.17 mas. The mean position is (+3.9, +2.0) +/- (1.5, 1.6) mas from the straight line of the Gaia solution. Gaia's acceleration, carried back nine years, predicts (+3.5, +4.4) mas, so the two are consistent.",
  "after_comparison": ""
 }

@@ -14,31 +14,22 @@
   2000.818,
   2006.881
  ],
- "pi_mas": 61.85175806547122,
- "sigma_mas": 4.537537531553927,
+ "pi_mas": 61.83829290573356,
+ "sigma_mas": 4.541101396173447,
  "parallax_measured": true,
- "chi2red": 126.15203163078053,
+ "chi2red": 125.99198357816307,
  "gaia_plx": 102.29126639538447,
  "gaia_sig": 1.165221095085144,
  "gaia_ruwe": 69.06470489501953,
  "gaia_solution": "all_source_astrometry",
  "companion": "M-dwarf binary (A and C) with a 16-year orbit",
  "gaia_g": 9.633156776428223,
- "z_gaia": -8.63213876190859,
+ "z_gaia": -8.628655013885266,
  "pi_pub": 99.2,
  "sig_pub": 0.6,
  "bibcode": "2016AJ....152..141B",
  "wedge": false,
- "mislocks": [
-  {
-   "exposure": "f5d2010jm",
-   "star": "8292_6",
-   "displacement_mas": [
-    -5.3,
-    463.5
-   ]
-  }
- ],
+ "mislocks": [],
  "rejected_orbits": [],
  "hyper": {
   "ref_x": 1.024,
@@ -49,15 +40,15 @@
   "plus": 0.186,
   "cross": 0.457,
   "curve": 1.036,
-  "static": 1.792,
+  "static": 1.794,
   "visit_x": 0.217,
-  "visit_y": 0.835
+  "visit_y": 0.836
  },
  "reference_offsets": {
   "527956041662525312": {
    "offset_mas": [
-    0.24,
-    -0.63
+    0.26,
+    -0.62
    ],
    "sigma_mas": [
     2.06,
@@ -76,8 +67,8 @@
   },
   "527956625778069760": {
    "offset_mas": [
-    -0.39,
-    0.5
+    -0.4,
+    0.51
    ],
    "sigma_mas": [
     1.44,
@@ -86,8 +77,8 @@
   },
   "527968617326734720": {
    "offset_mas": [
-    0.4,
-    -0.94
+    0.41,
+    -0.95
    ],
    "sigma_mas": [
     1.89,
@@ -96,16 +87,16 @@
   }
  },
  "implausible": "",
+ "target_apart": [],
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
   "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "c4f4e48cb3d98a1cfc63c01c293c9499e7244fd0f064fe429e22213f517bac61",
+  "star_terms_sha256": "2209957f0615862b03e77fa9933809c1a6129ea715e1f4815269934a2f87c11a",
   "target_jitter_from": "typical value: too few epochs to measure it",
   "target_jitter_mas": 0.6,
   "loose_refs": "none",
-  "wide_refs": "527956041662525312:4.0",
-  "dropped_refs": "joint-solve mis-locks: 1 exposures"
+  "wide_refs": "527956041662525312:4.0"
  }
 }

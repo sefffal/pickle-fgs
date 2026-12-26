@@ -2029,7 +2029,11 @@
      "companion": true,
      "companion_reason": "brown-dwarf companion; Gaia DR4 solves an orbit"
     }
-   ]
+   ],
+   "star_identities": {
+    "REF-HD13-80": 4415515831020384896,
+    "why": "a 0.17 arcsec pair; solved as if it were the target, the star FGS measured lies (-100, -137) mas from the brighter one, which is where Gaia has the fainter one (-99, -138), and the fainter one was commanded"
+   }
   },
   {
    "slug": "hd140283",
@@ -2229,7 +2233,7 @@
       "HD 202206 c"
      ],
      "companion": true,
-     "companion_reason": "outer companion; Gaia DR4 solves an orbit"
+     "companion_reason": "two companions; Gaia DR4 solves their orbits"
     }
    ]
   },
@@ -3474,7 +3478,7 @@
      "bibcode": "2005AJ....129.1616S",
      "note": "not a single-star solution in Gaia DR4",
      "companion": true,
-     "companion_reason": "Gaia DR4 solves a two-body orbit"
+     "companion_reason": "Gaia DR4 solves a two-body orbit of 0.8 mas"
     },
     {
      "slug": "p3030",
@@ -3637,8 +3641,9 @@
       "brightness": true,
       "simbad_gaia_id": false
      },
-     "note": "Gaia resolves two stars of similar brightness 2.2\" apart",
-     "companion": false
+     "note": "Gaia resolves two stars of similar brightness 1.84\" apart",
+     "companion": true,
+     "companion_reason": "Gaia DR4 RUWE of 5.1; another star of similar brightness 1.84 arcsec away"
     }
    ]
   },
@@ -4602,7 +4607,7 @@
      },
      "note": "T Tauri binary; position-mode exposures of the target are named V853-OPH-REF0",
      "companion": true,
-     "companion_reason": "binary"
+     "companion_reason": "binary, 0.25-0.35 arcsec"
     }
    ]
   },
@@ -4701,7 +4706,7 @@
      "bibcode": "2011AJ....141..172M",
      "note": "binary; Gaia DR4 gives an orbit without a parallax",
      "companion": true,
-     "companion_reason": "binary; Gaia DR4 solves an orbit"
+     "companion_reason": "binary; Gaia DR4 solves an orbit of 0.3 mas"
     },
     {
      "slug": "va627",
@@ -4744,7 +4749,7 @@
      "bibcode": "2011AJ....141..172M",
      "note": "binary",
      "companion": true,
-     "companion_reason": "binary; Gaia DR4 solves an orbit"
+     "companion_reason": "binary; Gaia DR4 solves an orbit of 13 mas"
     }
    ]
   },
@@ -4959,7 +4964,7 @@
      },
      "note": "white dwarf binary scanned in transfer mode; Gaia RUWE 9",
      "companion": true,
-     "companion_reason": "white-dwarf binary"
+     "companion_reason": "white-dwarf binary with a 3.8-year orbit"
     }
    ]
   },
@@ -5011,9 +5016,9 @@
       "brightness": true,
       "simbad_gaia_id": false
      },
-     "note": "white dwarf binary scanned in transfer mode; Gaia resolves two components of similar brightness 0.18 arcsec apart, and source_id is the fainter one (B, G 16.35), which FGS measured on nearly all orbits",
+     "note": "white dwarf binary scanned in transfer mode; Gaia resolves two components 0.18 arcsec apart, and source_id is the one it calls fainter (B, G 16.35), which FGS measured on nearly all orbits and which gives about two thirds of the light in F583W",
      "companion": true,
-     "companion_reason": "white-dwarf binary with an orbit of 12-14 years"
+     "companion_reason": "white-dwarf binary with an 11.9-year orbit"
     }
    ]
   },

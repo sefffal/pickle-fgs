@@ -119,13 +119,15 @@ def main() -> None:
         got.update(zip([e[1] for e in new], pool.map(read, new, chunksize=20)))
         CACHE.write_bytes(pickle.dumps(got))
         exps = [e for e in exps if got[e[1]] is not None and got[e[1]][0] is not None]
+        reg = json.loads(REGISTRY.read_text())["fields"]
+        known = {f["slug"]: {r["name"] + (f"@{r['programme']}" if r.get("programme") else ""): r["source_id"]
+                             for r in f.get("summary", {}).get("references", []) if r["source_id"]} for f in reg}
+        # a name may stand for another star in one programme
+        exps = [(e[0], e[1], own if (own := f"{e[2]}@{e[1][:4]}") in known.get(e[0], {}) else e[2], *e[3:]) for e in exps]
         names = defaultdict(lambda: defaultdict(list))
         for e in exps:
             names[e[0]][e[2]].append(e[5:8])
         ident = {}
-        reg = json.loads(REGISTRY.read_text())["fields"]
-        known = {f["slug"]: {r["name"]: r["source_id"] for r in f.get("summary", {}).get("references", []) if r["source_id"]}
-                 for f in reg}
         for d in pool.map(identify, names, [{k: tuple(np.median(v, axis=0)) for k, v in n.items()} for n in names.values()],
                           [known.get(f, {}) for f in names]):
             ident.update(d)

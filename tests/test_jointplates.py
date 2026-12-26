@@ -147,6 +147,35 @@ def test_orbit_with_its_own_plate_is_rejected(skew):
     assert not ((f.role == "target") & (f.ds.orbit == orbit)).any()
 
 
+def test_no_orbit_is_judged_against_less_than_the_calibration_scatter():
+    """Orbits that agree by chance make an ordinary one look bad.  The same orbit is rejected if
+    the calibration orbits scatter little, and kept if they scatter as much as it is off."""
+    field, _, _ = _synth(noise_mas=0.5)
+    ds = field.ds
+    orbit = np.unique(ds.orbit)[2]
+    r = (ds.orbit == orbit) & (field.role == "ref")
+    ds.x[r] += 25e-3 * (ds.x[r] - ds.x[r].mean()) / 100.0
+    name = str(ds.orbit_id[ds.orbit == orbit][0])
+    for sd, rejected in ((0.5, [name]), (25.0, [])):
+        shape = jp.PlateShape(np.zeros(3), np.full(3, sd))
+        _, j = jp.solve_joint_plates(field, star_offset_prior_mas=1.0, max_bad=1, plate_shape=shape)
+        assert j.rejected_orbits == rejected
+
+
+def test_search_leaves_two_different_stars(clean):
+    """One star fixes no plate, however often it was observed: the only exposure of a second
+    star stays, though it is 70 mas off."""
+    sy = jp._System(clean[0], 3.0)
+    i = np.flatnonzero((sy.o == 0) & ~sy.is_t)
+    sy.star[i[1:]] = sy.star[i[1]]
+    hyper, everything = clean[4].hyper, np.ones(sy.n, bool)
+    y = sy.y.copy()
+    sy.y[i[0], 1] += 70.0
+    good = sy.search(hyper, 1.0, sy.solve(hyper, 1.0, everything)["mg"], 0.04, 150.0, 2, True)[0]
+    assert np.unique(sy.star[i[good[i]]]).size == 2
+    sy.y[:] = y
+
+
 def test_star_motion_option_recovers_an_injected_motion(clean):
     field, _, _ = _synth(noise_mas=0.5)
     ds = field.ds

@@ -45,6 +45,7 @@ PRODUCTS = REPO / "products/epoch_astrometry"
 #: a target exposure commanded further than this from the star's place is refused, unless
 #: the field's decision file says it was checked (``max_offset_arcsec``)
 TARGET_ID_ARCSEC = 6.0
+SPLIT_TARGET_MAS = 100.0  #: target exposures of one orbit this far apart: two stars, or lost lock
 
 
 def load_targets() -> dict:
@@ -85,13 +86,21 @@ def census(field: str) -> list:
     return exps
 
 
+def planned_offset(e, target: dict) -> float:
+    """Distance [arcsec] between where an exposure was planned and where the target was then."""
+    m, dt = e.median, e.median.time.utc.jyear - target["epoch_jyear"]
+    dx = (m.ra_targ_deg - target["ra_deg"]) * np.cos(np.radians(target["dec_deg"])) * 3600.0 - target["pmra_mas_yr"] * dt / 1000.0
+    dy = (m.dec_targ_deg - target["dec_deg"]) * 3600.0 - target["pmdec_mas_yr"] * dt / 1000.0
+    return float(np.hypot(dx, dy))
+
+
 def assign_roles(exps: list, target: dict, span=(-np.inf, np.inf), max_offset_arcsec=TARGET_ID_ARCSEC) -> list:
     """Mark the target's exposures and the references; drop what cannot be used.
 
     Dropped: other FGS units, exposures outside ``span`` (the calibration), filters
     without a calibration, and the field's other science targets.  A target used as a
     reference carries its own errors into the plate and passes them on with opposite sign."""
-    names, other, out, far = set(target["targnames"]), set(target["other_targnames"]), [], []
+    names, other, out = set(target["targnames"]), set(target["other_targnames"]), []
     for e in exps:
         m, t = e.median, e.median.time.utc.jyear
         if m.fgs != 1 or not span[0] <= t <= span[1] or e.filter not in ("F583W", "F5ND") or e.targname in other:
@@ -99,15 +108,11 @@ def assign_roles(exps: list, target: dict, span=(-np.inf, np.inf), max_offset_ar
         if e.targname not in names:
             out.append(dataclasses.replace(e, role="wedge" if e.filter == "F5ND" else "ref"))
             continue
-        dt, cd = t - target["epoch_jyear"], np.cos(np.radians(target["dec_deg"]))
-        dx = (m.ra_targ_deg - target["ra_deg"]) * cd * 3600.0 - target["pmra_mas_yr"] * dt / 1000.0
-        dy = (m.dec_targ_deg - target["dec_deg"]) * 3600.0 - target["pmdec_mas_yr"] * dt / 1000.0
-        if np.hypot(dx, dy) > max_offset_arcsec:
-            far.append((m.rootname, round(float(np.hypot(dx, dy)), 1)))
+        if planned_offset(e, target) > max_offset_arcsec:
             continue
         out.append(dataclasses.replace(e, role="target", targname=target["targnames"][0]))
     if not any(e.role == "target" for e in out):
-        raise ValueError(f"{target['name']}: no usable exposure of the target; too far from its place: {far[:3]}")
+        raise ValueError(f"{target['name']}: no usable exposure of the target")
     return out
 
 
@@ -125,8 +130,13 @@ def reduce_entry(target: dict, extra_drop=()):
     kw["drop_refs"] = [*kw.get("drop_refs", ()), *extra_drop]
     model, path = fgs1r_select.load(), gaia_path(target["field"])
     gaia = load_gaia_catalog(path)
-    exps = assign_roles(census(target["field"]), target, model.sse_valid_jyear, far)
+    every = census(target["field"])
+    elsewhere = [e.median.rootname for e in every if e.targname in target["targnames"] and planned_offset(e, target) > far]
+    exps = assign_roles(every, target, model.sse_valid_jyear, far)
     if skip:
+        unused = [p for p in skip if not any(e.median.rootname.lower().startswith(p) for e in exps)]
+        if unused:
+            raise ValueError(f"{target['name']}: drop_exposures: nothing begins with {', '.join(unused)}")
         exps = [e for e in exps if not e.median.rootname.lower().startswith(skip)]
     i = np.flatnonzero(gaia["source_id"] == target["source_id"])
     if not i.size:
@@ -148,8 +158,24 @@ def reduce_entry(target: dict, extra_drop=()):
         bp_rp=float(row["bp_rp"]), g_mag=float(row["phot_g_mean_mag"]), model=model, identities=target["identities"], config=dict(
             gaia_file=path.name, gaia_sha256=fgs1r_select.sha256(path), raw_dir=f"data/raw/{target['field']}",
             reference_solution=source, created_utc=Time.now().utc.isot, companion=target.get("companion_reason"),
-            grade=target["decision"].get("grade"), summary=target["decision"].get("summary")), **kw)
+            grade=target["decision"].get("grade"), summary=target["decision"].get("summary"),
+            dropped_exposures=",".join(skip) or None, planned_elsewhere=",".join(elsewhere) or None), **kw)
+    if elsewhere:
+        red.info["planned_elsewhere"] = ",".join(elsewhere)
     return red, row
+
+
+def split_orbits(red, roles=("target",)) -> list[str]:
+    """Orbits whose target exposures, all in lock, lie far apart.  ``roles``: with
+    ``target_rej``, also the exposures that did not enter the result."""
+    ds, out = red.field.ds, []
+    ok = np.isin(red.field.role, roles) & (np.maximum(ds.sigma_x, ds.sigma_y) < standard.SIGMA_GATE_ARCSEC)
+    for o in np.unique(ds.orbit_id[ok]):
+        i = np.flatnonzero(ok & (ds.orbit_id == o))
+        w = np.ptp(ds.x[i]) / science.MAS, np.ptp(ds.y[i]) / science.MAS
+        if max(w) > SPLIT_TARGET_MAS:
+            out.append(f"{o} ({w[0]:.0f}, {w[1]:.0f}) mas")
+    return out
 
 
 def summarize(target: dict, red: standard.Reduction, row: dict) -> dict:
@@ -171,7 +197,7 @@ def summarize(target: dict, red: standard.Reduction, row: dict) -> dict:
         rejected_orbits=j.rejected_orbits, hyper={k: round(v, 3) for k, v in j.hyper.items()},
         reference_offsets={str(s): dict(offset_mas=np.round(o, 2).tolist(), sigma_mas=np.round(e, 2).tolist()) for s, o, e in zip(
             j.offset_source_id, j.offset_mas, 1e3 * np.sqrt(np.diag(j.offset_cov)).reshape(-1, 2))},
-        implausible=jointplates.implausible_widths(j), info=red.info)
+        implausible=jointplates.implausible_widths(j), target_apart=split_orbits(red), info=red.info)
 
 
 def run(target: dict) -> dict:
@@ -224,7 +250,10 @@ def show(r: dict) -> None:
     print(f"{r['slug']:<11s} parallax {plx}  Gaia DR4 {r['gaia_plx']:8.3f}  z {r['z_gaia']:+6.2f}  "
           f"chi2red {r['chi2red']:7.2f}  epochs {r['n_epochs']:3d}  refs {r['n_ref_stars']:2d}  "
           f"mis-locks {len(r['mislocks']):2d}  jitter {r['info']['target_jitter_mas']:.1f}"
-          + (f"  SUSPECT {r['implausible']}" if r["implausible"] else "") + f"  [{r['seconds']:.0f} s]", flush=True)
+          + (f"  SUSPECT {r['implausible']}" if r["implausible"] else "")
+          + (f"  SUSPECT target exposures apart: {'; '.join(r['target_apart'])}" if r["target_apart"] else "")
+          + ("  target exposures planned elsewhere: " + r["info"]["planned_elsewhere"] if "planned_elsewhere" in r["info"] else "")
+          + f"  [{r['seconds']:.0f} s]", flush=True)
 
 
 if __name__ == "__main__":
