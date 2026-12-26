@@ -42,7 +42,8 @@ Here z is the difference from Gaia divided by the combined uncertainty.
   for its result.
 - **The published parallaxes are usually closer to Gaia** (30 of 48 stars), but some are far off, so the
   RMS difference is the same.
-- All five consistency criteria set in advance are met (`scripts/compare_with_gaia.py`).
+- All five consistency criteria are met (`scripts/compare_with_gaia.py`). The criteria never changed, but this was not a
+  blind test: the comparison was repeated during development, and two rules for which stars count were added later.
 - Seven more stars could be compared, but a companion moves them (eps Eri, gamma Cep, HD 93129A, HIP 54639,
   ups And, W Sgr, zeta Cyg). With them the spread is 0.90 and the mean +0.02.
 
@@ -139,6 +140,7 @@ needed to judge a reduction.
 | `fields/` | Every star: coordinates, reference stars, and what was found when it was checked |
 | `spec/` | Data formats, instrument model, corrections, error budget, export format |
 | `docs/` | Calibration performance and findings about the original pipeline |
+| `paper/` | A paper that explains the instrument, the method and the results in figures |
 | `products/` | Calibration models and Gaia DR4 catalogs of the fields |
 | `validation/` | Comparison with Gaia DR4 |
 | `tests/` | Test suite |
@@ -157,7 +159,7 @@ not distributed.
 
 - This pipeline: see `LICENSE`. A citable release will be linked here.
 - Distortion calibration method: McArthur, Benedict, Jefferys & Nelan 2002, HST Calibration Workshop.
-- Published FGS parallaxes: sources are listed per star in `validation/fgs_published_parallaxes.json`.
+- Published FGS parallaxes: the source of each is the `bibcode` in `fields/targets.json`.
 - FGS Data Handbook (Nelan & Makidon) and FGS Instrument Handbook, STScI:
   https://www.stsci.edu/hst/instrumentation/fgs
 
