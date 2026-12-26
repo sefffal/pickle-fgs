@@ -1,5 +1,5 @@
 {
- "comment": "Science targets of the FGS1r fields. ra_deg, dec_deg: ICRS at epoch_jyear, from SIMBAD. targnames: every TARGNAME under which the archive has the star. confirmed: position (commanded pointing against the star's place at that time), brightness (Gaia DR4 G against SIMBAD) and identity (SIMBAD's Gaia DR3 source against DR4). Published parallaxes are from HST/FGS papers, see bibcode.",
+ "comment": "Science targets of the FGS1r fields. ra_deg, dec_deg: ICRS at epoch_jyear, from SIMBAD. targnames: every TARGNAME under which the archive has the star. confirmed: position (commanded pointing against the star's place at that time), brightness (Gaia DR4 G against SIMBAD) and identity (SIMBAD's Gaia DR3 source against DR4). Published parallaxes are from HST/FGS papers, see bibcode. companion: the star's own motion is more than parallax and proper motion at the level of a mas, so a fit of these alone is not a test of the data; companion_reason says why. rv_kms is null where no systemic velocity is known; star_identities settles reference stars that the automatic identification gets wrong. no_data: exposures without any telemetry in the archive.",
  "fields": [
   {
    "slug": "14_her",
@@ -49,7 +49,9 @@
      "planets": [
       "14 Her b",
       "HD 145675 c"
-     ]
+     ],
+     "companion": true,
+     "companion_reason": "planet; Gaia DR4 solves an orbit"
     }
    ]
   },
@@ -83,8 +85,8 @@
       "parallax_mas": 1.647,
       "parallax_error_mas": 0.028
      },
-     "rv_kms": 131.62,
-     "rv_source": "SIMBAD 2023ApJS..264...17Z",
+     "rv_kms": null,
+     "rv_source": null,
      "targnames": [
       "ABELL31",
       "PN-A66-31"
@@ -96,7 +98,9 @@
      },
      "pi_pub_mas": 1.51,
      "sigma_pub_mas": 0.26,
-     "bibcode": "2009AJ....138.1969B"
+     "bibcode": "2009AJ....138.1969B",
+     "note": "the catalogued radial velocity (132 km/s) comes from an automatic fit to a hot star and is not used",
+     "companion": false
     }
    ]
   },
@@ -127,8 +131,8 @@
       "parallax_mas": 3.294,
       "parallax_error_mas": 0.013
      },
-     "rv_kms": -359.75,
-     "rv_source": "SIMBAD 2023ApJS..264...17Z",
+     "rv_kms": null,
+     "rv_source": null,
      "targnames": [
       "AMCVN"
      ],
@@ -139,7 +143,9 @@
      },
      "pi_pub_mas": 1.65,
      "sigma_pub_mas": 0.3,
-     "bibcode": "2007ApJ...666.1174R"
+     "bibcode": "2007ApJ...666.1174R",
+     "note": "the catalogued radial velocity (-360 km/s) comes from a helium accretion disk and is not used",
+     "companion": false
     }
    ]
   },
@@ -188,7 +194,8 @@
       "AU Mic c",
       "AU Mic d",
       "AU Mic e"
-     ]
+     ],
+     "companion": false
     }
    ]
   },
@@ -234,7 +241,8 @@
      },
      "pi_pub_mas": 3.14,
      "sigma_pub_mas": 0.16,
-     "bibcode": "2007AJ....133.1810B"
+     "bibcode": "2007AJ....133.1810B",
+     "companion": false
     }
    ]
   },
@@ -274,7 +282,8 @@
       "position": true,
       "brightness": true,
       "simbad_gaia_id": true
-     }
+     },
+     "companion": false
     }
    ]
   },
@@ -322,7 +331,8 @@
      "pi_pub_mas": 68.28,
      "sigma_pub_mas": 0.44,
      "bibcode": "2020PASP..132e4201V",
-     "note": "eclipsing binary; V-CM-DRA and V-CM-DRA-COPY were pointed 4\" and 0.4\" from the star"
+     "note": "eclipsing binary; V-CM-DRA and V-CM-DRA-COPY were pointed 4\" and 0.4\" from the star",
+     "companion": false
     }
    ],
    "not_references": [
@@ -384,7 +394,9 @@
       "55 Cnc d",
       "55 Cnc e",
       "55 Cnc f"
-     ]
+     ],
+     "companion": true,
+     "companion_reason": "outer planet; Gaia's proper motion changed by 0.5 mas/yr from DR3 to DR4"
     }
    ]
   },
@@ -423,7 +435,8 @@
      },
      "pi_pub_mas": 2.97,
      "sigma_pub_mas": 0.34,
-     "bibcode": "2007ApJ...666.1174R"
+     "bibcode": "2007ApJ...666.1174R",
+     "companion": false
     }
    ]
   },
@@ -466,7 +479,8 @@
      "pi_pub_mas": 2.86,
      "sigma_pub_mas": 0.16,
      "bibcode": "2009AJ....138.1969B",
-     "note": "Gaia lists a G 19 star 0.8\" away"
+     "note": "Gaia lists a G 19 star 0.8\" away",
+     "companion": false
     }
    ]
   },
@@ -511,7 +525,9 @@
       "brightness": true,
       "simbad_gaia_id": true
      },
-     "note": "T Tauri binary; DF-TAU-0-REF and DF-TAU-REF1 are the target, not references"
+     "note": "T Tauri binary; DF-TAU-0-REF and DF-TAU-REF1 are the target, not references",
+     "companion": true,
+     "companion_reason": "binary, 0.1 arcsec"
     }
    ]
   },
@@ -539,8 +555,8 @@
       "parallax_mas": 1.962,
       "parallax_error_mas": 0.012
      },
-     "rv_kms": 511.59,
-     "rv_source": "Gaia DR4",
+     "rv_kms": null,
+     "rv_source": null,
      "targnames": [
       "DQ-HER"
      ],
@@ -551,7 +567,9 @@
      },
      "pi_pub_mas": 2.594,
      "sigma_pub_mas": 0.207,
-     "bibcode": "2013ApJ...767....7H"
+     "bibcode": "2013ApJ...767....7H",
+     "note": "Gaia's radial velocity (+512 km/s) comes from the accretion disk's lines and is not used",
+     "companion": false
     }
    ]
   },
@@ -593,7 +611,8 @@
       "position": true,
       "brightness": true,
       "simbad_gaia_id": true
-     }
+     },
+     "companion": false
     }
    ]
   },
@@ -634,7 +653,9 @@
       "brightness": true,
       "simbad_gaia_id": true
      },
-     "note": "T Tauri binary; position-mode exposures of the target are named ELIAS-12-REF0"
+     "note": "T Tauri binary; position-mode exposures of the target are named ELIAS-12-REF0",
+     "companion": true,
+     "companion_reason": "triple system"
     }
    ]
   },
@@ -680,7 +701,8 @@
      },
      "pi_pub_mas": 2.01,
      "sigma_pub_mas": 0.2,
-     "bibcode": "2007AJ....133.1810B"
+     "bibcode": "2007AJ....133.1810B",
+     "companion": false
     }
    ]
   },
@@ -734,7 +756,9 @@
      "bibcode": "2006AJ....132.2206B",
      "planets": [
       "eps Eri b"
-     ]
+     ],
+     "companion": true,
+     "companion_reason": "planet seen in astrometry; Gaia's proper motion changed by 0.8 mas/yr from DR3 to DR4"
     }
    ]
   },
@@ -777,7 +801,9 @@
       "position": true,
       "brightness": true,
       "simbad_gaia_id": true
-     }
+     },
+     "note": "Cepheid with a hot companion on an unknown orbit; an earlier analysis of the same FGS data (2022AJ....163..282B) finds 6.1-6.6 mas, in conflict with Gaia",
+     "companion": false
     }
    ]
   },
@@ -805,8 +831,8 @@
       "parallax_mas": 17.545,
       "parallax_error_mas": 0.01
      },
-     "rv_kms": -21.0,
-     "rv_source": "SIMBAD 1995A&AS..114..269D",
+     "rv_kms": null,
+     "rv_source": null,
      "targnames": [
       "EXHYA"
      ],
@@ -817,7 +843,9 @@
      },
      "pi_pub_mas": 15.5,
      "sigma_pub_mas": 0.29,
-     "bibcode": "2003A&A...412..821B"
+     "bibcode": "2003A&A...412..821B",
+     "note": "the catalogued radial velocity (-21 km/s, quality E) is not a systemic one and is not used",
+     "companion": false
     }
    ]
   },
@@ -862,7 +890,10 @@
      },
      "pi_pub_mas": 2.81,
      "sigma_pub_mas": 0.18,
-     "bibcode": "2007AJ....133.1810B"
+     "bibcode": "2007AJ....133.1810B",
+     "note": "Cepheid in a spectroscopic binary, period 3.9 years",
+     "companion": true,
+     "companion_reason": "spectroscopic binary, 3.9 years; Gaia's proper motion changed by 1.4 mas/yr from DR3 to DR4"
     }
    ]
   },
@@ -901,7 +932,9 @@
       "brightness": true,
       "simbad_gaia_id": true
      },
-     "note": "T Tauri binary; position-mode exposures of the target are named FF-TAU-REF0"
+     "note": "T Tauri binary; position-mode exposures of the target are named FF-TAU-REF0",
+     "companion": true,
+     "companion_reason": "close binary"
     }
    ]
   },
@@ -948,8 +981,8 @@
        "sep_from_expected_arcsec": 0.253
       }
      ],
-     "rv_kms": -0.9,
-     "rv_source": "SIMBAD 2002AJ....124.1118S",
+     "rv_kms": -56.49,
+     "rv_source": "its wide companion G 107-69, 2018A&A...616A...7S",
      "targnames": [
       "G107-70",
       "WD0727+482"
@@ -959,7 +992,9 @@
       "brightness": false,
       "simbad_gaia_id": false
      },
-     "note": "double white dwarf; Gaia DR4 lists both components, 0.5-1\" apart, neither with a clean single-star solution; also scanned in transfer mode"
+     "note": "double white dwarf; Gaia DR4 lists both components, 0.5-1\" apart, neither with a clean single-star solution; also scanned in transfer mode",
+     "companion": true,
+     "companion_reason": "white-dwarf binary with an 18.8-year orbit"
     },
     {
      "slug": "g107_69",
@@ -996,7 +1031,8 @@
       "position": true,
       "brightness": true,
       "simbad_gaia_id": true
-     }
+     },
+     "companion": false
     }
    ]
   },
@@ -1056,7 +1092,9 @@
      "pi_pub_mas": 95.59,
      "sigma_pub_mas": 0.28,
      "bibcode": "2016AJ....152..141B",
-     "note": "M-dwarf binary scanned in transfer mode; Gaia resolves both components"
+     "note": "M-dwarf binary scanned in transfer mode; Gaia resolves both components",
+     "companion": true,
+     "companion_reason": "M-dwarf binary with a 13.5-year orbit"
     }
    ]
   },
@@ -1110,7 +1148,9 @@
      "planets": [
       "gam Cep b"
      ],
-     "note": "observed as NSV-14656 in proposal 11942; binary with a planet"
+     "note": "observed as NSV-14656 in proposal 11942; binary with a planet",
+     "companion": true,
+     "companion_reason": "stellar companion on a 67-year orbit"
     }
    ]
   },
@@ -1145,7 +1185,8 @@
       "position": true,
       "brightness": true,
       "simbad_gaia_id": true
-     }
+     },
+     "companion": false
     }
    ]
   },
@@ -1202,7 +1243,9 @@
      "pi_pub_mas": 65.2,
      "sigma_pub_mas": 0.37,
      "bibcode": "2016AJ....152..141B",
-     "note": "M-dwarf binary scanned in transfer mode; Gaia resolves both components"
+     "note": "M-dwarf binary scanned in transfer mode; Gaia resolves both components; Gaia DR4 magnitudes of the pair are about 0.8 mag too faint; the FGS counts match the published V",
+     "companion": true,
+     "companion_reason": "M-dwarf binary with an 11-year orbit"
     }
    ]
   },
@@ -1242,7 +1285,9 @@
       "position": true,
       "brightness": true,
       "simbad_gaia_id": true
-     }
+     },
+     "companion": true,
+     "companion_reason": "binary (Gaia RUWE 49)"
     }
    ]
   },
@@ -1301,7 +1346,9 @@
      "pi_pub_mas": 219.9,
      "sigma_pub_mas": 0.5,
      "bibcode": "2016AJ....152..141B",
-     "note": "M-dwarf binary (A and C) scanned in transfer mode; Gaia resolves both; GJ 1245 B is 6\" away and must not be a reference"
+     "note": "M-dwarf binary (A and C) scanned in transfer mode; Gaia resolves both; GJ 1245 B is 6\" away and must not be a reference",
+     "companion": true,
+     "companion_reason": "M-dwarf binary (A and C) with a 17-year orbit"
     }
    ],
    "not_references": [
@@ -1352,7 +1399,8 @@
      },
      "planets": [
       "GJ 436 b"
-     ]
+     ],
+     "companion": false
     }
    ]
   },
@@ -1396,7 +1444,8 @@
      },
      "pi_pub_mas": 2.097,
      "sigma_pub_mas": 0.116,
-     "bibcode": "2013ApJ...767....7H"
+     "bibcode": "2013ApJ...767....7H",
+     "companion": false
     }
    ]
   },
@@ -1457,7 +1506,9 @@
      "pi_pub_mas": 99.2,
      "sigma_pub_mas": 0.6,
      "bibcode": "2016AJ....152..141B",
-     "note": "M-dwarf binary scanned in transfer mode; Gaia resolves GJ 22 A and C; GJ 22 B is 3.6\" away"
+     "note": "M-dwarf binary scanned in transfer mode; Gaia resolves GJ 22 A and C; GJ 22 B is 3.6\" away",
+     "companion": true,
+     "companion_reason": "M-dwarf binary (A and C) with a 16-year orbit"
     }
    ]
   },
@@ -1519,7 +1570,9 @@
      "pi_pub_mas": 240.98,
      "sigma_pub_mas": 0.4,
      "bibcode": "2016AJ....152..141B",
-     "note": "M-dwarf binary scanned in transfer mode; Gaia resolves both components"
+     "note": "M-dwarf binary scanned in transfer mode; Gaia resolves both components",
+     "companion": true,
+     "companion_reason": "M-dwarf binary with a 17-year orbit"
     }
    ]
   },
@@ -1581,7 +1634,9 @@
      "pi_pub_mas": 76.41,
      "sigma_pub_mas": 0.46,
      "bibcode": "2016AJ....152..141B",
-     "note": "M-dwarf binary scanned in transfer mode; Gaia resolves both components"
+     "note": "M-dwarf binary scanned in transfer mode; Gaia resolves both components",
+     "companion": true,
+     "companion_reason": "M-dwarf binary with a 12-year orbit"
     }
    ]
   },
@@ -1626,7 +1681,12 @@
       "brightness": true,
       "simbad_gaia_id": true
      },
-     "note": "M-dwarf binary scanned in transfer mode"
+     "note": "M-dwarf binary scanned in transfer mode",
+     "pi_pub_mas": 126.9,
+     "sigma_pub_mas": 0.4,
+     "bibcode": "2016AJ....152..141B",
+     "companion": true,
+     "companion_reason": "M-dwarf binary with a 1.15-year orbit"
     }
    ]
   },
@@ -1675,7 +1735,9 @@
      "pi_pub_mas": 113.4,
      "sigma_pub_mas": 0.2,
      "bibcode": "2016AJ....152..141B",
-     "note": "M-dwarf binary scanned in transfer mode"
+     "note": "M-dwarf binary scanned in transfer mode",
+     "companion": true,
+     "companion_reason": "M-dwarf binary"
     }
    ]
   },
@@ -1728,7 +1790,8 @@
       "GJ 876 c",
       "GJ 876 d",
       "GJ 876 e"
-     ]
+     ],
+     "companion": false
     }
    ]
   },
@@ -1760,8 +1823,8 @@
       "parallax_mas": 13.725,
       "parallax_error_mas": 0.03
      },
-     "rv_kms": 9.0,
-     "rv_source": "SIMBAD 2020ApJS..249....3A",
+     "rv_kms": null,
+     "rv_source": null,
      "targnames": [
       "GPCOM"
      ],
@@ -1772,7 +1835,9 @@
      },
      "pi_pub_mas": 13.34,
      "sigma_pub_mas": 0.33,
-     "bibcode": "2007ApJ...666.1174R"
+     "bibcode": "2007ApJ...666.1174R",
+     "note": "the catalogued radial velocity (9 +- 6 km/s, quality E) comes from helium emission lines and is not used",
+     "companion": false
     }
    ]
   },
@@ -1800,8 +1865,8 @@
       "parallax_mas": 6.157,
       "parallax_error_mas": 0.007
      },
-     "rv_kms": -48.64,
-     "rv_source": "Gaia DR4",
+     "rv_kms": null,
+     "rv_source": null,
      "targnames": [
       "V-GU-BOO"
      ],
@@ -1813,7 +1878,8 @@
      "pi_pub_mas": 3.21,
      "sigma_pub_mas": 0.59,
      "bibcode": "2020PASP..132e4201V",
-     "note": "eclipsing binary; commanded position is 6.5\" from the star, which is the only one brighter than G 18.5 within 15\"; the published FGS parallax (3.2 mas) is half of Gaia's (6.2 mas)"
+     "note": "eclipsing binary; commanded position is 6.5\" from the star, which is the only one brighter than G 18.5 within 15\"; the published FGS parallax (3.2 mas) is half of Gaia's (6.2 mas); survey radial velocities (-49 and -34 km/s) are single epochs of a 0.5-day double-lined binary and are not used",
+     "companion": false
     }
    ]
   },
@@ -1865,7 +1931,9 @@
      "planets": [
       "HD 128311 b",
       "HD 128311 c"
-     ]
+     ],
+     "companion": true,
+     "companion_reason": "planet seen in astrometry (2014ApJ...795...41M)"
     }
    ]
   },
@@ -1910,7 +1978,8 @@
      },
      "pi_pub_mas": 10.18,
      "sigma_pub_mas": 0.21,
-     "bibcode": "2014ApJ...792..110V"
+     "bibcode": "2014ApJ...792..110V",
+     "companion": false
     }
    ]
   },
@@ -1956,7 +2025,9 @@
      "bibcode": "2010ApJ...708..625M",
      "planets": [
       "HD 136118 b"
-     ]
+     ],
+     "companion": true,
+     "companion_reason": "brown-dwarf companion; Gaia DR4 solves an orbit"
     }
    ]
   },
@@ -2002,7 +2073,8 @@
      },
      "pi_pub_mas": 17.18,
      "sigma_pub_mas": 0.26,
-     "bibcode": "2014ApJ...792..110V"
+     "bibcode": "2014ApJ...792..110V",
+     "companion": false
     }
    ]
   },
@@ -2058,7 +2130,8 @@
       "HD 160691 c",
       "HD 160691 d",
       "HD 160691 e"
-     ]
+     ],
+     "companion": false
     }
    ]
   },
@@ -2105,7 +2178,9 @@
      "planets": [
       "HD 168443 b",
       "HD 168443 c"
-     ]
+     ],
+     "companion": true,
+     "companion_reason": "outer companion; Gaia DR4 solves an orbit"
     }
    ]
   },
@@ -2152,7 +2227,9 @@
      "planets": [
       "HD 202206 b",
       "HD 202206 c"
-     ]
+     ],
+     "companion": true,
+     "companion_reason": "outer companion; Gaia DR4 solves an orbit"
     }
    ]
   },
@@ -2199,7 +2276,9 @@
      "pi_pub_mas": 35.6,
      "sigma_pub_mas": 0.2,
      "bibcode": "2007AJ....134..749B",
-     "note": "companion is an M dwarf (2007AJ....134..749B)"
+     "note": "companion is an M dwarf (2007AJ....134..749B)",
+     "companion": true,
+     "companion_reason": "M-dwarf companion on a 5.8-year orbit"
     }
    ]
   },
@@ -2248,7 +2327,9 @@
      "planets": [
       "HD 38529 b",
       "HD 38529 c"
-     ]
+     ],
+     "companion": true,
+     "companion_reason": "outer companion; Gaia DR4 solves an orbit"
     }
    ]
   },
@@ -2296,7 +2377,8 @@
      "bibcode": "2017PASP..129a2001B",
      "planets": [
       "HD 47536 b"
-     ]
+     ],
+     "companion": false
     }
    ]
   },
@@ -2343,7 +2425,9 @@
       "brightness": true,
       "simbad_gaia_id": true
      },
-     "note": "O star 15 Mon (S Mon), close binary scanned in transfer mode; Gaia DR4 parallax unusable (-1.6 mas, RUWE 4.4)"
+     "note": "O star 15 Mon (S Mon), close binary scanned in transfer mode; Gaia DR4 parallax unusable (-1.6 mas, RUWE 4.4)",
+     "companion": true,
+     "companion_reason": "close binary"
     }
    ]
   },
@@ -2389,7 +2473,8 @@
      },
      "pi_pub_mas": 12.24,
      "sigma_pub_mas": 0.2,
-     "bibcode": "2014ApJ...792..110V"
+     "bibcode": "2014ApJ...792..110V",
+     "companion": false
     }
    ]
   },
@@ -2417,8 +2502,8 @@
       "parallax_mas": 0.342,
       "parallax_error_mas": 0.008
      },
-     "rv_kms": -51.15,
-     "rv_source": "Gaia DR4",
+     "rv_kms": null,
+     "rv_source": null,
      "targnames": [
       "HD93129A",
       "HD93129A-REF0",
@@ -2430,7 +2515,9 @@
       "brightness": true,
       "simbad_gaia_id": true
      },
-     "note": "O2 binary scanned in transfer mode; HD93129A-REF0 and HD93129A0 are the target; HD 93129B is 2.8\" away"
+     "note": "O2 binary scanned in transfer mode; HD93129A-REF0 and HD93129A0 are the target; HD 93129B is 2.8\" away; Gaia's radial velocity (-51 km/s) comes from the lines of an O2 supergiant's wind and is not used",
+     "companion": true,
+     "companion_reason": "massive binary"
     }
    ]
   },
@@ -2474,17 +2561,20 @@
        "sep_from_expected_arcsec": 0.852
       }
      ],
-     "rv_kms": 18.99,
-     "rv_source": "Gaia DR4",
+     "rv_kms": 11.7,
+     "rv_source": "SIMBAD 2021A&A...645A..30Z",
      "targnames": [
-      "HD98800"
+      "HD98800",
+      "HD98800-0-REF"
      ],
      "confirmed": {
       "position": true,
       "brightness": true,
       "simbad_gaia_id": false
      },
-     "note": "quadruple; FGS and Gaia resolve A and B 0.8\" apart"
+     "note": "quadruple; FGS and Gaia resolve A and B 0.8\" apart; position-mode exposures of 2000 are named HD98800-0-REF",
+     "companion": true,
+     "companion_reason": "quadruple system"
     }
    ]
   },
@@ -2527,7 +2617,8 @@
      },
      "pi_pub_mas": 14.118,
      "sigma_pub_mas": 0.099,
-     "bibcode": "2017ApJ...835..152C"
+     "bibcode": "2017ApJ...835..152C",
+     "companion": false
     }
    ]
   },
@@ -2572,7 +2663,8 @@
      },
      "pi_pub_mas": 14.474,
      "sigma_pub_mas": 0.1,
-     "bibcode": "2017ApJ...835..152C"
+     "bibcode": "2017ApJ...835..152C",
+     "companion": false
     }
    ]
   },
@@ -2617,7 +2709,8 @@
      },
      "pi_pub_mas": 12.397,
      "sigma_pub_mas": 0.085,
-     "bibcode": "2017ApJ...835..152C"
+     "bibcode": "2017ApJ...835..152C",
+     "companion": false
     }
    ]
   },
@@ -2662,7 +2755,8 @@
      },
      "pi_pub_mas": 15.011,
      "sigma_pub_mas": 0.119,
-     "bibcode": "2017ApJ...835..152C"
+     "bibcode": "2017ApJ...835..152C",
+     "companion": false
     }
    ]
   },
@@ -2708,7 +2802,9 @@
      },
      "pi_pub_mas": 11.116,
      "sigma_pub_mas": 0.113,
-     "bibcode": "2017ApJ...835..152C"
+     "bibcode": "2017ApJ...835..152C",
+     "companion": true,
+     "companion_reason": "accelerating: Gaia's proper motion changed by 0.35 mas/yr from DR3 to DR4"
     }
    ]
   },
@@ -2751,7 +2847,8 @@
       "brightness": true,
       "simbad_gaia_id": true
      },
-     "note": "HIP-56291-FIX is the target"
+     "note": "HIP-56291-FIX is the target",
+     "companion": false
     }
    ]
   },
@@ -2797,7 +2894,8 @@
      },
      "pi_pub_mas": 8.205,
      "sigma_pub_mas": 0.11,
-     "bibcode": "2017ApJ...835..152C"
+     "bibcode": "2017ApJ...835..152C",
+     "companion": false
     }
    ]
   },
@@ -2841,7 +2939,8 @@
      },
      "pi_pub_mas": 10.83,
      "sigma_pub_mas": 0.127,
-     "bibcode": "2017ApJ...835..152C"
+     "bibcode": "2017ApJ...835..152C",
+     "companion": false
     }
    ]
   },
@@ -2885,7 +2984,8 @@
      },
      "pi_pub_mas": 3.487,
      "sigma_pub_mas": 0.144,
-     "bibcode": "2017ApJ...835..152C"
+     "bibcode": "2017ApJ...835..152C",
+     "companion": false
     }
    ]
   },
@@ -2924,7 +3024,8 @@
      "pi_pub_mas": 5.07,
      "sigma_pub_mas": 0.33,
      "bibcode": "2007ApJ...666.1174R",
-     "note": "accretion-disk photocentre moves"
+     "note": "helium cataclysmic variable",
+     "companion": false
     }
    ]
   },
@@ -2964,7 +3065,9 @@
       "brightness": true,
       "simbad_gaia_id": true
      },
-     "note": "T Tauri binary; position-mode exposures of the target are named HV-TAU-REF0"
+     "note": "T Tauri binary; position-mode exposures of the target are named HV-TAU-REF0",
+     "companion": true,
+     "companion_reason": "binary"
     }
    ]
   },
@@ -3010,7 +3113,8 @@
      },
      "pi_pub_mas": 5.57,
      "sigma_pub_mas": 0.28,
-     "bibcode": "2011AJ....142..187B"
+     "bibcode": "2011AJ....142..187B",
+     "companion": false
     }
    ]
   },
@@ -3054,10 +3158,12 @@
       "brightness": true,
       "simbad_gaia_id": true
      },
-     "pi_pub_mas": 110.2,
-     "sigma_pub_mas": 1.1,
+     "pi_pub_mas": 112.6,
+     "sigma_pub_mas": 1.4,
      "bibcode": "2016AJ....152..141B",
-     "note": "M-dwarf binary scanned in transfer mode; position-mode exposures are named LHS224AB-0 and G193-027AB"
+     "note": "M-dwarf binary scanned in transfer mode; position-mode exposures are named LHS224AB-0 and G193-027AB; a later review by the same authors lists 110.2 +- 1.1 mas",
+     "companion": true,
+     "companion_reason": "M-dwarf binary with a 3.3-year orbit"
     }
    ]
   },
@@ -3093,7 +3199,8 @@
       "brightness": true,
       "simbad_gaia_id": true
      },
-     "note": "O star near PSR B1509-58"
+     "note": "O star near PSR B1509-58",
+     "companion": false
     }
    ]
   },
@@ -3142,7 +3249,8 @@
      "pi_pub_mas": 2.22,
      "sigma_pub_mas": 0.19,
      "bibcode": "2009AJ....138.1969B",
-     "note": "Gaia lists a G 18.5 star 1.1\" away"
+     "note": "Gaia lists a G 18.5 star 1.1\" away",
+     "companion": false
     }
    ]
   },
@@ -3190,7 +3298,8 @@
      },
      "pi_pub_mas": 4.67,
      "sigma_pub_mas": 0.33,
-     "bibcode": "2009AJ....138.1969B"
+     "bibcode": "2009AJ....138.1969B",
+     "companion": false
     }
    ]
   },
@@ -3229,7 +3338,8 @@
      "pi_pub_mas": 15.34,
      "sigma_pub_mas": 0.61,
      "bibcode": "2020PASP..132e4201V",
-     "note": "eclipsing binary"
+     "note": "eclipsing binary",
+     "companion": false
     }
    ]
   },
@@ -3265,7 +3375,8 @@
       "position": true,
       "brightness": true,
       "simbad_gaia_id": true
-     }
+     },
+     "companion": false
     }
    ]
   },
@@ -3320,7 +3431,9 @@
      "pi_pub_mas": 7.45,
      "sigma_pub_mas": 0.16,
      "bibcode": "2005AJ....129.1616S",
-     "note": "Gaia DR4 gives an acceleration solution, so gaia_source has no parallax"
+     "note": "Gaia DR4 gives an acceleration solution, so gaia_source has no parallax",
+     "companion": true,
+     "companion_reason": "Gaia DR4 finds the star accelerating"
     },
     {
      "slug": "p3063",
@@ -3359,7 +3472,9 @@
      "pi_pub_mas": 7.43,
      "sigma_pub_mas": 0.16,
      "bibcode": "2005AJ....129.1616S",
-     "note": "not a single-star solution in Gaia DR4"
+     "note": "not a single-star solution in Gaia DR4",
+     "companion": true,
+     "companion_reason": "Gaia DR4 solves a two-body orbit"
     },
     {
      "slug": "p3030",
@@ -3397,7 +3512,8 @@
      },
      "pi_pub_mas": 7.41,
      "sigma_pub_mas": 0.18,
-     "bibcode": "2005AJ....129.1616S"
+     "bibcode": "2005AJ....129.1616S",
+     "companion": false
     }
    ]
   },
@@ -3437,7 +3553,8 @@
       "position": true,
       "brightness": true,
       "simbad_gaia_id": true
-     }
+     },
+     "companion": false
     },
     {
      "slug": "p263",
@@ -3472,7 +3589,8 @@
       "position": true,
       "brightness": true,
       "simbad_gaia_id": true
-     }
+     },
+     "companion": false
     },
     {
      "slug": "p134",
@@ -3488,8 +3606,8 @@
      "ra_deg": 55.9028856,
      "dec_deg": 24.2323098,
      "epoch_jyear": 2000.0,
-     "pmra_mas_yr": 38.6,
-     "pmdec_mas_yr": -45.4,
+     "pmra_mas_yr": 19.759,
+     "pmdec_mas_yr": -45.371,
      "gaia_dr4": {
       "g": 14.216,
       "bp_rp": 2.243,
@@ -3519,7 +3637,8 @@
       "brightness": true,
       "simbad_gaia_id": false
      },
-     "note": "Gaia resolves two stars of similar brightness 2.2\" apart"
+     "note": "Gaia resolves two stars of similar brightness 2.2\" apart",
+     "companion": false
     }
    ]
   },
@@ -3559,7 +3678,8 @@
       "position": true,
       "brightness": true,
       "simbad_gaia_id": true
-     }
+     },
+     "companion": false
     },
     {
      "slug": "p915",
@@ -3593,7 +3713,8 @@
       "position": true,
       "brightness": true,
       "simbad_gaia_id": true
-     }
+     },
+     "companion": false
     }
    ]
   },
@@ -3632,7 +3753,8 @@
       "brightness": true,
       "simbad_gaia_id": true
      },
-     "note": "companion of Polaris, 18\" away"
+     "note": "companion of Polaris, 18\" away",
+     "companion": false
     }
    ]
   },
@@ -3673,7 +3795,8 @@
      "pi_pub_mas": 34.38,
      "sigma_pub_mas": 0.26,
      "bibcode": "2010A&A...524A..36K",
-     "note": "white dwarf, 7\" from LB 9802"
+     "note": "white dwarf, 7\" from LB 9802",
+     "companion": false
     },
     {
      "slug": "lb9802",
@@ -3709,7 +3832,8 @@
      "pi_pub_mas": 33.28,
      "sigma_pub_mas": 0.24,
      "bibcode": "2010A&A...524A..36K",
-     "note": "white dwarf, 7\" from RE J0317-853"
+     "note": "white dwarf, 7\" from RE J0317-853",
+     "companion": false
     }
    ]
   },
@@ -3756,7 +3880,8 @@
      "pi_pub_mas": 3.77,
      "sigma_pub_mas": 0.13,
      "bibcode": "2011AJ....142..187B",
-     "note": "commanded position 4-6\" from the star, by far the brightest within 15\""
+     "note": "commanded position 4-6\" from the star, by far the brightest within 15\"",
+     "companion": false
     }
    ]
   },
@@ -3796,7 +3921,8 @@
      },
      "pi_pub_mas": 1.92,
      "sigma_pub_mas": 0.182,
-     "bibcode": "2013ApJ...767....7H"
+     "bibcode": "2013ApJ...767....7H",
+     "companion": false
     }
    ]
   },
@@ -3842,7 +3968,8 @@
      },
      "pi_pub_mas": 2.4,
      "sigma_pub_mas": 0.19,
-     "bibcode": "2007AJ....133.1810B"
+     "bibcode": "2007AJ....133.1810B",
+     "companion": false
     }
    ]
   },
@@ -3882,7 +4009,8 @@
      },
      "pi_pub_mas": 3.55,
      "sigma_pub_mas": 0.26,
-     "bibcode": "2004AJ....127..460H"
+     "bibcode": "2004AJ....127..460H",
+     "companion": false
     }
    ]
   },
@@ -3926,7 +4054,8 @@
      },
      "pi_pub_mas": 2.12,
      "sigma_pub_mas": 0.16,
-     "bibcode": "2011AJ....142..187B"
+     "bibcode": "2011AJ....142..187B",
+     "companion": false
     }
    ]
   },
@@ -3969,7 +4098,8 @@
       "brightness": true,
       "simbad_gaia_id": true
      },
-     "note": "Cepheid"
+     "note": "Cepheid",
+     "companion": false
     }
    ]
   },
@@ -4013,7 +4143,8 @@
      },
      "pi_pub_mas": 1.42,
      "sigma_pub_mas": 0.16,
-     "bibcode": "2011AJ....142..187B"
+     "bibcode": "2011AJ....142..187B",
+     "companion": false
     }
    ]
   },
@@ -4058,7 +4189,8 @@
      },
      "pi_pub_mas": 1.9,
      "sigma_pub_mas": 0.23,
-     "bibcode": "2007AJ....133.1810B"
+     "bibcode": "2007AJ....133.1810B",
+     "companion": false
     }
    ]
   },
@@ -4097,7 +4229,8 @@
      "pi_pub_mas": 6.11,
      "sigma_pub_mas": 0.49,
      "bibcode": "2020PASP..132e4201V",
-     "note": "eclipsing binary"
+     "note": "eclipsing binary",
+     "companion": false
     }
    ]
   },
@@ -4151,7 +4284,9 @@
       "ups And b",
       "ups And c",
       "ups And d"
-     ]
+     ],
+     "companion": true,
+     "companion_reason": "planets seen in astrometry (2010ApJ...715.1203M)"
     }
    ]
   },
@@ -4196,7 +4331,8 @@
      },
      "pi_pub_mas": 1.71,
      "sigma_pub_mas": 0.1,
-     "bibcode": "2011AJ....142..187B"
+     "bibcode": "2011AJ....142..187B",
+     "companion": false
     }
    ]
   },
@@ -4234,7 +4370,8 @@
      },
      "pi_pub_mas": 1.96,
      "sigma_pub_mas": 0.18,
-     "bibcode": "2004A&A...419..291B"
+     "bibcode": "2004A&A...419..291B",
+     "companion": false
     }
    ]
   },
@@ -4270,14 +4407,17 @@
      "rv_kms": -2.3,
      "rv_source": "Gaia DR4",
      "targnames": [
-      "V1334-CYG"
+      "V1334-CYG",
+      "ADS14859"
      ],
      "confirmed": {
       "position": true,
       "brightness": true,
       "simbad_gaia_id": true
      },
-     "note": "Cepheid in a binary"
+     "note": "Cepheid in a binary; named ADS14859 in 2000",
+     "companion": true,
+     "companion_reason": "binary with a 5.3-year orbit"
     }
    ]
   },
@@ -4320,7 +4460,8 @@
       "brightness": true,
       "simbad_gaia_id": true
      },
-     "note": "eclipsing binary; HD 24040 in the same field was observed only through F550W, which has no calibration"
+     "note": "eclipsing binary; HD 24040 in the same field was observed only through F550W, which has no calibration",
+     "companion": false
     }
    ],
    "not_references": [
@@ -4367,7 +4508,8 @@
      },
      "pi_pub_mas": 4.011,
      "sigma_pub_mas": 0.137,
-     "bibcode": "2013ApJ...767....7H"
+     "bibcode": "2013ApJ...767....7H",
+     "companion": false
     }
    ]
   },
@@ -4406,7 +4548,8 @@
      },
      "pi_pub_mas": 2.88,
      "sigma_pub_mas": 0.24,
-     "bibcode": "2007ApJ...666.1174R"
+     "bibcode": "2007ApJ...666.1174R",
+     "companion": false
     }
    ]
   },
@@ -4457,7 +4600,9 @@
       "brightness": true,
       "simbad_gaia_id": true
      },
-     "note": "T Tauri binary; position-mode exposures of the target are named V853-OPH-REF0"
+     "note": "T Tauri binary; position-mode exposures of the target are named V853-OPH-REF0",
+     "companion": true,
+     "companion_reason": "binary"
     }
    ]
   },
@@ -4502,7 +4647,8 @@
      },
      "pi_pub_mas": 20.69,
      "sigma_pub_mas": 0.17,
-     "bibcode": "2011AJ....141..172M"
+     "bibcode": "2011AJ....141..172M",
+     "companion": false
     }
    ]
   },
@@ -4553,7 +4699,9 @@
      "pi_pub_mas": 24.11,
      "sigma_pub_mas": 0.3,
      "bibcode": "2011AJ....141..172M",
-     "note": "binary; Gaia DR4 gives an orbit without a parallax"
+     "note": "binary; Gaia DR4 gives an orbit without a parallax",
+     "companion": true,
+     "companion_reason": "binary; Gaia DR4 solves an orbit"
     },
     {
      "slug": "va627",
@@ -4594,7 +4742,9 @@
      "pi_pub_mas": 21.74,
      "sigma_pub_mas": 0.25,
      "bibcode": "2011AJ....141..172M",
-     "note": "binary"
+     "note": "binary",
+     "companion": true,
+     "companion_reason": "binary; Gaia DR4 solves an orbit"
     }
    ]
   },
@@ -4652,7 +4802,8 @@
      "pi_pub_mas": 6.44,
      "sigma_pub_mas": 0.23,
      "bibcode": "2011AJ....142..187B",
-     "note": "type II Cepheid; Gaia lists a second star 0.43\" away (G 9.0) without a parallax; the published FGS parallax (6.4 mas) disagrees with Gaia (3.9 mas)"
+     "note": "type II Cepheid; Gaia lists a second star 0.43\" away (G 9.0) without a parallax; the published FGS parallax (6.4 mas) disagrees with Gaia (3.9 mas)",
+     "companion": false
     }
    ]
   },
@@ -4714,7 +4865,9 @@
      "pi_pub_mas": 125.3,
      "sigma_pub_mas": 0.3,
      "bibcode": "2016AJ....152..141B",
-     "note": "M-dwarf binary (Wolf 922) scanned in transfer mode; Gaia resolves both components"
+     "note": "M-dwarf binary (Wolf 922) scanned in transfer mode; Gaia resolves both components",
+     "companion": true,
+     "companion_reason": "M-dwarf binary with a 1.93-year orbit"
     }
    ]
   },
@@ -4760,7 +4913,10 @@
      },
      "pi_pub_mas": 2.28,
      "sigma_pub_mas": 0.2,
-     "bibcode": "2007AJ....133.1810B"
+     "bibcode": "2007AJ....133.1810B",
+     "note": "Cepheid in a spectroscopic binary, period 4.4 years",
+     "companion": true,
+     "companion_reason": "spectroscopic binary, 4.4 years; Gaia's proper motion changed by 0.9 mas/yr from DR3 to DR4"
     }
    ]
   },
@@ -4801,7 +4957,9 @@
       "brightness": true,
       "simbad_gaia_id": true
      },
-     "note": "white dwarf binary scanned in transfer mode; Gaia RUWE 9"
+     "note": "white dwarf binary scanned in transfer mode; Gaia RUWE 9",
+     "companion": true,
+     "companion_reason": "white-dwarf binary"
     }
    ]
   },
@@ -4819,7 +4977,7 @@
       "LTT 15423",
       "EGGR 579"
      ],
-     "source_id": 4485114023716013440,
+     "source_id": 4485114023716013568,
      "dr3_source_id": 4485114023712850304,
      "ra_deg": 275.1286898,
      "dec_deg": 12.65523,
@@ -4827,11 +4985,11 @@
      "pmra_mas_yr": 72.0,
      "pmdec_mas_yr": 223.0,
      "gaia_dr4": {
-      "g": 15.984,
-      "bp_rp": 0.775,
-      "ruwe": 13.64,
-      "parallax_mas": 31.712,
-      "parallax_error_mas": 0.948
+      "g": 16.351,
+      "bp_rp": 0.774,
+      "ruwe": 16.92,
+      "parallax_mas": 32.92,
+      "parallax_error_mas": 1.103
      },
      "gaia_components": [
       {
@@ -4853,7 +5011,9 @@
       "brightness": true,
       "simbad_gaia_id": false
      },
-     "note": "white dwarf binary scanned in transfer mode; Gaia resolves two components of similar brightness 0.5\" apart"
+     "note": "white dwarf binary scanned in transfer mode; Gaia resolves two components of similar brightness 0.18 arcsec apart, and source_id is the fainter one (B, G 16.35), which FGS measured on nearly all orbits",
+     "companion": true,
+     "companion_reason": "white-dwarf binary with an orbit of 12-14 years"
     }
    ]
   },
@@ -4883,8 +5043,8 @@
       "parallax_mas": 22.109,
       "parallax_error_mas": 0.02
      },
-     "rv_kms": -687.45,
-     "rv_source": "Gaia DR4",
+     "rv_kms": null,
+     "rv_source": null,
      "targnames": [
       "WZSGE"
      ],
@@ -4895,7 +5055,9 @@
      },
      "pi_pub_mas": 22.97,
      "sigma_pub_mas": 0.15,
-     "bibcode": "2004AJ....127..460H"
+     "bibcode": "2004AJ....127..460H",
+     "note": "Gaia's radial velocity (-687 km/s) comes from the accretion disk's lines and is not used",
+     "companion": false
     }
    ]
   },
@@ -4941,7 +5103,9 @@
      },
      "pi_pub_mas": 3.0,
      "sigma_pub_mas": 0.18,
-     "bibcode": "2007AJ....133.1810B"
+     "bibcode": "2007AJ....133.1810B",
+     "note": "Cepheid in a spectroscopic binary, period 1.6 years, faint companion",
+     "companion": false
     }
    ]
   },
@@ -4983,7 +5147,8 @@
      },
      "planets": [
       "XO-1 b"
-     ]
+     ],
+     "companion": false
     }
    ]
   },
@@ -5026,7 +5191,8 @@
      "planets": [
       "XO-2 N b"
      ],
-     "note": "X0-2A in the archive; the transiting-planet host; XO-2S is 31\" away"
+     "note": "X0-2A in the archive; the transiting-planet host; XO-2S is 31\" away",
+     "companion": false
     },
     {
      "slug": "xo2s",
@@ -5066,7 +5232,8 @@
       "XO-2 S c",
       "XO-2 S d"
      ],
-     "note": "X0-2B in the archive; wide companion of XO-2N, also a planet host"
+     "note": "X0-2B in the archive; wide companion of XO-2N, also a planet host",
+     "companion": false
     }
    ]
   },
@@ -5111,7 +5278,8 @@
      "bibcode": null,
      "planets": [
       "XO-3 b"
-     ]
+     ],
+     "companion": false
     }
    ]
   },
@@ -5165,7 +5333,9 @@
      "pi_pub_mas": 1.67,
      "sigma_pub_mas": 0.17,
      "bibcode": "2011AJ....142..187B",
-     "note": "Gaia DR4 gives an acceleration solution, so gaia_source has no parallax"
+     "note": "Gaia DR4 gives an acceleration solution, so gaia_source has no parallax",
+     "companion": true,
+     "companion_reason": "Gaia DR4 finds the star accelerating"
     }
    ]
   },
@@ -5210,7 +5380,8 @@
      },
      "pi_pub_mas": 2.13,
      "sigma_pub_mas": 0.29,
-     "bibcode": "2007AJ....133.1810B"
+     "bibcode": "2007AJ....133.1810B",
+     "companion": false
     }
    ]
   },
@@ -5245,8 +5416,8 @@
       "parallax_mas": 66.268,
       "parallax_error_mas": 0.012
      },
-     "rv_kms": 32.66,
-     "rv_source": "SIMBAD 2018MNRAS.475.1960F",
+     "rv_kms": null,
+     "rv_source": null,
      "targnames": [
       "V-YY-GEM"
      ],
@@ -5258,7 +5429,8 @@
      "pi_pub_mas": 67.4,
      "sigma_pub_mas": 0.47,
      "bibcode": "2020PASP..132e4201V",
-     "note": "eclipsing binary, companion of Castor"
+     "note": "eclipsing binary, companion of Castor; the catalogued radial velocity (33 km/s) is a single epoch of a 0.8-day double-lined binary and is not used",
+     "companion": false
     }
    ]
   },
@@ -5296,7 +5468,8 @@
      },
      "pi_pub_mas": 3.34,
      "sigma_pub_mas": 0.45,
-     "bibcode": "2004AJ....127..460H"
+     "bibcode": "2004AJ....127..460H",
+     "companion": false
     }
    ]
   },
@@ -5342,7 +5515,9 @@
       "brightness": true,
       "simbad_gaia_id": true
      },
-     "note": "binary with a white dwarf"
+     "note": "binary with a white dwarf",
+     "companion": true,
+     "companion_reason": "white-dwarf companion on a 17.8-year orbit"
     }
    ]
   },
@@ -5390,9 +5565,14 @@
      },
      "pi_pub_mas": 2.78,
      "sigma_pub_mas": 0.18,
-     "bibcode": "2007AJ....133.1810B"
+     "bibcode": "2007AJ....133.1810B",
+     "companion": false
     }
-   ]
+   ],
+   "star_identities": {
+    "ZG-3": 3366754224008630528,
+    "why": "a 0.35 arcsec pair; with the brighter star assumed, FGS sat (350, -91) mas away on every orbit, which is where Gaia has the fainter one (349, -93)"
+   }
   },
   {
    "slug": "zz_tau",
@@ -5429,9 +5609,14 @@
       "brightness": true,
       "simbad_gaia_id": true
      },
-     "note": "T Tauri binary; position-mode exposures of the target are named ZZ-TAU-REF0"
+     "note": "T Tauri binary; position-mode exposures of the target are named ZZ-TAU-REF0",
+     "companion": true,
+     "companion_reason": "close binary"
     }
    ]
   }
+ ],
+ "no_data": [
+  "fbob040dm"
  ]
 }
