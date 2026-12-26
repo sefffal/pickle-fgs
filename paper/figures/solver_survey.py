@@ -57,12 +57,15 @@ def parts_of(red, sy):
     glob = lambda a, b: (ag[:, a:b] * gsd[a:b] ** 2) @ ag[:, a:b].T  # noqa: E731
     ns, nf = sy.ns, sy.nf
     refs = [NLOC + c for c in range(2 * ns)]
+    n0, n1 = sy.n_static, sy.n_static + sy.n_shape
     p = {
         "target exposures": noise(is_t),
         "target, per orbit": local([NLOC + 2 * ns, NLOC + 2 * ns + 1]),
         "reference exposures": noise(~is_t),
         "references, per orbit": local(refs),
         "references, distortion": glob(2 * ns + 3 * nf, 2 * ns + 3 * nf + 2 * ns * nf),
+        "references, per season": glob(n1, n1 + sy.n_star_season),
+        "plate shape, per season": glob(n0, n1),
         "catalogue offsets": glob(0, 2 * ns),
         "plate shape": glob(2 * ns, 2 * ns + 3 * nf) + local([5, 6, 7]),
         "position, rotation, drift": local([0, 1, 2, 3, 4, 8, 9, 10, 11]),
@@ -73,6 +76,7 @@ def parts_of(red, sy):
     m = keep.size
     same = (sy.fam[keep][:, None] == sy.fam[keep][None]).astype(float)
     p["target, distortion"] = np.kron(same, np.eye(2)) * h["static"] ** 2
+    p["target, per season"] = np.kron((sy.season[keep][:, None] == sy.season[keep][None]).astype(float), np.eye(2)) * h["season"] ** 2
     p["star selectors"] = j.cov_sse * 1e6
     terms = StarTerms.load(fgs1r_select.STAR_TERMS)
     dt = sy.solve(h, sy.prior, good)["terms"][ii]
@@ -150,7 +154,7 @@ def one(slug):
         naive = sy.fit(sy.prior, np.ones(sy.n, bool)) if red.joint.bad_rows.size else None
         n_ref = [int(((sy.o == k) & ~sy.is_t).sum()) for k in range(sy.no)]
         return slug, dict(
-            n_epochs=len(red.joint.orbit_index), n_ref_stars=int(sy.ns), n_orbits=int(sy.no), n_families=int(sy.nf),
+            n_epochs=len(red.joint.orbit_index), n_ref_stars=int(sy.ns), n_orbits=int(sy.no), n_families=int(sy.nf), n_seasons=int(sy.season.max()) + 1,
             n_rejected=int(sy.rejected.sum()), g_mag=float(red.field.photometry[tg][0, 1]), f5nd=bool(red.product.is_f5nd.any()),
             n_ref_exposures=n_ref, hyper=red.joint.hyper, target_jitter_mas=red.joint.target_jitter_mas,
             jitter_from=red.info["target_jitter_from"],

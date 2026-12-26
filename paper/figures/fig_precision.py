@@ -12,7 +12,7 @@ from astropy.io import fits
 
 from style import *
 
-PARTS = ("star: varies from orbit to orbit", "star: residual field distortion", "star: noise of its exposures",
+PARTS = ("star: varies from orbit to orbit", "star: varies from season to season", "star: residual field distortion", "star: noise of its exposures",
          "frame: Gaia places of the references", "frame: orientation and scale", "star-selector calibration")
 rows = []
 for s in json.loads((REPO / "release/v1.0/index.json").read_text())["stars"]:
@@ -24,15 +24,16 @@ for s in json.loads((REPO / "release/v1.0/index.json").read_text())["stars"]:
         offsets = np.diag(b @ h["OFFSET_COV"].data @ b.T).reshape(-1, 2).mean(1)
     exposure = 0.5 * (fit["tgt_x"] ** 2 + fit["tgt_y"] ** 2) / e["N_EXP"]
     visit = np.full(total.size, 0.5 * (fit["visit_x"] ** 2 + fit["visit_y"] ** 2) + head["TGTJIT"] ** 2)
+    season = np.full(total.size, fit["season"] ** 2)
     field = np.full(total.size, fit["static"] ** 2)
     selector = np.full(total.size, 0.5 * (head["SSESIGX"] ** 2 + head["SSESIGY"] ** 2))
-    parts = np.stack([visit, field, exposure, offsets, np.zeros(total.size), selector])
-    parts[4] = np.maximum(total - parts.sum(0), 0)
+    parts = np.stack([visit, season, field, exposure, offsets, np.zeros(total.size), selector])
+    parts[5] = np.maximum(total - parts.sum(0), 0)
     rows.append((s["gaia_g"], np.sqrt(np.median(total)), np.sqrt(np.median(exposure)), s["n_reference_stars"], (parts / parts.sum(0)).mean(1)))
 g, err, noise, n_ref = (np.array([r[k] for r in rows]) for k in range(4))
 share = np.mean([r[4] for r in rows], 0)
 
-fig, (a, b) = plt.subplots(2, 1, figsize=(COL, 4.3), height_ratios=(1.75, 1))
+fig, (a, b) = plt.subplots(2, 1, figsize=(COL, 4.45), height_ratios=(1.75, 1))
 GROUPS = ((2, 3, "white"), (4, 5, "#bcd6f4"), (6, 7, "#2a78d6"), (8, 11, "#123f78"))
 for lo, hi, fill in GROUPS:
     k = (n_ref >= lo) & (n_ref <= hi)
@@ -51,7 +52,7 @@ a.minorticks_off()
 a.set_title("(a) Bright and faint stars are measured alike")
 
 order = np.arange(len(PARTS))[::-1]
-colours = [TARGET, TARGET, MUTED, REF, REF, AXIS]
+colours = [TARGET, TARGET, TARGET, MUTED, REF, REF, AXIS]
 b.barh(order, 100 * share, 0.72, color=colours)
 for y, name, v in zip(order, PARTS, share):
     b.text(100 * v + 0.8, y, f"{name}, {100 * v:.0f} %", fontsize=7, va="center")

@@ -12,7 +12,7 @@ how good. A solution that solves for its own reference frame has no independent 
 data agree with each other.
 
 Our errors are larger for a reason that a user should know. More than half of the variance of an epoch is shared with other epochs. An orbit
-fit that treats the epochs as independent will be too confident, however careful the single errors are. This is why the covariance matrix is
+fit that treats the epochs as independent will be too confident, however careful the single errors are, and those of one season are the least independent. This is why the covariance matrix is
 part of every file.
 
 \subsection{What the data can and cannot do}
@@ -43,7 +43,7 @@ eight years.
 \end{enumerate}
 
 Some things we do not understand. The scatter of about 1~\mas{} from orbit to orbit, common to all exposures of a star in the orbit, is one of the largest terms of the
-budget, and we do not know its cause. The star selectors became erratic after the realignment, for no known reason. And the offset of $\epsilon$~Eri remains.
+budget, and we do not know its cause. Nor do we know why whole seasons shift, or why they do so most in the field of $\upsilon$~And. The star selectors became erratic after the realignment, for no known reason. And the offset of $\epsilon$~Eri remains.
 
 \section{Conclusions}\label{sec:conclusions}
 
@@ -56,7 +56,7 @@ reference stars, leftover distortion and an unexplained scatter from orbit to or
 January. In a sparse field they can hide in the plate and displace the target instead.
 \item Solving all orbits of a field together, with the shape of the plate shared and tied to M35, exposes them.
 \item Parallax is a nearly constant shift along one detector axis. Any constant error along this axis, whether from a filter or from color, is a parallax error of the same size.
-\item The stated errors pass three tests against \gaia, and are if anything slightly too large.
+\item The stated errors pass three tests against \gaia, and are if anything somewhat too large. Errors that all orbits of a season share must be part of them, or orbits of planets seem better determined than they are.
 \item 114 stars are released with 1245 epochs, full covariances, grades and caveats. Their first epochs precede \gaia's data by 10.8 years in the median.
 \end{enumerate}
 The code, the calibration and the data are public, and every step from the photon counts to the released position can be repeated.

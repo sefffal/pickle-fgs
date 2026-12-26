@@ -4,8 +4,8 @@
 Five M35 programs are left out of the instrument model and of the plate shape, which are fitted again from
 the other fourteen.  The five are then cut into sparse fields like those of the science targets: six random
 reference stars and a seventh star solved as the target.  Its mean offset from Gaia DR4 is compared with the
-stated error, as in scripts/held_out_stars.py.  Only the color and brightness terms are the released ones; they
-were measured on the science fields.
+stated error, as in scripts/held_out_stars.py.  Only the color and brightness terms and the widths of the season-level
+errors are the released ones; they were measured on the science fields.
 
     python paper/figures/held_out_m35.py          # five minutes; needs the raw M35 data (data/README.md)
 
@@ -73,12 +73,13 @@ def main():
     warnings.simplefilter("ignore")
     with tempfile.TemporaryDirectory() as tmp:
         model, shape = rebuild(Path(tmp))
+    seasons = jointplates.SeasonWidths.load(fgs1r_select.SEASON_WIDTHS)
     terms, vetting = StarTerms.load(fgs1r_select.STAR_TERMS), json.loads(fgs1r_select.VETTING.read_text())
     gaia, table = load_gaia_catalog(bm.GAIA), Table.read(bm.GAIA)
 
-    def solve(field, star_terms=None):
+    def solve(field, star_terms=None, season_widths=None):
         loose, _ = duplicity.loose_priors(jointplates._System(field, 3.0).sid, vetting)
-        return jointplates.solve_joint_plates(field, max_bad=3, star_priors=loose, plate_shape=shape, target_static=True,
+        return jointplates.solve_joint_plates(field, max_bad=3, star_priors=loose, plate_shape=shape, target_static=True, season_widths=seasons,
                                               thorough=True, star_terms=terms)
 
     hs.solve = solve
@@ -99,7 +100,7 @@ def main():
                 sub = [e for e in exps if star.get(str(e.median.rootname)) in pick]
                 try:
                     field = science.reduce_field(sub, gaia, model, keep_pairs=True, **recipe)
-                    r, c, j = hs.held_out(field, int(pick[0]))
+                    r, c, j, _ = hs.held_out(field, int(pick[0]))
                     row = table[table["source_id"] == pick[0]][0]
                     dt = jointplates._jyear([field.ds.time_mjd_utc[field.ds.orbit == o].mean() for o in j.orbit_index]) - float(row["ref_epoch"])
                     ci = np.linalg.inv(c + hs.gaia_cov({k: float(row[k]) for k in ("ra_error", "dec_error", "pmra_error", "pmdec_error")}, dt))

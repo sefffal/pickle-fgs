@@ -37,7 +37,8 @@ and any other solution would serve as well. To predict an offset, move the model
 \texttt{PROLV3}. It increases from north through west: $360^\circ$ minus its value is the usual position angle of the telescope's V3 axis.
 % src: figures/fig_field.py (f8rp10: keyword 102.0, +x at PA 78.0; x = -V3, src/picklefgs/dva.py alignment_point)
 
-\emph{What must be in a fit.} Use the matrix \texttt{COV\_MARG}, not the single errors. For epochs with
+\emph{What must be in a fit.} Use the matrix \texttt{COV\_MARG}, not the single errors: ten orbits of one season do not measure a position $\sqrt{10}$ times better than one. The keyword
+\texttt{SEASSIG} gives the shift per star that the orbits of a season share. For epochs with
 \texttt{IS\_F5ND} set, add the filter offset $\bm w$, multiplied by the matrix $\mathsf M$ of the epoch, as two free parameters with the prior in \texttt{WEDGE}. It is
 not subtracted from the data. If \texttt{COMPANIO} is present, a companion moves the star and belongs in the
 model. If \texttt{PLXOK} is false, the series is too short for a parallax and \texttt{PLXCHK} only repeats the reference value.

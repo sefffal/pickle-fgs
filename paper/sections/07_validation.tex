@@ -19,7 +19,7 @@ The first test asks whether the calibration holds for data it has not seen. We l
 the instrument model and the plate shape again from the other fourteen, and cut the five into sparse fields like those of a science
 target: six reference stars chosen at random and a seventh star treated as the target.
 % src: figures/held_out_m35.py
-The error scale is 0.86 before the 2009 realignment (200 random fields) and 0.97 after it (300 fields), and 5\% and 9\% of the target stars lie
+The error scale is 0.86 before the 2009 realignment (200 random fields) and 0.96 after it (300 fields), and 6\% and 8\% of the target stars lie
 outside their own 90\% limit, where 10\% should.
 % src: figures/data/held_out_m35.json
 The fields share about 20 target stars, so the scales are good to 0.06 only.
@@ -33,8 +33,8 @@ the white term of Section~\ref{sec:solution:cov} was not added. This was possibl
 are probable pairs, or that have no good single-star solution in \gaia\ DR4, are not scored.
 % src: validation/held_out_stars.json (395 + 138, 455 different source_id; figures/fig_held_out.py); scripts/held_out_stars.py
 
-Before the realignment, 395 stars miss their \gaia\ places by 1.70~\mas\ rms where 2.13~\mas\ is stated, an error scale of 0.92.
-After it, 138 stars miss by 2.07~\mas\ where 2.61~\mas\ is stated, a scale of 0.88. In both eras 6\% of the stars lie outside
+Before the realignment, 395 stars miss their \gaia\ places by 1.69~\mas\ rms where 2.14~\mas\ is stated, an error scale of 0.91.
+After it, 138 stars miss by 2.08~\mas\ where 2.61~\mas\ is stated, a scale of 0.87. In the two eras 6\% and 5\% of the stars lie outside
 their 90\% limit.
 % src: validation/held_out_stars.json, summary
 The excess is in the large errors (Figure~\ref{fig:held_out}b): fields with a poor frame do better than we claim, while the smallest stated
@@ -50,6 +50,12 @@ of those fields therefore do not rely on. (b) Rms offset against stated error, i
 \label{fig:held_out}}
 \end{figure*}
 
+The mean offset of a star hardly depends on the errors that change from one epoch to the next, and these decide whether an orbit is believed. We therefore also
+split the scatter of the epochs of the same 533 solutions into two parts. Between seasons at one roll, $\chired=1.06$ (2036 degrees of freedom): the errors are right. Within seasons it is 1.12 (4542), or 6\% too small, but
+these solutions lack the white term that the released files include. Without the season terms of Section~\ref{sec:solution:model} the two values are 1.31 and 0.97, and 1.51 and
+1.04 in the fields with three or more orbits per season, where they are now 0.92 and 1.19.
+% src: validation/held_out_stars.json, stars (chi2_between, dof_between, chi2_within, dof_within); without: scripts/held_out_stars.py --no-season-errors
+
 \subsection{Target parallaxes against \gaia}\label{sec:val-plx}
 
 The third test uses the targets, which differ from the reference stars: many are bright, and 33 were observed through \fnd.
@@ -62,22 +68,23 @@ that a companion moves, 8 with too few epochs for a parallax, and 3 with a large
 % src: validation/summary.json (excluded); scripts/compare_with_gaia.py why_not()
 No star was left out for its result, and the parallaxes come from the FGS epochs alone, without a prior on the target.
 
-The differences from \gaia, divided by the combined error, have a mean of $+0.09$ and a standard deviation of 0.87
-(Figure~\ref{fig:gaia_comparison}). None exceeds three. The rms difference is 1.00~\mas\ and the median 0.75~\mas.
+The differences from \gaia, divided by the combined error, have a mean of $+0.09$ and a standard deviation of 0.82
+(Figure~\ref{fig:gaia_comparison}). None exceeds three. The rms difference is 1.00~\mas\ and the median 0.76~\mas.
 % src: validation/summary.json, this_work
-We apply five criteria, and all are met: the mean is within 0.25 of zero; the spread is within the 95\% range for 61 correct errors, 0.82--1.18; the stars seen
+We apply five criteria, and all are met: the mean is within 0.25 of zero; the spread is within the 95\% range for 61 correct errors, 0.82--1.18, though only just (0.822 against 0.818), so the errors of these parallaxes are more likely too large than too small; the stars seen
 through \fnd\ and through \fwide\ each average to zero; the fractions within one, two and three errors are as expected; and no star is discrepant at a false-discovery rate of 5\%.
 % src: validation/summary.json, criteria
 
 This test was not blind. The criteria stayed the same throughout, but the comparison was repeated while the pipeline was developed. Two earlier versions missed one criterion each, and
 the stars seen through \fnd\ had parallaxes that were too small on average until the brightness term was removed from the filter calibration (Section~\ref{sec:crossfilter}).
+The season terms (Section~\ref{sec:solution:model}) were added last, because the epochs of one target, $\upsilon$~And, disagreed with its orbit. Their widths come from reference stars alone, and they moved the spread from 0.87 to 0.82.
 The rules for the sample also changed: the limit of 10~\mas\ and the exclusion of stars moved by a companion came later. They matter little. With the seven stars that only the companion rule
-leaves out, the mean is $+0.02$ and the standard deviation 0.90.
+leaves out, the mean is $+0.04$ and the standard deviation 0.86.
 % src: git log -p scripts/compare_with_gaia.py validation/summary.json (e132155: C3 missed; cbb1b8f: C4 missed; e50a0bc: 10 mas limit, filter calibration; 4c046d2: companion rule); README.md
 
 The same fits test the absolute positions. Using \gaia's own parallax and proper motion, the 61 stars lie 1.26~\mas\ rms per axis from the place
-\gaia\ predicts for the FGS epochs, a decade earlier, where 1.53~\mas\ is stated. The error scale is 0.86.
-On average they lie $-0.39\pm0.19$~\mas\ in right ascension and $+0.23\pm0.12$~\mas\ in declination from it. The frame is thus tied to \gaia\ to about half a milliarcsecond.
+\gaia\ predicts for the FGS epochs, a decade earlier, where 1.54~\mas\ is stated. The error scale is 0.86.
+On average they lie $-0.41\pm0.19$~\mas\ in right ascension and $+0.24\pm0.12$~\mas\ in declination from it. The frame is thus tied to \gaia\ to about half a milliarcsecond.
 % src: figures/check_positions.py
 
 \begin{figure*}
@@ -93,11 +100,11 @@ For 48 of the 61 stars an FGS parallax has been published, mostly from the same 
 \citep{beuermann2003,beuermann2004,harrison2004,soderblom2005,benedict2007,roelofs2007,benedict2009,kulebi2010,benedict2011,harrison2013,vandenberg2014,benedict2017,chaboyer2017,vanbelle2020,benedict2022b}. The comparison has two sides.
 
 \emph{The published values are usually closer to \gaia.} This is so for 30 of the 48 stars, and their median difference is 0.37~\mas\ against our
-0.75~\mas. Some are far off, however, so that the rms differences are the same, 0.89 and 0.88~\mas.
+0.74~\mas. Some are far off, however, so that the rms differences are the same, 0.89 and 0.87~\mas.
 % src: validation/summary.json; count recomputed from its sample
 
 \emph{Their errors are too small.} The published errors are 0.09--0.61~\mas. Divided by them, the differences from \gaia\ have a standard
-deviation of 3.46, and 15 of 48 exceed three errors. For our values of the same stars it is 0.82, and none does. \citet{vanbelle2020} noticed the same kind of difference for five eclipsing binaries.
+deviation of 3.46, and 15 of 48 exceed three errors. For our values of the same stars it is 0.80, and none does. \citet{vanbelle2020} noticed the same kind of difference for five eclipsing binaries.
 % src: validation/summary.json; figures/fig_gaia_comparison.py
 
 Both probably follow from how the solutions were made. Nearly all of the earlier solutions were made without an external catalog of the reference stars, and entered estimates of their

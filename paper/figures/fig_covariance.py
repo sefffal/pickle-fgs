@@ -4,7 +4,7 @@ Epochs are ordered by roll family, first all right ascensions, then all declinat
 
 from style import *
 from astropy.io import fits
-from picklefgs.jointplates import roll_families
+from picklefgs.jointplates import roll_families, seasons
 
 
 def main():
@@ -19,7 +19,10 @@ def main():
     f = fam[order]
     same, off = f[:, None] == f[None], ~np.eye(m, dtype=bool)
     ra, dec, cross = r[:m, :m], r[m:, m:], r[:m, m:]
-    means = {"same roll": [q[same & off].mean() for q in (ra, dec)], "other roll": [q[~same].mean() for q in (ra, dec)],
+    lab = seasons(t, fam)[order]
+    season = lab[:, None] == lab[None]
+    means = {"same roll": [q[same & off].mean() for q in (ra, dec)], "same season": [q[season & off].mean() for q in (ra, dec)],
+             "same roll, other season": [q[same & ~season].mean() for q in (ra, dec)], "other roll": [q[~same].mean() for q in (ra, dec)],
              "RA with Dec": [cross.mean(), np.abs(cross).max()]}
     print(m, "epochs, rolls", [f"{roll[fam == k].mean():.0f} ({(fam == k).sum()})" for k in np.unique(fam)], means,
           "sigma", s[0::2].mean().round(2), s[1::2].mean().round(2), "min", r.min().round(2))
@@ -47,7 +50,8 @@ def main():
 
     q = [0.5 * (a + z - 1) for a, z in zip(edge[:-1], edge[1:])]
     big = int(np.argmax(np.diff(edge)))
-    mark(m + edge[big] + 14, m + edge[big] + 4, f"same roll:\n{means['same roll'][1]:.2f}", (m + 14, m + 42))
+    mark(m + edge[big] + 17, m + edge[big] + 3, f"same roll:\n{means['same roll, other season'][1]:.2f}", (m + 13, m + 43))
+    mark(m + edge[big] + 1, m + edge[big] + 4, f"same season:\n{means['same season'][1]:.2f}", (m + 39, m + 8))
     mark(q[1] + 4, edge[-1] - 5, f"other roll:\n{means['other roll'][0]:.2f}", (31, 7))
     ax.text(m * 0.5, m * 1.5, "RA with Dec:\nalmost none", ha="center", va="center", fontsize=7)
     ax.set(xticks=[], yticks=[])

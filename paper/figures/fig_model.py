@@ -8,7 +8,7 @@ from matplotlib.colors import ListedColormap
 
 SLUG = "xo1"
 GAP = 3.0
-SHADE = ["#9dc3ee", "#2a78d6", "#123f78"]  # one value per orbit, per roll family, for all orbits
+SHADE = ["#b7d3f2", "#74aae6", "#2a78d6", "#123f78"]  # one value per orbit, per season, per roll family, for all orbits
 
 
 def main():
@@ -30,12 +30,16 @@ def main():
     def glob(cols):
         return ag[order][:, cols]
 
+    here = np.unique(np.stack([sy.star, sy.season[sy.o]], 1)[~sy.is_t], axis=0)  # the (star, season) pairs, in the solver's order
+    turn = list(dict.fromkeys(sy.season[orbits].tolist()))  # seasons in the order in which the figure shows them
+    seasonal = [sy.n_static + sy.n_shape + 2 * i for i in np.lexsort((here[:, 0], [turn.index(k) for k in here[:, 1]]))]
     static = [2 * ns + 3 * nf + 2 * (nf * s + f) for f in range(nf) for s in range(ns)]
     groups = [("position", local([0]), 0), ("rotation", local([4]), 0), ("drift", local([2, 10]), 0),
               ("place of the target", local([8]), 0), ("small change of shape", local([5, 6, 7]), 0),
               ("scatter of each star", local([12 + 2 * s for s in range(ns + 1)]), 0),
-              ("scale and shear", glob([2 * ns + c for f in range(nf) for c in range(3 * f, 3 * f + 3)]), 1),
-              ("distortion at each star", glob(static), 1), ("error of the catalog", glob(list(range(2 * ns))), 2)]
+              ("change of shape", glob([sy.n_static + 3 * k + c for k in turn for c in range(3)]), 1), ("shift of each star", glob(seasonal), 1),
+              ("scale and shear", glob([2 * ns + c for f in range(nf) for c in range(3 * f, 3 * f + 3)]), 2),
+              ("distortion at each star", glob(static), 2), ("error of the catalog", glob(list(range(2 * ns))), 3)]
     print(SLUG, "orbits", no, "rolls", roll[orbits].round(0), "families", sy.fam[orbits], "references", ns, "x rows", sy.n,
           "of the target", int(sy.is_t.sum()), "columns", sum(g[1].shape[1] for g in groups))
 
@@ -60,7 +64,7 @@ def main():
     for a, b, name, _ in spans:
         ax.plot([a, b], [-1.8, -1.8], color=INK2, lw=0.8)
         ax.text((a + b) / 2 - 1.0, -3.2, name, rotation=32, ha="left", va="bottom", fontsize=7.2, color=INK, rotation_mode="anchor")
-    for level, text in enumerate(("a new value in every orbit", "one value per\nroll family", "one value\nfor all orbits")):
+    for level, text in enumerate(("a new value in every orbit", "one value\nper season", "one value per\nroll family", "one value\nfor all orbits")):
         a, b = min(s[0] for s in spans if s[3] == level), max(s[1] for s in spans if s[3] == level)
         ax.plot([a, b], [y[-1] + 2.6] * 2, color=SHADE[level], lw=2.4, solid_capstyle="butt")
         ax.text((a + b) / 2, y[-1] + 4.0, text, ha="center", va="top", fontsize=8, color=INK, weight="bold")

@@ -14,7 +14,7 @@ reference stars, but one in seven has at most seven, nearly always of three to f
 
 With so few exposures, a wrong lock need not leave a large residual. The plate bends until it passes near the bad
 point, and the target moves with the plate. Figure~\ref{fig:plate_absorbs} shows a real case. In this orbit of
-$\epsilon$~Eri one star stands alone at the end of the field, and FGS locked 65~\mas{} away from it in $x$. A plate of
+$\epsilon$~Eri one star stands alone at the end of the field, and FGS locked 66~\mas{} away from it in $x$. A plate of
 its own takes up 96\% of that error. The residual at the bad star is 2~\mas, the largest residual is
 8~\mas{} at an innocent star, and the target is displaced by 45~\mas. It is the target that looks wrong.
 % src: figures/fig_plate_absorbs.py
@@ -28,7 +28,7 @@ solved alone, relative to the joint solution. It pulls star 105 back to within 2
 residual left at each star. (c)~The same grid carries the target along; its true place is that of the joint solution. (d)~Residuals along $x$ of the
 seven reference exposures, in the order in which they were taken, for the plate of this orbit alone (open) and for the joint solution (filled).
 For the target, zero is its own track: parallax and proper motion fitted to all 53 orbits.
-Star 105 is probably a close pair, so its place on the sky is free, the 65~\mas{} are measured against the other orbits, and the sensor may have been on the companion rather than at a false null. The fitted offsets of all stars from \gaia{} were removed from the data for both plates.\label{fig:plate_absorbs}}
+Star 105 is probably a close pair, so its place on the sky is free, the 66~\mas{} are measured against the other orbits, and the sensor may have been on the companion rather than at a false null. The fitted offsets of all stars from \gaia{} were removed from the data for both plates.\label{fig:plate_absorbs}}
 \end{figure*}
 
 This is an extreme case of a common one. In our data, 56 wrong locks are the only one among the reference exposures of their orbit.
@@ -47,16 +47,17 @@ shape of the plate, as far as it is really the same. And wrong locks are part of
 
 Let $\bm m_i$ be the position measured in exposure $i$ of star $s$ in orbit $o$, after the calibrations of
 Sections~\ref{sec:calibration} and~\ref{sec:frame}, and $\bm g_i$ the place that \gaia{} predicts for that star at that time.
-Orbits at rolls less than 3\degr{} apart form a roll family $f$; those before and after the realignment of 2009 never do. We write
+Orbits at rolls less than 3\degr{} apart form a roll family $f$; those before and after the realignment of 2009 never do. The orbits of
+a family without a gap of more than ten weeks form a season $k$. We write
 \begin{align}
-\bm m_i + \bm P_o(\bm u_i,t_i) &= \bm g_i + \mathsf J_i\,\bm\Delta_s + \bm b_{sf} + \bm v_{so} + \bm\varepsilon_i ,\label{eq:joint}\\
-\bm P_o(\bm u,t) &= \bm c_o + \omega_o\,\bm u^{\perp} + (\mathsf S_f+\mathsf D_o)\,\bm u\nonumber\\
+\bm m_i + \bm P_o(\bm u_i,t_i) &= \bm g_i + \mathsf J_i\,\bm\Delta_s + \bm b_{sf} + \bm e_{sk} + \bm v_{so} + \bm\varepsilon_i ,\label{eq:joint}\\
+\bm P_o(\bm u,t) &= \bm c_o + \omega_o\,\bm u^{\perp} + (\mathsf S_f+\mathsf E_k+\mathsf D_o)\,\bm u\nonumber\\
  &\quad + \bm d_o\,t + \bm q_o\,(t^2-\overline{t^2}) .\label{eq:plate}
 \end{align}
 The first line says that the measured position, once moved by the plate, is the star's true place plus errors that
 belong to the star. The second line is the plate: $\bm u$ is the position in the field from the mean of the
 orbit's references, $\bm u^\perp$ is $\bm u$ turned by 90\degr, and $t$ is the time from the mean time of these references.
-$\mathsf S$ and $\mathsf D$ are symmetric $2\times2$ matrices: one scale and two shears. $\mathsf J_i$ turns an
+$\mathsf S$, $\mathsf E$ and $\mathsf D$ are symmetric $2\times2$ matrices: one scale and two shears. $\mathsf J_i$ turns an
 offset on the sky into the detector frame. Table~\ref{tab:terms} names every term, and Figure~\ref{fig:model} shows which orbits
 share it.
 % src: src/picklefgs/jointplates.py (_System)
@@ -68,10 +69,12 @@ share it.
 $\bm c_o$, $\omega_o$, $\bm d_o$ & position, rotation, linear drift & orbit & free & \nodata \\
 $\bm q_o$ & curved drift & orbit & zero, width fitted & 0.64~\mas~(10~min)$^{-2}$ \\
 $\mathsf S_f$ & scale and two shears & roll family & from M35 orbits & \nodata \\
-$\mathsf D_o$ & change of scale and shears & orbit & zero, widths fitted & 0.35, 0.38, 0.54~\mas/100\arcsec \\
+$\mathsf D_o$ & change of scale and shears & orbit & zero, widths fitted & 0.30, 0.35, 0.47~\mas/100\arcsec \\
+$\mathsf E_k$ & the same, common to a season & season & zero, width from all fields & 0.05~\mas/100\arcsec \\
 $\bm\Delta_s$ & error of the catalog place, on the sky & star & zero, 2~\mas{} or wider & \nodata \\
 $\bm b_{sf}$ & distortion left at the star's spot & star and roll family & zero, width fitted & 1.0~\mas \\
-$\bm v_{so}$ & scatter from orbit to orbit & star and orbit & zero, widths fitted & 1.1, 0.6~\mas \\
+$\bm e_{sk}$ & shift from season to season & star and season & zero, width from all fields & 0.4~\mas \\
+$\bm v_{so}$ & scatter from orbit to orbit & star and orbit & zero, widths fitted & 1.0, 0.5~\mas \\
 $\bm\varepsilon_i$ & scatter from exposure to exposure & exposure & widths fitted & 1.2, 1.5 (1.0, 1.5)~\mas \\
 $\bm\tau_o$ & place of the target & orbit & free & \nodata \\
 \enddata
@@ -84,8 +87,8 @@ Pairs among the references have a looser prior on $\bm\Delta_s$ (Section~\ref{se
 \includegraphics[width=\textwidth]{model.pdf}
 \caption{Who shares what. The real design matrix of XO-1, a field with six orbits and five reference stars ($x$
 equations only). Each row is an exposure, each column an unknown, and a filled cell means that the exposure depends on
-it. The number of steps in a staircase is the number of separate values: six for a term that is new in every orbit, two for one that is
-shared by the orbits at one roll. The full-height columns on the right tie all orbits together. Reference stars
+it. The number of steps in a staircase is the number of separate values: six for a term that is new in every orbit, three for one that is
+shared by the orbits of a season, two for one shared by the orbits at one roll. The full-height columns on the right tie all orbits together. Reference stars
 appear in the order in which they were observed.\label{fig:model}}
 \end{figure*}
 
@@ -97,9 +100,16 @@ each orbit deviates from it by an amount whose width is fitted. This is the step
 Figure~\ref{fig:plate_absorbs}.
 % src: products/fgs1r_plate_shape.json
 
-\emph{Errors of the stars} come in three kinds, separated by what repeats. An error of the catalog is fixed on the
+\emph{Errors of the stars} come in four kinds, separated by what repeats. An error of the catalog is fixed on the
 sky. Distortion left over from the calibration is fixed on the detector: a star visits nearly the same spot in all orbits of a family, and
-another spot at another roll. The third kind changes from orbit to orbit, yet is common to the exposures of a star within one.
+another spot at another roll. The third kind changes from season to season, and the fourth from orbit to orbit, yet is common to the exposures of a star within one.
+
+\emph{What a season shares.} The third kind is easy to miss and matters most for orbits. If the solution does not know it, it takes the shift of a season for
+independent errors of its orbits, which average down. With one or two orbits per season this does little harm, because the scatter from orbit to orbit is then fitted larger. With six, the
+difference between two seasons looks 1.5 times more certain than it is, and a planet shows in just that difference.
+We found the effect in $\upsilon$~And, whose epochs disagreed with its known orbit from season to season but not within one
+(Section~\ref{sec:res-planets}); its reference stars do the same. The scale and shear have such a part too, $\mathsf E_k$. We do not know the cause.
+% src: spec/06 section 5.1; tests/test_jointplates.py (synthetic fields: chi2 per degree of freedom 0.6, 1.4, 2.3 for 2, 4, 6 orbits per season)
 
 \emph{The target} enters with one free position per orbit, $\bm\tau_o$, in place of $\bm g_i+\mathsf J_i\bm\Delta_s$. Its
 exposures, spread over the orbit, show how the field drifted, as the check stars of the original procedure do
@@ -108,9 +118,13 @@ expected answer.
 
 Given the widths of the priors, Equation~(\ref{eq:joint}) is linear and every error is Gaussian. The solution and its
 covariance are then exact. The unknowns of one orbit touch only that orbit, so they are eliminated first,
-and a field takes seconds. The eleven widths themselves are those that maximize the probability of the data with
+and a field takes seconds, the largest a minute. The thirteen widths themselves are those that maximize the probability of the data with
 all other unknowns integrated out (the marginal likelihood), with a weak prior on each.
-% src: src/picklefgs/jointplates.py (HYPER, fit)
+% src: src/picklefgs/jointplates.py (HYPER, SEASON_HYPER, fit)
+The two widths of a season get a stronger prior, because only a field that returns to a roll angle can measure them, and most do so once or twice. The prior is the distribution of these widths
+over all fields, fitted to 91 parts of fields together: in the median a star shifts by 0.44~\mas{} between seasons, with a factor of 1.9 from field to
+field, and the shape of the plate hardly at all (0.05~\mas/100\arcsec, a factor of 3.9). A field that never returns to a roll angle gets the same errors with these terms as without them.
+% src: products/fgs1r_season_widths.json (widths); scripts/season_widths.py
 
 \subsection{The search for wrong locks}\label{sec:solution:search}
 
@@ -151,9 +165,9 @@ fit alternate until neither changes. Without the first pass and the sets of whol
 come out differently. In HP~Lib, seven exposures of one star, all at the false null, then pass for distortion and move the target by 9~\mas.
 % src: figures/solver_survey.py --first-pass
 
-Over all 114 stars the search removed 184 exposures, 156 of reference stars and 28 of targets. Of these, 111 are displaced along one axis by
+Over all 114 stars the search removed 183 exposures, 155 of reference stars and 28 of targets. Of these, 111 are displaced along one axis by
 40--100~\mas: 106 in $y$, by $+69\pm7$~\mas, and five in $x$, all in the positive direction. The rest are mostly
-larger jumps, where FGS held another star or lost its guiding, and 28 smaller departures.
+larger jumps, where FGS held another star or lost its guiding, and 27 smaller departures.
 % src: figures/data/solver_survey.json (wrong_locks, each exposure counted once)
 
 \emph{Orbits whose references disagree.} Sometimes no small set explains an orbit. We then ask whether its references prefer
@@ -171,8 +185,8 @@ disagrees with the others of the same orbit. If a whole orbit of the target is d
 
 The result is one position $\bm\tau_o$ per orbit, its \emph{normal point}, and the covariance matrix of all of them. The
 covariance matters more than usual, because epochs share much of their error (Figure~\ref{fig:covariance}):
-the errors of the reference catalog are common to all orbits, the distortion at the target's spot to all orbits of a roll family. We give the target the same
-$\bm b_{sf}$ as every reference. The solve cannot find it, since the target's place is free, but it belongs in the error.
+the errors of the reference catalog are common to all orbits, the distortion at the target's spot to all orbits of a roll family, the shift of a season to its orbits. We give the target the same
+$\bm b_{sf}$ and $\bm e_{sk}$ as every reference. The solve cannot find them, since the target's place is free, but they belong in the error.
 
 Three calibrations add shared errors of their own, propagated through the same linear solution: the
 star-selector model, whose errors are correlated in time; the color and brightness terms; and, for bright targets, the filter
@@ -180,16 +194,17 @@ star-selector model, whose errors are correlated in time; the color and brightne
 
 \begin{figure}
 \includegraphics[width=\columnwidth]{covariance.pdf}
-\caption{Epochs share their errors, most of all those taken at the same roll. Correlation matrix of the 52 epochs of
+\caption{Epochs share their errors, most of all those taken in the same season. Correlation matrix of the 52 epochs of
 $\upsilon$~And, as released, ordered by roll angle and then by time. The dark blocks along the diagonal are epochs at the same
-roll: the target sat on the same spot of the detector, so what is left of the distortion there is the same (mean correlation 0.50 in right ascension, 0.53 in declination).
-The pale blocks between them are epochs at different rolls, which share only the reference catalog and part of the calibration (0.14 and 0.15).
+roll: the target sat on the same spot of the detector, so what is left of the distortion there is the same (mean correlation of epochs in different seasons 0.45 in right ascension, 0.46 in declination).
+The darkest small blocks are seasons (0.73 in both), which share a shift of their own.
+The pale areas are pairs of epochs at different rolls, which share only the reference catalog and part of the calibration (0.15 in both).
 \label{fig:covariance}}
 \end{figure}
 % src: figures/fig_covariance.py
 
 One term is measured on the target itself. After the solve we fit parallax and proper motion, remove the mean of
-each season and axis, and ask whether the rest scatters more than the errors allow. If so, a white term is added until it does not. Of the 76 series long enough to tell, 52 need no such term, and only one in ten needs more than 1.1~\mas. The 38 shorter ones receive
+each season and axis, and ask whether the rest scatters more than the errors allow. If so, a white term is added until it does not. Of the 76 series long enough to tell, 48 need no such term, and only one in ten needs more than 1.2~\mas. The 38 shorter ones receive
 the typical 0.6~\mas. The cause of this scatter is unknown.
 % src: figures/data/solver_survey.json (target_jitter_mas, jitter_from)
 Motion slower than a season, such as a long orbit, does not enter.
@@ -213,7 +228,7 @@ samples within one exposure of the target. (b)~The same for six stars. The lengt
 the variances.\label{fig:error_budget}}
 \end{figure*}
 
-What matters for an orbit fit is how much of this is shared. In the median star 58\% of the variance is common to several epochs, so
+What matters for an orbit fit is how much of this is shared. In the median star 64\% of the variance is common to several epochs, so
 more orbits at the same roll do not average it down.
 % src: figures/data/solver_survey.json (1 - own-orbit share)
 

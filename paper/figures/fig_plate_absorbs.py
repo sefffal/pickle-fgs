@@ -25,6 +25,7 @@ def compute():
     # data (true minus measured) with the fitted star offsets taken out, so that both plates see the same numbers
     stars = sol["mg"].copy()
     stars[2 * ns:2 * ns + 3 * nf] = 0.0
+    stars[sy.n_static:sy.n_static + sy.n_shape] = 0.0
     z = sy._unpad(sy.y - sy.ag @ stars)
     xy = np.stack([ds.x[sy.rows], ds.y[sy.rows]], 1)
     r = np.flatnonzero((sy.o == k) & ~sy.is_t)
@@ -36,6 +37,7 @@ def compute():
         """The plate of the joint solution at places ``p`` (units of 100 arcsec about c)."""
         m = sol["ml"][k]
         shape = m[5:8] + sol["mg"][2 * ns + 3 * sy.fam[k]:2 * ns + 3 * sy.fam[k] + 3]
+        shape = shape + sol["mg"][sy.n_static + 3 * sy.season[k]:sy.n_static + 3 * sy.season[k] + 3]
         ux, uy = np.asarray(p, float).T
         lin = np.stack([-uy * m[4] + ux * shape[0] + ux * shape[1] + uy * shape[2],
                         ux * m[4] + uy * shape[0] - uy * shape[1] + ux * shape[2]], 1)
