@@ -163,6 +163,21 @@ class JointPlates:
     res_mas: np.ndarray  # (n_row, 2) exposure residuals (NaN outside the solve)
 
 
+#: where wrong locks put a star [mas]: (x, y), their scatter, and the share of each.  FGS1r
+#: approaches from one side and can only stop on the fringe before the right one: of 128 wrong
+#: locks along one axis, 121 were at +70 in y, six at +64 in x, one on the other side.
+FRINGES = (((0.0, 70.0), (6.0, 10.0), 0.45), ((64.0, 0.0), (14.0, 6.0), 0.05))
+
+
+def _fringe_gain(d_mas: np.ndarray, box_mas: float) -> np.ndarray:
+    """ln of the displacement's probability density over that of a uniform box; (..., 2) -> (...)."""
+    p = 1.0 - sum(f[2] for f in FRINGES)
+    for (cx, cy), (sx, sy), share in FRINGES:
+        z = ((d_mas[..., 0] - cx) / sx) ** 2 + ((d_mas[..., 1] - cy) / sy) ** 2
+        p = p + share * (2.0 * box_mas) ** 2 / (2.0 * np.pi * sx * sy) * np.exp(-0.5 * np.minimum(z, 1400.0))
+    return np.log(p)
+
+
 class _System:
     """Linear system of the solve: per-orbit blocks bordered by global columns."""
 
@@ -175,7 +190,8 @@ class _System:
         ref = ds.use & (field.role == "ref")
         tgt = field.role == "target"
         rows = np.flatnonzero(ref | tgt)
-        self.orbits = np.array([o for o in np.unique(ds.orbit[rows]) if ref[ds.orbit == o].sum() >= 3])
+        self.orbits = np.array([o for o in np.unique(ds.orbit[rows]) if ref[ds.orbit == o].sum() >= 3
+                                and np.unique(ds.source_id[ref & (ds.orbit == o)]).size >= 2])
         rows = rows[np.isin(ds.orbit[rows], self.orbits)]
         self.rows, self.n = rows, rows.size
         self.o = np.searchsorted(self.orbits, ds.orbit[rows])
@@ -430,8 +446,9 @@ class _System:
         """Best mis-lock subset per orbit, global parameters held at ``mg``.
 
         Each removed exposure is modelled by its own displacement, uniform over
-        +/- ``box_mas`` per axis, and pays ln(rate/(1-rate)).  At least two
-        references must survive."""
+        +/- ``box_mas`` per axis or on the neighbouring fringe (:func:`_fringe_gain`), and
+        pays ln(rate/(1-rate)).  At least two references must survive, and one target
+        exposure if there was any."""
         sig, loc, _ = self.widths(h, star_prior)
         good = np.ones(self.n, bool)
         prob = np.ones(self.no)
@@ -444,8 +461,8 @@ class _System:
             tgts = [a for a in range(m) if self.is_t[i[a]]]
             top = min(max_bad, len(refs) - 2)
             subs = [s for r in range(top + 1) for s in combinations(refs, r)]
-            subs += [s + (a,) for r in range(min(top, 2) + 1) for s in combinations(refs, r)
-                     for a in tgts if len(tgts) > 1]
+            subs += [s + t for k in (1, 2) if len(tgts) > k for t in combinations(tgts, k)
+                     for r in range(min(top, 3 - k) + 1) for s in combinations(refs, r)]
             if whole_stars:
                 have = set(subs)
                 for k in {self.star[i[a]] for a in refs}:
@@ -470,8 +487,10 @@ class _System:
                 b = np.einsum("smi,mia,mi->sa", w, a2, y2)
                 x = np.linalg.solve(lam, b[..., None])[..., 0]
                 r2 = y2 - np.einsum("mia,sa->smi", a2, x)
-                score[lo:lo + 512] = -0.5 * ((w * r2**2).sum((1, 2)) + (x**2 * loc[j]).sum(1)
-                                             + np.linalg.slogdet(lam)[1])
+                # the removed exposures' displacements, measured minus true
+                gain = np.where(keep[lo:lo + 512] > 0, 0.0, _fringe_gain(-r2, box_mas))
+                score[lo:lo + 512] = gain.sum(1) - 0.5 * ((w * r2**2).sum((1, 2)) + (x**2 * loc[j]).sum(1)
+                                                          + np.linalg.slogdet(lam)[1])
             score += keep @ (0.5 * np.log(w0 / (2 * np.pi))).sum(1) + (m - keep.sum(1)) * price
             best = int(np.argmax(score))
             prob[j] = 1.0 / np.exp(score - score[best]).sum()
@@ -692,8 +711,11 @@ def solve_standard(field, *, wedge: str = "model", wedge_model=None, rv_kms: flo
                       "finding out which", stacklevel=2)
     out = with_f5nd_error(out, f5nd_sd_mas, late_f5nd_sd_mas)
     if target_jitter_mas is None:
+        info["target_jitter_from"] = "measured"
         out = with_target_jitter(out, fit_target_astrometry(
             out, wedge=wedge, wedge_model=wedge_model, rv_kms=rv_kms).res_mas)
+        if out.joint.target_jitter_mas == TYPICAL_JITTER_MAS:
+            info["target_jitter_from"] = "typical value: too few epochs to measure it"
     else:
         info["target_jitter_from"] = "fixed"
         cov = out.joint.cov + (target_jitter_mas * MAS) ** 2 * np.eye(len(out.joint.cov))
@@ -811,7 +833,8 @@ def with_target_jitter(field, res_mas: np.ndarray, gap_yr: float = 0.2):
     c0, eye = jp.cov / MAS**2, np.eye(2 * lab.size)
     chi2, dof = season_chi2(res_mas, c0, lab)
     lo, hi = 0.0, 20.0
-    if dof <= 0:  # never twice in one season: nothing to measure it from
+    if dof <= 0 or 2 * lab.size < 8:
+        # never twice in one season, or so few epochs that the fit leaves no residuals
         lo = TYPICAL_JITTER_MAS
     elif chi2 > dof:
         for _ in range(40):

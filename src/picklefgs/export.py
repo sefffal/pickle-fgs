@@ -140,8 +140,9 @@ from . import dva, refframe
 from .crossmatch import natural_place, natural_place_parts
 from .science import MAS, ScienceField, fit_target_astrometry, target_normal_points
 
-#: error written for the check parallax of a series that cannot measure one [mas]
-PLX_UNMEASURED_MAS = 1000.0
+#: a series whose parallax error exceeds the first number measures none; the second is then
+#: written as the error [mas]
+PLX_USELESS_MAS, PLX_UNMEASURED_MAS = 30.0, 1000.0
 FORMAT_NAME = "PICKLEFGS-EPOCHASTROM"
 FORMAT_VERSION = 4  # v4: reference track (RA/DEC/PLX_REF, ROEMER_YR); v3: drift block
 #                     v2: lock-state block; reader accepts v1/v2/v3
@@ -693,7 +694,7 @@ def build_epoch_astrometry(
 
     # a series too short for a parallax: say so instead of quoting the numerical noise
     plx_sigma = float(np.sqrt(af.cov[i_p, i_p])) * infl if af.cov[i_p, i_p] > 0 else np.inf
-    plx_ok = bool(np.isfinite(plx_at_ref) and plx_sigma < PLX_UNMEASURED_MAS)
+    plx_ok = bool(np.isfinite(plx_at_ref) and plx_sigma < PLX_USELESS_MAS)
     if not plx_ok:
         plx_at_ref = plx_fit = float(ref_solution["parallax"])
         plx_sigma = PLX_UNMEASURED_MAS
@@ -858,6 +859,9 @@ def write_product(prod: EpochAstrometry, path) -> None:
         ("excluded_refs", "EXCLREF"),
         ("thin_orbits", "THINORB"),
         ("lost_lock", "LOSTLOCK"),
+        ("companion", "COMPANIO"),
+        ("grade", "GRADE"),
+        ("summary", "SUMMARY"),
         ("target_jitter_from", "TGTJFROM"),
         ("reference_solution", "REFSRC"),
         ("accelerating_refs", "ACCREF"),

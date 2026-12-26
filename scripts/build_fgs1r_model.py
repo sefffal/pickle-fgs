@@ -59,7 +59,7 @@ def usable(f) -> bool:
 
 def prep_proposal(name: str, cache: Path) -> fd.FitDataset:
     """Accepted per-proposal recipe (RUWE cut + 4-sigma clip under drift=2)."""
-    f = cache / f"ds_{name}_dva.npz"
+    f = cache / f"ds_{name}_v{cm.MEDIAN_VERSION}.npz"
     if f.is_file():
         return fd.FitDataset.load(f)
     gaia = cm.load_gaia_catalog(GAIA)

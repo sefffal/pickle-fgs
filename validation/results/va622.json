@@ -13,10 +13,10 @@
   2008.953,
   2009.706
  ],
- "pi_mas": 24.27263074415567,
- "sigma_mas": 96.58557145116643,
- "parallax_measured": true,
- "chi2red": 0.765105379358905,
+ "pi_mas": 22.2357,
+ "sigma_mas": 1000.0,
+ "parallax_measured": false,
+ "chi2red": 0.7596178274453363,
  "gaia_plx": NaN,
  "gaia_sig": NaN,
  "gaia_ruwe": NaN,
@@ -31,22 +31,22 @@
  "rejected_orbits": [],
  "hyper": {
   "ref_x": 1.727,
-  "ref_y": 1.515,
+  "ref_y": 1.516,
   "tgt_x": 1.163,
-  "tgt_y": 3.274,
-  "scale": 1.674,
-  "plus": 0.52,
-  "cross": 0.834,
-  "curve": 1.93,
-  "static": 0.374,
-  "visit_x": 1.713,
-  "visit_y": 0.279
+  "tgt_y": 3.272,
+  "scale": 1.66,
+  "plus": 0.518,
+  "cross": 0.844,
+  "curve": 1.929,
+  "static": 0.379,
+  "visit_x": 1.726,
+  "visit_y": 0.28
  },
  "reference_offsets": {
   "3314149498927352064": {
    "offset_mas": [
-    0.73,
-    -1.23
+    0.7,
+    -1.21
    ],
    "sigma_mas": [
     1.47,
@@ -56,7 +56,7 @@
   "3314149533287092096": {
    "offset_mas": [
     -0.13,
-    0.89
+    0.85
    ],
    "sigma_mas": [
     1.43,
@@ -65,7 +65,7 @@
   },
   "3314149941308246656": {
    "offset_mas": [
-    -0.6,
+    -0.57,
     0.35
    ],
    "sigma_mas": [
@@ -78,9 +78,10 @@
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
-  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "plate_shape_sha256": "13afc5c837bf604eb480dbeb57fb7f7d7d6e7a347189fc2d2dbdd1a5e48848c3",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "35b95af2e65fff26a68709bf39d68be545842f6cf8a56a307a02608585dca4e8",
+  "star_terms_sha256": "d90c657dc1c1798d582be681266fc321925dcc4bab2c3708557211461bd5ce62",
+  "target_jitter_from": "measured",
   "target_jitter_mas": 0.0,
   "loose_refs": "none"
  }

@@ -32,50 +32,50 @@
    "exposure": "f5h8050am",
    "star": "8335_91",
    "displacement_mas": [
-    -1.6,
-    71.5
+    -1.7,
+    71.6
    ]
   }
  ],
  "rejected_orbits": [],
  "hyper": {
-  "ref_x": 0.855,
-  "ref_y": 1.45,
-  "tgt_x": 0.68,
-  "tgt_y": 1.048,
-  "scale": 0.373,
-  "plus": 0.417,
-  "cross": 0.177,
-  "curve": 1.258,
-  "static": 0.392,
-  "visit_x": 0.196,
-  "visit_y": 0.336
+  "ref_x": 0.86,
+  "ref_y": 1.455,
+  "tgt_x": 0.717,
+  "tgt_y": 1.036,
+  "scale": 0.38,
+  "plus": 0.436,
+  "cross": 0.191,
+  "curve": 1.25,
+  "static": 0.371,
+  "visit_x": 0.2,
+  "visit_y": 0.33
  },
  "reference_offsets": {
   "64970661778778240": {
    "offset_mas": [
-    0.22,
-    1.26
+    0.33,
+    1.05
    ],
    "sigma_mas": [
-    1.04,
+    1.03,
     1.06
    ]
   },
   "64970971016423040": {
    "offset_mas": [
-    1.11,
-    1.08
+    1.39,
+    0.41
    ],
    "sigma_mas": [
-    1.26,
-    1.37
+    1.24,
+    1.36
    ]
   },
   "64971039735898752": {
    "offset_mas": [
-    1.4,
-    -0.8
+    1.36,
+    -0.6
    ],
    "sigma_mas": [
     0.96,
@@ -84,8 +84,8 @@
   },
   "64971589491716736": {
    "offset_mas": [
-    -0.91,
-    -0.11
+    -0.89,
+    -0.25
    ],
    "sigma_mas": [
     1.42,
@@ -94,8 +94,8 @@
   },
   "64971795650143232": {
    "offset_mas": [
-    -0.32,
-    -0.84
+    -0.41,
+    -0.36
    ],
    "sigma_mas": [
     1.02,
@@ -104,8 +104,8 @@
   },
   "64976743452464128": {
    "offset_mas": [
-    -2.12,
-    0.23
+    -1.91,
+    -0.2
    ],
    "sigma_mas": [
     1.25,
@@ -114,8 +114,8 @@
   },
   "64976846531677824": {
    "offset_mas": [
-    1.44,
-    -0.01
+    1.18,
+    0.27
    ],
    "sigma_mas": [
     1.31,
@@ -127,10 +127,11 @@
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
-  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "plate_shape_sha256": "13afc5c837bf604eb480dbeb57fb7f7d7d6e7a347189fc2d2dbdd1a5e48848c3",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "35b95af2e65fff26a68709bf39d68be545842f6cf8a56a307a02608585dca4e8",
-  "target_jitter_mas": 0.0,
+  "star_terms_sha256": "d90c657dc1c1798d582be681266fc321925dcc4bab2c3708557211461bd5ce62",
+  "target_jitter_from": "fixed",
+  "target_jitter_mas": 0.6,
   "loose_refs": "none",
   "wide_refs": "64970971016423040:4.0",
   "dropped_refs": "joint-solve mis-locks: 1 exposures"

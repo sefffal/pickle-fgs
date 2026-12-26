@@ -46,8 +46,8 @@ GAIA_CORE = ("source_id", "ra", "dec", "parallax", "pmra", "pmdec", "radial_velo
 #: ``astrometry_origin`` (which pipeline produced the gaia_source
 #: astrometry: all_source_astrometry = plain single-star; nss_* / environment
 #: solutions carry NaN RUWE) -- see science.reduce_field ``ruwe_max``.
-GAIA_EXTRA = ("phot_g_mean_mag", "bp_rp", "ruwe", "parallax_error", "ref_epoch",
-              "astrometry_origin")
+GAIA_EXTRA = ("phot_g_mean_mag", "bp_rp", "ruwe", "ra_error", "dec_error", "parallax_error",
+              "pmra_error", "pmdec_error", "ref_epoch", "astrometry_origin")
 
 
 #: offset prior [mas] for references that DR4 solves as astrometric binaries.
@@ -214,11 +214,44 @@ def _mad_clip(x: np.ndarray, y: np.ndarray, nsigma: float, max_iter: int = 10):
     return keep
 
 
+#: a stretch of an exposure whose median is further than this from the settled level
+#: is not on the star yet (or no longer) [arcsec]
+SETTLED_ARCSEC = 0.015
+SETTLE_BLOCKS = 12
+#: raise when :func:`finelock_median` changes, so that no script reuses an older cache
+MEDIAN_VERSION = 2
+
+
+def settled(x: np.ndarray, y: np.ndarray) -> np.ndarray | None:
+    """Samples taken while the sensor sat on the star, or None if it never settled.
+
+    The fine-lock flag can be set while the interferometer still slides onto the fringe, by up to an
+    arcsecond; if that takes nearly half of the exposure, its median is off by 3-15 mas
+    although its scatter looks harmless.  The level is the median of the last third, and the
+    longest run of stretches within :data:`SETTLED_ARCSEC` of it is kept.  All samples of an
+    ordinary exposure pass."""
+    n = x.size
+    size = max(20, int(np.ceil(n / SETTLE_BLOCKS)))
+    block = np.arange(n) // size
+    level = np.median(x[-(n // 3):]), np.median(y[-(n // 3):])
+    good = np.array([max(abs(np.median(v[block == k]) - c) for v, c in zip((x, y), level)) < SETTLED_ARCSEC
+                     for k in range(block[-1] + 1)])
+    if good.all():
+        return np.ones(n, bool)
+    edge = np.flatnonzero(np.diff(np.concatenate([[False], good, [False]]).astype(int)))
+    runs = [(b - a, a, b) for a, b in zip(edge[::2], edge[1::2])]
+    if not runs or max(runs)[0] < good.size / 4:
+        return None
+    _, a, b = max(runs)
+    return (block >= a) & (block < b)
+
+
 def finelock_median(
     f: io.FgsFile,
     min_samples: int = MIN_FINELOCK,
     clip_sigma: float | None = None,
     epoch_params: bool = True,
+    settle: bool = True,
 ) -> ExposureMedian | None:
     """Median FineLock position of one astrometer file, or None if too few samples.
 
@@ -235,6 +268,10 @@ def finelock_median(
     *is* the March-2000 PMDB set, so FGS1r behavior is unchanged bit for bit;
     it matters for the 1990s FGS3 archive.  Set False to force the
     PMDB set on all epochs (calfgsA-as-shipped emulation).
+
+    ``settle`` (default on, FGS1r only: the FGS3 model was built without it): use only the
+    samples taken after the sensor settled (:func:`settled`); an exposure that never does
+    counts as not locked.
     """
     mask = f.finelock_dv_mask()
     if int(mask.sum()) < min_samples:
@@ -247,10 +284,16 @@ def finelock_median(
     t_all = f.time_mjd_utc()[mask][ok]
     x, y = x[ok], y[ok]
     n_clipped = 0
+    if settle and f.fgs_no == 1:
+        on = settled(x, y)
+        if on is None or int(on.sum()) < min_samples:
+            return None
+        n_clipped = int((~on).sum())
+        x, y, t_all = x[on], y[on], t_all[on]
     if clip_sigma is not None:
         keep = _mad_clip(x, y, clip_sigma)
         if int(keep.sum()) >= min_samples:
-            n_clipped = int((~keep).sum())
+            n_clipped += int((~keep).sum())
             x, y, t_all = x[keep], y[keep], t_all[keep]
     xm, ym = float(np.median(x)), float(np.median(y))
     pos, vel = f.state_vector()

@@ -46,7 +46,7 @@ def admit_needed_references(exposures, gaia: dict, identities: dict | None = Non
         visit = visits[e.median.rootname[:6].lower()]
         if e.role != "ref":
             continue
-        r = crossmatch_exposure(e.median, gaia, source_id=(identities or {}).get(e.targname))
+        r = crossmatch_exposure(e.median, gaia, source_id=science.identity_of(identities, e))
         if r.matched_sep is not None and r.matched_sep > 5.0:
             continue  # not in the catalogue; the reduction drops it too
         i = r.matched_index if r.matched_index is not None else r.nn_index
@@ -81,7 +81,7 @@ def one_target_filter_per_orbit(exposures) -> tuple[list, int]:
 
 def reduce_target(exposures, gaia: dict, truth: dict, *, rv_kms: float = 0.0, bp_rp: float = np.nan, g_mag: float = np.nan,
                   identities: dict | None = None, max_bad: int = 3, drop_refs=(), star_priors: dict | None = None,
-                  target_jitter_mas: float | None = None, config: dict | None = None, model=None,
+                  admit_refs: dict | None = None, target_jitter_mas: float | None = None, config: dict | None = None, model=None,
                   vetting=None) -> Reduction:
     """Reduce the exposures whose role is ``target`` against those with role ``ref``.
 
@@ -91,17 +91,32 @@ def reduce_target(exposures, gaia: dict, truth: dict, *, rv_kms: float = 0.0, bp
     ``bp_rp``, ``g_mag``: the target's Gaia photometry, for the colour and brightness terms.
     ``max_bad``: most single exposures the mis-lock search may remove from one orbit;
     its cost grows steeply with the number of exposures per orbit.
+    ``admit_refs``: {source_id: width_mas} of stars that fail the reference rule (RUWE,
+    solution type) but are used all the same, their position known only to that width.
     ``drop_refs``, ``star_priors``, ``target_jitter_mas``: decisions about one field,
     taken after looking at it (:func:`picklefgs.jointplates.solve_standard`)."""
     model = model or fgs1r_select.load()
     exposures, n_mixed = one_target_filter_per_orbit(exposures)
+    if admit_refs:
+        gaia = dict(gaia, wide_prior_mas=np.array(gaia["wide_prior_mas"], float))
+        for s, width in admit_refs.items():
+            i = np.flatnonzero(gaia["source_id"] == int(s))
+            if not i.size or not np.isfinite(gaia["pmra"][i[0]]):
+                raise ValueError(f"admit_refs: {s} is not in the catalogue, or without a proper motion")
+            gaia["wide_prior_mas"][i[0]] = float(width)
     gaia, accelerating = admit_needed_references(exposures, gaia, identities)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        field = science.reduce_field(exposures, gaia, model, drift=1, ruwe_max=RUWE_MAX, clip_nsigma=None,
-                                     star_offset_prior_mas=OFFSET_PRIOR_MAS, keep_pairs=True,
-                                     sigma_gate_arcsec=SIGMA_GATE_ARCSEC,
-                                     drop_thin_orbits=True, identities=identities)
+        kw = dict(ruwe_max=RUWE_MAX, clip_nsigma=None, star_offset_prior_mas=OFFSET_PRIOR_MAS, keep_pairs=True,
+                  sigma_gate_arcsec=SIGMA_GATE_ARCSEC, drop_thin_orbits=True, identities=identities)
+        # these plates only prepare the data for the joint solve, which has a prior on the
+        # drift and so can use orbits with one exposure less
+        try:
+            field = science.reduce_field(exposures, gaia, model, drift=1, **kw)
+        except ValueError as err:
+            if "rank-deficient" not in str(err) and "enough reference" not in str(err):
+                raise
+            field = science.reduce_field(exposures, gaia, model, drift=0, **kw)
     if len(drop_refs):
         gone = np.isin(field.ds.source_id, [int(s) for s in drop_refs]) & (field.role == "ref")
         if not gone.any():

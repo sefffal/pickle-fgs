@@ -449,3 +449,25 @@ def test_standard_recipe_needs_photometry():
     field, _, _ = _synth()
     with pytest.raises(ValueError, match="photometry"):
         jp.solve_standard(field, vetting=_vetted(field), wedge="fit", plate_shape=jp.PlateShape(np.zeros(3), np.full(3, 0.3)))
+
+
+def test_wrong_locks_are_expected_on_one_side():
+    gain = jp._fringe_gain(np.array([[0.0, 70.0], [0.0, -70.0], [64.0, 0.0], [90.0, 90.0]]), 150.0)
+    assert gain[0] > 4.0 and gain[2] > 1.5
+    np.testing.assert_allclose(gain[[1, 3]], np.log(0.5), atol=0.01)
+
+
+def test_two_wrong_locks_of_the_target_in_one_orbit():
+    """Two of four target exposures on the neighbouring fringe: the side tells which two."""
+    field, _, _ = _synth()
+    ds = field.ds
+    kw = dict(star_offset_prior_mas=1.0, plate_shape=jp.PlateShape(np.zeros(3), np.full(3, 0.3)), thorough=True)
+    clean_xi = jp.solve_joint_plates(field, **kw)[1].xi
+    orbit = np.unique(ds.orbit)[2]
+    mine = np.flatnonzero((ds.orbit == orbit) & (field.role == "target"))
+    if mine.size < 4:
+        pytest.skip("the synthetic field has fewer than four target exposures per orbit")
+    ds.y[mine[[0, 2]]] += 70e-3
+    _, j = jp.solve_joint_plates(field, **kw)
+    assert set(j.bad_rows) == set(mine[[0, 2]])
+    assert np.abs(j.xi - clean_xi).max() / sc.MAS < 2.0

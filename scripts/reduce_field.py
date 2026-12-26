@@ -35,7 +35,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
 from picklefgs import export, fgs1r_select, jointplates, science, standard  # noqa: E402
-from picklefgs.crossmatch import load_gaia_catalog  # noqa: E402
+from picklefgs.crossmatch import MEDIAN_VERSION, load_gaia_catalog  # noqa: E402
 
 REGISTRY = REPO / "fields/registry.json"  #: scripts/fields.py
 DECISIONS = REPO / "fields/decisions"
@@ -54,9 +54,11 @@ def load_targets() -> dict:
     stars = {f["slug"]: f.get("summary", {}).get("references", []) for f in reg["fields"]}
     out = {t["slug"]: t for t in reg["targets"]}
     for s, t in out.items():
-        t["identities"] = {r["name"]: r["source_id"] for r in stars[t["field"]] if r["source_id"]}
+        t["identities"] = {r["name"] + (f"@{r['programme']}" if r.get("programme") else ""): r["source_id"]
+                           for r in stars[t["field"]] if r["source_id"]}
         f = DECISIONS / f"{s}.json"
-        t["settings"] = json.loads(f.read_text()).get("settings", {}) if f.is_file() else {}
+        t["decision"] = json.loads(f.read_text()) if f.is_file() else {}
+        t["settings"] = t["decision"].get("settings", {})
     return out
 
 
@@ -75,11 +77,11 @@ def census(field: str) -> list:
     if f.is_file():
         with open(f, "rb") as fh:
             got = pickle.load(fh)
-        if isinstance(got, tuple) and got[0] == n:
+        if isinstance(got, tuple) and got[0] == (n, MEDIAN_VERSION):
             return got[1]
     exps = science.census_field(raw, set())
     CACHE.mkdir(parents=True, exist_ok=True)
-    f.write_bytes(pickle.dumps((n, exps)))
+    f.write_bytes(pickle.dumps(((n, MEDIAN_VERSION), exps)))
     return exps
 
 
@@ -113,7 +115,7 @@ def reduce_entry(target: dict, extra_drop=()):
     """(:class:`picklefgs.standard.Reduction`, Gaia row of the target).
 
     ``target["settings"]`` holds the decisions taken for this star, explained in the same
-    file (``why``): ``drop_refs``, ``star_priors``, ``target_jitter_mas``, ``max_bad``
+    file (``why``): ``drop_refs``, ``star_priors``, ``admit_refs``, ``target_jitter_mas``, ``max_bad``
     (picklefgs.standard.reduce_target), ``drop_exposures`` (rootname prefixes) and
     ``max_offset_arcsec`` (:func:`assign_roles`)."""
     kw = dict(target.get("settings", {}))
@@ -145,7 +147,8 @@ def reduce_entry(target: dict, extra_drop=()):
         exps, gaia, dict(truth, source_id=int(row["source_id"])), rv_kms=float(rv) if rv is not None else 0.0,
         bp_rp=float(row["bp_rp"]), g_mag=float(row["phot_g_mean_mag"]), model=model, identities=target["identities"], config=dict(
             gaia_file=path.name, gaia_sha256=fgs1r_select.sha256(path), raw_dir=f"data/raw/{target['field']}",
-            reference_solution=source, created_utc=Time.now().utc.isot), **kw)
+            reference_solution=source, created_utc=Time.now().utc.isot, companion=target.get("companion_reason"),
+            grade=target["decision"].get("grade"), summary=target["decision"].get("summary")), **kw)
     return red, row
 
 

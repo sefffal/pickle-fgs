@@ -197,3 +197,17 @@ def test_measured_positions_identify_the_same_stars(full_field):
     rr = np.hypot(res[:, 0], res[:, 1])
     assert np.median(rr) < 2.0  # measured 1.34"
     assert rr.max() < 5.0  # measured 3.88"
+
+
+def test_settled_drops_the_slide_and_nothing_else():
+    rng = np.random.default_rng(0)
+    n = 1500
+    x, y = rng.normal(0, 0.003, (2, n))
+    assert cm.settled(x, y).all()
+    slide = y + np.where(np.arange(n) < 700, np.linspace(0.8, 0.0, n) * 0 + 0.8 * (1 - np.arange(n) / 700).clip(0), 0.0)
+    on = cm.settled(x, slide)
+    assert not on[:600].any() and on[-700:].all()
+    assert abs(np.median(slide)) > 0.004 and abs(np.median(slide[on])) < 0.001
+    assert cm.settled(x, y + np.linspace(0.0, 2.0, n)) is None  # never came to rest
+    late = y + np.where(np.arange(n) > 1300, 0.3, 0.0)  # lost at the very end
+    assert cm.settled(x, late)[:1200].all() and not cm.settled(x, late)[1400:].any()

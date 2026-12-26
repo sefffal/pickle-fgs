@@ -13,16 +13,16 @@
   2008.94,
   2011.952
  ],
- "pi_mas": 10.687470179568837,
- "sigma_mas": 0.8938202914126517,
+ "pi_mas": 10.729093653881097,
+ "sigma_mas": 0.8917160459824801,
  "parallax_measured": true,
- "chi2red": 1.0817910245395363,
+ "chi2red": 1.072124739437318,
  "gaia_plx": 12.170221903061984,
  "gaia_sig": 0.016668792814016342,
  "gaia_ruwe": 1.3507165908813477,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 11.147709846496582,
- "z_gaia": -1.6586040475127564,
+ "z_gaia": -1.6158468133959079,
  "pi_pub": 11.116,
  "sig_pub": 0.113,
  "bibcode": "2017ApJ...835..152C",
@@ -32,43 +32,43 @@
   "fbkb11"
  ],
  "hyper": {
-  "ref_x": 1.023,
-  "ref_y": 1.652,
-  "tgt_x": 1.061,
-  "tgt_y": 1.583,
-  "scale": 0.611,
-  "plus": 0.168,
-  "cross": 0.917,
-  "curve": 0.725,
-  "static": 0.524,
-  "visit_x": 1.6,
-  "visit_y": 0.277
+  "ref_x": 1.08,
+  "ref_y": 1.649,
+  "tgt_x": 1.07,
+  "tgt_y": 1.585,
+  "scale": 0.63,
+  "plus": 0.176,
+  "cross": 0.899,
+  "curve": 0.724,
+  "static": 0.543,
+  "visit_x": 1.558,
+  "visit_y": 0.281
  },
  "reference_offsets": {
   "3817964349751441280": {
    "offset_mas": [
-    0.21,
+    0.3,
     -0.25
    ],
    "sigma_mas": [
-    1.4,
+    1.39,
     1.2
    ]
   },
   "3817964521550132096": {
    "offset_mas": [
-    0.65,
-    -0.06
+    0.64,
+    -0.09
    ],
    "sigma_mas": [
     1.47,
-    1.81
+    1.8
    ]
   },
   "3817965483622807168": {
    "offset_mas": [
-    -0.53,
-    0.99
+    -0.55,
+    1.02
    ],
    "sigma_mas": [
     1.34,
@@ -77,8 +77,8 @@
   },
   "3817965689781236864": {
    "offset_mas": [
-    -0.33,
-    -0.68
+    -0.38,
+    -0.69
    ],
    "sigma_mas": [
     1.3,
@@ -90,10 +90,11 @@
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
-  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "plate_shape_sha256": "13afc5c837bf604eb480dbeb57fb7f7d7d6e7a347189fc2d2dbdd1a5e48848c3",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "35b95af2e65fff26a68709bf39d68be545842f6cf8a56a307a02608585dca4e8",
-  "target_jitter_mas": 0.7766783876468253,
+  "star_terms_sha256": "d90c657dc1c1798d582be681266fc321925dcc4bab2c3708557211461bd5ce62",
+  "target_jitter_from": "measured",
+  "target_jitter_mas": 0.8019946495369368,
   "loose_refs": "none",
   "target_orbits_rejected": "fbkb11"
  }

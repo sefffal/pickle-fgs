@@ -336,4 +336,23 @@ def test_synthetic_star_offsets_priced():
     assert np.sqrt(af_priced.cov[i, i]) < 0.5 * np.sqrt(af_plain.cov[i, i])
 
 
+def test_identity_by_programme_wins():
+    from types import SimpleNamespace as N
 
+    e = [N(targname="REF", median=N(rootname=r)) for r in ("f9ym0102m", "fb1z0102m")]
+    known = {"REF": 1, "REF@f9ym": 2}
+    assert [sc.identity_of(known, x) for x in e] == [2, 1]
+    assert sc.identity_of(None, e[0]) is None
+
+
+def test_a_visit_over_two_orbits_is_split():
+    field = _synthetic_field([0.0] * 3, seed=1, noise_mas=0.1, witness=False)[0]
+    ds = field.ds
+    o = np.unique(ds.orbit_id)[1]
+    i = np.flatnonzero(ds.orbit_id == o)
+    late = i[np.argsort(ds.time_mjd_utc[i])][i.size // 2:]
+    assert sc._split_visits(ds) is ds
+    ds.time_mjd_utc[late] += 75.0 / 1440.0
+    new = sc._split_visits(ds)
+    assert new.n_orbits == ds.n_orbits + 1
+    assert set(new.orbit_id[late]) == {f"{o}b"} and set(np.delete(new.orbit_id, late)) == set(ds.orbit_id)

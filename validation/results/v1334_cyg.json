@@ -7,120 +7,139 @@
  ],
  "model": "fgs1r_model.npz",
  "n_epochs": 4,
- "n_ref_stars": 8,
+ "n_ref_stars": 9,
  "n_roll_families": 1,
  "jyear": [
   2013.582,
   2016.592
  ],
- "pi_mas": -3.6852138132876817,
- "sigma_mas": 29.60901880876603,
+ "pi_mas": -5.385309572298282,
+ "sigma_mas": 29.250550377547015,
  "parallax_measured": true,
- "chi2red": 3.45055927076901,
+ "chi2red": 1.3659818715856804,
  "gaia_plx": 1.2718883417511533,
  "gaia_sig": 0.01457881461828947,
  "gaia_ruwe": NaN,
  "gaia_solution": "nss_two_body_orbit",
  "gaia_g": 5.754319667816162,
- "z_gaia": -0.16741863640149826,
+ "z_gaia": -0.22759219916383552,
  "pi_pub": null,
  "sig_pub": null,
  "bibcode": null,
  "wedge": true,
- "mislocks": [],
+ "mislocks": [
+  {
+   "exposure": "f63b010cm",
+   "star": "8772_4",
+   "displacement_mas": [
+    1.4,
+    66.7
+   ]
+  }
+ ],
  "rejected_orbits": [],
  "hyper": {
-  "ref_x": 1.585,
-  "ref_y": 0.985,
-  "tgt_x": 1.672,
-  "tgt_y": 1.279,
-  "scale": 0.297,
-  "plus": 0.359,
-  "cross": 0.333,
-  "curve": 0.616,
-  "static": 0.427,
-  "visit_x": 1.813,
-  "visit_y": 1.377
+  "ref_x": 1.716,
+  "ref_y": 0.968,
+  "tgt_x": 1.823,
+  "tgt_y": 1.367,
+  "scale": 0.266,
+  "plus": 0.391,
+  "cross": 0.318,
+  "curve": 0.629,
+  "static": 0.316,
+  "visit_x": 1.779,
+  "visit_y": 1.343
  },
  "reference_offsets": {
   "1964842470145399040": {
    "offset_mas": [
-    1.49,
-    -1.12
+    1.48,
+    -1.19
    ],
    "sigma_mas": [
-    1.52,
-    1.59
+    1.5,
+    1.56
    ]
   },
   "1964844046394119040": {
    "offset_mas": [
-    0.11,
-    1.89
+    0.12,
+    1.6
    ],
    "sigma_mas": [
-    1.23,
-    1.36
+    1.19,
+    1.33
+   ]
+  },
+  "1964844050693360384": {
+   "offset_mas": [
+    0.2,
+    1.51
+   ],
+   "sigma_mas": [
+    1.76,
+    1.69
    ]
   },
   "1964844256851795072": {
    "offset_mas": [
-    -1.37,
-    -0.85
+    -1.3,
+    -1.58
    ],
    "sigma_mas": [
-    1.2,
-    1.42
+    1.07,
+    1.31
    ]
   },
   "1964855939162860416": {
    "offset_mas": [
-    -0.04,
-    0.16
+    -0.05,
+    0.11
    ],
    "sigma_mas": [
-    1.11,
-    1.24
+    1.07,
+    1.22
    ]
   },
   "1964856007885695360": {
    "offset_mas": [
     -0.66,
-    -1.29
+    -1.67
    ],
    "sigma_mas": [
-    1.13,
-    1.31
+    1.03,
+    1.21
    ]
   },
   "1964856145321301248": {
    "offset_mas": [
-    -0.29,
-    2.39
+    -0.47,
+    2.49
    ],
    "sigma_mas": [
-    1.14,
-    1.32
+    1.04,
+    1.23
    ]
   },
   "1964856759497308544": {
    "offset_mas": [
-    0.81,
-    -1.26
+    0.8,
+    -1.4
    ],
    "sigma_mas": [
-    1.3,
-    1.35
+    1.28,
+    1.34
    ]
   },
   "1964857554070593024": {
    "offset_mas": [
-    -0.05,
-    0.08
+    -0.12,
+    0.12
    ],
    "sigma_mas": [
-    1.52,
-    1.56
+    1.5,
+    1.54
    ]
   }
  },
@@ -128,10 +147,13 @@
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
-  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "plate_shape_sha256": "13afc5c837bf604eb480dbeb57fb7f7d7d6e7a347189fc2d2dbdd1a5e48848c3",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "35b95af2e65fff26a68709bf39d68be545842f6cf8a56a307a02608585dca4e8",
+  "star_terms_sha256": "d90c657dc1c1798d582be681266fc321925dcc4bab2c3708557211461bd5ce62",
+  "target_jitter_from": "typical value: too few epochs to measure it",
   "target_jitter_mas": 0.6,
-  "loose_refs": "none"
+  "loose_refs": "none",
+  "unvetted_refs": "1964844050693360384",
+  "dropped_refs": "joint-solve mis-locks: 1 exposures"
  }
 }

@@ -50,6 +50,7 @@ conventions, spec/04).
 from __future__ import annotations
 
 import csv
+import dataclasses
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -83,6 +84,10 @@ from .fitdata import (
 )
 
 MAS = 1e-3  # arcsec per mas
+#: smallest per-exposure noise the preliminary plate solve will believe [arcsec]
+MIN_NOISE_ARCSEC = 5e-4
+#: a longer pause within a visit means that it continues in another HST orbit [min]
+ORBIT_GAP_MIN = 30.0
 #: error given to combinations of parameters that a fit cannot measure [mas]
 UNMEASURED_MAS = 1e6
 
@@ -929,6 +934,8 @@ def _fit_plates_with_offsets(
             sl = slice(ax * m, (ax + 1) * m)
             h = np.einsum("ij,jk,ik->i", aj[sl], cov, aj[sl]) / sw[ax] ** 2
             sw_new[ax] = np.sqrt(np.sum(res[sl] ** 2) / max(m - float(h.sum()), 1.0))
+        # as many exposures as unknowns fit exactly: that is not a noise of zero
+        sw_new = np.maximum(sw_new, MIN_NOISE_ARCSEC)
         done = bool(np.all(np.abs(sw_new - sw) < 1e-3 * sw))
         if sigma_w_fixed is None:
             sw = sw_new
@@ -1209,15 +1216,37 @@ def _photometry(ds: FitDataset, gaia: dict) -> np.ndarray:
     return np.array([v[row[int(s)]] if int(s) in row else (np.nan, np.nan) for s in ds.source_id])
 
 
+def identity_of(identities: dict | None, exposure: FieldExposure) -> int | None:
+    """Gaia source of a reference exposure.  A name reused for another star has one entry per
+    programme, ``"NAME@f9ym"`` (first four characters of the rootname), which wins."""
+    known = identities or {}
+    return known.get(f"{exposure.targname}@{exposure.median.rootname[:4].lower()}", known.get(exposure.targname))
+
+
+def _split_visits(ds: FitDataset) -> FitDataset:
+    """Give the parts of a visit that spans two HST orbits their own orbit id (suffix b, c)."""
+    ids = ds.orbit_id.astype("<U8")
+    for o in np.unique(ds.orbit_id):
+        i = np.flatnonzero(ds.orbit_id == o)
+        i = i[np.argsort(ds.time_mjd_utc[i], kind="stable")]
+        part = np.concatenate([[0], np.cumsum(np.diff(ds.time_mjd_utc[i]) * 1440.0 > ORBIT_GAP_MIN)])
+        for k in range(1, part[-1] + 1):
+            ids[i[part == k]] = f"{o}{chr(97 + k)}"
+    if (ids == ds.orbit_id).all():
+        return ds
+    return dataclasses.replace(ds, orbit_id=ids, orbit=np.unique(ids, return_inverse=True)[1].astype(ds.orbit.dtype))
+
+
 def _thin_orbits(ds: FitDataset, drift: int) -> list[str]:
-    """Orbits whose used rows cannot determine an affine plate plus its drift (exactly the
-    ones the plate solve would refuse, not merely weak ones)."""
+    """Orbits whose used rows cannot determine an affine plate plus its drift, or that hold a
+    single reference star however often it was observed."""
     out = []
     for o in np.unique(ds.orbit_id):
         i = np.flatnonzero(ds.use & (ds.orbit_id == o))
         t = (ds.time_mjd_utc[i] - ds.time_mjd_utc[i].mean()) * 144.0 if i.size else np.empty(0)
         a = np.column_stack([np.ones(i.size), ds.x[i] / 100.0, ds.y[i] / 100.0, *(t**k for k in range(1, drift + 1))])
-        if i.size < a.shape[1] or np.linalg.matrix_rank(a) < a.shape[1]:
+        stars = np.unique(ds.source_id[i]).size
+        if stars < 2 or i.size < a.shape[1] or np.linalg.matrix_rank(a) < a.shape[1]:
             out.append(str(o))
     return out
 
@@ -1355,18 +1384,25 @@ def reduce_field(
     def _match_ok(r: MatchRecord) -> bool:
         return r.matched_sep is None or r.matched_sep <= max_match_arcsec
 
-    known = identities or {}
-    pass1 = [crossmatch_exposure(e.median, gaia, source_id=known.get(e.targname)) for e in refs]
+    pass1 = [crossmatch_exposure(e.median, gaia, source_id=identity_of(identities, e)) for e in refs]
     keep1 = [r for r in pass1 if _match_ok(r)]
     if not keep1:
         raise ValueError("no reference exposure matches the catalog within "
                          f"{max_match_arcsec} arcsec")
     off = alignment_offset(keep1)
+    # the pointing error differs by several arcsec from visit to visit and between the two
+    # sides of the 2009 realignment; one value per orbit keeps a star from being taken for
+    # its neighbour
+    by_orbit = {}
+    for r in keep1:
+        by_orbit.setdefault(r.median.rootname[:6].lower(), []).append(r)
+    offs = {o: alignment_offset(v) if len(v) >= 3 else off for o, v in by_orbit.items()}
     recs, dropped = {}, []
     for role_name, exps_r in (("ref", refs), ("wedge", wedge)):
         if not exps_r:
             continue
-        matched = [(e, crossmatch_exposure(e.median, gaia, off, known.get(e.targname))) for e in exps_r]
+        matched = [(e, crossmatch_exposure(e.median, gaia, offs.get(e.median.rootname[:6].lower(), off),
+                                           identity_of(identities, e))) for e in exps_r]
         bad = sorted({e.targname for e, r in matched if not _match_ok(r)})
         if bad:
             dropped += bad
@@ -1435,7 +1471,7 @@ def reduce_field(
         filts += [e.filter for e in targ]
         atts += [(e.median.ra_v1_deg, e.median.dec_v1_deg, e.median.roll_v3_deg) for e in targ]
 
-    ds = concat_datasets(parts)
+    ds = _split_visits(concat_datasets(parts))
     role = np.asarray(roles)
     filt = np.asarray(filts)
     att = np.asarray(atts)
@@ -2222,8 +2258,10 @@ def fit_target_astrometry(
     f0 = model_xy(p)
     res = (obs - f0) / MAS
     r = _whiten(obs - f0)
-    dof = 2 * m - n_par
-    chi2red = float(np.sum(r**2) / dof) if dof > 0 else np.nan
+    # the priors (cross-filter wedge, ...) are data as well: two numbers each
+    dof = 2 * m + 2 * len(prior_rows) - n_par
+    pull = sum(float(np.sum(((mu - (p[3:5] if kind == "pm" else p[5:7])) / s) ** 2)) for kind, mu, s in prior_rows)
+    chi2red = float((np.sum(r**2) + pull) / dof) if dof > 0 else np.nan
     # covariance on the scaled-parameter grid (mas / mas/yr), priors included
     _, sv, vt = np.linalg.svd(J, full_matrices=True)
     sv = np.concatenate([sv, np.zeros(n_par - sv.size)])

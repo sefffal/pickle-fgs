@@ -13,16 +13,16 @@
   2007.492,
   2009.868
  ],
- "pi_mas": 0.8369299692894548,
- "sigma_mas": 0.5194077777037668,
+ "pi_mas": 0.8235853166301982,
+ "sigma_mas": 0.5210411049095797,
  "parallax_measured": true,
- "chi2red": 0.6857288535017136,
+ "chi2red": 0.665350777097048,
  "gaia_plx": 1.7972485434701744,
  "gaia_sig": 0.00736683513969183,
  "gaia_ruwe": 1.1145930290222168,
  "gaia_solution": "all_source_astrometry",
  "gaia_g": 9.39391803741455,
- "z_gaia": -1.8486862160640063,
+ "z_gaia": -1.868501186306309,
  "pi_pub": 1.71,
  "sig_pub": 0.1,
  "bibcode": "2011AJ....142..187B",
@@ -33,7 +33,7 @@
    "star": "11211_10",
    "displacement_mas": [
     0.5,
-    75.8
+    75.9
    ]
   },
   {
@@ -41,7 +41,7 @@
    "star": "11211_13",
    "displacement_mas": [
     -3.9,
-    76.0
+    75.9
    ]
   },
   {
@@ -56,22 +56,22 @@
  "rejected_orbits": [],
  "hyper": {
   "ref_x": 1.212,
-  "ref_y": 1.531,
+  "ref_y": 1.541,
   "tgt_x": 0.982,
-  "tgt_y": 1.359,
-  "scale": 0.915,
-  "plus": 0.617,
-  "cross": 0.679,
-  "curve": 0.496,
-  "static": 0.765,
-  "visit_x": 1.22,
-  "visit_y": 0.813
+  "tgt_y": 1.357,
+  "scale": 0.907,
+  "plus": 0.611,
+  "cross": 0.658,
+  "curve": 0.495,
+  "static": 0.764,
+  "visit_x": 1.223,
+  "visit_y": 0.811
  },
  "reference_offsets": {
   "5768557179257994240": {
    "offset_mas": [
     -0.23,
-    -0.22
+    -0.21
    ],
    "sigma_mas": [
     1.68,
@@ -80,8 +80,8 @@
   },
   "5768557385416426880": {
    "offset_mas": [
-    -0.12,
-    -0.06
+    -0.14,
+    -0.07
    ],
    "sigma_mas": [
     1.3,
@@ -101,7 +101,7 @@
   "5768557587277546240": {
    "offset_mas": [
     0.49,
-    0.2
+    0.19
    ],
    "sigma_mas": [
     1.46,
@@ -110,7 +110,7 @@
   },
   "5768557625934597248": {
    "offset_mas": [
-    -0.01,
+    -0.03,
     0.59
    ],
    "sigma_mas": [
@@ -123,9 +123,10 @@
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
-  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "plate_shape_sha256": "13afc5c837bf604eb480dbeb57fb7f7d7d6e7a347189fc2d2dbdd1a5e48848c3",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "35b95af2e65fff26a68709bf39d68be545842f6cf8a56a307a02608585dca4e8",
+  "star_terms_sha256": "d90c657dc1c1798d582be681266fc321925dcc4bab2c3708557211461bd5ce62",
+  "target_jitter_from": "typical value: too few epochs to measure it",
   "target_jitter_mas": 0.6,
   "loose_refs": "none",
   "wide_refs": "5768557385416429312:4.0,5768557385416426880:4.0,5768557625934597248:4.0",

@@ -13,16 +13,16 @@
   2005.416,
   2007.232
  ],
- "pi_mas": 23.515828689814676,
- "sigma_mas": 2.8014443025015145,
+ "pi_mas": 23.431242802660265,
+ "sigma_mas": 2.8116679952976193,
  "parallax_measured": true,
- "chi2red": 0.9157142153679012,
+ "chi2red": 0.8828745514009373,
  "gaia_plx": 25.486941206732368,
  "gaia_sig": 0.015138114802539349,
  "gaia_ruwe": NaN,
  "gaia_solution": "nss_two_body_orbit",
  "gaia_g": 6.764542579650879,
- "z_gaia": -0.7035955481107682,
+ "z_gaia": -0.7311206774957361,
  "pi_pub": null,
  "sig_pub": null,
  "bibcode": null,
@@ -32,21 +32,21 @@
  "hyper": {
   "ref_x": 1.0,
   "ref_y": 1.225,
-  "tgt_x": 0.976,
-  "tgt_y": 1.85,
-  "scale": 0.131,
-  "plus": 0.457,
-  "cross": 0.339,
+  "tgt_x": 0.969,
+  "tgt_y": 1.849,
+  "scale": 0.132,
+  "plus": 0.451,
+  "cross": 0.334,
   "curve": 0.755,
-  "static": 1.551,
-  "visit_x": 1.335,
-  "visit_y": 0.845
+  "static": 1.558,
+  "visit_x": 1.331,
+  "visit_y": 0.853
  },
  "reference_offsets": {
   "4157583833505481984": {
    "offset_mas": [
-    0.23,
-    -0.1
+    0.26,
+    -0.07
    ],
    "sigma_mas": [
     1.47,
@@ -55,8 +55,8 @@
   },
   "4157584318880375424": {
    "offset_mas": [
-    -0.63,
-    -0.15
+    -0.75,
+    -0.14
    ],
    "sigma_mas": [
     1.33,
@@ -65,18 +65,18 @@
   },
   "4157584967376845824": {
    "offset_mas": [
-    -0.08,
-    0.1
+    0.01,
+    0.13
    ],
    "sigma_mas": [
-    1.23,
+    1.24,
     1.42
    ]
   },
   "4157585143514131968": {
    "offset_mas": [
-    0.47,
-    0.16
+    0.48,
+    0.07
    ],
    "sigma_mas": [
     1.35,
@@ -88,9 +88,10 @@
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
-  "plate_shape_sha256": "625e9193fca921ab513a18bc26a3946a5ffc35ea473092c28e7cf0dad30aaea1",
+  "plate_shape_sha256": "13afc5c837bf604eb480dbeb57fb7f7d7d6e7a347189fc2d2dbdd1a5e48848c3",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "35b95af2e65fff26a68709bf39d68be545842f6cf8a56a307a02608585dca4e8",
+  "star_terms_sha256": "d90c657dc1c1798d582be681266fc321925dcc4bab2c3708557211461bd5ce62",
+  "target_jitter_from": "measured",
   "target_jitter_mas": 0.0,
   "loose_refs": "none"
  }
