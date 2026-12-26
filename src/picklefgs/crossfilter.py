@@ -33,7 +33,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import dva, refframe
+from .crossmatch import deaberrated_xy
 from .science import MAS, FieldExposure
 
 
@@ -71,15 +71,7 @@ class WedgeSample:
 
 def _deaberrated_xy(exposures: list[FieldExposure]) -> np.ndarray:
     """(n, 2) ideal-frame positions [arcsec] via the science-path DVA treatment."""
-    out = np.empty((len(exposures), 2))
-    for i, e in enumerate(exposures):
-        m = e.median
-        obs = refframe.observer_state(m.time, m.hst_pos_km, m.hst_vel_km_s)
-        q = dva.attitude_quaternion(m.ra_v1_deg, m.dec_v1_deg, m.roll_v3_deg, m.fgs)
-        out[i] = dva.deaberrate_xy(
-            m.x_arcsec, m.y_arcsec, obs.vel_km_s, q, fgs=m.fgs, astfgs=m.fgs, v1_mode=True
-        )
-    return out
+    return np.array([deaberrated_xy(e.median) for e in exposures]).reshape(-1, 2)
 
 
 def _blocks(times_mjd: np.ndarray, max_gap_min: float) -> list[np.ndarray]:

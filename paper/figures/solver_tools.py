@@ -27,8 +27,8 @@ def reduce_star(slug):
     finally:
         jp.solve_joint_plates = solve
     kw = seen["kw"]
-    sy = jp._System(seen["field"], 3.0, None, kw["plate_shape"], kw["star_terms"], kw["season_widths"])
-    sy.prior = sy.star_priors(2.0, kw["star_priors"])
+    sy = jp._System(seen["field"], 3.0, None, kw["plate_shape"], kw["star_terms"], kw["widths"])
+    sy.prior = sy.star_priors(kw["widths"].catalogue_mas, kw["star_priors"])
     sy.max_bad, sy.names = kw["max_bad"], np.array([str(t) for t in seen["field"].ds.target_id[sy.rows]])
     sy.orbit_ids = np.array([str(seen["field"].ds.orbit_id[seen["field"].ds.orbit == o][0]) for o in sy.orbits])
     sy.good = ~np.isin(sy.rows, red.joint.bad_rows)

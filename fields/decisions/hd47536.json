@@ -2,7 +2,9 @@
  "slug": "hd47536",
  "grade": "A",
  "summary": "HD 47536 on 24 orbits from 2005.6 to 2009.1 against five reference stars. Nothing wrong was found; use the errors as they are.",
- "caveats": [],
+ "caveats": [
+  "The star scatters by 1.3 mas from orbit to orbit more than the reference stars explain. The cause is unknown; the scatter is included in the errors."
+ ],
  "settings": {
   "why": ""
  },

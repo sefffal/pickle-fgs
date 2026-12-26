@@ -22,7 +22,6 @@ import argparse  # noqa: E402
 import json  # noqa: E402
 import sys  # noqa: E402
 import warnings  # noqa: E402
-from concurrent.futures import ProcessPoolExecutor  # noqa: E402
 from pathlib import Path  # noqa: E402
 
 import numpy as np  # noqa: E402
@@ -47,6 +46,7 @@ def information(slug: str) -> list[tuple]:
     gaia = load_gaia_catalog(rf.gaia_path(slug))
     known = next(t["identities"] for t in rf.load_targets().values() if t["field"] == slug)
     vetting, shape = json.loads(fgs1r_select.VETTING.read_text()), jp.PlateShape.load(fgs1r_select.plate_shape_path())
+    widths = jp.NoiseWidths.load(fgs1r_select.NOISE_WIDTHS)
     unit, out = StarTerms(np.zeros((2, 2)), np.zeros((2, 2, 2))), []
     for era, exps in hs.fields_of(slug):
         if len(exps) < MIN_EXPOSURES:
@@ -55,11 +55,11 @@ def information(slug: str) -> list[tuple]:
             f = science.reduce_field(exps, gaia, fgs1r_select.load(), drift=1, ruwe_max=standard.RUWE_MAX, clip_nsigma=None,
                                      star_offset_prior_mas=standard.OFFSET_PRIOR_MAS, keep_pairs=True, drop_thin_orbits=True,
                                      identities=known)
-            joint = hs.solve(f, star_terms=None, season_widths=False)[1]  # measured later, with these terms removed
+            joint = hs.solve(f, star_terms=None, widths=widths)[1]
         except (ValueError, RuntimeError, np.linalg.LinAlgError):
             continue
-        sy = jp._System(f, 3.0, None, shape, unit)
-        prior = sy.star_priors(standard.OFFSET_PRIOR_MAS, duplicity.loose_priors(sy.sid, vetting)[0])
+        sy = jp._System(f, 3.0, None, shape, unit, widths)
+        prior = sy.star_priors(widths.catalogue_mas, duplicity.loose_priors(sy.sid, vetting)[0])
         good = ~np.isin(sy.rows, joint.bad_rows) & ~np.isin(f.ds.orbit_id[sy.rows], joint.rejected_orbits)
         sigma, local, wide = sy.widths(joint.hyper, prior)
         n = sy.term_rows.shape[2]
@@ -91,7 +91,7 @@ def main() -> None:
     ap.add_argument("--jobs", type=int, default=6)
     jobs = ap.parse_args().jobs
     slugs = sorted({t["field"] for t in rf.load_targets().values() if rf.raw_dir(t["field"]).is_dir() and rf.gaia_path(t["field"]).is_file()})
-    with ProcessPoolExecutor(jobs) as pool:
+    with rf.Workers(jobs) as pool:
         parts = [p for v in pool.map(information, slugs) for p in v]
     out = {}
     for era in ("before 2009", "after 2009", "all"):

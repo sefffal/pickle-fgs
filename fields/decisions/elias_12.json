@@ -1,12 +1,12 @@
 {
  "slug": "elias_12",
  "grade": "C",
- "summary": "V807 Tau A (Elias 12), the single bright star of a triple system, at three dates (2000.68, 2001.00 and 2001.17), tied to three reference stars, only two of them in 2001.00. The errors are 4 mas, and 6 mas in declination in 2001.00.",
+ "summary": "V807 Tau A (Elias 12), the single bright star of a triple system, at three dates (2000.68, 2001.00 and 2001.17), tied to three reference stars, only two of them in 2001.00. The errors are 3 mas, and 4 mas in declination in 2001.00.",
  "caveats": [
   "The positions are those of the brightest star, A. The close pair B (two stars 30-45 mas apart, 2.3-3 mag fainter in V) is 280 mas to the north-west, too far to disturb them. The orbital motion of A around the pair is slow but not negligible over the years to Gaia.",
   "There are five epochs but only three independent positions: the two of 2001.00 and the two of 2001.17 are successive HST orbits that share almost all of their error. Use the full covariance matrix in the file.",
   "Three reference stars are the minimum for a frame, and 2001.00 has only two. An error of several mas in one of them could not be noticed.",
-  "Half a year of data does not separate parallax from proper motion: the parallax error is 24 mas.",
+  "Half a year of data does not separate parallax from proper motion: the parallax error is 19 mas.",
   "The offsets are written relative to a Gaia DR4 solution with a very poor fit (RUWE 28), which blends the three stars. It is only a numerical origin; do not use its parallax or proper motion as a constraint."
  ],
  "settings": {

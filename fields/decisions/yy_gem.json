@@ -3,9 +3,9 @@
  "grade": "B",
  "summary": "The eclipsing binary YY Gem (Castor C) on six orbits from 2007.8 to 2009.0. The frame rests on three reference stars, and the parallax on one orbit taken at a different time of year.",
  "caveats": [
-  "All orbits but one (2008.10) were taken between September and December at nearly the same roll angle, so the parallax depends strongly on that one orbit: without it the parallax error grows from 1.1 to 2.0 mas.",
-  "Three reference stars fix the absolute position, to about 2 mas per epoch. The parallax depends most on the brightest, REF3 (Gaia DR4 892347045645587456): without it, it changes by 1.5 mas (1.3 sigma).",
-  "The mean position lies 3.6 +/- 1.4 mas east of the place that Gaia DR4 predicts (2.5 sigma). No cause was found."
+  "All orbits but one (2008.10) were taken between September and December at nearly the same roll angle, so the parallax depends strongly on that one orbit: without it the parallax error grows from 1.5 to 3.2 mas.",
+  "Three reference stars fix the absolute position, to about 2 mas per epoch. The parallax depends most on the brightest, REF3 (Gaia DR4 892347045645587456): without it, it changes by 1.2 mas (0.8 sigma).",
+  "The mean position lies 3.2 +/- 1.2 mas east of the place that Gaia DR4 predicts (2.8 sigma). No cause was found."
  ],
  "settings": {
   "why": ""

@@ -6,7 +6,7 @@
   "The eight orbits fall on five dates only: three pairs were taken on the same day or one day apart.",
   "Six more orbits, from 2008.8 to 2010.4, are not in the file: the instrument did not reach or hold fine lock on the target, except once in an orbit with a single reference star.",
   "All usable orbits date from after the realignment of the instrument in January 2009, when its calibration is less well known. The errors in the file include this.",
-  "The two seasons were observed at opposite telescope orientations, so errors of the reference frame that are fixed to the instrument look like parallax. The covariance matrix in the file includes this. With its diagonal alone the parallax error would come out as 1.1 mas instead of 1.6 mas."
+  "The two seasons were observed at opposite telescope orientations, so errors of the reference frame that are fixed to the instrument look like parallax. The covariance matrix in the file includes this. With its diagonal alone the parallax error would come out as 1.0 mas instead of 1.5 mas."
  ],
  "settings": {
   "why": ""

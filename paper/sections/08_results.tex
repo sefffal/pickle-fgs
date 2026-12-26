@@ -33,7 +33,7 @@ not where \gaia\ puts it. The reason had to be independent of the target's agree
 The rule was to write it down before the comparison was opened. Two exceptions are on record. For RZ~Cep one exposure of a reference star, in which the sensor was still sliding, was left out by hand; the search
 for wrong locks had rejected it until the season terms were added, and the result did not change. For AM~CVn a reference star, an unresolved pair, was loosened afterwards.
 % src: fields/decisions/am_cvn.json, rz_cep.json, after_comparison
-Its parallax was $1.9\pm2.8$~\mas\ before and is $2.2\pm2.3$~\mas\ now; \gaia\ gives 3.3~\mas.
+Its parallax was $1.9\pm2.8$~\mas\ before and is $1.9\pm2.0$~\mas\ now; \gaia\ gives 3.3~\mas.
 % src: fields/decisions/am_cvn.json; validation/results/am_cvn.json
 For sixteen other stars the grade or a caveat was revised after the comparison, but no setting.
 % src: fields/decisions/*.json, after_comparison
@@ -44,15 +44,15 @@ listed. Grade C (35): limited, by few epochs, few reference stars, or a position
 
 \subsection{Precision of one epoch}\label{sec:res-precision}
 
-The median error of one epoch is 2.4~\mas\ per axis, and for 80\% of the epochs it is between 1.9 and 3.6~\mas.
+The median error of one epoch is 2.2~\mas\ per axis, and for 80\% of the epochs it is between 1.8 and 3.0~\mas.
 % src: release/v1.0 EPOCHS, SIG_X_MAS and SIG_Y_MAS; per star figures/fig_precision.py
-It hardly depends on the brightness of the star (Figure~\ref{fig:precision}a). From $G=3$ to 13.5 it is 2.3~\mas, and for fainter stars 2.5~\mas.
+It hardly depends on the brightness of the star (Figure~\ref{fig:precision}a). From $G=3$ to 13.5 it is 2.1~\mas, and for fainter stars 2.2~\mas.
 Photons do not set the limit.
 
-Nor do the reference stars alone. More of them help, but slowly: 2.6~\mas\ with two or three, 2.2~\mas\ with eight or more. Three contributions of similar size are the largest: the catalog places of the reference stars, and two that come from the target itself
-(Figure~\ref{fig:precision}b). One of these is the residual field distortion at the place where it was measured, which is the same in all orbits at one roll. The other is a scatter
-of about 1~\mas\ from orbit to orbit, common to all exposures of an orbit, whose cause we do not know. With the noise of its exposures and a smaller part that changes from season to season they make up 54\% of the
-variance. The reference frame contributes 41\%, and the star-selector calibration 5\%. A perfect frame would therefore lower the error only from 2.4 to 1.8~\mas.
+Nor does the number of reference stars: 2.2~\mas\ with two or three, 2.1~\mas\ with eight or more. Nearly two thirds of the variance comes from the target itself
+(Figure~\ref{fig:precision}b). The largest part, 28\%, is the residual field distortion at the place where it was measured, which is the same in all orbits at one roll. A scatter
+of about 0.9~\mas\ from orbit to orbit, common to all exposures of an orbit, contributes 19\%; we do not know its cause. The rest is a part that changes from season to season (10\%) and the noise of the exposures (7\%).
+The reference frame contributes 30\%, mostly through its orientation and scale, and the star-selector calibration 6\%. A perfect frame would therefore lower the error only from 2.2 to 1.8~\mas.
 % src: figures/fig_precision.py
 
 Much of the error is shared by the epochs of a star, which use the same reference stars and the same part of the detector.
@@ -84,23 +84,30 @@ a constant acceleration of 1.2~\masyr\ per year would give 10.6.
 Seventeen of the stars host known planets. We give no orbits and report where the stars were; for two of them an orbit from other data serves to test the positions.
 % src: fields/registry.json, planets
 
-\emph{$\upsilon$~And} (52 epochs, 2002.0--2006.6) lies $1.1\pm0.9$~\mas\ (right ascension) and $0.2\pm0.9$~\mas\ (declination) from the place that \gaia\ DR4 predicts, and its parallax, $74.0\pm1.0$~\mas, agrees with \gaia's, 74.2~\mas.
-Its epochs scatter as their errors allow about a fixed offset ($\chisq=109$ for 102 degrees of freedom).
+\emph{$\upsilon$~And} (52 epochs, 2002.0--2006.6) lies $1.2\pm0.8$~\mas\ (right ascension) and $0.2\pm0.8$~\mas\ (declination) from the place that \gaia\ DR4 predicts, and its parallax, $74.2\pm1.0$~\mas, agrees with \gaia's, 74.2~\mas.
+Its epochs scatter as their errors allow about a fixed offset ($\chisq=103$ for 102 degrees of freedom).
 % src: figures/fig_gallery.py; validation/results/ups_and.json
-This field taught us about the errors that a season shares (Section~\ref{sec:solution:model}). They are twice the usual size here, 0.8~\mas\ per star, and the star was observed in up to six orbits per season.
-Without them, the epochs contradict the orbit that \gaia\ DR4 and the radial velocities give for planet~d, and seem to show one with 2.4 times the amplitude that the radial velocities allow. With them, no significant
-orbit is left, and the season means still scatter a little more than stated ($\chisq=33$ for 18). The planets move the star by about as much as the seasons shift it \citep[see also][]{mcarthur2010}. We therefore advise against deriving their
+This field taught us about the errors that a season shares (Section~\ref{sec:solution:model}). They are half again as large as usual here, 1.0~\mas\ per star, and the star was observed in up to six orbits per season.
+Without them, the epochs contradict the orbit that \gaia\ DR4 and the radial velocities give for planet~d, and seem to show one with 2.2 times the amplitude that the radial velocities allow ($\chisq=24$ for four parameters). With them, no significant
+orbit is left ($\chisq=8$), and the season means still scatter a little more than stated ($\chisq=32$ for 18). The planets move the star by about as much as the seasons shift it. We therefore advise against deriving their
 orbits from these epochs alone.
-% src: fields/decisions/ups_and.json (caveats, after_comparison); products/fgs1r_season_widths.json.  The orbit fits (here and for 14 Her) are not in this repository
+% src: fields/decisions/ups_and.json (caveats, after_comparison); products/fgs1r_noise_widths.json.  The orbit fits (here and for 14 Her) are not in this repository
 
-\emph{14~Her} (18 epochs) was observed in three short seasons only, so that position, parallax and proper motion are barely over-determined. It lies $-3.9\pm1.2$ and
-$+2.2\pm1.2$~\mas\ from \gaia's prediction. The outer planet explains this: about an orbit of both planets fitted to \gaia\ DR4, \textit{Hipparcos}, radial velocities and imaging, the offset is $-0.6\pm1.3$ and
-$+1.0\pm1.2$~\mas. About the same orbit, the epochs at its two roll angles still differ by $5.4\pm1.8$~\mas\ in declination, within 0.3 years. No planet can do that; a single reference star ties the two angles together.
+The season shifts may also have entered the published architecture of this system. \citet{mcarthur2010} combined the same FGS observations with radial velocities, found that planets d and c move the star by $1.385\pm0.072$ and
+$0.619\pm0.078$~\mas, and derived from these amplitudes that the two orbits are inclined to each other by $30^\circ$. If we leave the season terms out, our epochs alone give nearly the same amplitudes, 1.32 and 0.68~\mas, from an independent
+reduction with other reference positions. The signal is thus really in the data. But with errors that include the season shifts it is not significant, and the epochs of \gaia\ DR4 alone show planet~d with a projected amplitude ($a\sin i$) of 0.57~\mas,
+as the radial velocities require (0.56), where ours give 1.3~\mas{} without the season terms. This suggests that the large amplitudes, and with them at least part of the mutual inclination, come from the season shifts. We have not repeated the published analysis, whose
+model differs from ours, and without an external catalog its authors could hardly have seen the effect. The inclinations should be determined again with \gaia\ DR4.
+% src: McArthur et al. 2010, Table 13 and p. 1211; FGS alone, d and c together, periods, eccentricities and times of periastron from radial velocities; ups And reduced with NoiseWidths.without_seasons(); a sin i of d: DR4 0.57, RV 0.56, FGS 1.28
+
+\emph{14~Her} (18 epochs) was observed in three short seasons only, so that position, parallax and proper motion are barely over-determined. It lies $-3.9\pm1.1$ and
+$+2.3\pm1.1$~\mas\ from \gaia's prediction. The outer planet explains this: about an orbit of both planets fitted to \gaia\ DR4, \textit{Hipparcos}, radial velocities and imaging, the offset is $-0.6\pm1.2$ and
+$+1.1\pm1.2$~\mas. About the same orbit, the epochs at its two roll angles differ by $4.7\pm2.3$~\mas\ in declination, within 0.3 years. No planet can do that, but it is within what the errors allow; a single reference star ties the two angles together.
 An earlier analysis of the same exposures also differs from \gaia, by 1.1~\mas\ in parallax \citep{benedict2023}.
 % src: fields/decisions/14_her.json (caveats); recomputed
 
-\emph{$\epsilon$~Eri} (53 epochs, 2001.1--2004.1) is the largest disagreement for which we have no good explanation. The parallax, $312.7\pm1.3$~\mas, agrees with \gaia's, 311.0~\mas. The position
-does not: it is off by $9.3\pm1.9$~\mas\ in right ascension and $1.8\pm3.1$~\mas\ in declination.
+\emph{$\epsilon$~Eri} (53 epochs, 2001.1--2004.1) is the largest disagreement for which we have no good explanation. The parallax, $312.8\pm1.1$~\mas, agrees with \gaia's, 311.0~\mas. The position
+does not: it is off by $9.2\pm1.5$~\mas\ in right ascension and $3.4\pm1.9$~\mas\ in declination.
 % src: validation/results/eps_eri.json; figures/fig_gallery.py
 The offset is nearly the same at opposite roll angles and in all years, so it is not an error of the filter offset or of the detector calibration, and no single reference star
 moves it by more than 0.3~\mas.
@@ -110,8 +117,8 @@ Part of it may be real. \gaia\ saw less than one orbit of the planet, so its pro
 % src: fields/decisions/eps_eri.json
 \gaia's prediction is itself uncertain at this level: between DR3 and DR4 the proper motion of this very bright star changed by $+0.38$ and $-0.72$~\masyr, or 6 and 11~\mas\ over 15 years.
 % src: DR3 -974.758, +20.876 (fields/registry.json); DR4 -974.375, +20.154 (products/gaia_dr4_eps_eri.fits)
-With the DR3 motion the offset would become 3.6 and 12.5~\mas: it would move to declination, not vanish.
-% src: 9.3 - 0.383 x 14.8 and 1.8 + 0.722 x 14.8 (mean FGS epoch 2002.7)
+With the DR3 motion the offset would become 3.5 and 14.0~\mas: it would move to declination, not vanish.
+% src: 9.2 - 0.383 x 14.8 and 3.35 + 0.722 x 14.8 (mean FGS epoch 2002.7)
 The rest is unexplained. Anyone who combines these positions with \gaia's should allow for the offset.
 % src: fields/decisions/eps_eri.json
 
@@ -129,25 +136,25 @@ to the place \gaia\ DR4 predicts for each date, all epochs together. The blue el
 \gaia\ DR4 rests on 5.5 years of data that begin in 2014.6 \citep{gaiadr4}. The first FGS epoch precedes them by 10.8 years in the median.
 % src: figures/fig_sample.py
 What this adds follows from the covariance matrices alone. With \gaia's parallax and proper motion, the epochs of a typical star fix its place 12 years before
-\gaia's epoch 2017.5 to 1.4~\mas\ per axis.
+\gaia's epoch 2017.5 to 1.1~\mas\ per axis.
 % src: figures/check_positions.py
-The mean motion between the two dates is then known to 0.13~\masyr\ (80\% of the stars: 0.09--0.23~\masyr).
+The mean motion between the two dates is then known to 0.10~\masyr\ (80\% of the stars: 0.07--0.18~\masyr).
 
-\gaia's own proper motion of a single star is about twenty times better, 0.006~\masyr, but it is the motion \emph{now}. The difference between the two reveals a slow
+\gaia's own proper motion of a single star is nearly twenty times better, 0.006~\masyr, but it is the motion \emph{now}. The difference between the two reveals a slow
 acceleration. A star with a constant acceleration $a$ departs from \gaia's straight line by
 \begin{equation}
 \Delta = \tfrac{1}{2}\, a\, T^2
 \label{eq:acceleration}
 \end{equation}
-after a time $T$. For $T=12$~yr and an error of 1.4~\mas, $a$ is known to 0.02~\masyr\ per year. At 10~pc this is the pull of a planet of two Jupiter masses at 20~au.
-% src: figures/check_positions.py (median over the stars 0.021 mas/yr^2; 2.3 Jupiter masses)
+after a time $T$. For $T=12$~yr and an error of 1.1~\mas, $a$ is known to 0.015~\masyr\ per year. At 10~pc this is the pull of a planet of 1.6 Jupiter masses at 20~au.
+% src: figures/check_positions.py (median over the stars 0.015 mas/yr^2; 1.6 Jupiter masses)
 This is a forecast at one sigma, not a detection limit, and $\epsilon$~Eri shows that a single offset must be read with care.
 
 \subsection{Reading the caveats}\label{sec:res-caveats}
 
 WD~1639+153 shows why the caveats matter. It is a pair of white dwarfs at most 0.14 arcsec apart, and FGS chose a star separately on each axis and not always the same one. The fringe scans that precede
 each exposure show both stars, and so told us which one was measured; exposures with an axis on component B were left out. The seven remaining epochs follow component A,
-which moves by up to 70~\mas. A fit of parallax and proper motion alone gives $22.4\pm1.6$~\mas, which is meaningless. With the orbit from the scans (Section~\ref{sec:double}) it gives $30.0\pm1.6$~\mas, in agreement with \gaia's $31.4\pm0.2$~\mas.
+which moves by up to 70~\mas. A fit of parallax and proper motion alone gives $22.9\pm1.7$~\mas, which is meaningless. With the orbit from the scans (Section~\ref{sec:double}) it gives $29.9\pm1.7$~\mas, in agreement with \gaia's $31.4\pm0.2$~\mas.
 On some orbits the two fringes blend and pull the position by up to 9~\mas. The errors do not include this, and the caveats say so.
 % src: fields/decisions/wd1639_153.json; validation/results/wd1639_153.json
 

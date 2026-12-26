@@ -1,12 +1,12 @@
 {
  "slug": "v1334_cyg",
  "grade": "C",
- "summary": "V1334 Cyg, a Cepheid in a 5.3-year binary, on one orbit in 2000.6 and four orbits one year apart from 2013.6 to 2016.6. The positions are good to 2 to 2.6 mas each, but they cannot give a parallax on their own.",
+ "summary": "V1334 Cyg, a Cepheid in a 5.3-year binary, on one orbit in 2000.6 and four orbits one year apart from 2013.6 to 2016.6. The positions are good to 2 to 2.5 mas each, but they cannot give a parallax on their own.",
  "caveats": [
   "All five orbits were taken at the same time of year and the same roll angle. The parallax shifts the star by the same amount each time and cannot be separated from its position.",
   "The star is a binary with a separation of at most about 10 mas (published interferometric orbit), which FGS does not resolve. The positions refer to the light centre of the pair, which moves by a few mas over the orbit. Fit the orbit together with the motion; a straight-line fit is not meaningful.",
   "The orbit of 2000.586 has four reference stars, one of them with a single exposure; the later orbits have eight. It was also taken before the instrument was adjusted in January 2009 and the others after, when the offset between the filters F5ND (star) and F583W (references) is less well known. The proper motion over 16 years rests on this one orbit. The errors in the file include all of this.",
-  "No season was observed twice, so the scatter of the star from orbit to orbit could not be measured. A typical value of 0.6 mas is included."
+  "No season was observed twice, so the scatter of the star from orbit to orbit could not be measured. None is included in the errors."
  ],
  "settings": {
   "why": ""

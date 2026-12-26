@@ -1,11 +1,11 @@
 {
  "slug": "hd38529",
  "grade": "B",
- "summary": "HD 38529 on 24 orbits from 2005.6 to 2008.9 against five reference stars. No fault was found in the data, but all orbits were taken between mid-August and late November, so the parallax is known only to 2.6 mas from this file alone.",
+ "summary": "HD 38529 on 24 orbits from 2005.6 to 2008.9 against five reference stars. No fault was found in the data, but all orbits were taken between mid-August and late November, so the parallax is known only to 3.0 mas from this file alone.",
  "caveats": [
-  "The star was observed only between mid-August and late November. Such a short part of the year measures the parallax poorly: its error is 2.6 mas although each position is good to about 2 mas.",
+  "The star was observed only between mid-August and late November. Such a short part of the year measures the parallax poorly: its error is 3.0 mas although each position is good to about 2 mas.",
   "The reflex motion caused by the outer companion HD 38529 c (about 1 mas) has not been removed. Gaia DR4 itself gives an orbital solution for this star.",
-  "The FGS positions disagree with Gaia: they lie 4.5 +/- 1.4 mas (RA) and 2.9 +/- 1.2 mas (Dec) from the place that the Gaia DR4 solution predicts; no cause was found. All orbits have similar roll angles (245 to 286 degrees), so an error fixed to the detector would look the same as a shift on the sky."
+  "The FGS positions disagree with Gaia: they lie 4.6 +/- 1.1 mas (RA) and 2.6 +/- 1.0 mas (Dec) from the place that the Gaia DR4 solution predicts; no cause was found. All orbits have similar roll angles (245 to 286 degrees), so an error fixed to the detector would look the same as a shift on the sky."
  ],
  "settings": {
   "why": ""

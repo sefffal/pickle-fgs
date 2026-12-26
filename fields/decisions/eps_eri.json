@@ -3,9 +3,9 @@
  "grade": "B",
  "summary": "eps Eri on 53 orbits from 2001.1 to 2004.1 against five faint reference stars. The parallax agrees with Gaia DR4, but the absolute position is 9 mas in right ascension from where Gaia DR4 predicts it.",
  "caveats": [
-  "The five reference stars are faint (G 15.3 to 16.4), so most of the error of each epoch (about 3.4 mas along one detector axis and 4.2 mas along the other) is shared by all orbits. Use the full covariance matrix, not the single-epoch errors.",
+  "The five reference stars are faint (G 15.3 to 16.4), so most of the error of each epoch (about 3 mas along each detector axis) is shared by all orbits. Use the full covariance matrix, not the single-epoch errors.",
   "The reflex motion caused by the planet has not been removed.",
-  "The FGS positions lie 9.2 +/- 2.0 mas (RA) and 1.9 +/- 3.2 mas (Dec) from the place that the Gaia DR4 position and proper motion predict for 2001-2004. The planet can account for part of this, because Gaia saw less than one orbit of it. The rest is unexplained, so be careful when the absolute positions are combined with Gaia's."
+  "The FGS positions lie 9.2 +/- 1.5 mas (RA) and 3.4 +/- 1.9 mas (Dec) from the place that the Gaia DR4 position and proper motion predict for 2001-2004. The planet can account for part of this, because Gaia saw less than one orbit of it. The rest is unexplained, so be careful when the absolute positions are combined with Gaia's."
  ],
  "settings": {
   "why": ""

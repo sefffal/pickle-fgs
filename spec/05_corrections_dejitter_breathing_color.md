@@ -304,17 +304,17 @@ references alike:
 They are measured on the reference stars of all science fields: each field is solved with the four coefficients
 free, and the information of the fields is added. Errors come from resampling whole fields.
 
-| 15,806 reference exposures | a_x [mas/mag] | b_x [mas at G 14] | a_y | b_y |
+| 15,790 reference exposures | a_x [mas/mag] | b_x [mas at G 14] | a_y | b_y |
 |---|---|---|---|---|
-| before January 2009 | +0.75 ± 0.16 | −0.29 ± 0.07 | +0.22 ± 0.12 | +0.02 ± 0.07 |
-| after | +0.78 ± 0.24 | −0.38 ± 0.11 | +0.24 ± 0.15 | +0.32 ± 0.14 |
-| **all (adopted)** | **+0.76 ± 0.14** | **−0.31 ± 0.06** | **+0.22 ± 0.10** | **+0.08 ± 0.07** |
+| before January 2009 | +0.86 ± 0.18 | −0.34 ± 0.07 | +0.22 ± 0.12 | −0.19 ± 0.07 |
+| after | +0.77 ± 0.27 | −0.50 ± 0.12 | +0.17 ± 0.14 | +0.07 ± 0.11 |
+| **all (adopted)** | **+0.84 ± 0.17** | **−0.37 ± 0.06** | **+0.20 ± 0.09** | **−0.13 ± 0.06** |
 
-- *Independent check.* Parallax responds to a shift of the target in x almost one to one (−1.0 mas/mas), because HST's roll
+- *Independent check* (numbers from when the terms were introduced). Parallax responds to a shift of the target in x almost one to one (−1.0 mas/mas), because HST's roll
   follows the season. No target entered the measurement, yet the parallaxes of the clean single stars move closer to Gaia
   DR4: scatter of z 1.06 → 0.88, and the mean z of the F5ND and F583W targets goes from −0.41 and +0.28 to −0.02 and 0.00.
 - *The colour term does not depend on field position*: slopes with x, y, x² and y² are all zero within 1.3 σ.
-- *Form of the brightness term.* The background counts of the two tubes of an axis differ, which shifts the balance point
+- *Form of the brightness term* (likewise). The background counts of the two tubes of an axis differ, which shifts the balance point
   in inverse proportion to the star's counts. The reference exposures want this growth to stop near G 15: ln L gains 48.0
   with the limit there, 46.0 at 14.5, 43.3 at G 14, 44.0 without a limit, and 43.2 for a term linear in G. Why it stops is not known.
 - *F5ND targets* enter with their magnitude behind the filter, G + 5.2. The stars that calibrate the cross-filter wedge
@@ -375,10 +375,10 @@ catalog or prior enters, so the result does not depend on Gaia.
 **Frozen model** (`scripts/build_crossfilter_wedge.py` → `products/fgs1r_crossfilter_wedge.npz`;
 24 samples, 7 stars, 4 fields):
 
-    wx(x) =  7.496 − 2.04e-3 x  mas   (scatter floor 0.60)
-    wy(x) = −0.553 − 3.01e-3 x  mas   (scatter floor 0.31),   x in arcsec
+    wx(x) =  8.035 − 2.25e-3 x  mas   (scatter floor 0.67)
+    wy(x) = −0.551 − 3.01e-3 x  mas   (scatter floor 0.33),   x in arcsec
 
-At the usual bright-target spot (−2″, 727″): wx = 7.50 ± 0.63, wy = −0.55 ± 0.33 mas. Terms in y,
+At the usual bright-target spot (−2″, 727″): wx = 8.04 ± 0.69, wy = −0.54 ± 0.35 mas. Terms in y,
 time, roll and colour are all below 1.1σ; y is only covered over 613–751″. Repeated visits at fixed
 detector positions show no time variation (wx slope −0.02 ± 0.10 mas/yr).
 

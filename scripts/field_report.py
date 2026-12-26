@@ -45,6 +45,7 @@ from picklefgs.crossmatch import catalog_epoch, load_gaia_catalog  # noqa: E402
 from picklefgs.latcol import StarTerms  # noqa: E402
 
 VETTING = json.loads(fgs1r_select.VETTING.read_text())
+NOISE = jointplates.NoiseWidths.load(fgs1r_select.NOISE_WIDTHS)
 OUT = REPO / "validation/reports"
 MAS = science.MAS
 WIDE_TARGET_MAS = 5.0  #: a fitted target noise above this usually means a bad exposure of the target
@@ -106,7 +107,7 @@ def solve_kw(ids, settings) -> dict:
     return dict(star_priors={s: v for s, v in loose.items() if s in ids}, target_static=True, thorough=True, max_bad=2,
                 star_terms=StarTerms.load(fgs1r_select.STAR_TERMS),
                 plate_shape=jointplates.PlateShape.load(fgs1r_select.plate_shape_path()),
-                season_widths=jointplates.SeasonWidths.load(fgs1r_select.SEASON_WIDTHS))
+                widths=NOISE)
 
 
 def reason(exc: Exception) -> str:
@@ -142,7 +143,8 @@ def held_out(a) -> dict:
                 science._sky_offset_jacobian(ds, one, field.ra_v1, field.dec_v1, field.roll_v3)[0])
         year = np.array([2000.0 + (ds.time_mjd_utc[ds.orbit == o].mean() - 51544.5) / 365.25 for o in j.orbit_index])
         r = t @ r.ravel()
-        c = t @ (j.cov / MAS**2) @ t.T + catalogue_cov(errors, year - epoch)
+        own = NOISE.catalogue_mas**2 * np.kron(np.ones((year.size, year.size)), np.eye(2))  # its offset from Gaia
+        c = t @ (j.cov / MAS**2) @ t.T + catalogue_cov(errors, year - epoch) + own
         wide = float(ds.wide_prior_mas[star][0])
         if np.isfinite(wide):  # a Gaia binary: its place is known to this only
             c = c + wide**2 * np.tile(np.eye(2), (m, m))

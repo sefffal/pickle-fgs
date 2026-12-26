@@ -4,7 +4,7 @@
  "summary": "HD 136118 on 18 orbits from 2005.45 to 2007.27. The frame rests on three reference stars; a fourth is a close pair and helps only with the scale and orientation of each orbit.",
  "caveats": [
   "HD 136118 has a massive companion with a period of about 1190 days. Its signal has not been removed, and a fit of parallax and proper motion alone will absorb part of it: the observations cover little more than half a period.",
-  "Only three reference stars fix the absolute position, to about 3 mas per epoch (2 to 3 mas for the mean of all epochs). Motion from epoch to epoch is known better, to about 2 mas.",
+  "Only three reference stars fix the absolute position, to about 2.5 mas per epoch (1 to 2 mas for the mean of all epochs). Motion from epoch to epoch is known better, to about 2 mas.",
   "All orbits are at two times of year, June and March to early April, so the parallax error is 2.0 mas although there are 18 orbits."
  ],
  "settings": {

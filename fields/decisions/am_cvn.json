@@ -1,10 +1,10 @@
 {
  "slug": "am_cvn",
  "grade": "C",
- "summary": "Ten visits from 2001.9 to 2003.4 against two to four reference stars, only one of which has a reliable position in every visit. Each position is uncertain by 6 mas in RA and 4 mas in Dec and the parallax by 2.3 mas, so the series mainly adds a weak early position.",
+ "summary": "Ten visits from 2001.9 to 2003.4 against two to four reference stars, only one of which has a reliable position in every visit. Each position is uncertain by 5 mas in RA and 3 mas in Dec and the parallax by 2.0 mas, so the series mainly adds a weak early position.",
  "caveats": [
   "The absolute position rests on one reference star, AMREF-4; AMREF-3 supports it in the first two visits only. AMREF-2 is an unresolved pair whose position is left free within 20 mas. AMREF-1 has an accelerating Gaia DR4 solution and is used only because there is no alternative; it is found about 10 mas from the place its Gaia motion predicts. Its position error is allowed for, an error of its proper motion is not.",
-  "An error of about 5 mas in RA and 2.4 mas in Dec is common to all ten visits. That is too much to look for a long-term acceleration.",
+  "An error of about 4 mas in RA and 1.6 mas in Dec is common to all ten visits. That is too much to look for a long-term acceleration.",
   "The two visits of April 2002 (f6cs09 and f6cs10), three days apart, differ by 6 mas in RA and 7 mas in Dec. The cause is unknown. The errors of all visits were enlarged by 1.7 mas per axis to allow for it.",
   "Four more visits from November 2008 are in the HST archive but are not part of this file. Two of their three reference stars, AMREF-1 and AMREF-2, had moved by about 10 mas since 2003 against what Gaia predicts, so those visits cannot be tied to the earlier ones."
  ],

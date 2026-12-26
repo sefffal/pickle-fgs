@@ -1,0 +1,2921 @@
+{
+ "widths": {
+  "ref_x": {
+   "ln_mean": 0.2127,
+   "ln_sd": 0.25
+  },
+  "ref_y": {
+   "ln_mean": 0.2775,
+   "ln_sd": 0.25
+  },
+  "scale": {
+   "ln_mean": -1.6226,
+   "ln_sd": 1.0344
+  },
+  "plus": {
+   "ln_mean": -1.3226,
+   "ln_sd": 0.519
+  },
+  "cross": {
+   "ln_mean": -0.9454,
+   "ln_sd": 0.7127
+  },
+  "curve": {
+   "ln_mean": -0.6326,
+   "ln_sd": 0.3649
+  },
+  "static": {
+   "ln_mean": 0.0932,
+   "ln_sd": 0.3802
+  },
+  "visit_x": {
+   "ln_mean": 0.0168,
+   "ln_sd": 0.2639
+  },
+  "visit_y": {
+   "ln_mean": -0.3958,
+   "ln_sd": 0.3499
+  },
+  "season": {
+   "ln_mean": -0.4037,
+   "ln_sd": 0.4274
+  },
+  "season_shape": {
+   "ln_mean": -2.0477,
+   "ln_sd": 1.1582
+  }
+ },
+ "catalogue_mas": 0.739,
+ "catalogue_sigma": 0.062,
+ "units": {
+  "scale": "mas per 100 arcsec",
+  "plus": "mas per 100 arcsec",
+  "cross": "mas per 100 arcsec",
+  "season_shape": "mas per 100 arcsec",
+  "curve": "mas per (10 min)^2",
+  "other": "mas"
+ },
+ "convention": "log-normal over fields: mean and scatter of ln(width)",
+ "by_era": {
+  "before 2009": {
+   "n_fields": 94,
+   "widths": {
+    "ref_x": {
+     "ln_mean": 0.1703,
+     "ln_sd": 0.25
+    },
+    "ref_y": {
+     "ln_mean": 0.2951,
+     "ln_sd": 0.2522
+    },
+    "scale": {
+     "ln_mean": -1.8284,
+     "ln_sd": 0.5833
+    },
+    "plus": {
+     "ln_mean": -1.4644,
+     "ln_sd": 0.399
+    },
+    "cross": {
+     "ln_mean": -1.1618,
+     "ln_sd": 0.5657
+    },
+    "curve": {
+     "ln_mean": -0.6449,
+     "ln_sd": 0.3556
+    },
+    "static": {
+     "ln_mean": 0.1051,
+     "ln_sd": 0.3804
+    },
+    "visit_x": {
+     "ln_mean": 0.0011,
+     "ln_sd": 0.2505
+    },
+    "visit_y": {
+     "ln_mean": -0.4535,
+     "ln_sd": 0.3869
+    },
+    "season": {
+     "ln_mean": -0.4683,
+     "ln_sd": 0.465
+    },
+    "season_shape": {
+     "ln_mean": -2.0475,
+     "ln_sd": 1.1172
+    }
+   }
+  },
+  "after 2009": {
+   "n_fields": 34,
+   "widths": {
+    "ref_x": {
+     "ln_mean": 0.3337,
+     "ln_sd": 0.25
+    },
+    "ref_y": {
+     "ln_mean": 0.2279,
+     "ln_sd": 0.25
+    },
+    "scale": {
+     "ln_mean": -0.1107,
+     "ln_sd": 0.5273
+    },
+    "plus": {
+     "ln_mean": -0.5807,
+     "ln_sd": 0.4283
+    },
+    "cross": {
+     "ln_mean": 0.0111,
+     "ln_sd": 0.3901
+    },
+    "curve": {
+     "ln_mean": -0.5873,
+     "ln_sd": 0.3864
+    },
+    "static": {
+     "ln_mean": 0.0742,
+     "ln_sd": 0.3233
+    },
+    "visit_x": {
+     "ln_mean": 0.0997,
+     "ln_sd": 0.291
+    },
+    "visit_y": {
+     "ln_mean": -0.2859,
+     "ln_sd": 0.2729
+    },
+    "season": {
+     "ln_mean": -0.2636,
+     "ln_sd": 0.3525
+    },
+    "season_shape": {
+     "ln_mean": -2.4248,
+     "ln_sd": 0.9171
+    }
+   }
+  },
+  "all": {
+   "n_fields": 128,
+   "widths": {
+    "ref_x": {
+     "ln_mean": 0.2127,
+     "ln_sd": 0.25
+    },
+    "ref_y": {
+     "ln_mean": 0.2775,
+     "ln_sd": 0.25
+    },
+    "scale": {
+     "ln_mean": -1.6226,
+     "ln_sd": 1.0344
+    },
+    "plus": {
+     "ln_mean": -1.3226,
+     "ln_sd": 0.519
+    },
+    "cross": {
+     "ln_mean": -0.9454,
+     "ln_sd": 0.7127
+    },
+    "curve": {
+     "ln_mean": -0.6326,
+     "ln_sd": 0.3649
+    },
+    "static": {
+     "ln_mean": 0.0932,
+     "ln_sd": 0.3802
+    },
+    "visit_x": {
+     "ln_mean": 0.0168,
+     "ln_sd": 0.2639
+    },
+    "visit_y": {
+     "ln_mean": -0.3958,
+     "ln_sd": 0.3499
+    },
+    "season": {
+     "ln_mean": -0.4037,
+     "ln_sd": 0.4274
+    },
+    "season_shape": {
+     "ln_mean": -2.0477,
+     "ln_sd": 1.1582
+    }
+   }
+  }
+ },
+ "catalogue_profile": {
+  "mas": [
+   0.4,
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   1.0,
+   1.4,
+   2.0
+  ],
+  "ln_evidence": [
+   -15.7,
+   -8.5,
+   -2.8,
+   0.0,
+   -0.2,
+   -8.6,
+   -52.3,
+   -158.0
+  ]
+ },
+ "fields": [
+  {
+   "field": "ups_and",
+   "era": "before 2009",
+   "n_orbits": 54,
+   "n_seasons": 13,
+   "n_families": 4,
+   "n_stars": 12,
+   "widths": {
+    "ref_x": 1.104,
+    "ref_y": 1.242,
+    "scale": 0.173,
+    "plus": 0.171,
+    "cross": 0.237,
+    "curve": 0.795,
+    "static": 1.403,
+    "visit_x": 0.788,
+    "visit_y": 0.534,
+    "season": 0.973,
+    "season_shape": 0.533
+   }
+  },
+  {
+   "field": "hd160691",
+   "era": "after 2009",
+   "n_orbits": 18,
+   "n_seasons": 15,
+   "n_families": 15,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 1.147,
+    "ref_y": 1.204,
+    "scale": 0.225,
+    "plus": 0.299,
+    "cross": 0.906,
+    "curve": 0.407,
+    "static": 1.314,
+    "visit_x": 1.004,
+    "visit_y": 0.654,
+    "season": 0.809,
+    "season_shape": 0.24
+   }
+  },
+  {
+   "field": "hd160691",
+   "era": "before 2009",
+   "n_orbits": 18,
+   "n_seasons": 11,
+   "n_families": 11,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 0.992,
+    "ref_y": 1.326,
+    "scale": 0.183,
+    "plus": 0.337,
+    "cross": 0.383,
+    "curve": 0.478,
+    "static": 0.855,
+    "visit_x": 1.033,
+    "visit_y": 0.715,
+    "season": 0.552,
+    "season_shape": 0.088
+   }
+  },
+  {
+   "field": "vy_pyx",
+   "era": "before 2009",
+   "n_orbits": 19,
+   "n_seasons": 15,
+   "n_families": 14,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.574,
+    "ref_y": 1.758,
+    "scale": 0.163,
+    "plus": 0.29,
+    "cross": 0.555,
+    "curve": 0.394,
+    "static": 0.732,
+    "visit_x": 1.321,
+    "visit_y": 0.822,
+    "season": 0.526,
+    "season_shape": 0.116
+   }
+  },
+  {
+   "field": "hd47839",
+   "era": "before 2009",
+   "n_orbits": 16,
+   "n_seasons": 14,
+   "n_families": 5,
+   "n_stars": 10,
+   "widths": {
+    "ref_x": 0.978,
+    "ref_y": 1.135,
+    "scale": 0.128,
+    "plus": 0.231,
+    "cross": 0.304,
+    "curve": 0.909,
+    "static": 1.268,
+    "visit_x": 0.985,
+    "visit_y": 1.084,
+    "season": 1.319,
+    "season_shape": 0.104
+   }
+  },
+  {
+   "field": "hd47536",
+   "era": "before 2009",
+   "n_orbits": 18,
+   "n_seasons": 15,
+   "n_families": 9,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 0.901,
+    "ref_y": 0.922,
+    "scale": 0.145,
+    "plus": 0.227,
+    "cross": 1.078,
+    "curve": 0.44,
+    "static": 0.84,
+    "visit_x": 0.777,
+    "visit_y": 0.893,
+    "season": 0.625,
+    "season_shape": 0.078
+   }
+  },
+  {
+   "field": "rz_cep",
+   "era": "before 2009",
+   "n_orbits": 12,
+   "n_seasons": 12,
+   "n_families": 12,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 1.243,
+    "ref_y": 1.747,
+    "scale": 0.189,
+    "plus": 0.284,
+    "cross": 0.408,
+    "curve": 0.278,
+    "static": 1.447,
+    "visit_x": 1.029,
+    "visit_y": 0.716,
+    "season": 0.786,
+    "season_shape": 0.102
+   }
+  },
+  {
+   "field": "deht5",
+   "era": "before 2009",
+   "n_orbits": 15,
+   "n_seasons": 8,
+   "n_families": 7,
+   "n_stars": 10,
+   "widths": {
+    "ref_x": 1.238,
+    "ref_y": 1.787,
+    "scale": 0.106,
+    "plus": 0.203,
+    "cross": 0.268,
+    "curve": 0.469,
+    "static": 1.361,
+    "visit_x": 0.883,
+    "visit_y": 0.549,
+    "season": 0.819,
+    "season_shape": 0.094
+   }
+  },
+  {
+   "field": "eps_eri",
+   "era": "before 2009",
+   "n_orbits": 54,
+   "n_seasons": 8,
+   "n_families": 4,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.728,
+    "ref_y": 1.908,
+    "scale": 0.567,
+    "plus": 0.268,
+    "cross": 0.725,
+    "curve": 0.499,
+    "static": 1.244,
+    "visit_x": 1.18,
+    "visit_y": 0.573,
+    "season": 0.853,
+    "season_shape": 0.12
+   }
+  },
+  {
+   "field": "hd202206",
+   "era": "after 2009",
+   "n_orbits": 18,
+   "n_seasons": 7,
+   "n_families": 6,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 1.802,
+    "ref_y": 1.514,
+    "scale": 2.378,
+    "plus": 0.292,
+    "cross": 1.401,
+    "curve": 0.407,
+    "static": 1.271,
+    "visit_x": 0.999,
+    "visit_y": 1.26,
+    "season": 0.708,
+    "season_shape": 0.12
+   }
+  },
+  {
+   "field": "hip87788",
+   "era": "after 2009",
+   "n_orbits": 11,
+   "n_seasons": 6,
+   "n_families": 2,
+   "n_stars": 11,
+   "widths": {
+    "ref_x": 1.354,
+    "ref_y": 1.178,
+    "scale": 1.156,
+    "plus": 0.531,
+    "cross": 1.333,
+    "curve": 0.534,
+    "static": 1.257,
+    "visit_x": 1.016,
+    "visit_y": 0.763,
+    "season": 1.113,
+    "season_shape": 0.152
+   }
+  },
+  {
+   "field": "hd136118",
+   "era": "before 2009",
+   "n_orbits": 18,
+   "n_seasons": 9,
+   "n_families": 5,
+   "n_stars": 4,
+   "widths": {
+    "ref_x": 1.046,
+    "ref_y": 1.115,
+    "scale": 0.196,
+    "plus": 0.316,
+    "cross": 0.245,
+    "curve": 0.591,
+    "static": 1.013,
+    "visit_x": 1.018,
+    "visit_y": 0.78,
+    "season": 0.505,
+    "season_shape": 0.078
+   }
+  },
+  {
+   "field": "hip103269",
+   "era": "after 2009",
+   "n_orbits": 11,
+   "n_seasons": 6,
+   "n_families": 2,
+   "n_stars": 9,
+   "widths": {
+    "ref_x": 1.352,
+    "ref_y": 1.244,
+    "scale": 1.232,
+    "plus": 0.487,
+    "cross": 1.222,
+    "curve": 0.647,
+    "static": 1.438,
+    "visit_x": 1.231,
+    "visit_y": 0.62,
+    "season": 0.616,
+    "season_shape": 0.337
+   }
+  },
+  {
+   "field": "su_dra",
+   "era": "before 2009",
+   "n_orbits": 11,
+   "n_seasons": 10,
+   "n_families": 9,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.598,
+    "ref_y": 2.01,
+    "scale": 0.146,
+    "plus": 0.385,
+    "cross": 0.277,
+    "curve": 0.333,
+    "static": 0.984,
+    "visit_x": 1.054,
+    "visit_y": 0.943,
+    "season": 0.745,
+    "season_shape": 0.104
+   }
+  },
+  {
+   "field": "kappa_pav",
+   "era": "before 2009",
+   "n_orbits": 10,
+   "n_seasons": 10,
+   "n_families": 9,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 1.316,
+    "ref_y": 1.729,
+    "scale": 0.153,
+    "plus": 0.271,
+    "cross": 0.293,
+    "curve": 0.278,
+    "static": 1.165,
+    "visit_x": 1.168,
+    "visit_y": 0.684,
+    "season": 0.727,
+    "season_shape": 0.09
+   }
+  },
+  {
+   "field": "hd33636",
+   "era": "before 2009",
+   "n_orbits": 24,
+   "n_seasons": 7,
+   "n_families": 5,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.376,
+    "ref_y": 1.422,
+    "scale": 0.212,
+    "plus": 0.258,
+    "cross": 0.456,
+    "curve": 0.8,
+    "static": 0.819,
+    "visit_x": 1.224,
+    "visit_y": 0.724,
+    "season": 0.502,
+    "season_shape": 0.094
+   }
+  },
+  {
+   "field": "hd128311",
+   "era": "after 2009",
+   "n_orbits": 17,
+   "n_seasons": 10,
+   "n_families": 8,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 2.199,
+    "ref_y": 2.138,
+    "scale": 0.189,
+    "plus": 0.257,
+    "cross": 0.334,
+    "curve": 1.297,
+    "static": 0.885,
+    "visit_x": 1.159,
+    "visit_y": 0.782,
+    "season": 0.566,
+    "season_shape": 0.139
+   }
+  },
+  {
+   "field": "hd38529",
+   "era": "before 2009",
+   "n_orbits": 24,
+   "n_seasons": 5,
+   "n_families": 3,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.104,
+    "ref_y": 1.189,
+    "scale": 0.085,
+    "plus": 0.193,
+    "cross": 0.175,
+    "curve": 0.845,
+    "static": 1.18,
+    "visit_x": 1.144,
+    "visit_y": 0.9,
+    "season": 0.442,
+    "season_shape": 0.073
+   }
+  },
+  {
+   "field": "gamma_cep",
+   "era": "before 2009",
+   "n_orbits": 17,
+   "n_seasons": 12,
+   "n_families": 11,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 1.338,
+    "ref_y": 1.774,
+    "scale": 0.137,
+    "plus": 0.235,
+    "cross": 0.298,
+    "curve": 0.618,
+    "static": 1.773,
+    "visit_x": 0.862,
+    "visit_y": 0.705,
+    "season": 0.765,
+    "season_shape": 0.141
+   }
+  },
+  {
+   "field": "hip98492",
+   "era": "after 2009",
+   "n_orbits": 11,
+   "n_seasons": 6,
+   "n_families": 2,
+   "n_stars": 8,
+   "widths": {
+    "ref_x": 1.284,
+    "ref_y": 1.338,
+    "scale": 0.979,
+    "plus": 0.484,
+    "cross": 0.877,
+    "curve": 0.729,
+    "static": 1.544,
+    "visit_x": 1.457,
+    "visit_y": 0.62,
+    "season": 0.746,
+    "season_shape": 0.167
+   }
+  },
+  {
+   "field": "hd128311",
+   "era": "before 2009",
+   "n_orbits": 19,
+   "n_seasons": 8,
+   "n_families": 7,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.705,
+    "ref_y": 2.161,
+    "scale": 0.17,
+    "plus": 0.278,
+    "cross": 0.537,
+    "curve": 0.94,
+    "static": 1.049,
+    "visit_x": 1.063,
+    "visit_y": 0.586,
+    "season": 0.615,
+    "season_shape": 0.086
+   }
+  },
+  {
+   "field": "hip46120",
+   "era": "after 2009",
+   "n_orbits": 11,
+   "n_seasons": 6,
+   "n_families": 4,
+   "n_stars": 7,
+   "widths": {
+    "ref_x": 1.567,
+    "ref_y": 1.622,
+    "scale": 0.491,
+    "plus": 0.393,
+    "cross": 0.663,
+    "curve": 0.372,
+    "static": 1.129,
+    "visit_x": 0.979,
+    "visit_y": 0.638,
+    "season": 0.551,
+    "season_shape": 0.165
+   }
+  },
+  {
+   "field": "uv_oct",
+   "era": "before 2009",
+   "n_orbits": 10,
+   "n_seasons": 10,
+   "n_families": 10,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.123,
+    "ref_y": 1.518,
+    "scale": 0.224,
+    "plus": 0.269,
+    "cross": 0.37,
+    "curve": 0.524,
+    "static": 0.939,
+    "visit_x": 0.993,
+    "visit_y": 0.639,
+    "season": 0.635,
+    "season_shape": 0.129
+   }
+  },
+  {
+   "field": "dq_her",
+   "era": "before 2009",
+   "n_orbits": 10,
+   "n_seasons": 5,
+   "n_families": 2,
+   "n_stars": 9,
+   "widths": {
+    "ref_x": 0.955,
+    "ref_y": 1.203,
+    "scale": 0.119,
+    "plus": 0.219,
+    "cross": 0.25,
+    "curve": 0.535,
+    "static": 0.812,
+    "visit_x": 0.94,
+    "visit_y": 0.683,
+    "season": 1.124,
+    "season_shape": 0.11
+   }
+  },
+  {
+   "field": "hd202206",
+   "era": "before 2009",
+   "n_orbits": 18,
+   "n_seasons": 5,
+   "n_families": 4,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.599,
+    "ref_y": 1.824,
+    "scale": 0.164,
+    "plus": 0.316,
+    "cross": 0.664,
+    "curve": 0.5,
+    "static": 0.861,
+    "visit_x": 1.049,
+    "visit_y": 0.698,
+    "season": 0.645,
+    "season_shape": 0.101
+   }
+  },
+  {
+   "field": "su_cas",
+   "era": "before 2009",
+   "n_orbits": 10,
+   "n_seasons": 5,
+   "n_families": 3,
+   "n_stars": 8,
+   "widths": {
+    "ref_x": 1.511,
+    "ref_y": 1.444,
+    "scale": 0.113,
+    "plus": 0.191,
+    "cross": 0.269,
+    "curve": 0.502,
+    "static": 1.29,
+    "visit_x": 0.896,
+    "visit_y": 0.687,
+    "season": 0.846,
+    "season_shape": 0.205
+   }
+  },
+  {
+   "field": "hd168443",
+   "era": "before 2009",
+   "n_orbits": 18,
+   "n_seasons": 6,
+   "n_families": 4,
+   "n_stars": 4,
+   "widths": {
+    "ref_x": 1.025,
+    "ref_y": 1.017,
+    "scale": 0.12,
+    "plus": 0.28,
+    "cross": 0.305,
+    "curve": 0.45,
+    "static": 1.318,
+    "visit_x": 1.225,
+    "visit_y": 0.898,
+    "season": 0.516,
+    "season_shape": 0.074
+   }
+  },
+  {
+   "field": "au_mic",
+   "era": "after 2009",
+   "n_orbits": 11,
+   "n_seasons": 6,
+   "n_families": 3,
+   "n_stars": 7,
+   "widths": {
+    "ref_x": 1.551,
+    "ref_y": 1.389,
+    "scale": 1.713,
+    "plus": 0.672,
+    "cross": 1.582,
+    "curve": 0.531,
+    "static": 0.925,
+    "visit_x": 1.08,
+    "visit_y": 0.922,
+    "season": 1.224,
+    "season_shape": 0.153
+   }
+  },
+  {
+   "field": "xo3",
+   "era": "after 2009",
+   "n_orbits": 11,
+   "n_seasons": 8,
+   "n_families": 4,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 1.285,
+    "ref_y": 1.177,
+    "scale": 0.783,
+    "plus": 0.342,
+    "cross": 0.525,
+    "curve": 0.382,
+    "static": 1.167,
+    "visit_x": 1.381,
+    "visit_y": 0.857,
+    "season": 0.796,
+    "season_shape": 0.621
+   }
+  },
+  {
+   "field": "w_sgr",
+   "era": "before 2009",
+   "n_orbits": 11,
+   "n_seasons": 7,
+   "n_families": 4,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 1.185,
+    "ref_y": 1.023,
+    "scale": 0.2,
+    "plus": 0.255,
+    "cross": 0.385,
+    "curve": 0.567,
+    "static": 0.841,
+    "visit_x": 1.174,
+    "visit_y": 0.631,
+    "season": 0.498,
+    "season_shape": 0.103
+   }
+  },
+  {
+   "field": "hip108200",
+   "era": "after 2009",
+   "n_orbits": 11,
+   "n_seasons": 6,
+   "n_families": 2,
+   "n_stars": 7,
+   "widths": {
+    "ref_x": 1.076,
+    "ref_y": 1.003,
+    "scale": 1.057,
+    "plus": 0.304,
+    "cross": 0.608,
+    "curve": 0.801,
+    "static": 1.083,
+    "visit_x": 1.252,
+    "visit_y": 0.672,
+    "season": 0.645,
+    "season_shape": 0.081
+   }
+  },
+  {
+   "field": "ell_car",
+   "era": "before 2009",
+   "n_orbits": 11,
+   "n_seasons": 7,
+   "n_families": 4,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 1.22,
+    "ref_y": 1.127,
+    "scale": 0.18,
+    "plus": 0.269,
+    "cross": 0.299,
+    "curve": 0.431,
+    "static": 1.487,
+    "visit_x": 0.957,
+    "visit_y": 0.681,
+    "season": 0.519,
+    "season_shape": 0.094
+   }
+  },
+  {
+   "field": "dt_cyg",
+   "era": "before 2009",
+   "n_orbits": 10,
+   "n_seasons": 5,
+   "n_families": 2,
+   "n_stars": 9,
+   "widths": {
+    "ref_x": 1.012,
+    "ref_y": 1.227,
+    "scale": 0.099,
+    "plus": 0.207,
+    "cross": 0.209,
+    "curve": 0.568,
+    "static": 2.089,
+    "visit_x": 0.688,
+    "visit_y": 0.673,
+    "season": 0.816,
+    "season_shape": 0.142
+   }
+  },
+  {
+   "field": "x_sgr",
+   "era": "before 2009",
+   "n_orbits": 11,
+   "n_seasons": 5,
+   "n_families": 3,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 1.069,
+    "ref_y": 0.961,
+    "scale": 0.164,
+    "plus": 0.292,
+    "cross": 0.751,
+    "curve": 0.464,
+    "static": 1.12,
+    "visit_x": 1.046,
+    "visit_y": 0.598,
+    "season": 0.507,
+    "season_shape": 0.666
+   }
+  },
+  {
+   "field": "rr_pic",
+   "era": "before 2009",
+   "n_orbits": 8,
+   "n_seasons": 4,
+   "n_families": 2,
+   "n_stars": 11,
+   "widths": {
+    "ref_x": 1.136,
+    "ref_y": 1.299,
+    "scale": 0.106,
+    "plus": 0.236,
+    "cross": 0.208,
+    "curve": 0.452,
+    "static": 0.887,
+    "visit_x": 0.762,
+    "visit_y": 0.499,
+    "season": 0.922,
+    "season_shape": 0.079
+   }
+  },
+  {
+   "field": "t_vul",
+   "era": "before 2009",
+   "n_orbits": 11,
+   "n_seasons": 7,
+   "n_families": 4,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 0.944,
+    "ref_y": 0.977,
+    "scale": 0.148,
+    "plus": 0.225,
+    "cross": 0.263,
+    "curve": 0.534,
+    "static": 1.193,
+    "visit_x": 1.188,
+    "visit_y": 0.801,
+    "season": 0.481,
+    "season_shape": 0.081
+   }
+  },
+  {
+   "field": "nsvs0103",
+   "era": "before 2009",
+   "n_orbits": 7,
+   "n_seasons": 7,
+   "n_families": 7,
+   "n_stars": 7,
+   "widths": {
+    "ref_x": 1.4,
+    "ref_y": 1.805,
+    "scale": 0.17,
+    "plus": 0.258,
+    "cross": 0.387,
+    "curve": 0.622,
+    "static": 1.514,
+    "visit_x": 1.053,
+    "visit_y": 0.7,
+    "season": 0.78,
+    "season_shape": 0.101
+   }
+  },
+  {
+   "field": "14_her",
+   "era": "before 2009",
+   "n_orbits": 18,
+   "n_seasons": 3,
+   "n_families": 2,
+   "n_stars": 8,
+   "widths": {
+    "ref_x": 1.279,
+    "ref_y": 1.24,
+    "scale": 0.096,
+    "plus": 0.182,
+    "cross": 0.312,
+    "curve": 0.505,
+    "static": 0.938,
+    "visit_x": 0.842,
+    "visit_y": 0.441,
+    "season": 0.56,
+    "season_shape": 0.089
+   }
+  },
+  {
+   "field": "rt_aur",
+   "era": "before 2009",
+   "n_orbits": 11,
+   "n_seasons": 7,
+   "n_families": 5,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.231,
+    "ref_y": 1.109,
+    "scale": 1.504,
+    "plus": 0.273,
+    "cross": 0.392,
+    "curve": 0.588,
+    "static": 1.331,
+    "visit_x": 0.852,
+    "visit_y": 0.539,
+    "season": 0.55,
+    "season_shape": 0.159
+   }
+  },
+  {
+   "field": "beta_dor",
+   "era": "before 2009",
+   "n_orbits": 11,
+   "n_seasons": 7,
+   "n_families": 4,
+   "n_stars": 7,
+   "widths": {
+    "ref_x": 1.499,
+    "ref_y": 1.982,
+    "scale": 0.156,
+    "plus": 0.259,
+    "cross": 0.468,
+    "curve": 0.44,
+    "static": 1.637,
+    "visit_x": 1.131,
+    "visit_y": 0.768,
+    "season": 0.636,
+    "season_shape": 0.188
+   }
+  },
+  {
+   "field": "ff_aql",
+   "era": "before 2009",
+   "n_orbits": 11,
+   "n_seasons": 7,
+   "n_families": 5,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 1.065,
+    "ref_y": 1.353,
+    "scale": 0.206,
+    "plus": 0.237,
+    "cross": 0.475,
+    "curve": 0.902,
+    "static": 1.127,
+    "visit_x": 1.067,
+    "visit_y": 0.769,
+    "season": 0.922,
+    "season_shape": 0.239
+   }
+  },
+  {
+   "field": "gp_com",
+   "era": "before 2009",
+   "n_orbits": 10,
+   "n_seasons": 6,
+   "n_families": 3,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.381,
+    "ref_y": 1.569,
+    "scale": 0.172,
+    "plus": 0.313,
+    "cross": 0.505,
+    "curve": 0.937,
+    "static": 0.831,
+    "visit_x": 1.554,
+    "visit_y": 0.658,
+    "season": 0.544,
+    "season_shape": 0.175
+   }
+  },
+  {
+   "field": "hd84937",
+   "era": "before 2009",
+   "n_orbits": 10,
+   "n_seasons": 5,
+   "n_families": 2,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 1.194,
+    "ref_y": 1.256,
+    "scale": 0.157,
+    "plus": 0.288,
+    "cross": 0.453,
+    "curve": 0.456,
+    "static": 1.121,
+    "visit_x": 0.858,
+    "visit_y": 0.585,
+    "season": 0.908,
+    "season_shape": 0.091
+   }
+  },
+  {
+   "field": "zeta_cyg",
+   "era": "before 2009",
+   "n_orbits": 5,
+   "n_seasons": 5,
+   "n_families": 2,
+   "n_stars": 10,
+   "widths": {
+    "ref_x": 1.229,
+    "ref_y": 1.529,
+    "scale": 0.142,
+    "plus": 0.279,
+    "cross": 0.292,
+    "curve": 0.503,
+    "static": 0.918,
+    "visit_x": 0.906,
+    "visit_y": 0.635,
+    "season": 0.538,
+    "season_shape": 0.089
+   }
+  },
+  {
+   "field": "gu_boo",
+   "era": "before 2009",
+   "n_orbits": 7,
+   "n_seasons": 7,
+   "n_families": 6,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 1.489,
+    "ref_y": 1.655,
+    "scale": 0.148,
+    "plus": 0.23,
+    "cross": 0.345,
+    "curve": 0.433,
+    "static": 3.186,
+    "visit_x": 0.976,
+    "visit_y": 0.656,
+    "season": 0.656,
+    "season_shape": 0.09
+   }
+  },
+  {
+   "field": "polaris_b",
+   "era": "before 2009",
+   "n_orbits": 10,
+   "n_seasons": 5,
+   "n_families": 3,
+   "n_stars": 7,
+   "widths": {
+    "ref_x": 1.273,
+    "ref_y": 1.872,
+    "scale": 0.137,
+    "plus": 0.232,
+    "cross": 0.311,
+    "curve": 0.541,
+    "static": 1.042,
+    "visit_x": 1.224,
+    "visit_y": 1.213,
+    "season": 0.825,
+    "season_shape": 0.088
+   }
+  },
+  {
+   "field": "hip87062",
+   "era": "after 2009",
+   "n_orbits": 11,
+   "n_seasons": 6,
+   "n_families": 3,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.381,
+    "ref_y": 1.384,
+    "scale": 0.991,
+    "plus": 0.292,
+    "cross": 0.878,
+    "curve": 0.525,
+    "static": 0.822,
+    "visit_x": 0.961,
+    "visit_y": 0.682,
+    "season": 0.76,
+    "season_shape": 0.21
+   }
+  },
+  {
+   "field": "hip56291",
+   "era": "after 2009",
+   "n_orbits": 8,
+   "n_seasons": 4,
+   "n_families": 2,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 1.17,
+    "ref_y": 1.069,
+    "scale": 0.386,
+    "plus": 0.23,
+    "cross": 0.305,
+    "curve": 0.633,
+    "static": 1.767,
+    "visit_x": 0.856,
+    "visit_y": 0.787,
+    "season": 0.677,
+    "season_shape": 0.082
+   }
+  },
+  {
+   "field": "hd132475",
+   "era": "before 2009",
+   "n_orbits": 10,
+   "n_seasons": 5,
+   "n_families": 3,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 1.204,
+    "ref_y": 1.502,
+    "scale": 0.221,
+    "plus": 0.264,
+    "cross": 0.305,
+    "curve": 0.527,
+    "static": 1.09,
+    "visit_x": 1.007,
+    "visit_y": 0.62,
+    "season": 0.533,
+    "season_shape": 0.149
+   }
+  },
+  {
+   "field": "cnc55",
+   "era": "before 2009",
+   "n_orbits": 17,
+   "n_seasons": 3,
+   "n_families": 2,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 1.11,
+    "ref_y": 1.305,
+    "scale": 0.134,
+    "plus": 0.221,
+    "cross": 0.241,
+    "curve": 0.589,
+    "static": 0.962,
+    "visit_x": 0.914,
+    "visit_y": 0.463,
+    "season": 0.618,
+    "season_shape": 0.122
+   }
+  },
+  {
+   "field": "v1223_sgr",
+   "era": "before 2009",
+   "n_orbits": 10,
+   "n_seasons": 4,
+   "n_families": 2,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 0.937,
+    "ref_y": 0.82,
+    "scale": 0.136,
+    "plus": 0.225,
+    "cross": 0.323,
+    "curve": 0.415,
+    "static": 1.583,
+    "visit_x": 1.074,
+    "visit_y": 0.744,
+    "season": 0.533,
+    "season_shape": 0.09
+   }
+  },
+  {
+   "field": "xz_cyg",
+   "era": "before 2009",
+   "n_orbits": 11,
+   "n_seasons": 11,
+   "n_families": 9,
+   "n_stars": 3,
+   "widths": {
+    "ref_x": 1.173,
+    "ref_y": 1.53,
+    "scale": 0.156,
+    "plus": 0.264,
+    "cross": 0.363,
+    "curve": 0.505,
+    "static": 1.058,
+    "visit_x": 1.101,
+    "visit_y": 0.618,
+    "season": 0.609,
+    "season_shape": 0.088
+   }
+  },
+  {
+   "field": "abell31",
+   "era": "before 2009",
+   "n_orbits": 15,
+   "n_seasons": 7,
+   "n_families": 4,
+   "n_stars": 4,
+   "widths": {
+    "ref_x": 1.023,
+    "ref_y": 1.329,
+    "scale": 0.162,
+    "plus": 0.212,
+    "cross": 0.342,
+    "curve": 0.53,
+    "static": 0.909,
+    "visit_x": 0.878,
+    "visit_y": 0.583,
+    "season": 0.833,
+    "season_shape": 0.148
+   }
+  },
+  {
+   "field": "gk_per",
+   "era": "before 2009",
+   "n_orbits": 8,
+   "n_seasons": 4,
+   "n_families": 2,
+   "n_stars": 8,
+   "widths": {
+    "ref_x": 1.119,
+    "ref_y": 1.504,
+    "scale": 0.157,
+    "plus": 0.273,
+    "cross": 0.373,
+    "curve": 0.447,
+    "static": 1.121,
+    "visit_x": 1.21,
+    "visit_y": 0.691,
+    "season": 0.824,
+    "season_shape": 0.189
+   }
+  },
+  {
+   "field": "y_sgr",
+   "era": "before 2009",
+   "n_orbits": 11,
+   "n_seasons": 4,
+   "n_families": 2,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.304,
+    "ref_y": 1.114,
+    "scale": 0.174,
+    "plus": 0.298,
+    "cross": 0.289,
+    "curve": 0.485,
+    "static": 0.935,
+    "visit_x": 1.023,
+    "visit_y": 0.858,
+    "season": 0.443,
+    "season_shape": 1.491
+   }
+  },
+  {
+   "field": "vy_pyx",
+   "era": "after 2009",
+   "n_orbits": 6,
+   "n_seasons": 6,
+   "n_families": 6,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.362,
+    "ref_y": 1.457,
+    "scale": 0.2,
+    "plus": 0.278,
+    "cross": 0.368,
+    "curve": 0.554,
+    "static": 0.789,
+    "visit_x": 0.94,
+    "visit_y": 0.615,
+    "season": 0.559,
+    "season_shape": 0.117
+   }
+  },
+  {
+   "field": "hd93129a",
+   "era": "before 2009",
+   "n_orbits": 8,
+   "n_seasons": 4,
+   "n_families": 4,
+   "n_stars": 8,
+   "widths": {
+    "ref_x": 1.025,
+    "ref_y": 1.151,
+    "scale": 0.178,
+    "plus": 0.239,
+    "cross": 0.362,
+    "curve": 0.571,
+    "static": 0.862,
+    "visit_x": 0.868,
+    "visit_y": 0.547,
+    "season": 0.581,
+    "season_shape": 0.114
+   }
+  },
+  {
+   "field": "gamma_cep",
+   "era": "after 2009",
+   "n_orbits": 7,
+   "n_seasons": 7,
+   "n_families": 7,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 1.93,
+    "ref_y": 2.377,
+    "scale": 0.178,
+    "plus": 0.275,
+    "cross": 0.41,
+    "curve": 0.54,
+    "static": 1.59,
+    "visit_x": 1.052,
+    "visit_y": 0.716,
+    "season": 0.846,
+    "season_shape": 0.131
+   }
+  },
+  {
+   "field": "tres_her0",
+   "era": "before 2009",
+   "n_orbits": 6,
+   "n_seasons": 6,
+   "n_families": 5,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 1.089,
+    "ref_y": 2.298,
+    "scale": 0.143,
+    "plus": 0.236,
+    "cross": 0.315,
+    "curve": 0.489,
+    "static": 0.754,
+    "visit_x": 1.257,
+    "visit_y": 0.6,
+    "season": 0.66,
+    "season_shape": 0.084
+   }
+  },
+  {
+   "field": "wd1818_126",
+   "era": "before 2009",
+   "n_orbits": 7,
+   "n_seasons": 7,
+   "n_families": 4,
+   "n_stars": 7,
+   "widths": {
+    "ref_x": 1.043,
+    "ref_y": 0.975,
+    "scale": 0.259,
+    "plus": 0.28,
+    "cross": 0.346,
+    "curve": 0.491,
+    "static": 0.882,
+    "visit_x": 1.126,
+    "visit_y": 0.567,
+    "season": 0.58,
+    "season_shape": 0.129
+   }
+  },
+  {
+   "field": "zeta_gem",
+   "era": "before 2009",
+   "n_orbits": 11,
+   "n_seasons": 6,
+   "n_families": 3,
+   "n_stars": 4,
+   "widths": {
+    "ref_x": 1.095,
+    "ref_y": 1.02,
+    "scale": 0.285,
+    "plus": 0.274,
+    "cross": 0.361,
+    "curve": 0.548,
+    "static": 0.91,
+    "visit_x": 1.347,
+    "visit_y": 0.996,
+    "season": 0.696,
+    "season_shape": 0.148
+   }
+  },
+  {
+   "field": "hp_lib",
+   "era": "before 2009",
+   "n_orbits": 10,
+   "n_seasons": 5,
+   "n_families": 3,
+   "n_stars": 4,
+   "widths": {
+    "ref_x": 1.745,
+    "ref_y": 1.423,
+    "scale": 0.13,
+    "plus": 0.239,
+    "cross": 0.335,
+    "curve": 1.051,
+    "static": 0.888,
+    "visit_x": 0.91,
+    "visit_y": 0.532,
+    "season": 0.61,
+    "season_shape": 0.43
+   }
+  },
+  {
+   "field": "eta_aql",
+   "era": "before 2009",
+   "n_orbits": 11,
+   "n_seasons": 7,
+   "n_families": 4,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.146,
+    "ref_y": 1.265,
+    "scale": 0.164,
+    "plus": 0.284,
+    "cross": 0.252,
+    "curve": 0.53,
+    "static": 2.095,
+    "visit_x": 1.104,
+    "visit_y": 0.65,
+    "season": 0.606,
+    "season_shape": 0.083
+   }
+  },
+  {
+   "field": "cm_dra",
+   "era": "before 2009",
+   "n_orbits": 6,
+   "n_seasons": 6,
+   "n_families": 6,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 1.467,
+    "ref_y": 1.432,
+    "scale": 0.198,
+    "plus": 0.26,
+    "cross": 0.379,
+    "curve": 0.441,
+    "static": 1.124,
+    "visit_x": 1.079,
+    "visit_y": 0.664,
+    "season": 0.717,
+    "season_shape": 0.102
+   }
+  },
+  {
+   "field": "pleiades",
+   "era": "before 2009",
+   "n_orbits": 6,
+   "n_seasons": 4,
+   "n_families": 3,
+   "n_stars": 9,
+   "widths": {
+    "ref_x": 1.264,
+    "ref_y": 1.187,
+    "scale": 0.148,
+    "plus": 0.295,
+    "cross": 0.49,
+    "curve": 0.664,
+    "static": 1.045,
+    "visit_x": 0.959,
+    "visit_y": 0.729,
+    "season": 0.588,
+    "season_shape": 0.097
+   }
+  },
+  {
+   "field": "g107_70",
+   "era": "before 2009",
+   "n_orbits": 9,
+   "n_seasons": 9,
+   "n_families": 6,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.183,
+    "ref_y": 1.229,
+    "scale": 0.153,
+    "plus": 0.247,
+    "cross": 0.707,
+    "curve": 0.509,
+    "static": 0.813,
+    "visit_x": 1.08,
+    "visit_y": 0.55,
+    "season": 0.534,
+    "season_shape": 0.102
+   }
+  },
+  {
+   "field": "v803_cen",
+   "era": "before 2009",
+   "n_orbits": 10,
+   "n_seasons": 5,
+   "n_families": 3,
+   "n_stars": 4,
+   "widths": {
+    "ref_x": 1.364,
+    "ref_y": 1.601,
+    "scale": 0.177,
+    "plus": 0.272,
+    "cross": 0.409,
+    "curve": 0.918,
+    "static": 0.914,
+    "visit_x": 1.008,
+    "visit_y": 0.587,
+    "season": 0.782,
+    "season_shape": 0.156
+   }
+  },
+  {
+   "field": "gd552",
+   "era": "before 2009",
+   "n_orbits": 3,
+   "n_seasons": 3,
+   "n_families": 3,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.457,
+    "ref_y": 1.836,
+    "scale": 0.176,
+    "plus": 0.272,
+    "cross": 0.53,
+    "curve": 0.24,
+    "static": 1.196,
+    "visit_x": 0.977,
+    "visit_y": 0.734,
+    "season": 0.702,
+    "season_shape": 0.147
+   }
+  },
+  {
+   "field": "v603_aql",
+   "era": "before 2009",
+   "n_orbits": 8,
+   "n_seasons": 4,
+   "n_families": 3,
+   "n_stars": 7,
+   "widths": {
+    "ref_x": 0.896,
+    "ref_y": 1.418,
+    "scale": 0.12,
+    "plus": 0.216,
+    "cross": 0.256,
+    "curve": 0.427,
+    "static": 0.881,
+    "visit_x": 0.835,
+    "visit_y": 0.663,
+    "season": 0.512,
+    "season_shape": 0.071
+   }
+  },
+  {
+   "field": "hd140283",
+   "era": "before 2009",
+   "n_orbits": 10,
+   "n_seasons": 5,
+   "n_families": 3,
+   "n_stars": 4,
+   "widths": {
+    "ref_x": 1.401,
+    "ref_y": 1.223,
+    "scale": 0.115,
+    "plus": 0.247,
+    "cross": 0.259,
+    "curve": 0.52,
+    "static": 0.901,
+    "visit_x": 0.888,
+    "visit_y": 0.551,
+    "season": 0.639,
+    "season_shape": 0.079
+   }
+  },
+  {
+   "field": "v1334_cyg",
+   "era": "after 2009",
+   "n_orbits": 4,
+   "n_seasons": 4,
+   "n_families": 1,
+   "n_stars": 8,
+   "widths": {
+    "ref_x": 1.647,
+    "ref_y": 1.323,
+    "scale": 0.181,
+    "plus": 0.289,
+    "cross": 0.336,
+    "curve": 0.479,
+    "static": 1.051,
+    "visit_x": 1.252,
+    "visit_y": 0.735,
+    "season": 0.905,
+    "season_shape": 0.098
+   }
+  },
+  {
+   "field": "gl22",
+   "era": "before 2009",
+   "n_orbits": 7,
+   "n_seasons": 7,
+   "n_families": 4,
+   "n_stars": 4,
+   "widths": {
+    "ref_x": 1.096,
+    "ref_y": 1.06,
+    "scale": 0.148,
+    "plus": 0.236,
+    "cross": 0.351,
+    "curve": 0.522,
+    "static": 1.455,
+    "visit_x": 0.87,
+    "visit_y": 0.637,
+    "season": 0.509,
+    "season_shape": 0.084
+   }
+  },
+  {
+   "field": "g250_29",
+   "era": "before 2009",
+   "n_orbits": 8,
+   "n_seasons": 8,
+   "n_families": 3,
+   "n_stars": 7,
+   "widths": {
+    "ref_x": 1.353,
+    "ref_y": 1.647,
+    "scale": 0.154,
+    "plus": 0.269,
+    "cross": 0.309,
+    "curve": 0.496,
+    "static": 1.611,
+    "visit_x": 0.984,
+    "visit_y": 0.686,
+    "season": 0.643,
+    "season_shape": 0.088
+   }
+  },
+  {
+   "field": "hip106924",
+   "era": "after 2009",
+   "n_orbits": 8,
+   "n_seasons": 4,
+   "n_families": 3,
+   "n_stars": 4,
+   "widths": {
+    "ref_x": 1.295,
+    "ref_y": 1.305,
+    "scale": 0.219,
+    "plus": 0.33,
+    "cross": 0.442,
+    "curve": 0.549,
+    "static": 0.933,
+    "visit_x": 1.037,
+    "visit_y": 0.8,
+    "season": 0.653,
+    "season_shape": 0.181
+   }
+  },
+  {
+   "field": "uv_oct",
+   "era": "after 2009",
+   "n_orbits": 5,
+   "n_seasons": 5,
+   "n_families": 5,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.397,
+    "ref_y": 1.242,
+    "scale": 0.206,
+    "plus": 0.268,
+    "cross": 0.356,
+    "curve": 0.5,
+    "static": 0.753,
+    "visit_x": 0.943,
+    "visit_y": 0.576,
+    "season": 0.534,
+    "season_shape": 0.116
+   }
+  },
+  {
+   "field": "hip54639",
+   "era": "after 2009",
+   "n_orbits": 8,
+   "n_seasons": 4,
+   "n_families": 2,
+   "n_stars": 4,
+   "widths": {
+    "ref_x": 1.049,
+    "ref_y": 1.149,
+    "scale": 0.251,
+    "plus": 0.236,
+    "cross": 0.606,
+    "curve": 0.579,
+    "static": 0.848,
+    "visit_x": 1.414,
+    "visit_y": 0.688,
+    "season": 0.655,
+    "season_shape": 0.148
+   }
+  },
+  {
+   "field": "gj1245",
+   "era": "before 2009",
+   "n_orbits": 6,
+   "n_seasons": 6,
+   "n_families": 3,
+   "n_stars": 7,
+   "widths": {
+    "ref_x": 1.34,
+    "ref_y": 1.158,
+    "scale": 0.168,
+    "plus": 0.248,
+    "cross": 0.442,
+    "curve": 0.546,
+    "static": 1.113,
+    "visit_x": 0.861,
+    "visit_y": 0.605,
+    "season": 0.49,
+    "season_shape": 0.092
+   }
+  },
+  {
+   "field": "gj1081",
+   "era": "before 2009",
+   "n_orbits": 8,
+   "n_seasons": 8,
+   "n_families": 2,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 1.081,
+    "ref_y": 1.304,
+    "scale": 0.147,
+    "plus": 0.234,
+    "cross": 0.296,
+    "curve": 0.531,
+    "static": 0.934,
+    "visit_x": 0.969,
+    "visit_y": 0.593,
+    "season": 0.545,
+    "season_shape": 0.079
+   }
+  },
+  {
+   "field": "cr_boo",
+   "era": "before 2009",
+   "n_orbits": 10,
+   "n_seasons": 6,
+   "n_families": 3,
+   "n_stars": 4,
+   "widths": {
+    "ref_x": 1.013,
+    "ref_y": 1.324,
+    "scale": 0.232,
+    "plus": 0.267,
+    "cross": 0.35,
+    "curve": 0.67,
+    "static": 1.025,
+    "visit_x": 0.963,
+    "visit_y": 0.699,
+    "season": 0.812,
+    "season_shape": 0.267
+   }
+  },
+  {
+   "field": "pg0122",
+   "era": "before 2009",
+   "n_orbits": 10,
+   "n_seasons": 5,
+   "n_families": 2,
+   "n_stars": 4,
+   "widths": {
+    "ref_x": 1.378,
+    "ref_y": 1.406,
+    "scale": 0.139,
+    "plus": 0.232,
+    "cross": 0.268,
+    "curve": 0.572,
+    "static": 1.017,
+    "visit_x": 0.801,
+    "visit_y": 0.607,
+    "season": 0.98,
+    "season_shape": 0.172
+   }
+  },
+  {
+   "field": "yy_gem",
+   "era": "before 2009",
+   "n_orbits": 6,
+   "n_seasons": 4,
+   "n_families": 3,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.066,
+    "ref_y": 1.236,
+    "scale": 0.143,
+    "plus": 0.245,
+    "cross": 0.494,
+    "curve": 0.623,
+    "static": 1.114,
+    "visit_x": 0.936,
+    "visit_y": 0.573,
+    "season": 0.587,
+    "season_shape": 0.105
+   }
+  },
+  {
+   "field": "kappa_pav",
+   "era": "after 2009",
+   "n_orbits": 4,
+   "n_seasons": 4,
+   "n_families": 4,
+   "n_stars": 4,
+   "widths": {
+    "ref_x": 1.732,
+    "ref_y": 1.226,
+    "scale": 0.293,
+    "plus": 0.263,
+    "cross": 0.565,
+    "curve": 0.339,
+    "static": 1.536,
+    "visit_x": 1.125,
+    "visit_y": 0.678,
+    "season": 0.756,
+    "season_shape": 0.902
+   }
+  },
+  {
+   "field": "wz_sge",
+   "era": "before 2009",
+   "n_orbits": 6,
+   "n_seasons": 5,
+   "n_families": 3,
+   "n_stars": 4,
+   "widths": {
+    "ref_x": 1.004,
+    "ref_y": 0.936,
+    "scale": 0.163,
+    "plus": 0.314,
+    "cross": 0.343,
+    "curve": 0.517,
+    "static": 1.134,
+    "visit_x": 1.023,
+    "visit_y": 0.645,
+    "season": 0.784,
+    "season_shape": 0.219
+   }
+  },
+  {
+   "field": "gl469",
+   "era": "before 2009",
+   "n_orbits": 8,
+   "n_seasons": 8,
+   "n_families": 4,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 0.979,
+    "ref_y": 1.496,
+    "scale": 0.145,
+    "plus": 0.242,
+    "cross": 0.347,
+    "curve": 0.513,
+    "static": 1.478,
+    "visit_x": 1.12,
+    "visit_y": 0.639,
+    "season": 0.656,
+    "season_shape": 0.086
+   }
+  },
+  {
+   "field": "ex_hya",
+   "era": "before 2009",
+   "n_orbits": 8,
+   "n_seasons": 4,
+   "n_families": 2,
+   "n_stars": 4,
+   "widths": {
+    "ref_x": 0.946,
+    "ref_y": 0.927,
+    "scale": 0.122,
+    "plus": 0.211,
+    "cross": 0.342,
+    "curve": 0.608,
+    "static": 0.93,
+    "visit_x": 1.153,
+    "visit_y": 0.529,
+    "season": 0.89,
+    "season_shape": 0.12
+   }
+  },
+  {
+   "field": "su_dra",
+   "era": "after 2009",
+   "n_orbits": 4,
+   "n_seasons": 4,
+   "n_families": 4,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.353,
+    "ref_y": 0.967,
+    "scale": 0.256,
+    "plus": 0.27,
+    "cross": 0.659,
+    "curve": 0.571,
+    "static": 0.905,
+    "visit_x": 0.984,
+    "visit_y": 0.65,
+    "season": 0.597,
+    "season_shape": 0.193
+   }
+  },
+  {
+   "field": "rz_cep",
+   "era": "after 2009",
+   "n_orbits": 3,
+   "n_seasons": 3,
+   "n_families": 3,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 1.804,
+    "ref_y": 1.167,
+    "scale": 0.196,
+    "plus": 0.272,
+    "cross": 0.371,
+    "curve": 0.344,
+    "static": 1.249,
+    "visit_x": 0.973,
+    "visit_y": 0.747,
+    "season": 0.676,
+    "season_shape": 0.111
+   }
+  },
+  {
+   "field": "wd1818_126",
+   "era": "after 2009",
+   "n_orbits": 5,
+   "n_seasons": 5,
+   "n_families": 4,
+   "n_stars": 7,
+   "widths": {
+    "ref_x": 1.622,
+    "ref_y": 1.027,
+    "scale": 0.202,
+    "plus": 0.267,
+    "cross": 0.387,
+    "curve": 0.538,
+    "static": 0.848,
+    "visit_x": 1.268,
+    "visit_y": 0.646,
+    "season": 0.714,
+    "season_shape": 0.126
+   }
+  },
+  {
+   "field": "ngc7293",
+   "era": "before 2009",
+   "n_orbits": 11,
+   "n_seasons": 5,
+   "n_families": 4,
+   "n_stars": 2,
+   "widths": {
+    "ref_x": 0.912,
+    "ref_y": 0.94,
+    "scale": 0.113,
+    "plus": 0.235,
+    "cross": 0.264,
+    "curve": 0.518,
+    "static": 1.008,
+    "visit_x": 0.841,
+    "visit_y": 0.641,
+    "season": 0.627,
+    "season_shape": 0.084
+   }
+  },
+  {
+   "field": "pleiades_b",
+   "era": "before 2009",
+   "n_orbits": 4,
+   "n_seasons": 3,
+   "n_families": 2,
+   "n_stars": 8,
+   "widths": {
+    "ref_x": 1.308,
+    "ref_y": 1.048,
+    "scale": 0.15,
+    "plus": 0.231,
+    "cross": 0.321,
+    "curve": 0.445,
+    "static": 1.253,
+    "visit_x": 1.036,
+    "visit_y": 0.636,
+    "season": 0.686,
+    "season_shape": 0.084
+   }
+  },
+  {
+   "field": "ru_peg",
+   "era": "before 2009",
+   "n_orbits": 6,
+   "n_seasons": 3,
+   "n_families": 2,
+   "n_stars": 4,
+   "widths": {
+    "ref_x": 1.084,
+    "ref_y": 0.986,
+    "scale": 0.148,
+    "plus": 0.242,
+    "cross": 0.349,
+    "curve": 0.491,
+    "static": 0.917,
+    "visit_x": 1.076,
+    "visit_y": 0.549,
+    "season": 0.955,
+    "season_shape": 0.178
+   }
+  },
+  {
+   "field": "lhs224",
+   "era": "before 2009",
+   "n_orbits": 6,
+   "n_seasons": 5,
+   "n_families": 3,
+   "n_stars": 4,
+   "widths": {
+    "ref_x": 0.842,
+    "ref_y": 1.06,
+    "scale": 0.156,
+    "plus": 0.28,
+    "cross": 0.38,
+    "curve": 0.472,
+    "static": 1.093,
+    "visit_x": 1.102,
+    "visit_y": 0.617,
+    "season": 0.69,
+    "season_shape": 0.118
+   }
+  },
+  {
+   "field": "gl234",
+   "era": "before 2009",
+   "n_orbits": 6,
+   "n_seasons": 6,
+   "n_families": 2,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.343,
+    "ref_y": 1.153,
+    "scale": 0.157,
+    "plus": 0.261,
+    "cross": 0.389,
+    "curve": 0.55,
+    "static": 1.087,
+    "visit_x": 0.974,
+    "visit_y": 0.575,
+    "season": 0.538,
+    "season_shape": 0.093
+   }
+  },
+  {
+   "field": "wd1639_153",
+   "era": "before 2009",
+   "n_orbits": 8,
+   "n_seasons": 8,
+   "n_families": 4,
+   "n_stars": 4,
+   "widths": {
+    "ref_x": 1.127,
+    "ref_y": 1.252,
+    "scale": 0.198,
+    "plus": 0.273,
+    "cross": 0.404,
+    "curve": 0.555,
+    "static": 1.264,
+    "visit_x": 1.069,
+    "visit_y": 0.742,
+    "season": 0.839,
+    "season_shape": 0.127
+   }
+  },
+  {
+   "field": "hd98800",
+   "era": "before 2009",
+   "n_orbits": 7,
+   "n_seasons": 6,
+   "n_families": 6,
+   "n_stars": 3,
+   "widths": {
+    "ref_x": 1.203,
+    "ref_y": 1.378,
+    "scale": 0.148,
+    "plus": 0.243,
+    "cross": 0.324,
+    "curve": 0.447,
+    "static": 0.872,
+    "visit_x": 0.962,
+    "visit_y": 0.612,
+    "season": 0.59,
+    "season_shape": 0.087
+   }
+  },
+  {
+   "field": "au_mic",
+   "era": "before 2009",
+   "n_orbits": 6,
+   "n_seasons": 2,
+   "n_families": 1,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 1.159,
+    "ref_y": 1.188,
+    "scale": 0.118,
+    "plus": 0.235,
+    "cross": 0.239,
+    "curve": 0.594,
+    "static": 0.793,
+    "visit_x": 0.922,
+    "visit_y": 0.633,
+    "season": 0.453,
+    "season_shape": 0.073
+   }
+  },
+  {
+   "field": "yz_cnc",
+   "era": "before 2009",
+   "n_orbits": 6,
+   "n_seasons": 3,
+   "n_families": 2,
+   "n_stars": 4,
+   "widths": {
+    "ref_x": 1.375,
+    "ref_y": 1.797,
+    "scale": 0.249,
+    "plus": 0.37,
+    "cross": 0.298,
+    "curve": 0.488,
+    "static": 0.804,
+    "visit_x": 0.951,
+    "visit_y": 0.583,
+    "season": 0.511,
+    "season_shape": 0.093
+   }
+  },
+  {
+   "field": "gl54",
+   "era": "before 2009",
+   "n_orbits": 7,
+   "n_seasons": 7,
+   "n_families": 5,
+   "n_stars": 3,
+   "widths": {
+    "ref_x": 1.132,
+    "ref_y": 1.059,
+    "scale": 0.156,
+    "plus": 0.243,
+    "cross": 0.333,
+    "curve": 0.53,
+    "static": 0.986,
+    "visit_x": 0.959,
+    "visit_y": 0.647,
+    "season": 0.634,
+    "season_shape": 0.091
+   }
+  },
+  {
+   "field": "re0317",
+   "era": "before 2009",
+   "n_orbits": 6,
+   "n_seasons": 3,
+   "n_families": 2,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.168,
+    "ref_y": 1.155,
+    "scale": 0.121,
+    "plus": 0.252,
+    "cross": 0.267,
+    "curve": 0.422,
+    "static": 1.145,
+    "visit_x": 0.919,
+    "visit_y": 0.653,
+    "season": 0.56,
+    "season_shape": 0.09
+   }
+  },
+  {
+   "field": "xo1",
+   "era": "before 2009",
+   "n_orbits": 6,
+   "n_seasons": 3,
+   "n_families": 2,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.671,
+    "ref_y": 1.992,
+    "scale": 0.275,
+    "plus": 0.284,
+    "cross": 0.404,
+    "curve": 0.635,
+    "static": 1.278,
+    "visit_x": 0.935,
+    "visit_y": 0.702,
+    "season": 0.872,
+    "season_shape": 0.236
+   }
+  },
+  {
+   "field": "xo2",
+   "era": "before 2009",
+   "n_orbits": 4,
+   "n_seasons": 2,
+   "n_families": 1,
+   "n_stars": 7,
+   "widths": {
+    "ref_x": 1.352,
+    "ref_y": 1.582,
+    "scale": 0.136,
+    "plus": 0.256,
+    "cross": 0.368,
+    "curve": 0.519,
+    "static": 0.875,
+    "visit_x": 0.81,
+    "visit_y": 0.601,
+    "season": 0.664,
+    "season_shape": 0.185
+   }
+  },
+  {
+   "field": "zz_tau",
+   "era": "before 2009",
+   "n_orbits": 7,
+   "n_seasons": 7,
+   "n_families": 5,
+   "n_stars": 3,
+   "widths": {
+    "ref_x": 1.426,
+    "ref_y": 1.886,
+    "scale": 0.175,
+    "plus": 0.261,
+    "cross": 0.336,
+    "curve": 0.531,
+    "static": 0.977,
+    "visit_x": 0.956,
+    "visit_y": 0.639,
+    "season": 0.587,
+    "season_shape": 0.102
+   }
+  },
+  {
+   "field": "va548",
+   "era": "before 2009",
+   "n_orbits": 6,
+   "n_seasons": 1,
+   "n_families": 1,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 0.984,
+    "ref_y": 1.564,
+    "scale": 0.126,
+    "plus": 0.243,
+    "cross": 0.25,
+    "curve": 0.382,
+    "static": 0.909,
+    "visit_x": 1.283,
+    "visit_y": 0.736,
+    "season": 0.611,
+    "season_shape": 0.101
+   }
+  },
+  {
+   "field": "w922",
+   "era": "before 2009",
+   "n_orbits": 5,
+   "n_seasons": 3,
+   "n_families": 3,
+   "n_stars": 4,
+   "widths": {
+    "ref_x": 0.95,
+    "ref_y": 1.045,
+    "scale": 0.135,
+    "plus": 0.219,
+    "cross": 0.368,
+    "curve": 0.525,
+    "static": 1.033,
+    "visit_x": 0.898,
+    "visit_y": 0.72,
+    "season": 0.666,
+    "season_shape": 0.088
+   }
+  },
+  {
+   "field": "xo2",
+   "era": "after 2009",
+   "n_orbits": 2,
+   "n_seasons": 2,
+   "n_families": 2,
+   "n_stars": 7,
+   "widths": {
+    "ref_x": 1.283,
+    "ref_y": 1.315,
+    "scale": 0.197,
+    "plus": 0.273,
+    "cross": 0.377,
+    "curve": 0.512,
+    "static": 0.998,
+    "visit_x": 1.071,
+    "visit_y": 0.626,
+    "season": 0.644,
+    "season_shape": 0.143
+   }
+  },
+  {
+   "field": "am_cvn",
+   "era": "before 2009",
+   "n_orbits": 6,
+   "n_seasons": 3,
+   "n_families": 2,
+   "n_stars": 3,
+   "widths": {
+    "ref_x": 1.539,
+    "ref_y": 1.989,
+    "scale": 0.207,
+    "plus": 0.283,
+    "cross": 0.343,
+    "curve": 0.441,
+    "static": 2.033,
+    "visit_x": 1.016,
+    "visit_y": 0.639,
+    "season": 0.771,
+    "season_shape": 0.255
+   }
+  },
+  {
+   "field": "df_tau",
+   "era": "before 2009",
+   "n_orbits": 4,
+   "n_seasons": 3,
+   "n_families": 3,
+   "n_stars": 4,
+   "widths": {
+    "ref_x": 1.209,
+    "ref_y": 1.191,
+    "scale": 0.136,
+    "plus": 0.229,
+    "cross": 0.367,
+    "curve": 0.471,
+    "static": 1.026,
+    "visit_x": 1.003,
+    "visit_y": 0.636,
+    "season": 0.656,
+    "season_shape": 0.097
+   }
+  },
+  {
+   "field": "rr_lyr",
+   "era": "before 2009",
+   "n_orbits": 6,
+   "n_seasons": 1,
+   "n_families": 1,
+   "n_stars": 4,
+   "widths": {
+    "ref_x": 0.813,
+    "ref_y": 0.992,
+    "scale": 0.261,
+    "plus": 0.31,
+    "cross": 0.413,
+    "curve": 0.476,
+    "static": 0.926,
+    "visit_x": 1.219,
+    "visit_y": 0.986,
+    "season": 0.593,
+    "season_shape": 0.115
+   }
+  },
+  {
+   "field": "rr_pic",
+   "era": "after 2009",
+   "n_orbits": 2,
+   "n_seasons": 1,
+   "n_families": 1,
+   "n_stars": 10,
+   "widths": {
+    "ref_x": 1.041,
+    "ref_y": 1.042,
+    "scale": 0.159,
+    "plus": 0.274,
+    "cross": 0.371,
+    "curve": 0.529,
+    "static": 1.316,
+    "visit_x": 0.889,
+    "visit_y": 0.806,
+    "season": 0.76,
+    "season_shape": 0.175
+   }
+  },
+  {
+   "field": "xz_cyg",
+   "era": "after 2009",
+   "n_orbits": 4,
+   "n_seasons": 4,
+   "n_families": 4,
+   "n_stars": 3,
+   "widths": {
+    "ref_x": 1.107,
+    "ref_y": 1.307,
+    "scale": 0.191,
+    "plus": 0.27,
+    "cross": 0.366,
+    "curve": 0.519,
+    "static": 0.925,
+    "visit_x": 0.95,
+    "visit_y": 0.656,
+    "season": 0.607,
+    "season_shape": 0.102
+   }
+  },
+  {
+   "field": "hip56291",
+   "era": "before 2009",
+   "n_orbits": 3,
+   "n_seasons": 1,
+   "n_families": 1,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 0.954,
+    "ref_y": 1.154,
+    "scale": 0.144,
+    "plus": 0.25,
+    "cross": 0.386,
+    "curve": 0.427,
+    "static": 1.124,
+    "visit_x": 0.996,
+    "visit_y": 0.966,
+    "season": 0.68,
+    "season_shape": 0.109
+   }
+  },
+  {
+   "field": "hd47536",
+   "era": "after 2009",
+   "n_orbits": 6,
+   "n_seasons": 1,
+   "n_families": 1,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.197,
+    "ref_y": 1.024,
+    "scale": 0.174,
+    "plus": 0.31,
+    "cross": 0.338,
+    "curve": 0.938,
+    "static": 1.075,
+    "visit_x": 0.856,
+    "visit_y": 0.549,
+    "season": 0.658,
+    "season_shape": 0.149
+   }
+  },
+  {
+   "field": "pleiades_c",
+   "era": "before 2009",
+   "n_orbits": 2,
+   "n_seasons": 1,
+   "n_families": 1,
+   "n_stars": 7,
+   "widths": {
+    "ref_x": 0.945,
+    "ref_y": 1.328,
+    "scale": 0.182,
+    "plus": 0.276,
+    "cross": 0.323,
+    "curve": 0.786,
+    "static": 0.875,
+    "visit_x": 0.858,
+    "visit_y": 0.598,
+    "season": 0.592,
+    "season_shape": 0.092
+   }
+  },
+  {
+   "field": "gk_per",
+   "era": "after 2009",
+   "n_orbits": 2,
+   "n_seasons": 1,
+   "n_families": 1,
+   "n_stars": 8,
+   "widths": {
+    "ref_x": 1.062,
+    "ref_y": 1.141,
+    "scale": 0.156,
+    "plus": 0.274,
+    "cross": 0.311,
+    "curve": 0.555,
+    "static": 0.994,
+    "visit_x": 0.899,
+    "visit_y": 0.586,
+    "season": 0.635,
+    "season_shape": 0.167
+   }
+  },
+  {
+   "field": "muzzio10",
+   "era": "after 2009",
+   "n_orbits": 2,
+   "n_seasons": 2,
+   "n_families": 1,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 1.22,
+    "ref_y": 1.136,
+    "scale": 0.186,
+    "plus": 0.259,
+    "cross": 0.348,
+    "curve": 0.528,
+    "static": 0.889,
+    "visit_x": 1.132,
+    "visit_y": 0.638,
+    "season": 0.668,
+    "season_shape": 0.1
+   }
+  },
+  {
+   "field": "v853_oph",
+   "era": "before 2009",
+   "n_orbits": 4,
+   "n_seasons": 3,
+   "n_families": 3,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.306,
+    "ref_y": 1.198,
+    "scale": 0.282,
+    "plus": 0.271,
+    "cross": 0.364,
+    "curve": 0.554,
+    "static": 1.178,
+    "visit_x": 1.061,
+    "visit_y": 0.65,
+    "season": 0.686,
+    "season_shape": 0.133
+   }
+  },
+  {
+   "field": "g107_70",
+   "era": "after 2009",
+   "n_orbits": 3,
+   "n_seasons": 3,
+   "n_families": 1,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.47,
+    "ref_y": 1.096,
+    "scale": 0.163,
+    "plus": 0.238,
+    "cross": 0.479,
+    "curve": 0.52,
+    "static": 0.956,
+    "visit_x": 1.087,
+    "visit_y": 0.647,
+    "season": 0.66,
+    "season_shape": 0.098
+   }
+  },
+  {
+   "field": "hip106924",
+   "era": "before 2009",
+   "n_orbits": 3,
+   "n_seasons": 1,
+   "n_families": 1,
+   "n_stars": 4,
+   "widths": {
+    "ref_x": 1.026,
+    "ref_y": 1.412,
+    "scale": 0.188,
+    "plus": 0.278,
+    "cross": 0.331,
+    "curve": 0.459,
+    "static": 1.019,
+    "visit_x": 0.924,
+    "visit_y": 0.655,
+    "season": 0.627,
+    "season_shape": 0.122
+   }
+  },
+  {
+   "field": "hip54639",
+   "era": "before 2009",
+   "n_orbits": 3,
+   "n_seasons": 1,
+   "n_families": 1,
+   "n_stars": 4,
+   "widths": {
+    "ref_x": 1.155,
+    "ref_y": 1.646,
+    "scale": 0.142,
+    "plus": 0.234,
+    "cross": 0.347,
+    "curve": 0.554,
+    "static": 1.03,
+    "visit_x": 0.998,
+    "visit_y": 0.617,
+    "season": 0.622,
+    "season_shape": 0.108
+   }
+  },
+  {
+   "field": "v471_tau",
+   "era": "before 2009",
+   "n_orbits": 6,
+   "n_seasons": 4,
+   "n_families": 2,
+   "n_stars": 2,
+   "widths": {
+    "ref_x": 1.434,
+    "ref_y": 1.196,
+    "scale": 0.199,
+    "plus": 0.267,
+    "cross": 0.397,
+    "curve": 0.601,
+    "static": 1.12,
+    "visit_x": 1.031,
+    "visit_y": 0.67,
+    "season": 0.696,
+    "season_shape": 0.359
+   }
+  },
+  {
+   "field": "elias_12",
+   "era": "before 2009",
+   "n_orbits": 5,
+   "n_seasons": 3,
+   "n_families": 3,
+   "n_stars": 3,
+   "widths": {
+    "ref_x": 1.436,
+    "ref_y": 1.315,
+    "scale": 0.138,
+    "plus": 0.237,
+    "cross": 0.409,
+    "curve": 0.541,
+    "static": 1.726,
+    "visit_x": 1.014,
+    "visit_y": 0.673,
+    "season": 0.86,
+    "season_shape": 0.103
+   }
+  },
+  {
+   "field": "va622",
+   "era": "after 2009",
+   "n_orbits": 5,
+   "n_seasons": 1,
+   "n_families": 1,
+   "n_stars": 3,
+   "widths": {
+    "ref_x": 1.669,
+    "ref_y": 1.484,
+    "scale": 0.253,
+    "plus": 0.269,
+    "cross": 0.415,
+    "curve": 0.807,
+    "static": 1.058,
+    "visit_x": 1.27,
+    "visit_y": 0.61,
+    "season": 0.648,
+    "season_shape": 0.129
+   }
+  },
+  {
+   "field": "hd93129a",
+   "era": "after 2009",
+   "n_orbits": 2,
+   "n_seasons": 1,
+   "n_families": 1,
+   "n_stars": 7,
+   "widths": {
+    "ref_x": 0.868,
+    "ref_y": 1.317,
+    "scale": 0.175,
+    "plus": 0.272,
+    "cross": 0.354,
+    "curve": 0.529,
+    "static": 1.319,
+    "visit_x": 0.848,
+    "visit_y": 0.661,
+    "season": 0.742,
+    "season_shape": 0.139
+   }
+  },
+  {
+   "field": "v603_aql",
+   "era": "after 2009",
+   "n_orbits": 2,
+   "n_seasons": 1,
+   "n_families": 1,
+   "n_stars": 5,
+   "widths": {
+    "ref_x": 1.391,
+    "ref_y": 1.263,
+    "scale": 0.54,
+    "plus": 0.292,
+    "cross": 0.449,
+    "curve": 0.494,
+    "static": 1.433,
+    "visit_x": 1.067,
+    "visit_y": 0.744,
+    "season": 0.721,
+    "season_shape": 0.147
+   }
+  },
+  {
+   "field": "hd47839",
+   "era": "after 2009",
+   "n_orbits": 1,
+   "n_seasons": 1,
+   "n_families": 1,
+   "n_stars": 9,
+   "widths": {
+    "ref_x": 1.192,
+    "ref_y": 1.289,
+    "scale": 0.197,
+    "plus": 0.261,
+    "cross": 0.366,
+    "curve": 0.514,
+    "static": 1.045,
+    "visit_x": 1.061,
+    "visit_y": 0.631,
+    "season": 0.656,
+    "season_shape": 0.118
+   }
+  },
+  {
+   "field": "ngc6853",
+   "era": "before 2009",
+   "n_orbits": 2,
+   "n_seasons": 1,
+   "n_families": 1,
+   "n_stars": 6,
+   "widths": {
+    "ref_x": 1.361,
+    "ref_y": 1.227,
+    "scale": 0.182,
+    "plus": 0.282,
+    "cross": 0.347,
+    "curve": 0.487,
+    "static": 1.187,
+    "visit_x": 0.961,
+    "visit_y": 0.647,
+    "season": 0.68,
+    "season_shape": 0.112
+   }
+  },
+  {
+   "field": "bp_tau",
+   "era": "before 2009",
+   "n_orbits": 2,
+   "n_seasons": 2,
+   "n_families": 2,
+   "n_stars": 3,
+   "widths": {
+    "ref_x": 1.331,
+    "ref_y": 1.263,
+    "scale": 0.178,
+    "plus": 0.253,
+    "cross": 0.373,
+    "curve": 0.524,
+    "static": 1.021,
+    "visit_x": 0.98,
+    "visit_y": 0.679,
+    "season": 0.616,
+    "season_shape": 0.096
+   }
+  },
+  {
+   "field": "cm_dra",
+   "era": "after 2009",
+   "n_orbits": 1,
+   "n_seasons": 1,
+   "n_families": 1,
+   "n_stars": 2,
+   "widths": {
+    "ref_x": 1.516,
+    "ref_y": 1.346,
+    "scale": 0.212,
+    "plus": 0.278,
+    "cross": 0.404,
+    "curve": 0.546,
+    "static": 1.193,
+    "visit_x": 1.012,
+    "visit_y": 0.701,
+    "season": 0.675,
+    "season_shape": 0.155
+   }
+  }
+ ],
+ "until_jyear": 2009.0592
+}

@@ -3,7 +3,7 @@
  "grade": "B",
  "summary": "Six visits in three seasons from 2001.8 to 2002.9 with four good reference stars, but the two visits of November 2002 disagree with each other by 7 mas.",
  "caveats": [
-  "Visits f6kr01 and f6kr02, six days apart, give positions of the target that differ by 5.3 mas in RA and in Dec, while the reference stars repeat to 3 mas. The cause is unknown; the star was near the peak of an outburst in the first and three times fainter in the second. The errors of all visits were enlarged by 1.8 mas per axis to allow for it. Leaving out either visit changes the parallax by about 0.6 mas, half of its error.",
+  "Visits f6kr01 and f6kr02, six days apart, give positions of the target that differ by 5.3 mas in RA and in Dec, while the reference stars repeat to 3 mas. The cause is unknown; the star was near the peak of an outburst in the first and three times fainter in the second. The errors of all visits were enlarged by 1.7 mas per axis to allow for it. Leaving out either visit changes the parallax by about 0.5 mas, a third of its error.",
   "Gaia DR4's own solution for this star has a RUWE of 1.78, so its stated errors may be too small when the two are combined."
  ],
  "settings": {

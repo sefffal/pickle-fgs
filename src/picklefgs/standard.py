@@ -25,7 +25,7 @@ PRODUCTS = Path(__file__).resolve().parents[2] / "products"
 WEDGE = PRODUCTS / "fgs1r_crossfilter_wedge.npz"
 ACCELERATION = PRODUCTS / "gaia_dr4_acceleration.fits"
 RUWE_MAX = 2.5
-OFFSET_PRIOR_MAS = 2.0
+OFFSET_PRIOR_MAS = 2.0  #: in the plates that prepare the data; the joint solve has its own (NoiseWidths.catalogue_mas)
 SIGMA_GATE_ARCSEC = 1e-3  #: largest standard error of an exposure's median position
 MIN_REF_STARS = 3  #: reference stars that fix a linear plate
 
@@ -109,13 +109,16 @@ def reduce_target(exposures, gaia: dict, truth: dict, *, rv_kms: float = 0.0, bp
         warnings.simplefilter("ignore")
         kw = dict(ruwe_max=RUWE_MAX, clip_nsigma=None, star_offset_prior_mas=OFFSET_PRIOR_MAS, keep_pairs=True,
                   sigma_gate_arcsec=SIGMA_GATE_ARCSEC, drop_thin_orbits=True, identities=identities)
-        # these plates only prepare the data for the joint solve, which has a prior on the
-        # drift and so can use orbits with one exposure less
+        # these plates only prepare the data for the joint solve, in which the target's exposures
+        # measure the drift too: it can use orbits with one reference exposure less, and a series
+        # that would otherwise keep a single epoch needs them
+        field = None
         try:
             field = science.reduce_field(exposures, gaia, model, drift=1, **kw)
         except ValueError as err:
             if "rank-deficient" not in str(err) and "enough reference" not in str(err):
                 raise
+        if field is None or np.unique(field.ds.orbit[field.role == "target"]).size < 2:
             field = science.reduce_field(exposures, gaia, model, drift=0, **kw)
     if len(drop_refs):
         gone = np.isin(field.ds.source_id, [int(s) for s in drop_refs]) & (field.role == "ref")

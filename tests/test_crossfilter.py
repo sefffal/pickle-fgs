@@ -221,14 +221,14 @@ def samples():
     }
 
 
-# (targname, orbit): roll, x, y, n_f583w/n_f5nd, wx, wy, sx, sy  (2026-07-10)
+# (targname, orbit): roll, x, y, n_f583w/n_f5nd, wx, wy, sx, sy  (2026-12-26)
 LOCKED = {
-    ("XFILTER-2", "f8v902"): (322.09, -192.71, 751.18, 5, 4, 8.43, -0.25, 0.62, 0.87),
-    ("XFILTER-1", "f8v902"): (322.09, -287.40, 648.34, 5, 4, 8.62, -0.68, 0.45, 0.72),
-    ("M185", "f8v902"): (322.09, 278.34, 614.97, 7, 6, 6.49, -0.64, 0.65, 0.32),
-    ("UPGREN69", "f6gv21"): (92.80, -2.20, 727.50, 6, 5, 6.66, -0.70, 0.59, 0.30),
+    ("XFILTER-2", "f8v902"): (322.09, -192.71, 751.18, 5, 4, 8.46, -0.36, 0.61, 0.90),
+    ("XFILTER-1", "f8v902"): (322.09, -287.40, 648.34, 5, 4, 8.65, -0.75, 0.45, 0.72),
+    ("M185", "f8v902"): (322.09, 278.34, 614.97, 7, 6, 6.46, -0.53, 0.67, 0.37),
+    ("UPGREN69", "f6gv21"): (92.80, -2.20, 727.50, 6, 5, 6.66, -0.86, 0.59, 0.35),
     # 8.71 before the unsettled starts of two of its F5ND exposures were left out
-    ("UPGREN69", "f8ai22"): (213.41, -1.79, 727.19, 6, 5, 9.15, -0.46, 1.22, 0.82),
+    ("UPGREN69", "f8ai22"): (213.41, -1.79, 727.19, 6, 5, 9.15, -0.61, 1.22, 0.84),
 }
 
 
@@ -309,17 +309,17 @@ def test_frozen_wedge_model_product():
     m = WedgeModel.load(FROZEN)
     assert m.terms_x == ("1", "x") and m.terms_y == ("1", "x")
     assert m.n_samples == 24 and len(m.provenance["targname"]) == 24
-    # 7.50 as measured; 7.92 without the brightness term of the calibration stars, which look
+    # 8.0 without the brightness term of the calibration stars, which look
     # like G 13-15 behind the filter
-    assert abs(m.coef_x[0] - 7.92) < 0.1  # mas at x = 0
-    assert abs(m.coef_x[1] * 1e3 + 2.04) < 0.1  # mas per arcsec of x
-    assert abs(m.coef_y[0] + 0.69) < 0.05
+    assert abs(m.coef_x[0] - 8.03) < 0.1  # mas at x = 0
+    assert abs(m.coef_x[1] * 1e3 + 2.25) < 0.1  # mas per arcsec of x
+    assert abs(m.coef_y[0] + 0.55) < 0.05
     assert abs(m.coef_y[1] * 1e3 + 3.01) < 0.1
     # intrinsic per-sample scatter floors (epoch/spot repeatability, priced)
     assert abs(m.scatter_x_mas - 0.66) < 0.05 and abs(m.scatter_y_mas - 0.31) < 0.05
     # the science-fiducial prediction every science target consumes
     mu, sig = m.at(-2.0, 727.4)
-    assert abs(mu[0] - 7.93) < 0.1 and abs(mu[1] + 0.69) < 0.05
+    assert abs(mu[0] - 8.04) < 0.1 and abs(mu[1] + 0.54) < 0.05
     assert abs(sig[0] - 0.68) < 0.05 and abs(sig[1] - 0.33) < 0.05
     # provenance carries the fiducial series (8 UPGREN69 epochs) and the
     # calibration-visit stars

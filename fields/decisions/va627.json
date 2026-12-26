@@ -1,10 +1,10 @@
 {
  "slug": "va627",
  "grade": "C",
- "summary": "vA 627 (HD 28634), a binary, on one orbit in 2008.95 and five orbits within a week in 2009.70, against only three reference stars. These are in effect two positions with errors of 6 to 11 mas; they give no parallax on their own.",
+ "summary": "vA 627 (HD 28634), a binary, on one orbit in 2008.95 and five orbits within a week in 2009.70, against only three reference stars. These are in effect two positions with errors of 5 to 10 mas; they give no parallax on their own.",
  "caveats": [
   "There are only three reference stars, and the target lies outside the triangle they form, which magnifies any error in them: leaving out one moves the position by up to 13 mas. The errors in the file include this.",
-  "The errors are large, 7 and 11 mas in right ascension and declination in 2008.95, and 6 and 10 mas for the mean of the five orbits in 2009.70. The five orbits share most of their error, so averaging them gains little. Use the full covariance matrix in the file.",
+  "The errors are large, 5 and 8 mas in right ascension and declination in 2008.95, and 8 and 9 mas for the mean of the five orbits in 2009.70. The five orbits share most of their error, so averaging them gains little. Use the full covariance matrix in the file.",
   "The instrument was realigned on 2009 January 22, between the two dates. Each date is reduced with its own calibration.",
   "vA 622 was measured in the same orbits against the same reference stars, so the errors of the two files are related.",
   "The star is a binary. In the Gaia DR4 orbit (period 849 days) the measured star moves around the centre of mass on an ellipse with a semi-major axis of 13 mas, as large as the errors here. Include the orbit in any fit; the offsets in the file contain it."

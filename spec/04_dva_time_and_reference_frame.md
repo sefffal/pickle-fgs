@@ -66,14 +66,35 @@ through unchanged (`output_table.f:1015-1018`; see `spec/06`).
 
 ### 2.1 Alignment point provenance
 
-The DVA alignment point comes from header keywords FGSOFFV2/FGSOFFV3 for data taken after
-Sept 2001; earlier data require the mission "grand slew" SMS library
-(`fsrc/get_pcs_alignment_pt.f`, `read_pcs_alignment_pt.f:39` →
-`grand.slew`). **That file is not available** — for pre-2001
-data without header values, calfgsA prints "ERROR: diff velab align pt not in grand slew"
-(`output_table.f:953`) and skips the correction.
+calfgsA takes the alignment point from the header keywords FGSOFFV2/FGSOFFV3 for data from 2001 on; earlier data
+require the mission "grand slew" SMS library (`fsrc/get_pcs_alignment_pt.f`, `read_pcs_alignment_pt.f:39` →
+`grand.slew`). **That file is not available**: for pre-2001 data calfgsA prints "ERROR: diff velab align pt not in
+grand slew" (`output_table.f:953`) and skips the correction.
+
+**What the telemetry says.** A wrong point makes the whole field drift as HST's velocity changes, by ~27 mas along y in
+an orbit for the V1 axis, 12′ away. So repeated stars measure the point, to about 115″ per orbit. In 1247 FGS1r orbits of 2000–2018:
+
+- The header's point is right to 12 ± 5″ and 35 ± 4″ (x, y) on average, worth 0.4 and 1.3 mas over an orbit. χ² per degree
+  of freedom is 1.6, against 3.2 for the V1 axis. (The small rest may be real drift that follows the orbital phase.)
+- **It holds in 2000 as well**, before calfgsA uses it: χ² 0.8 against 4.2 (39 orbits). This includes the main distortion
+  calibration (8469, December 2000), whose offsets reach ±400″.
+- **One programme was held on the V1 axis**, whatever its headers say: 11964 (NGC 5617, rootnames `fb9p`), except visits 04 and
+  08. The fitted point lies 0.02 ± 0.09 of the way from the axis to the header's. calfgsA has the same exception hardwired
+  (`get_pcs_alignment_pt.f:52-62`). No other pointing shows it.
+
+**Damaged keywords.** In 526 exposures from February to August 2003 one or both values were cut off after 20
+characters, in the middle of the exponent: `-7.500000000003411E+` (not a number) or `9.800000000004729E+0` (reads as 9.8, means
+98). The full value is known from other visits of the same star in all fields but one (ell Car, −56″), and what is missing is E+01 each time
+(`dva.header_offset_arcsec`).
+
+**The 1990s.** FGS3 products do not have the keywords. The V1 axis is used, and the drift terms of the plate absorb the difference.
 
 ### 2.2 pickle-fgs implementation and verification
+
+`crossmatch.deaberrated_xy` corrects every exposure relative to its alignment point, with the velocity at the middle of the
+exposure. The header's state vector is that of its start, 75 s earlier in the median, and is moved along a Kepler orbit
+(`refframe.move_state_vector`). Repeated stars prefer this to the header's own velocity (ln L +42 in 1085 orbits). They would like it
+47 ± 12 s later still (ln L +7), for no known reason; that is not applied.
 
 `src/picklefgs/dva.py` is an exact vectorized port of the whole chain (attitude quaternion per
 `doquat.c`/`trans.c`, permutations, `diffaber`/`fullaber`), plus the exact inverse direction
@@ -200,10 +221,10 @@ apparent places the offsets are ~3–13″ and epoch-inconsistent. Consequences
   quaternion (+ pre-OFAD distortion); it is absorbed by the plate/alignment parameters.
 - Residual after removing one global offset: median 1.34″, max 3.88″ over the pickle — the
   scale of what the OFAD + per-epoch terms must absorb.
-- **The differential term is present in every era measured.** Judged without intra-orbit drift
-  terms, proposal 8469 (Dec 2000) appears to be already compensated; with drift in the model,
-  applying the correction (`dva.deaberrate_xy` v1_mode) improves both axes. The 1990s FGS3
-  LTSTAB series carries the full signal in every proposal (presence slope −0.79 … −1.21).
+- **The differential term is present in every era measured.** Proposal 8469 (Dec 2000) once seemed to be compensated already,
+  because a correction relative to the V1 axis made y worse unless drift was fitted. Relative to the alignment point it improves x
+  (3.4 → 2.2 mas without drift terms) and leaves y as it was. The 1990s FGS3 LTSTAB series carries the full signal in every proposal
+  (presence slope −0.79 … −1.21).
 - **It is present before calfgsA's Sept-2001 rule applies it (measured, proposal 8897):** on all four 8897 LTSTAB epochs (2001-08-16 through
   2002-04-20) the predicted DVA shift *is present* in the no-DVA fit residuals — regressing them
   on the model-orthogonal component of the shift (2.15 mas rms in x after plates+OFAD+drift
@@ -211,10 +232,7 @@ apparent places the offsets are ~3–13″ and epoch-inconsistent. Consequences
   the pre-Sept-2001 Aug-2001 epoch (−1 = fully present); `apply_dva=True` improves the x fit
   2.52 → 1.85 mas and x CV 4.28 → 3.67 mas (tests/test_8897.py). calfgsA's rule would leave
   Jan–Aug-2001 data uncorrected with the signal present (defect ledger #14). Normative: **DVA on for every
-  era**. The shipped FGS1r model still reduces 8469 without it (`scripts/build_fgs1r_model.py`),
-  a known inconsistency. v1_mode suffices for now — at fixed pointing the alignment-point form differs from v1-mode by
-  a nearly plate-absorbable term; switch to header `FGSOFFV2/V3` alignment points (§2.1,
-  `dva.alignment_point`) when sub-mas DVA fidelity matters.
+  era**.
 - **Confirmed on 10010 and 10386 (tests/test_multiproposal.py):** the same
   presence regression gives slope −0.82 ± 0.07 (10010, 2003–2004) and −0.85 ± 0.06 (10386,
   2004–2005), every epoch individually negative (−0.53 … −1.08). The per-dataset DVA

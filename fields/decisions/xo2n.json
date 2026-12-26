@@ -6,7 +6,7 @@
   "Six orbits at four dates: two in October 2007 and two in September 2008 at one telescope orientation, and one each in April 2010 and April 2011 at the opposite one. The parallax is the difference between the two groups, so it depends directly on how well they are tied together.",
   "The two groups also lie on either side of the realignment of the instrument in January 2009 and use separate calibrations, tied together only by the reference stars. The errors in the file include this.",
   "XO-2S, 31 arcsec away, was observed in the same orbits against the same reference stars, so the two files are not independent: they share about 60 percent of the variance of the mean position and part of that of the parallax. Neither star was used as a reference for the other.",
-  "Both stars of the pair are at the same distance; the parallaxes in their two files, 7.2 +/- 2.0 and 10.4 +/- 2.1 mas (XO-2S), agree with that."
+  "Both stars of the pair are at the same distance; the parallaxes in their two files, 7.6 +/- 2.2 and 10.8 +/- 2.2 mas (XO-2S), agree with that."
  ],
  "settings": {
   "why": ""

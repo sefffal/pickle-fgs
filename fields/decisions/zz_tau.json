@@ -7,7 +7,7 @@
   "The positions are those of the brighter star. The companion is about 1.2 mag fainter in V, and when the two are less than 35 mas apart along one axis of the detector its fringe pulls the measured point towards it. A simple model gives a shift in right ascension and declination of (+2, -6) mas in 2000.69, (+2, -5) in 2001.65, (+4, -6) in 2002.75, (+1, -1) in 2002.93, (+3, -3) in 2003.72, (+2, +1) in 2004.69 and (+2, +4) in 2005.85. This is not in the file or its errors.",
   "Two of the reference stars carry the whole frame, and the third was usable in only three of the seven epochs. An error in one of the first two could not be noticed.",
   "Six of the seven epochs were taken between August and November, so the parallax rests mostly on the one of 2002.93.",
-  "The epochs scatter by about 2 mas more than their errors allow. The pull of the companion's fringe explains this in declination but not in right ascension, where no cause was found. Add an extra scatter term to the fit; the parallax error is then 2.6 mas instead of 1.6.",
+  "The epochs scatter somewhat more than their errors allow (reduced chi-square 1.6). The pull of the companion's fringe explains this in declination but not in right ascension, where no cause was found. Consider an extra scatter term in the fit.",
   "The offsets are written relative to a Gaia DR4 solution that treats the star as single. It is only a numerical origin; do not use its parallax or proper motion as a constraint."
  ],
  "settings": {

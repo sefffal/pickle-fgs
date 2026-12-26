@@ -66,20 +66,20 @@ def summarize(recs):
     rng, stars = np.random.default_rng(0), np.unique(star)
     draws = [np.sqrt(np.concatenate([q[star == s] for s in rng.choice(stars, stars.size)]).mean()) for _ in range(1000)]
     return dict(n=len(recs), n_stars=int(stars.size), error_scale=float(np.sqrt(q.mean())), error_scale_sampling=float(np.std(draws)),
-                beyond_90=float((q > np.log(10.0)).mean()), rms_miss_mas=float(np.sqrt(np.mean(off**2))), stated_mas=float(np.sqrt(np.mean(sig**2))))
+                beyond_90=float((q > np.log(10.0)).mean()), rms_miss_mas=float(np.sqrt(np.mean(off**2))), expected_mas=float(np.sqrt(np.mean(sig**2))))
 
 
 def main():
     warnings.simplefilter("ignore")
     with tempfile.TemporaryDirectory() as tmp:
         model, shape = rebuild(Path(tmp))
-    seasons = jointplates.SeasonWidths.load(fgs1r_select.SEASON_WIDTHS)
+    widths = jointplates.NoiseWidths.load(fgs1r_select.NOISE_WIDTHS)
     terms, vetting = StarTerms.load(fgs1r_select.STAR_TERMS), json.loads(fgs1r_select.VETTING.read_text())
     gaia, table = load_gaia_catalog(bm.GAIA), Table.read(bm.GAIA)
 
-    def solve(field, star_terms=None, season_widths=None):
+    def solve(field, star_terms=None, widths=widths):
         loose, _ = duplicity.loose_priors(jointplates._System(field, 3.0).sid, vetting)
-        return jointplates.solve_joint_plates(field, max_bad=3, star_priors=loose, plate_shape=shape, target_static=True, season_widths=seasons,
+        return jointplates.solve_joint_plates(field, max_bad=3, star_priors=loose, plate_shape=shape, target_static=True, widths=widths,
                                               thorough=True, star_terms=terms)
 
     hs.solve = solve
@@ -103,7 +103,7 @@ def main():
                     r, c, j, _ = hs.held_out(field, int(pick[0]))
                     row = table[table["source_id"] == pick[0]][0]
                     dt = jointplates._jyear([field.ds.time_mjd_utc[field.ds.orbit == o].mean() for o in j.orbit_index]) - float(row["ref_epoch"])
-                    ci = np.linalg.inv(c + hs.gaia_cov({k: float(row[k]) for k in ("ra_error", "dec_error", "pmra_error", "pmdec_error")}, dt))
+                    ci = np.linalg.inv(c + hs.gaia_cov({k: float(row[k]) for k in ("ra_error", "dec_error", "pmra_error", "pmdec_error")}, dt, widths.catalogue_mas))
                     d = np.tile(np.eye(2), (dt.size, 1))
                     f = np.linalg.inv(d.T @ ci @ d)
                     mu = f @ d.T @ ci @ r

@@ -13,17 +13,17 @@
   2003.705,
   2005.204
  ],
- "pi_mas": 3.9533259692720404,
- "sigma_mas": 1.4335977475712465,
+ "pi_mas": 4.180301380068254,
+ "sigma_mas": 1.3645602442488467,
  "parallax_measured": true,
- "chi2red": 0.44482199828043273,
+ "chi2red": 0.446730047216642,
  "gaia_plx": 2.962363769599872,
  "gaia_sig": 0.037952959537506104,
  "gaia_ruwe": 0.8737423419952393,
  "gaia_solution": "all_source_astrometry",
  "companion": null,
  "gaia_g": 3.6525890827178955,
- "z_gaia": 0.6909993522125745,
+ "z_gaia": 0.8922045046863291,
  "pi_pub": 3.14,
  "sig_pub": 0.16,
  "bibcode": "2007AJ....133.1810B",
@@ -31,89 +31,89 @@
  "mislocks": [],
  "rejected_orbits": [],
  "hyper": {
-  "ref_x": 1.426,
-  "ref_y": 1.875,
-  "tgt_x": 0.969,
-  "tgt_y": 1.059,
-  "scale": 0.2,
-  "plus": 0.248,
-  "cross": 1.052,
-  "curve": 0.489,
-  "static": 1.881,
-  "visit_x": 1.318,
-  "visit_y": 1.254,
-  "season": 0.401,
-  "season_shape": 0.276
+  "ref_x": 1.442,
+  "ref_y": 1.889,
+  "tgt_x": 0.965,
+  "tgt_y": 0.69,
+  "scale": 0.154,
+  "plus": 0.229,
+  "cross": 0.377,
+  "curve": 0.454,
+  "static": 1.74,
+  "visit_x": 1.171,
+  "visit_y": 0.844,
+  "season": 0.643,
+  "season_shape": 0.304
  },
  "reference_offsets": {
   "4757590665980217600": {
    "offset_mas": [
-    -0.14,
-    0.03
+    -0.07,
+    0.04
    ],
    "sigma_mas": [
-    1.51,
-    1.62
+    0.69,
+    0.7
    ]
   },
   "4757590665980219776": {
    "offset_mas": [
-    1.09,
-    -0.13
+    0.32,
+    -0.01
    ],
    "sigma_mas": [
-    1.48,
-    1.59
+    0.69,
+    0.69
    ]
   },
   "4757600905182344448": {
    "offset_mas": [
-    -0.07,
-    1.29
+    0.0,
+    0.55
    ],
    "sigma_mas": [
-    1.38,
-    1.45
+    0.66,
+    0.66
    ]
   },
   "4757600939542070400": {
    "offset_mas": [
-    -0.31,
-    -0.4
+    -0.07,
+    -0.15
    ],
    "sigma_mas": [
-    1.32,
-    1.41
+    0.65,
+    0.65
    ]
   },
   "4757601695456301952": {
    "offset_mas": [
-    -0.77,
-    -1.18
+    -0.27,
+    -0.49
    ],
    "sigma_mas": [
-    1.3,
-    1.34
+    0.64,
+    0.65
    ]
   },
   "4757613309047806464": {
    "offset_mas": [
-    0.21,
-    0.42
+    0.08,
+    0.07
    ],
    "sigma_mas": [
-    1.43,
-    1.41
+    0.68,
+    0.67
    ]
   },
   "4757613343407567488": {
    "offset_mas": [
-    -1.23,
-    -3.16
+    -0.82,
+    -2.53
    ],
    "sigma_mas": [
-    1.64,
-    1.85
+    1.33,
+    1.56
    ]
   }
  },
@@ -122,13 +122,14 @@
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
-  "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
+  "plate_shape_sha256": "908d3ab4be338a7bd765a2eab351294dc75e03bc0836a3b1d93e828e88b53029",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "2209957f0615862b03e77fa9933809c1a6129ea715e1f4815269934a2f87c11a",
-  "season_widths_file": "fgs1r_season_widths.json",
-  "season_widths_sha256": "f20450eafef06af9dad59886dbc098b30902cc3cb52f599e6907fc0191f7af8a",
-  "season_sigma_mas": 0.4012537744658693,
-  "target_jitter_from": "measured",
+  "star_terms_sha256": "053fd14b8a2c7bbccbe580bf827b2887d429cd59694d8a66f3c206989404bd03",
+  "noise_widths_file": "fgs1r_noise_widths.json",
+  "noise_widths_sha256": "1c37828c19a17bbb319e7e8f34c4e04ea488c95dd52f47b7488625e6c54c0518",
+  "star_offset_prior_mas": 0.739,
+  "season_sigma_mas": 0.6427640616190349,
+  "target_jitter_from": "not needed",
   "target_jitter_mas": 0.0,
   "loose_refs": "4757613343407567488"
  }

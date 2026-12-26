@@ -4,7 +4,7 @@
  "summary": "Ten epochs from 2006.5 to 2009.8 against five or six reference stars each, seven in all. Usable, but the parallax (error 1.5 mas) depends noticeably on the last two epochs, in which one reference star is out of place.",
  "caveats": [
   "Leaving out the last two epochs (2009.80) lowers the parallax by 1.9 mas, although its error then is only 1.3 mas. In these two epochs the reference star Gaia DR4 4266548051461418496 is 8 mas west of its Gaia place (4 sigma); from 2006 to 2008 it was off by 2 mas on average. The cause is unknown. The epochs were also taken after the realignment of the instrument in January 2009, whose calibration is less well known; the stated errors include that.",
-  "Two of the seven reference stars are binaries in Gaia DR4. They are used with a larger position error (4 mas instead of 2)."
+  "Two of the seven reference stars are binaries in Gaia DR4. They are used with a larger position error (4 mas instead of 0.7)."
  ],
  "settings": {
   "why": ""

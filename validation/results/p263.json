@@ -14,17 +14,17 @@
   2000.619,
   2001.619
  ],
- "pi_mas": 6.923480967339147,
- "sigma_mas": 1.3800632119283278,
+ "pi_mas": 6.787638847247081,
+ "sigma_mas": 1.433459133734181,
  "parallax_measured": true,
- "chi2red": 0.0700315113235608,
+ "chi2red": 0.03472755926849875,
  "gaia_plx": 7.223747676355,
  "gaia_sig": 0.008792249485850334,
  "gaia_ruwe": 0.9696236848831177,
  "gaia_solution": "all_source_astrometry",
  "companion": null,
  "gaia_g": 11.22597885131836,
- "z_gaia": -0.21757019021434942,
+ "z_gaia": -0.304229549116176,
  "pi_pub": null,
  "sig_pub": null,
  "bibcode": null,
@@ -34,122 +34,122 @@
    "exposure": "f657050qm",
    "star": "8777_28",
    "displacement_mas": [
-    0.2,
-    72.0
+    0.1,
+    73.8
    ]
   },
   {
    "exposure": "f657060cm",
    "star": "8777_28",
    "displacement_mas": [
-    -3.1,
-    70.9
+    -3.0,
+    69.5
    ]
   },
   {
    "exposure": "f657060rm",
    "star": "8777_29",
    "displacement_mas": [
-    3.4,
-    66.9
+    2.8,
+    65.5
    ]
   }
  ],
  "rejected_orbits": [],
  "hyper": {
-  "ref_x": 1.466,
-  "ref_y": 1.142,
-  "tgt_x": 1.027,
-  "tgt_y": 1.693,
-  "scale": 0.284,
-  "plus": 0.152,
-  "cross": 0.304,
-  "curve": 0.43,
-  "static": 0.443,
-  "visit_x": 1.76,
-  "visit_y": 0.503,
-  "season": 0.407,
-  "season_shape": 0.051
+  "ref_x": 1.359,
+  "ref_y": 0.994,
+  "tgt_x": 1.076,
+  "tgt_y": 0.932,
+  "scale": 0.151,
+  "plus": 0.209,
+  "cross": 0.287,
+  "curve": 0.448,
+  "static": 1.374,
+  "visit_x": 1.037,
+  "visit_y": 0.606,
+  "season": 0.659,
+  "season_shape": 0.106
  },
  "reference_offsets": {
   "65266567845538048": {
    "offset_mas": [
-    0.01,
-    -0.24
+    0.08,
+    -0.02
    ],
    "sigma_mas": [
-    1.37,
-    1.27
+    0.68,
+    0.67
    ]
   },
   "65266567845538432": {
    "offset_mas": [
-    -0.83,
-    1.18
+    -0.22,
+    0.19
    ],
    "sigma_mas": [
-    1.5,
-    1.39
+    0.69,
+    0.68
    ]
   },
   "65266842723444480": {
    "offset_mas": [
-    0.15,
-    -1.01
+    0.08,
+    -0.26
    ],
    "sigma_mas": [
-    1.43,
-    1.41
+    0.69,
+    0.68
    ]
   },
   "65286462134048512": {
    "offset_mas": [
-    1.28,
-    3.18
+    1.09,
+    3.01
    ],
    "sigma_mas": [
-    1.54,
-    1.4
+    1.46,
+    1.39
    ]
   },
   "65286595275655296": {
    "offset_mas": [
-    -0.43,
-    0.19
+    -0.11,
+    0.13
    ],
    "sigma_mas": [
-    1.24,
-    1.1
+    0.67,
+    0.66
    ]
   },
   "65286737011954688": {
    "offset_mas": [
-    0.77,
-    0.06
+    0.39,
+    0.02
    ],
    "sigma_mas": [
-    1.32,
-    1.25
+    0.68,
+    0.67
    ]
   },
   "65289142193643008": {
    "offset_mas": [
-    0.83,
-    1.85
+    0.1,
+    0.68
    ],
    "sigma_mas": [
-    1.21,
-    1.01
+    0.66,
+    0.65
    ]
   },
   "65289588870240384": {
    "offset_mas": [
-    -0.82,
-    -2.83
+    -0.36,
+    -0.84
    ],
    "sigma_mas": [
-    1.34,
-    1.18
+    0.68,
+    0.67
    ]
   }
  },
@@ -158,14 +158,15 @@
  "info": {
   "recipe": "standard",
   "plate_shape_file": "fgs1r_plate_shape.json",
-  "plate_shape_sha256": "f9acf2d58fee1f34305f6cdc3da6646640e937c1ae7495dd7085ad55cf52a901",
+  "plate_shape_sha256": "908d3ab4be338a7bd765a2eab351294dc75e03bc0836a3b1d93e828e88b53029",
   "star_terms_file": "fgs1r_star_terms.json",
-  "star_terms_sha256": "2209957f0615862b03e77fa9933809c1a6129ea715e1f4815269934a2f87c11a",
-  "season_widths_file": "fgs1r_season_widths.json",
-  "season_widths_sha256": "f20450eafef06af9dad59886dbc098b30902cc3cb52f599e6907fc0191f7af8a",
-  "season_sigma_mas": 0.40696959976462876,
-  "target_jitter_from": "typical value: too few epochs to measure it",
-  "target_jitter_mas": 0.6,
+  "star_terms_sha256": "053fd14b8a2c7bbccbe580bf827b2887d429cd59694d8a66f3c206989404bd03",
+  "noise_widths_file": "fgs1r_noise_widths.json",
+  "noise_widths_sha256": "1c37828c19a17bbb319e7e8f34c4e04ea488c95dd52f47b7488625e6c54c0518",
+  "star_offset_prior_mas": 0.739,
+  "season_sigma_mas": 0.6586731915313125,
+  "target_jitter_from": "none added: too few epochs to tell",
+  "target_jitter_mas": 0.0,
   "loose_refs": "none",
   "wide_refs": "65286462134048512:4.0",
   "dropped_refs": "joint-solve mis-locks: 3 exposures"

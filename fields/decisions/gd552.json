@@ -1,11 +1,11 @@
 {
  "slug": "gd552",
  "grade": "C",
- "summary": "Three epochs within 11 months (2002.96 to 2003.87), each the average of 16 or 17 exposures over almost three hours, against five reference stars. They measure the parallax to about 1.1 mas but leave almost nothing over to test it.",
+ "summary": "Three epochs within 11 months (2002.96 to 2003.87), each the average of 16 or 17 exposures over almost three hours, against five reference stars. They measure the parallax to about 1.5 mas but leave almost nothing over to test it.",
  "caveats": [
   "Three epochs give six numbers for the five unknowns of position, parallax and proper motion. The fit has one degree of freedom, so its chi-square says almost nothing about the errors. Use the series together with other astrometry.",
-  "The scatter of the target from epoch to epoch cannot be measured from three epochs. A typical value of 0.6 mas is included in the errors.",
-  "Two of the five reference stars are binaries in Gaia DR4. They are used with a larger position error (4 mas instead of 2)."
+  "The scatter of the target from epoch to epoch cannot be measured from three epochs. None is included in the errors.",
+  "Two of the five reference stars are binaries in Gaia DR4. They are used with a larger position error (4 mas instead of 0.7)."
  ],
  "settings": {
   "why": ""

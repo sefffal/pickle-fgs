@@ -299,7 +299,8 @@ be set while it still slides onto the star, by up to an arcsecond; 1 % of all ex
 reason and still looked quiet. An exposure that is on the star for less than a third of its time does not count. A visit that
 spans two HST orbits is split.
 
-**Model.** Everything is linear and Gaussian, given the noise widths, which are fitted by marginal likelihood.
+**Model.** Everything is linear and Gaussian, given the noise widths, which are fitted by marginal likelihood with a prior from all
+fields (§5.2).
 
 1. Target exposures enter with one free position per orbit: they constrain the drift, not the target's place.
 2. Rotation is free in every orbit. Scale and shear share one value per roll family, with a fitted scatter from orbit to orbit, and a prior
@@ -308,10 +309,10 @@ spans two HST orbits is split.
    The target gets all three as well. A season is the visits at one roll angle within a few weeks.
 4. The scale and shear also have a part common to a season (§5.1).
 5. Color and brightness terms are removed from every star (spec/05 (e)).
-6. References whose position is not trusted (probable pairs, Gaia binaries) keep a loose position. They still measure how the plate
+6. A reference star is off its Gaia place by 0.74 mas per axis (§5.2). References whose position is not trusted (probable pairs, Gaia binaries) keep a loose position. They still measure how the plate
    changes from orbit to orbit.
-7. What the target scatters within a season beyond all this is added to its errors (`TGTJIT`), typically 0–1.2 mas. Its cause is
-   unknown. A series with fewer than four degrees of freedom within its seasons gets the typical 0.6 mas.
+7. A target that demonstrably scatters within its seasons beyond all this gets the difference added to its errors (`TGTJIT`, §5.3).
+   That is so for 9 of the 114, with 0.8–1.8 mas. The cause is unknown.
 
 **Wrong locks.** FGS1r sometimes stops on the fringe next to the right one. Of 128 such exposures along one axis, 121 were
 displaced by +70 ± 7 mas in y and none by −70: the sensor approaches from one side. The search tries every subset of up to three
@@ -334,8 +335,9 @@ wrong locks explain such an orbit nearly as well as a plate of its own, it is ju
 by about −20 mas in x and −28 mas in y per unit of (A−B)/(A+B) at lock. In tests, removing this lowered the scatter of G 14.5–15.5
 reference stars from 1.5 to 1.0 mas in x and from 1.7 to 1.0 mas in y. It is in the stated errors as scatter. (b) Scattered light of a very bright target can make a reference look like a pair; it is then
 loose without need, which costs at most a few per cent. (c) The pair test averages the two axes, so a pair along one axis can escape it.
-(d) A reference is assumed to move as Gaia says; one that does not is found by its drift in `scripts/field_report.py`. (e) In
-fields with many orbits the errors look too large: reduced χ² of 0.6 for HD 128311 and mu Ara.
+(d) A reference is assumed to move as Gaia says; one that does not is found by its drift in `scripts/field_report.py`. (e) The errors of
+bright stars are 10–15 % too large (§5.4). (f) Exposures of faint reference stars scatter more than those of bright ones (12 % per
+magnitude, ln L +365), but all references of a field share one width.
 
 ## References
 
@@ -358,20 +360,60 @@ velocities give: χ² 98 for 18 degrees of freedom between seasons, but only 45 
 **The model.** Two terms per season, both fixed on the detector: an offset of every star, the target included (`season`), and a change of
 the field's scale and shear (`season_shape`). A field that never returns to a roll angle gets the same errors as without them.
 
-**The widths.** Only a field that revisits its roll angles can measure them. They have a log-normal prior over fields, fitted to the
-91 parts of fields that can say something (`scripts/season_widths.py`, `products/fgs1r_season_widths.json`):
+**The widths.** Only a field that revisits its roll angles can measure them, so they need a prior from all fields (§5.2): a star shifts by
+0.6–0.8 mas in the median. The reference stars of υ And shift by 1.0 mas, and the shape of its plate by 0.5 mas per 100″, four times the usual.
+When the terms were introduced, their ln evidence was +144, most of it from υ And.
 
-| Width | Median | Scatter from field to field |
-|---|---|---|
-| `season` [mas] | 0.44 | × / 1.9 |
-| `season_shape` [mas per 100″] | 0.05 | × / 3.9 |
-
-The ln evidence is +144, most of it from υ And (0.8 mas, 0.6 mas per 100″); the other fields alone gain about 25. The star width is
-the same before and after 2009 within its scatter.
-
-**What it changes.** Held-out reference stars: `docs/calibration.md`. The error of a season's mean relative to others grows by 8 % in the
+**What it changed.** The error of a season's mean relative to others grows by 8 % in the
 median star and by up to 55 % (RR Pic, υ And, DT Cyg). Parallax errors are the same in the median; they grow by 40 % for XO-2, whose
 parallax is the difference between two groups of orbits, and by 20 % for PG 0122 and CR Boo. No epoch moves by more than 0.5 σ.
 
 **Not known: the cause.** Guiding on one star instead of two (33 of the 54 orbits of υ And) does let the field turn during an orbit
 (ln L +5.3 for a rotation rate in those orbits, 0 in the others), but this moves the target by 0.1–0.5 mas only.
+
+### 5.2 How large the errors are: one answer from all fields
+
+A field measures most of its noise widths poorly. Fitted alone they scatter widely, and a width that comes out too large or too small goes
+straight into the errors of the target. `scripts/noise_widths.py` therefore describes each width by a log-normal distribution over
+all fields, fitted to their reference stars together (128 parts of fields; no target enters). The reduction uses these as priors,
+separately for fields observed before and after January 2009 (`products/fgs1r_noise_widths.json`):
+
+| Width | Before 2009 | After |
+|---|---|---|
+| exposure noise x / y [mas] | 1.19 / 1.34 (×/ 1.3) | 1.40 / 1.26 (×/ 1.3) |
+| star, per orbit x / y [mas] | 1.00 (×/ 1.3) / 0.64 (×/ 1.5) | 1.10 / 0.75 (×/ 1.3) |
+| star, per season [mas] | 0.63 (×/ 1.6) | 0.77 (×/ 1.4) |
+| star, per roll family (residual distortion) [mas] | 1.11 (×/ 1.5) | 1.08 (×/ 1.4) |
+| scale, shears, per orbit [mas per 100″] | 0.16, 0.23, 0.31 | 0.90, 0.56, 1.01 |
+| scale and shears, per season [mas per 100″] | 0.13 (×/ 3.1) | 0.09 (×/ 2.5) |
+| curved drift [mas per (10 min)²] | 0.52 (×/ 1.4) | 0.56 (×/ 1.5) |
+
+**Offset of a reference star from its Gaia place: 0.74 ± 0.06 mas** per axis, one width for all fields. Until December 2026 it was set to 2 mas, which
+all fields together reject with a ln evidence of −158. The 2 mas came from held-out stars of the M35 calibration (§4.1), when the model
+had no other place for residual distortion. Since each star has an offset per roll family as well, it was counted twice.
+
+### 5.3 Scatter of the target alone
+
+`TGTJIT` once brought every series down to its degrees of freedom and gave 0.6 mas to the series too short to tell. That made errors too large: half of all
+series exceed their degrees of freedom by chance, and those that fall below kept their errors. As a whole the 62 targets without a companion need nothing
+(within seasons χ² is 0.92 ± 0.06 per degree of freedom without it), and neither do reference stars solved as targets. It is now added only
+if chance would produce the scatter with a probability below 5 %. Nine of 88 series pass, all with less than 2 %; the next has 8 %.
+
+### 5.4 Are the errors right?
+
+Every reference star solved as if it were the target, 531 solutions (`scripts/held_out_stars.py`; parallaxes: 425 of them fitted like a target).
+Before: the recipe until December 2026 with the same test.
+
+| | Before | Now |
+|---|---|---|
+| Position: factor by which the errors should grow | 0.82 | 0.97 |
+| Parallax: spread of (FGS − Gaia) / error | 1.10 | 1.01 ± 0.03 |
+| Between seasons, χ² per degree of freedom | 1.06 | 0.98 |
+| Within seasons | 1.12 | 1.05 |
+
+**Bright stars do a little better than stated.** Their errors are 10–15 % too large. The five-parameter fits of the 61 single targets have a χ² of
+0.77 ± 0.04 per degree of freedom: 0.72–0.76 for those seen brighter than G 14 and 0.91 ± 0.11 for the fainter ones. The 34 reference stars
+brighter than G 11 agree (0.84 ± 0.07); all others are at 1.0. The parallaxes of the same targets scatter about Gaia by 0.83 of their errors.
+Not the reason: the place in the field of view, the number of exposures per orbit, or a scatter from orbit to orbit that depends
+on brightness; the reference stars exclude each of these as an explanation. Nothing is corrected for it.
+

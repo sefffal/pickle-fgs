@@ -25,34 +25,13 @@ plate∘poly) differs only at second order: |plate linear − identity| (< ~1%)
 times the polynomial amplitude (< ~0.5") -- < ~5 mas, to be iterated away
 when the model matures past that level.
 
-Differential velocity aberration -- measured determination (2000-era data):
-``build_fit_dataset(apply_dva=True)`` can remove the differential-aberration
-term about the V1 boresight with the validated
-:func:`picklefgs.dva.deaberrate_xy` (v1_mode).  On proposal 8469 (Dec 2000,
-FGS1r) this *degrades* the plate+OFAD solve (y rms 9.1 -> 13.0 mas, x
-unchanged): the measurements carry no detectable
-differential-aberration signal, i.e. the era's onboard PCS aberration
-compensation already tracked the full differential across the FOV, not just
-one alignment point.  This is consistent with calfgsA applying DVA only to
-post-Sept-2001 data (spec/04 §2.1) -- the flight-software compensation
-scheme changed then.  Measured update (proposal 8897,
-tests/test_8897.py): the DVA signal *is present* from Aug 2001 onward
-(residual-vs-shift slope -0.82 +/- 0.08; the compensation cutover falls
-between Dec 2000 and Aug 2001, earlier than calfgsA's Sept-2001 rule --
-spec/04 §6.1, calfgs defect #14).  The apparent absence in 8469 is
-(scripts/build_fgs3_model.py) a ``drift=0`` artefact
--- without intra-orbit drift terms the within-orbit ramp of the DVA
-correction is mis-attributed.  Reproduced exactly: 8469 y 9.12 -> 13.04 mas
-at drift=0 but 8.65 -> 8.74 at drift=2 with x improving 4.84 -> 4.38; under
-the accepted recipe (RUWE + 4-sigma clip + drift=2) DVA *improves* 8469 to
-1.92/1.77 mas fit and 2.61/2.42 mas CV.  Every 1990s FGS3 LTSTAB proposal
-carries the full signal (slope -0.79..-1.21).  Normative: ``apply_dva=True``
-for every dataset measured so far, all eras.  The constructor default stays
-``False`` because the shipped FGS1r model reduces 8469 without it.
-v1_mode suffices at fixed pointing (the
-alignment-point form differs by a nearly plate-absorbable term); switch to
-header alignment points (:func:`picklefgs.dva.alignment_point`) when
-sub-mas DVA fidelity matters.
+Differential velocity aberration: ``build_fit_dataset(apply_dva=True)`` removes it relative to
+the point that the pointing system held still (:func:`picklefgs.crossmatch.deaberrated_xy`,
+spec/04 §2.1).  Every dataset measured so far, FGS1r and FGS3, needs it.  Relative to the
+V1 axis, which is all that is known for the 1990s, the whole field seems to drift by
+~27 mas along y within an orbit.  Such data must be fitted with drift terms: without them the
+correction appears to do harm (proposal 8469: y rms 6.2 -> 10.9 mas; relative to the
+alignment point 6.2, and x 3.4 -> 2.2).
 
 Per-orbit star-selector offsets (spec/03 §4.1/§7): with
 ``ss_params=True`` the solve adds two parameters per orbit, delta-rho_A and
@@ -156,8 +135,8 @@ from pathlib import Path
 import numpy as np
 from astropy.time import Time
 
-from . import dva, geometry, refframe
-from .crossmatch import MatchRecord
+from . import geometry
+from .crossmatch import MatchRecord, deaberrated_xy
 
 #: Fixed coordinate normalization (arcsec) for the polynomial basis; the
 #: pickle spans |x| <~ 850", so normalized coordinates are < 1 in magnitude.
@@ -394,11 +373,7 @@ def build_fit_dataset(records: list[MatchRecord], gaia, apply_dva: bool = False)
         eta[i] = m.y_arcsec - r.dy_arcsec
         xm, ym = m.x_arcsec, m.y_arcsec
         if apply_dva:
-            obs = refframe.observer_state(m.time, m.hst_pos_km, m.hst_vel_km_s)
-            q = dva.attitude_quaternion(m.ra_v1_deg, m.dec_v1_deg, m.roll_v3_deg, m.fgs)
-            xm, ym = dva.deaberrate_xy(
-                xm, ym, obs.vel_km_s, q, fgs=m.fgs, astfgs=m.fgs, v1_mode=True
-            )
+            xm, ym = deaberrated_xy(m)
         x[i], y[i] = xm, ym
         hst_pos[i] = m.hst_pos_km
         hst_vel[i] = m.hst_vel_km_s

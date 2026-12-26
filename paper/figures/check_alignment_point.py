@@ -3,33 +3,22 @@
     python paper/figures/check_alignment_point.py            # size of the terms, drift of repeated stars
     python paper/figures/check_alignment_point.py --reduce   # nine fields reduced with either reference point
 
-The pipeline removes differential aberration relative to the telescope axis (v1_mode); HST holds the alignment point
-of the header (FGSOFFV2, FGSOFFV3).  Both are compared here with the telemetry.
+The pointing system holds one point of the focal plane still, the one in the header (FGSOFFV2, FGSOFFV3; spec/04 §2.1).
+The pipeline removes differential aberration relative to it.  Compared here with the telescope axis, which was
+used until December 2026.
 """
 
 from style import *
 
 import collections
+import dataclasses
 import warnings
 
 import reduce_field as rf
-from astropy.io import fits
 from picklefgs import dva, refframe
 
 FIELDS = ("ups_and", "dt_cyg", "hd132475", "hd140283", "cnc55", "ell_car", "dq_her", "gk_per", "hd160691", "au_mic")
 REDUCED = ("ru_peg", "hd140283", "dt_cyg", "dq_her", "uv_oct", "su_dra", "hd160691", "gj1245", "au_mic")
-
-
-def header_point(field, rootname):
-    for p in sorted((rf.raw_dir(field) / rootname.lower()).glob("*")):
-        try:
-            with warnings.catch_warnings():
-                warnings.simplefilter("ignore")
-                h = fits.getheader(p, 0)
-                return dva.alignment_point(1, float(h["FGSOFFV2"]), float(h["FGSOFFV3"]))
-        except (OSError, KeyError, fits.VerifyError):
-            continue
-    return None
 
 
 def state(m):
@@ -55,7 +44,7 @@ def survey():
                 orbits[e.median.rootname[:6]].append(e)
         for v in orbits.values():
             v = sorted(v, key=lambda e: e.median.time.mjd)
-            point = header_point(field, v[0].median.rootname)
+            point = v[0].median.align_xy
             if point is None or len(v) < 8:
                 continue
             d = []
@@ -100,24 +89,15 @@ def survey():
 
 def reduce_both():
     warnings.simplefilter("ignore")
-    original, points, targets = dva.deaberrate_xy, {}, rf.load_targets()
-
-    def patched(x, y, vel, q, align_xy=None, *, fgs, astfgs, v1_mode=False):
-        point = points.get((x, y)) if np.isscalar(x) else None
-        if point is None:
-            return original(x, y, vel, q, align_xy, fgs=fgs, astfgs=astfgs, v1_mode=v1_mode)
-        return original(x, y, vel, q, point, fgs=fgs, astfgs=astfgs)
-
+    targets, census = rf.load_targets(), rf.census
     for slug in REDUCED:
-        dva.deaberrate_xy = original
+        rf.census = lambda f: [dataclasses.replace(e, median=dataclasses.replace(e.median, align_xy=None)) for e in census(f)]
         a = rf.reduce_entry(targets[slug])[0]
-        points.clear()
-        points.update({(e.median.x_arcsec, e.median.y_arcsec): header_point(targets[slug]["field"], e.median.rootname) for e in rf.census(targets[slug]["field"])})
-        dva.deaberrate_xy = patched
+        rf.census = census
         b = rf.reduce_entry(targets[slug])[0]
         f = lambda r: (r.product.meta["plx_check_mas"], r.product.meta["plx_check_sigma"], r.joint.hyper["ref_y"], r.joint.ln_like)  # noqa: E731
         print(f"  {slug:10s} parallax {f(a)[0]:.2f} -> {f(b)[0]:.2f}, error {f(a)[1]:.2f} -> {f(b)[1]:.2f}, reference noise in y {f(a)[2]:.2f} -> {f(b)[2]:.2f}, "
-              f"ln L {f(b)[3] - f(a)[3]:+.1f}, without a header point {sum(p is None for p in points.values())}", flush=True)
+              f"ln L {f(b)[3] - f(a)[3]:+.1f}", flush=True)
 
 
 if __name__ == "__main__":

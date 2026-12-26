@@ -3,9 +3,9 @@
  "grade": "B",
  "summary": "The eclipsing binary GU Boo on seven orbits from 2007.9 to 2009.0 against six reference stars. The planned position was wrong by 6.5 arcsec, but FGS measured GU Boo.",
  "caveats": [
-  "The position error of a single orbit is 4 to 7 mas and the parallax error is 2.1 mas, a third of the parallax itself.",
+  "The position error of a single orbit is 3 to 6 mas and the parallax error is 1.9 mas, a quarter of the parallax itself.",
   "FGS found the star in only 24 of 35 exposures. The orbit of 2008.93 rests on a single exposure and that of 2008.51 on two.",
-  "The positions scatter much less than their errors (reduced chi-square 0.2 for a fit of parallax and proper motion), so the errors are probably too large.",
+  "The positions scatter much less than their errors (reduced chi-square 0.3 for a fit of parallax and proper motion), so the errors are probably too large.",
   "One reference star, REF25 (Gaia DR4 1278596031555984512), appears about 10 mas from its Gaia place on every orbit. It is used to follow the motion of the field but not to fix the absolute position."
  ],
  "settings": {

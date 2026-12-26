@@ -5,8 +5,8 @@
  "caveats": [
   "In two visits (2009.54 and 2009.69) the scale and shear of the field, measured from the reference stars, differ from those of the other visits by 2-5 mas per 100 arcsec. The errors of all visits include such changes. Without the two the parallax would be 0.2 mas larger. In a third (2009.73) guiding failed and nothing was recorded.",
   "All visits were made after the January 2009 adjustment of the instrument, when its calibration is less well known; the stated errors include this.",
-  "The visits agree with each other better than the stated errors imply (reduced chi-square 0.45), so the errors may be somewhat generous.",
-  "The visits of one season share one spacecraft roll, and the other season has the opposite roll, so a small instrumental offset that depends on roll would look like parallax. The stated errors allow for 0.6 mas of it."
+  "The visits agree with each other better than the stated errors imply (reduced chi-square 0.56), so the errors may be somewhat generous.",
+  "The visits of one season share one spacecraft roll, and the other season has the opposite roll, so a small instrumental offset that depends on roll would look like parallax. The stated errors allow for 0.9 mas of it."
  ],
  "settings": {
   "drop_refs": [

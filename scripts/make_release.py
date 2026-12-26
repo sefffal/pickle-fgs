@@ -64,7 +64,7 @@ def entry(t: dict) -> dict:
     with fits.open(path) as h:
         head, ep = h[0].header, h["EPOCHS"].data
         nd = {bool(v) for v in ep["IS_F5ND"]}
-        for k, f in (("MODELSHA", fgs1r_select.path()), ("STRMSHA", fgs1r_select.STAR_TERMS), ("SEASSHA", fgs1r_select.SEASON_WIDTHS),
+        for k, f in (("MODELSHA", fgs1r_select.path()), ("STRMSHA", fgs1r_select.STAR_TERMS), ("NOISSHA", fgs1r_select.NOISE_WIDTHS),
                      ("GAIASHA", rf.gaia_path(t["field"])),
                      *((("WEDGESHA", standard.WEDGE),) if True in nd else ())):
             if head.get(k) != fgs1r_select.sha256(f):

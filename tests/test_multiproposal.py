@@ -142,10 +142,11 @@ def _solve_and_check(ds, *, n_used, fit_bounds, ssys_bounds, cv_bounds, chi2_bou
     jk = fd.jackknife_orbits(ds, mask=ds.use, drift=2) * 1e3
     assert jk.shape == (6, 2) and np.nanmax(jk) < jk_max
 
-    # intra-orbit drift terms remain essential (single-guider orbits)
+    # hardly any drift within an orbit, even with a single guider: 12.2/13.8 mas without drift terms
+    # when aberration was corrected relative to the V1 axis (spec/04 §2.1)
     cvx0, cvy0 = fd.cross_validate_by_star(ds)
     ok0 = np.isfinite(cvx0)
-    assert _rms(cvy0[ok0]) * 1e3 > 2.5 * _rms(cvy[ok]) * 1e3  # measured 12.2/13.8
+    assert _rms(cvy0[ok0]) < 1.15 * _rms(cvy[ok])  # measured 2.84 vs 3.48, 3.66 vs 4.26 mas
 
 
 @needs_10010
@@ -405,12 +406,11 @@ def test_breathing_phase_locked_drift_null(joint_m35):
     The phase machinery itself is sound (phase advances at the orbital rate;
     synthetic recovery in test_fitdata) and the datasets are identifiable
     (8469's 12 orbits share one ~130-deg window; 10386's 6 epochs span most
-    of the circle) -- yet a shared phase curve cannot replace per-orbit
-    drift terms: the intra-orbit motion is orbit-specific thermal history,
-    not a repeatable function of orbital day/night phase.
+    of the circle) -- yet a shared phase curve is no better than per-orbit
+    drift terms, and buys nothing on top of them.
     """
     joint, _ = joint_m35
-    # 10386: shared-curve-instead-of-drift fails catastrophically on y
+    # 10386: a shared curve instead of drift
     ds = fd.subset_dataset(joint, np.char.startswith(joint.orbit_id.astype(str), "f950"))
     assert np.isfinite(ds.phase[ds.use]).all()
     o0 = ds.use & (ds.orbit == 0)
@@ -421,7 +421,7 @@ def test_breathing_phase_locked_drift_null(joint_m35):
     cvx_b, cvy_b = fd.cross_validate_by_star(ds, breathing=2, breathing_groups=one)
     cvx_1, cvy_1 = fd.cross_validate_by_star(ds, drift=1)
     okb = np.isfinite(cvx_b)
-    assert _rms(cvy_b[okb]) > 2.5 * _rms(cvy_1[okb])  # measured 9.89 vs 2.81 mas
+    assert _rms(cvy_b[okb]) > _rms(cvy_1[okb])  # measured 3.82 vs 3.44 mas
     # ... and on top of free drift it buys nothing (mean per-axis CV)
     cvx_b1, cvy_b1 = fd.cross_validate_by_star(ds, drift=1, breathing=2, breathing_groups=one)
     mean_b1 = 0.5 * (_rms(cvx_b1[okb]) + _rms(cvy_b1[okb]))

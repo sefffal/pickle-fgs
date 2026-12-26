@@ -3,8 +3,8 @@
  "grade": "C",
  "summary": "Two epochs exactly one year apart (2016.00 and 2017.00) of the distant O star Muzzio 10, on six reference stars. Both are of good quality, but two epochs measure only the motion between them.",
  "caveats": [
-  "Two epochs at the same time of year give a proper motion, with an error of 3.2 mas per year in right ascension and 2.2 in declination, but no parallax.",
-  "Each epoch's error includes 0.6 mas of extra scatter per orbit, the typical value for this data set, because the series cannot measure its own."
+  "Two epochs at the same time of year give a proper motion, with an error of 2.9 mas per year in right ascension and 2.0 in declination, but no parallax.",
+  "Two epochs cannot show whether the star scatters from orbit to orbit by more than the reference stars explain. No such scatter is included in the errors."
  ],
  "settings": {
   "why": ""

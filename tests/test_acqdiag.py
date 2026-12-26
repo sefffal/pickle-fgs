@@ -34,6 +34,7 @@ HEADER = fits.Header(
         "PX_POS": 6000.0, "PY_POS": -3000.0, "PZ_POS": 1500.0,
         "PX_VEL": 5.0, "PY_VEL": 4.0, "PZ_VEL": -2.5,
         "TARGETID": "SYNTH",
+        "PUTOS": "2000356235930",  # half a minute before SYNTH_T0_SEC
     }
 )
 
