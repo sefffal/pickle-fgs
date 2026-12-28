@@ -2,7 +2,8 @@
 
 (a, b) The parallax ellipses of mu Ara and HIP 46120: epochs after removing the position and proper motion fitted to
 them, over the ellipse that Gaia DR4 predicts.  (c, d) Two binaries relative to Gaia DR4's straight line: G 107-70 and
-gamma Cep.  (e, f) ups And and eps Eri relative to the place Gaia DR4 predicts.  East is left.
+gamma Cep.  (e, f) ups And and eps Eri relative to the place Gaia DR4 predicts, with the place that
+an orbit predicts for eps Eri.  East is left.
 For stars seen through F5ND the filter offset of the file's prior is removed and its error included.  The line in (d) is
 the path of a constant acceleration fitted here; it is no orbit.  Data: release/v1.0/*.fits and Gaia DR4 (products/).
 """
@@ -15,6 +16,10 @@ from astropy.time import Time
 from matplotlib.patches import Ellipse
 
 from style import *
+
+#: eps Eri's offset from Gaia's straight line and its error [mas; East, North], predicted by an orbit fitted to Gaia DR4,
+#: Hipparcos and radial velocities, without the FGS epochs.  The fit is not in this repository.
+ORBIT, ORBIT_SD = (8.9, 3.8), (0.7, 0.5)
 
 STAR = dict(marker="*", ms=6, mew=0, ls="none", color=TARGET, zorder=4)
 
@@ -122,7 +127,7 @@ frame(ax, -24, -24, 37, "(d) gamma Cep, a 67-year binary")
 print("gamma_cep acceleration", np.round(x, 2), "+-", np.round(np.sqrt(np.diag(f)), 2), "mas/yr2, chi2 %.0f/%d" % (chi2, 2 * s.n - 2), "epochs", s.n)
 
 # --- planet hosts against Gaia's place
-for ax, slug, title, name in ((axes[1, 1], "ups_and", "(e) ups And, as Gaia predicts", "ups And"), (axes[1, 2], "eps_eri", "(f) eps Eri, 9 mas off", "eps Eri")):
+for ax, slug, title, name in ((axes[1, 1], "ups_and", "(e) ups And, as Gaia predicts", "ups And"), (axes[1, 2], "eps_eri", "(f) eps Eri, as its orbit predicts", "eps Eri")):
     s = Star(slug)
     x, f, chi2 = s.fit(s.columns(np.ones(s.n)))
     ax.plot(*s.y.T, **dict(STAR, ms=4, alpha=0.45))
@@ -138,6 +143,9 @@ for ax, slug, title, name in ((axes[1, 1], "ups_and", "(e) ups And, as Gaia pred
     frame(ax, 1.5, 0, 12.5, title)
     note(ax, "Gaia DR4\nprediction", (0, 0), (-4.2, 5.4), ha="center")
     note(ax, f"mean of\n{s.n} epochs", x + np.array([0.6 * f[0, 0] ** 0.5, 0.8 * f[1, 1] ** 0.5]), (4.5, 10.3), ha="center")
+    if slug == "eps_eri":
+        ellipse(ax, ORBIT, np.diag(np.square(ORBIT_SD)), fc=INK, ec="none", zorder=6)
+        note(ax, "predicted by\nits orbit", (ORBIT[0] - 0.3, ORBIT[1] - ORBIT_SD[1]), (4.2, -4.6), ha="center")
     print(slug, "mean offset", np.round(x, 1), "+-", np.round(np.sqrt(np.diag(f)), 1), "Gaia +-", np.round(gaia, 1), "chi2 %.0f/%d" % (chi2, 2 * s.n - 2), "%.1f-%.1f" % (s.t.min(), s.t.max()))
 for ax in axes[1]:
     ax.set_xlabel("East (mas)")

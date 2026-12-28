@@ -35,7 +35,7 @@ for wrong locks had rejected it until the season terms were added, and the resul
 % src: fields/decisions/am_cvn.json, rz_cep.json, after_comparison
 Its parallax was $1.9\pm2.8$~\mas\ before and is $1.9\pm2.0$~\mas\ now; \gaia\ gives 3.3~\mas.
 % src: fields/decisions/am_cvn.json; validation/results/am_cvn.json
-For sixteen other stars the grade or a caveat was revised after the comparison, but no setting.
+For seventeen other stars the grade or a caveat was revised after the comparison, but no setting.
 % src: fields/decisions/*.json, after_comparison
 
 The result is a grade and a list of caveats. Grade A (41 stars): nothing wrong was found. Grade B (38): usable, with the caveats
@@ -81,7 +81,7 @@ a constant acceleration of 1.2~\masyr\ per year would give 10.6.
 
 \subsection{Planet hosts}\label{sec:res-planets}
 
-Seventeen of the stars host known planets. We give no orbits and report where the stars were; for two of them an orbit from other data serves to test the positions.
+Seventeen of the stars host known planets. We give no orbits and report where the stars were; for three of them an orbit from other data serves to test the positions.
 % src: fields/registry.json, planets
 
 \emph{$\upsilon$~And} (52 epochs, 2002.0--2006.6) lies $1.2\pm0.8$~\mas\ (right ascension) and $0.2\pm0.8$~\mas\ (declination) from the place that \gaia\ DR4 predicts, and its parallax, $74.2\pm1.0$~\mas, agrees with \gaia's, 74.2~\mas.
@@ -106,29 +106,29 @@ $+1.1\pm1.2$~\mas. About the same orbit, the epochs at its two roll angles diffe
 An earlier analysis of the same exposures also differs from \gaia, by 1.1~\mas\ in parallax \citep{benedict2023}.
 % src: fields/decisions/14_her.json (caveats); recomputed
 
-\emph{$\epsilon$~Eri} (53 epochs, 2001.1--2004.1) is the largest disagreement for which we have no good explanation. The parallax, $312.8\pm1.1$~\mas, agrees with \gaia's, 311.0~\mas. The position
-does not: it is off by $9.2\pm1.5$~\mas\ in right ascension and $3.4\pm1.9$~\mas\ in declination.
+\emph{$\epsilon$~Eri} (53 epochs, 2001.1--2004.1) lies $9.2\pm1.5$~\mas\ (right ascension) and $3.4\pm1.9$~\mas\ (declination) from the place that \gaia\ DR4 predicts. Its parallax, $312.8\pm1.1$~\mas, agrees
+with \gaia's, 311.0~\mas.
 % src: validation/results/eps_eri.json; figures/fig_gallery.py
 The offset is nearly the same at opposite roll angles and in all years, so it is not an error of the filter offset or of the detector calibration, and no single reference star
 moves it by more than 0.3~\mas.
 % src: fields/decisions/eps_eri.json, comparison
-Part of it may be real. \gaia\ saw less than one orbit of the planet, so its proper motion contains some of the reflex motion, and carried back 15 years this typically amounts to
-5~\mas\ and at most 7~\mas\ per axis.
-% src: fields/decisions/eps_eri.json
-\gaia's prediction is itself uncertain at this level: between DR3 and DR4 the proper motion of this very bright star changed by $+0.38$ and $-0.72$~\masyr, or 6 and 11~\mas\ over 15 years.
+The orbit of the planet explains it. \gaia's prediction is a straight line; the perspective acceleration, 1.1~\mas, is included. But DR4 covers only 69\% of the planet's period of 7.2~years, so its
+proper motion contains part of the reflex motion, about 0.6~\masyr\ in right ascension and 0.2~\masyr\ in declination. Carried back 15 years, that is the offset.
+An orbit fitted to \gaia\ DR4, \textit{Hipparcos} and radial velocities, without the FGS epochs, predicts $8.9\pm0.7$ and $3.8\pm0.5$~\mas, nearly the same in all years. With the errors of the prediction included, the offset
+about this orbit is $-0.1\pm1.9$ and $+0.4\pm3.0$~\mas, and $\chisq=105$ for the 106 values. The FGS positions pass this test.
+% src: the orbit fit is not in this repository.  RA predicted 8.7, 8.6, 9.0, 9.3 at 2001.1, 2002, 2003, 2004.1.  The offset about the orbit is a mean weighted with the covariance of
+% epochs and prediction together, so it is not the difference of the two offsets above
+The same orbit explains most of the change of \gaia's proper motion between DR3 and DR4: it predicts $+0.32\pm0.05$ and $-0.96\pm0.05$~\masyr, and the catalogs differ by $+0.38$ and $-0.72$~\masyr.
 % src: DR3 -974.758, +20.876 (fields/registry.json); DR4 -974.375, +20.154 (products/gaia_dr4_eps_eri.fits)
-With the DR3 motion the offset would become 3.5 and 14.0~\mas: it would move to declination, not vanish.
-% src: 9.2 - 0.383 x 14.8 and 3.35 + 0.722 x 14.8 (mean FGS epoch 2002.7)
-The rest is unexplained. Anyone who combines these positions with \gaia's should allow for the offset.
-% src: fields/decisions/eps_eri.json
+Anyone who combines these positions with \gaia's should fit the orbit together with the other data, and not compare them with the proper motion in the catalog.
 
 \begin{figure*}
 \includegraphics[width=\textwidth]{gallery}
 \caption{What the epochs look like. East is to the left. (a, b) Two stars that no companion moves measurably, after removing the fitted position and proper motion. The curve is the parallax ellipse predicted by \gaia\ DR4, not a fit;
 the pale ellipses are the errors of the epochs, in (a) smaller than the symbols. (c, d) Two binaries relative to the straight-line motion of \gaia\ DR4, extrapolated back from its epoch
 2017.5 (cross). In (c) the errors are far smaller than the symbols. The dashed line in (d) is the path of a constant acceleration fitted to the epochs, not an orbit. (e, f) Two planet hosts relative
-to the place \gaia\ DR4 predicts for each date, all epochs together. The blue ellipse is the mean and its error, the pale one the error of a single epoch. $\upsilon$~And is where it should be; $\epsilon$~Eri is
-9~\mas\ east of it, and we do not know why. All ellipses are 1$\sigma$. For the stars seen through \fnd\ (a, d--f) the offset of the filter was removed.\label{fig:gallery}}
+to the place \gaia\ DR4 predicts for each date, all epochs together. The blue ellipse is the mean and its error, the pale one the error of a single epoch. $\upsilon$~And is where it should be. $\epsilon$~Eri is
+9~\mas\ east of it, because \gaia's proper motion contains part of the planet's orbit. The black ellipse is the place predicted by an orbit fitted to other data, without the FGS epochs. All ellipses are 1$\sigma$. For the stars seen through \fnd\ (a, d--f) the offset of the filter was removed.\label{fig:gallery}}
 \end{figure*}
 
 \subsection{Extending \texorpdfstring{\gaia}{Gaia}'s baseline}\label{sec:res-baseline}
@@ -148,7 +148,7 @@ acceleration. A star with a constant acceleration $a$ departs from \gaia's strai
 \end{equation}
 after a time $T$. For $T=12$~yr and an error of 1.1~\mas, $a$ is known to 0.015~\masyr\ per year. At 10~pc this is the pull of a planet of 1.6 Jupiter masses at 20~au.
 % src: figures/check_positions.py (median over the stars 0.015 mas/yr^2; 1.6 Jupiter masses)
-This is a forecast at one sigma, not a detection limit, and $\epsilon$~Eri shows that a single offset must be read with care.
+This is a forecast at one sigma, not a detection limit. Nor is every offset from the straight line a slow acceleration: where \gaia\ saw less than one orbit of a companion, as for $\epsilon$~Eri, its own proper motion contains orbital motion.
 
 \subsection{Reading the caveats}\label{sec:res-caveats}
 
